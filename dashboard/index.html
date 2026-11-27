@@ -35,6 +35,7 @@
     .logo-est { font-family: 'JetBrains Mono', monospace; font-size: .62rem; color: #E0824E; background: #3A3226; border: 1px solid #4A4032; border-radius: 20px; padding: .12rem .55rem; text-transform: uppercase; letter-spacing: .5px; }
     .nav-divider { width: 1px; align-self: stretch; margin: 14px 0; background: #4A4032; flex-shrink: 0; }
     .nav-group { display: flex; gap: 0.1rem; align-items: center; }
+    .nav-group-label { font-size: .6rem; color: #8C7F63; text-transform: uppercase; letter-spacing: .6px; padding: 0 .35rem 0 .15rem; white-space: nowrap; }
     .nav-tabs { display: flex; gap: 0.1rem; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; min-width: 0; }
     .nav-tabs::-webkit-scrollbar { display: none; }
     .nav-tab { position: relative; background: none; border: none; border-bottom: 2px solid transparent; color: #B8A88A; font-family: 'Inter', 'Prompt', sans-serif; font-weight: 500; font-size: 0.82rem; padding: 0.55rem 0.7rem; cursor: pointer; white-space: nowrap; transition: color .15s; z-index: 0; }
@@ -457,6 +458,7 @@
       .updated-tag { margin-left: 0; font-size: .62rem; line-height: 1.2; text-align: right; max-width: 38%; overflow-wrap: anywhere; order: 2; }
       .nav-tabs { order: 3; flex: 0 0 100%; width: 100%; height: 44px; align-items: stretch; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -.75rem; padding: 0 .75rem; width: calc(100% + 1.5rem); flex-basis: calc(100% + 1.5rem); border-top: 1px solid #3A3226; }
       .nav-group { flex-shrink: 0; }
+      .nav-group-label { display: none; }
       .nav-divider { flex-shrink: 0; margin: 10px 4px; }
       .nav-tab { font-size: .85rem; padding: .6rem .8rem; min-height: 44px; }
       .nav-tab::before, .nav-tab::after { display: none; } /* paint-drip hover is desktop-only */
@@ -502,42 +504,46 @@
 </head>
 <body>
 
-<!-- NAVBAR -->
+<!-- NAVBAR — 5 groups per spec: หน้าแรก · พอร์ต · วิจัย · ตลาด · ระบบ (WP-DB2) -->
 <nav>
   <div class="logo-mark">
     <img class="logo-img" src="assets/logo-mark.png" alt="">
     <span class="logo">Vantage Bureau</span>
     <span class="logo-est">est. 2026</span>
   </div>
-  <div class="nav-tabs">
+  <div class="nav-tabs" id="nav-tabs">
     <div class="nav-group">
-      <button class="nav-tab active" onclick="showPage('overview')">Overview <span id="nav-decisions-badge" class="decisions-badge" style="display:none;">0</span></button>
+      <button class="nav-tab active" data-page="overview" onclick="showPage('overview')">หน้าแรก <span id="nav-decisions-badge" class="decisions-badge" style="display:none;">0</span></button>
     </div>
     <div class="nav-divider"></div>
-    <div class="nav-group">
-      <button class="nav-tab" onclick="showPage('reports')">Reports</button>
-      <button class="nav-tab" onclick="showPage('track')">Track Record</button>
-      <button class="nav-tab" onclick="showPage('watchlist')">Watchlist</button>
+    <div class="nav-group" title="พอร์ต">
+      <span class="nav-group-label">พอร์ต</span>
+      <button class="nav-tab" data-page="portfolio" onclick="showPage('portfolio')">Portfolio</button>
+      <button class="nav-tab" data-page="tradelog" onclick="showPage('tradelog')">Trade Log</button>
+      <button class="nav-tab" data-page="thesiswatch" onclick="showPage('thesiswatch')">Thesis Watch</button>
+      <button class="nav-tab" data-page="track" onclick="showPage('track')">Track Record</button>
     </div>
     <div class="nav-divider"></div>
-    <div class="nav-group">
-      <button class="nav-tab" onclick="showPage('portfolio')">Portfolio</button>
-      <button class="nav-tab" onclick="showPage('tradelog')">Trade Log</button>
+    <div class="nav-group" title="วิจัย">
+      <span class="nav-group-label">วิจัย</span>
+      <button class="nav-tab" data-page="reports" onclick="showPage('reports')">Reports</button>
+      <button class="nav-tab" data-page="watchlist" onclick="showPage('watchlist')">Watchlist</button>
+      <button class="nav-tab" data-page="research" onclick="showPage('research')">🔍 Research</button>
+      <button class="nav-tab" data-page="sectorviews" onclick="showPage('sectorviews')">Sector Views</button>
     </div>
     <div class="nav-divider"></div>
-    <div class="nav-group">
-      <button class="nav-tab" onclick="showPage('news')">News</button>
-      <button class="nav-tab" onclick="showPage('sectorviews')">Sector Views</button>
-      <button class="nav-tab" onclick="showPage('macro')">🌡️ Macro</button>
-      <button class="nav-tab" onclick="showPage('thesiswatch')">Thesis Watch</button>
-      <button class="nav-tab" onclick="showPage('crashplaybook')">Crash Playbook</button>
-      <button class="nav-tab" onclick="showPage('research')">🔍 Research</button>
+    <div class="nav-group" title="ตลาด">
+      <span class="nav-group-label">ตลาด</span>
+      <button class="nav-tab" data-page="macro" onclick="showPage('macro')">🌡️ Macro</button>
+      <button class="nav-tab" data-page="news" onclick="showPage('news')">News</button>
+      <button class="nav-tab" data-page="crashplaybook" onclick="showPage('crashplaybook')">Crash Playbook</button>
     </div>
     <div class="nav-divider"></div>
-    <div class="nav-group">
-      <button class="nav-tab" onclick="showPage('todo')">💡 Todo</button>
-      <button class="nav-tab" onclick="showPage('glossary')">📖 Glossary</button>
-      <button class="nav-tab" onclick="showPage('methodology')">⚙️ How We Work</button>
+    <div class="nav-group" title="ระบบ">
+      <span class="nav-group-label">ระบบ</span>
+      <button class="nav-tab" data-page="todo" onclick="showPage('todo')">💡 Todo</button>
+      <button class="nav-tab" data-page="methodology" onclick="showPage('methodology')">⚙️ How We Work</button>
+      <button class="nav-tab" data-page="glossary" onclick="showPage('glossary')">📖 Glossary</button>
     </div>
   </div>
   <span class="updated-tag">Updated: <span id="last-updated"></span></span>
@@ -1065,15 +1071,29 @@ const scatterLabelPlugin = {
 // ─── NAVIGATION ─────────────────────────────────────────
 function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-' + id).classList.add('active');
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-  event.target.classList.add('active');
+  const pageEl = document.getElementById('page-' + id);
+  if (pageEl) pageEl.classList.add('active');
+  document.querySelectorAll('.nav-tab[data-page]').forEach(t => t.classList.toggle('active', t.dataset.page === id));
   closeDetail();
   if (id === 'portfolio') buildPortfolio();
   if (id === 'tradelog') buildTradeLog();
   if (id === 'overview') buildOverview();
   if (id === 'macro') buildMacroDashboard();
+  if (location.hash.replace('#', '') !== id) history.replaceState(null, '', '#' + id);
 }
+
+// WP-DB2: direct links e.g. index.html#portfolio, index.html#stock/NOW
+function routeFromHash() {
+  const h = (location.hash || '').replace('#', '');
+  if (!h) return;
+  if (h.startsWith('stock/')) {
+    showPage('overview');
+    openDetail(h.slice(6));
+    return;
+  }
+  if (document.getElementById('page-' + h)) showPage(h);
+}
+window.addEventListener('hashchange', routeFromHash);
 
 // ─── DETAIL PANEL ────────────────────────────────────────
 let dpCompetitorChart = null, dpSegmentsChart = null;
@@ -3619,6 +3639,7 @@ buildTodoList();
 buildGlossary();
 buildMethodology();
 buildAiAutonomy();
+routeFromHash(); // WP-DB2: honor index.html#page or #stock/TICKER on load
 </script>
 </body>
 </html>
