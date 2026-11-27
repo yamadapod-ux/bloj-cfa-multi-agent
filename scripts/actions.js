@@ -238,6 +238,18 @@ function cmdClose(args, file) {
   console.log(`${args['dry-run'] ? '[dry-run] ' : ''}ปิด ${args.id} -> ${item.status}`);
 }
 
+function cmdReopen(args, file) {
+  if (!args.id) { console.error('ERROR: reopen ต้องมี --id'); process.exit(2); }
+  const data = loadLedger(file);
+  const item = data.items.find(i => i.id === args.id);
+  if (!item) { console.error(`ERROR: ไม่พบ ${args.id}`); process.exit(2); }
+  const prevStatus = item.status;
+  item.status = 'open';
+  item.history.push({ date: todayStr(), action: 'reopened', by: args.by || 'Hermes', detail: `${args.note || ''} (was: ${prevStatus})` });
+  saveLedger(file, data, args['dry-run']);
+  console.log(`${args['dry-run'] ? '[dry-run] ' : ''}เปิด ${args.id} กลับ (เดิม ${prevStatus})`);
+}
+
 function cmdNote(args, file) {
   if (!args.id || !args.note) { console.error('ERROR: note ต้องมี --id --note'); process.exit(2); }
   const data = loadLedger(file);
@@ -326,6 +338,7 @@ function main() {
   switch (cmd) {
     case 'add': return cmdAdd(args, file);
     case 'close': return cmdClose(args, file);
+    case 'reopen': return cmdReopen(args, file);
     case 'note': return cmdNote(args, file);
     case 'check': return cmdCheck(args, file);
     case 'escalate': return cmdEscalate(args, file);

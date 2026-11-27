@@ -9,7 +9,7 @@
     "open_decision": 7,
     "other": 7
   },
-  "next_seq": 21,
+  "next_seq": 23,
   "items": [
     {
       "id": "ACT-0001",
@@ -178,7 +178,7 @@
       "owner": "Hermes",
       "created": "2026-11-24",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 118-125",
@@ -194,6 +194,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "WP3 partial 2026-11-27: สร้าง scripts/check-triggers.js (deterministic stop-loss + VIX-tier checker, ทดสอบผ่าน fixture ครบ idempotent/dry-run/fire) และ max.md Step 0 (อ่าน actions.js check ก่อนทุก Mode + BUY-รอ-1.7-blind ledger item) แล้ว — BLOCKED: hook เข้า cron prompt จริง 3 ตัว (daily update/news pulse/daily scout) และสร้าง cron ใหม่ของ Vera weekly ทำไม่ได้จาก cron session นี้ (runtime policy ห้าม Hermes สร้าง/แก้ cron job เองในรอบ cron, เหมือน precedent การแก้ cron schedule เมื่อ 2026-11-25) — ต้องให้ CIO/Opus หรือ interactive session เป็นคนแก้ prompt ของ cron ทั้ง 4 ตัว (3 เดิม + Vera weekly ใหม่) ให้เรียก check-triggers.js/actions.js check ตามที่ WP3 สั่ง ก่อนจะปิด ACT-0008 ได้"
+        },
+        {
+          "date": "2026-11-27",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "WP3 เสร็จจริงแล้วทั้ง 2 ส่วน: แก้ prompt cron 3 ตัวเดิม (Step 0 ledger + check-triggers.js wiring, daily update/news pulse/daily scout) ทำในแชตปกติโดย CIO สั่งตรง + สร้าง cron ใหม่ Vera weekly (ef07ddf7d773, จ. 06:00) และ Vera monthly scorecard (3c1b67d081fd, วันที่ 1 06:30) -- WP3 ผ่านเกณฑ์ผ่านเมื่อรอบ cron จริงถัดไปปิด item ด้วย decision record"
         }
       ]
     },
@@ -374,6 +380,18 @@
           "action": "created",
           "by": "Hermes",
           "detail": "Checkpoint B — หลัง WP3 ก่อน WP-T1"
+        },
+        {
+          "date": "2026-11-27",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "เสร็จในรอบเดียวกัน"
+        },
+        {
+          "date": "2026-11-27",
+          "action": "reopened",
+          "by": "Hermes",
+          "detail": "แก้ผิดพลาดของ Hermes -- ตั้งใจจะปิด ACT-0021/0022 แต่พิมพ์ id ผิดเป็น ACT-0016/0017 ซึ่งเป็น Checkpoint B tracking item ไม่ใช่งานที่เสร็จจริง เปิดกลับคืนสถานะเดิม (was: done)"
         }
       ]
     },
@@ -395,6 +413,18 @@
           "action": "created",
           "by": "Hermes",
           "detail": "Checkpoint D — หลัง WP-DB2 ก่อน WP-E E4-E7"
+        },
+        {
+          "date": "2026-11-27",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "เสร็จในรอบเดียวกัน"
+        },
+        {
+          "date": "2026-11-27",
+          "action": "reopened",
+          "by": "Hermes",
+          "detail": "แก้ผิดพลาดของ Hermes -- ตั้งใจจะปิด ACT-0021/0022 แต่พิมพ์ id ผิดเป็น ACT-0016/0017 ซึ่งเป็น Checkpoint D tracking item ไม่ใช่งานที่เสร็จจริง เปิดกลับคืนสถานะเดิม (was: done)"
         }
       ]
     },
@@ -464,6 +494,60 @@
           "action": "done",
           "by": "Hermes",
           "detail": "บันทึกคำตอบ CIO แล้ว - ตอบและปิดในวันเดียวกัน ไม่ใช่งานค้างรอ"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0021",
+      "type": "intervention",
+      "ticker": null,
+      "title": "CIO สั่ง: ย้ายไฟล์ประสานงาน (แผน/improvement_log/opus_log) จาก cache/scratch ไป CFA-ops ถาวร แก้ cron Autopilot + --add-dir ให้ชี้ที่ใหม่",
+      "owner": "CIO",
+      "created": "2026-11-27",
+      "due": "2026-11-27",
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "ทำในแชตปกติ 2026-11-27, cron job 485203d62aab prompt แก้แล้ว",
+      "history": [
+        {
+          "date": "2026-11-27",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "CIO สั่ง: ย้ายไฟล์ประสานงาน (แผน/improvement_log/opus_log) จาก cache/scratch ไป CFA-ops ถาวร แก้ cron Autopilot + --add-dir ให้ชี้ที่ใหม่"
+        },
+        {
+          "date": "2026-11-27",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "CIO สั่งย้ายไฟล์ประสานงาน cache/scratch->CFA-ops + แก้ cron --add-dir ทำเสร็จในแชตนี้แล้ว"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0022",
+      "type": "intervention",
+      "ticker": null,
+      "title": "CIO สั่ง: ทำ WP3 ส่วนที่ค้าง (แก้ prompt cron 3 ตัวเดิม + สร้าง Vera weekly/monthly cron) ในแชตปกติ เพราะ cron session แก้ cron schedule ของตัวเองไม่ได้",
+      "owner": "CIO",
+      "created": "2026-11-27",
+      "due": "2026-11-27",
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "ทำในแชตปกติ 2026-11-27, cron ef07ddf7d773 + 3c1b67d081fd สร้างใหม่, cron เดิม 3 ตัวแก้ prompt แล้ว",
+      "history": [
+        {
+          "date": "2026-11-27",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "CIO สั่ง: ทำ WP3 ส่วนที่ค้าง (แก้ prompt cron 3 ตัวเดิม + สร้าง Vera weekly/monthly cron) ในแชตปกติ เพราะ cron session แก้ cron schedule ของตัวเองไม่ได้"
+        },
+        {
+          "date": "2026-11-27",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "CIO สั่งทำ WP3 ส่วนที่ค้าง (cron prompt 3 ตัว + Vera weekly/monthly) ทำเสร็จในแชตนี้แล้ว"
         }
       ]
     }

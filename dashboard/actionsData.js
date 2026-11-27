@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-11-26T22:04:48.761Z",
+  "generatedAt": "2026-11-27T05:34:57.167Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -115,7 +115,7 @@ const ACTIONS_DATA = {
       "created": "2026-11-24",
       "due": "2026-12-01",
       "daysUntilDue": 4,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 118-125"
@@ -287,6 +287,34 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md ส่วนอัปเดตบรรทัด 20"
+    },
+    {
+      "id": "ACT-0021",
+      "type": "intervention",
+      "ticker": null,
+      "title": "CIO สั่ง: ย้ายไฟล์ประสานงาน (แผน/improvement_log/opus_log) จาก cache/scratch ไป CFA-ops ถาวร แก้ cron Autopilot + --add-dir ให้ชี้ที่ใหม่",
+      "owner": "CIO",
+      "created": "2026-11-27",
+      "due": "2026-11-27",
+      "daysUntilDue": 0,
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "ทำในแชตปกติ 2026-11-27, cron job 485203d62aab prompt แก้แล้ว"
+    },
+    {
+      "id": "ACT-0022",
+      "type": "intervention",
+      "ticker": null,
+      "title": "CIO สั่ง: ทำ WP3 ส่วนที่ค้าง (แก้ prompt cron 3 ตัวเดิม + สร้าง Vera weekly/monthly cron) ในแชตปกติ เพราะ cron session แก้ cron schedule ของตัวเองไม่ได้",
+      "owner": "CIO",
+      "created": "2026-11-27",
+      "due": "2026-11-27",
+      "daysUntilDue": 0,
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "ทำในแชตปกติ 2026-11-27, cron ef07ddf7d773 + 3c1b67d081fd สร้างใหม่, cron เดิม 3 ตัวแก้ prompt แล้ว"
     }
   ]
 };
