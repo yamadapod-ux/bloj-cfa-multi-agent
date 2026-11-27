@@ -43,6 +43,12 @@ function parseArgs(argv) {
   return out;
 }
 
+// เวลาไทย (Asia/Bangkok) เสมอ — เหมือน scripts/actions.js formatDateBangkok (บั๊ก toISOString()
+// UTC เดิมแก้แล้วที่นั่น ไม่ต้องแก้ซ้ำที่นี่ แต่ไม่ import ข้าม module เพราะ actions.js ไม่ export)
+function todayStr() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+
 function actionsAdd(ledgerFile, { type, title, owner, ticker, due, evidence, defaultOnTimeout }, dryRun) {
   const scriptPath = path.join(__dirname, 'actions.js');
   const args = ['add', '--type', type, '--title', title, '--owner', owner, '--file', ledgerFile];
@@ -96,6 +102,20 @@ function main() {
     if (!p.status || !String(p.status).startsWith('OPEN')) continue;
     if (typeof p.stopDistancePct !== 'number') continue;
     if (p.stopDistancePct <= 0) {
+      // (เพิ่ม 2026-11-27, งานด่วนตามไฟล์แผนบรรทัด 39) ก่อนเช็ค open item ว่าง ให้เช็คก่อนว่ามี
+      // decision record (ปิดแล้วก็ได้ — เช่น Max ตัดสิน HOLD) ของ ticker เดียวกัน type stop_loss ที่
+      // ยังไม่หมดอายุ (hold_until >= วันนี้) หรือไม่ ถ้ามี ให้ skip ไม่สร้างเรื่องใหม่ซ้ำทุกวัน —
+      // แก้ช่องโหว่ที่ NOW (Max HOLD ถึง 2026-12-31, ACT-0014) จะถูกเปิดเรื่องใหม่ทุกวันเพราะ
+      // ACT-0014 ถูกปิด (status=done) แล้ว openItems filter ไม่เจอมันอีก
+      const heldUntil = ledger.items
+        .filter(i => i.type === 'stop_loss' && i.ticker === p.ticker && i.hold_until)
+        .map(i => i.hold_until)
+        .sort()
+        .pop(); // ใช้ hold_until ล่าสุด (มากสุด) ถ้ามีหลาย record
+      if (heldUntil && heldUntil >= todayStr()) {
+        console.log(`[skip] ${p.ticker} stop-loss breach — มี decision record hold_until=${heldUntil} ยังไม่หมดอายุ`);
+        continue;
+      }
       const already = openItems.some(i => i.type === 'stop_loss' && i.ticker === p.ticker);
       if (already) {
         console.log(`[skip] ${p.ticker} stop-loss breach — ledger item เปิดอยู่แล้ว`);

@@ -332,8 +332,15 @@
           "action": "done",
           "by": "Hermes",
           "detail": "CIO สั่งซ้ำ -- ตัวนี้คือเรื่องเดิมจาก WP2 ที่ผมหักล้างผิด (ใช้ข้อมูลเก่า) เปิดใหม่เป็น ACT-0015 แทน"
+        },
+        {
+          "date": "2026-11-27",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "ตั้ง hold_until ตามวันทบทวน Max HOLD (ดู decisions.md 2026-11-25) กัน check-triggers.js เปิดเรื่องใหม่ซ้ำทุกวัน -- งานด่วน 2026-11-27 [hold_until=2026-12-31]"
         }
-      ]
+      ],
+      "hold_until": "2026-12-31"
     },
     {
       "id": "ACT-0015",

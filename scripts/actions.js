@@ -3,7 +3,7 @@
 // ห้ามแก้ portfolio/actions.json ด้วยมือ — ใช้ CLI นี้เท่านั้น
 // Usage:
 //   node scripts/actions.js add --type <type> --title "..." --owner <owner> [--ticker T] [--due YYYY-MM-DD] [--evidence "..."] [--default-on-timeout "..."] [--dry-run] [--file path]
-//   node scripts/actions.js close --id ACT-0001 [--note "..."] [--dry-run] [--file path]
+//   node scripts/actions.js close --id ACT-0001 [--note "..."] [--hold-until YYYY-MM-DD] [--dry-run] [--file path]
 //   node scripts/actions.js note --id ACT-0001 --note "..." [--dry-run] [--file path]
 //   node scripts/actions.js check [--owner X] [--json] [--file path]
 //   node scripts/actions.js escalate [--dry-run] [--file path]
@@ -232,10 +232,16 @@ function cmdClose(args, file) {
   const item = data.items.find(i => i.id === args.id);
   if (!item) { console.error(`ERROR: ไม่พบ ${args.id}`); process.exit(2); }
   item.status = args.status === 'dropped' ? 'dropped' : 'done';
-  item.history.push({ date: todayStr(), action: item.status, by: args.by || 'Hermes', detail: args.note || '' });
+  // (เพิ่ม 2026-11-27, งานด่วนตามไฟล์แผนบรรทัด 39) --hold-until YYYY-MM-DD: บันทึกวันหมดอายุของ
+  // การตัดสินใจนี้ (เช่น Max HOLD position จนถึงวันทบทวน) ไว้ที่ item.hold_until — ใช้คู่กับ
+  // scripts/check-triggers.js กัน stop_loss ticker เดียวกันถูกสร้างเป็น ledger item ใหม่ซ้ำทุกวัน
+  // ตราบใดที่ decision record ยังไม่หมดอายุ รันซ้ำกับ item ที่ปิดไปแล้วได้ (แค่ตั้ง/แก้ hold_until)
+  if (args['hold-until']) item.hold_until = args['hold-until'];
+  const holdSuffix = args['hold-until'] ? ` [hold_until=${args['hold-until']}]` : '';
+  item.history.push({ date: todayStr(), action: item.status, by: args.by || 'Hermes', detail: (args.note || '') + holdSuffix });
   saveLedger(file, data, args['dry-run']);
   if (!args['dry-run']) { writeActionsData(file, data); writePlanProgress(file, data); }
-  console.log(`${args['dry-run'] ? '[dry-run] ' : ''}ปิด ${args.id} -> ${item.status}`);
+  console.log(`${args['dry-run'] ? '[dry-run] ' : ''}ปิด ${args.id} -> ${item.status}${item.hold_until ? ` (hold_until=${item.hold_until})` : ''}`);
 }
 
 function cmdReopen(args, file) {

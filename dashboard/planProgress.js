@@ -51,8 +51,8 @@ const PLAN_PROGRESS = [
   {
     "id": "WP3",
     "label": "WP3 — ต่อเข้ากับ cron ของ Hermes",
-    "status": "in_progress",
-    "note": "ACT-0008 (open)"
+    "status": "done",
+    "note": "ACT-0008 (done)"
   },
   {
     "id": "CheckpointB",
