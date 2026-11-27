@@ -124,6 +124,30 @@
     .badge-BUY  { background: #22321F; color: #7FCB86; border: 1px solid #4C8F52; }
     .badge-HOLD { background: #362B18; color: #E8B454; border: 1px solid #B8863A; }
     .badge-AVOID { background: #3A241E; color: #E2795F; border: 1px solid #B85B45; }
+    .badge-WATCH { background: #362B18; color: #E8B454; border: 1px solid #B8863A; }
+    .badge-SELL { background: #3A241E; color: #E2795F; border: 1px solid #B85B45; }
+
+    /* WP-DB2 pivot: Research Library */
+    .rl-filterbar { padding: 1rem 1.25rem; margin: 1rem 0; }
+    .rl-filters { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+    .rl-seg { display: inline-flex; background: var(--surface-2); padding: 3px; border-radius: 10px; gap: 2px; flex-wrap: wrap; }
+    .rl-seg button { padding: 6px 12px; border-radius: 8px; color: var(--text-2); font-weight: 500; font-size: .85rem; background: none; border: 0; cursor: pointer; white-space: nowrap; }
+    .rl-seg button.on { background: var(--surface); color: var(--text); }
+    .rl-search, #rl-sort { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 7px 12px; font-size: .85rem; color: var(--text); }
+    .rl-search { width: 220px; }
+    .rl-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: .6rem; }
+    .rl-pills button { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); font-size: .78rem; color: var(--text-2); background: none; cursor: pointer; }
+    .rl-pills button.on { border-color: var(--accent); color: var(--accent); background: rgba(232,137,58,.13); }
+    .rl-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .rl-card { padding: 16px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; transition: border-color .12s, transform .12s; }
+    .rl-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .rl-card .rl-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .rl-card .rl-headline { font-size: .82rem; color: var(--text-2); min-height: 38px; line-height: 1.4; }
+    .rl-card .rl-nums { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
+    .rl-card .rl-nums .rl-num-val { font-size: .92rem; font-weight: 600; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .rl-card .rl-foot { display: flex; justify-content: space-between; color: var(--text-3); font-size: .74rem; }
+    @media (max-width: 900px) { .rl-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .rl-grid { grid-template-columns: 1fr; } .rl-search { width: 100%; } }
     .badge-WAIT { background: #4A4032; color: #F0E6D2; border: 1px solid #8C7F63; }
 
     /* MOAT BADGES */
@@ -539,9 +563,10 @@
     <div class="nav-divider"></div>
     <div class="nav-group" title="วิจัย">
       <span class="nav-group-label">วิจัย</span>
+      <button class="nav-tab" data-page="research" onclick="showPage('research')">Research</button>
       <button class="nav-tab" data-page="reports" onclick="showPage('reports')">Reports</button>
       <button class="nav-tab" data-page="watchlist" onclick="showPage('watchlist')">Watchlist</button>
-      <button class="nav-tab" data-page="research" onclick="showPage('research')">🔍 Research</button>
+      <button class="nav-tab" data-page="researchnotes" onclick="showPage('researchnotes')">🔍 Sector Notes</button>
       <button class="nav-tab" data-page="sectorviews" onclick="showPage('sectorviews')">Sector Views</button>
     </div>
     <div class="nav-divider"></div>
@@ -933,12 +958,40 @@
 </div>
 
 <!-- ══════════════════════════════════════════ -->
-<!-- PAGE: Research (thematic/macro notes)     -->
+<!-- PAGE: Research Library (WP-DB2 pivot — all tickers analyzed) -->
 <!-- ══════════════════════════════════════════ -->
 <div id="page-research" class="page">
   <div style="margin-bottom:1.25rem;">
+    <div class="page-kicker">Research</div>
+    <h1 class="page-title">Research Library</h1>
+    <div class="page-sub">หุ้นทุกตัวที่ทีมวิเคราะห์เต็มรูปแบบแล้ว กดที่หุ้นเพื่อดูรายละเอียด</div>
+  </div>
+  <div class="stat-grid" id="rl-stats"></div>
+  <div class="card rl-filterbar">
+    <div class="rl-filters">
+      <div class="rl-seg" id="rl-rating"></div>
+      <select id="rl-sort" onchange="RL.sort=this.value;buildResearchLibrary()">
+        <option value="date">Latest first</option>
+        <option value="cheap">Cheapest vs FV</option>
+        <option value="cv">Highest conviction</option>
+      </select>
+      <input class="rl-search" id="rl-search" placeholder="Search ticker or name…" oninput="RL.q=this.value;buildResearchLibrary()">
+      <div class="rl-seg" id="rl-view" style="margin-left:auto;">
+        <button data-w="cards" class="on" onclick="RL.view='cards';syncRLViewButtons();buildResearchLibrary()">Cards</button>
+        <button data-w="table" onclick="RL.view='table';syncRLViewButtons();buildResearchLibrary()">Table</button>
+      </div>
+    </div>
+    <div class="rl-pills" id="rl-sectors"></div>
+  </div>
+  <div id="rl-list"></div>
+</div>
+
+<!-- PAGE: Research (thematic/macro notes)     -->
+<!-- ══════════════════════════════════════════ -->
+<div id="page-researchnotes" class="page">
+  <div style="margin-bottom:1.25rem;">
     <div class="page-kicker">12 / Intelligence</div>
-    <h1 class="page-title">🔍 <span class="script">Research</span></h1>
+    <h1 class="page-title">🔍 <span class="script">Sector Notes</span></h1>
     <div class="page-sub">Thematic/macro research notes — ไม่ผูกกับ ticker เดียว เขียนแบบ ad-hoc โดย Charlie เมื่อ CIO ขอ ไม่ใช่ scheduled job</div>
   </div>
   <div class="stat-grid" id="research-stat-grid"></div>
@@ -1099,6 +1152,7 @@ function showPage(id) {
   if (id === 'tradelog') buildTradeLog();
   if (id === 'overview') buildOverview();
   if (id === 'macro') buildMacroDashboard();
+  if (id === 'research') buildResearchLibrary();
   if (location.hash.replace('#', '') !== id) history.replaceState(null, '', '#' + id);
 }
 
@@ -2009,6 +2063,103 @@ function clickStockSort(col) {
   if (stockSort.col === col) stockSort.dir = stockSort.dir === 'desc' ? 'asc' : 'desc';
   else stockSort = { col, dir: 'desc' };
   buildStockTable();
+}
+
+// ─── PAGE: RESEARCH LIBRARY (WP-DB2 pivot, CIO 2026-11-27) ───
+// Every fully-analyzed ticker, one card per ticker (latest report wins on duplicate ticker).
+const RL = { rating: 'all', sector: 'all', sort: 'date', q: '', view: 'cards' };
+
+function rlHeadline(r) {
+  // Spec: use r.headline if present, else summaries.js, else thesisBullets[0] truncated to 90
+  // chars. No report currently has a `headline` field or a summaries.js entry (checked
+  // 2026-11-27) so every ticker falls back to thesisBullets — logged in improvement_log.
+  let h = r.headline;
+  if (!h && typeof SUMMARIES !== 'undefined' && SUMMARIES[r.ticker]) h = SUMMARIES[r.ticker];
+  if (!h && Array.isArray(r.thesisBullets) && r.thesisBullets[0]) h = r.thesisBullets[0].why || r.thesisBullets[0].title || '';
+  if (!h) h = r.keyThesis || '';
+  h = String(h || '').trim();
+  return h.length > 90 ? h.slice(0, 89) + '…' : h;
+}
+
+function rlLatestReports() {
+  // One row per ticker — if a ticker was re-analyzed, keep whichever REPORTS entry has the
+  // latest `date` (REPORTS is append-style per CLAUDE.md rule 11, so duplicates can exist).
+  const byTicker = {};
+  (typeof REPORTS !== 'undefined' ? REPORTS : []).forEach(r => {
+    const prev = byTicker[r.ticker];
+    if (!prev || (r.date || '') > (prev.date || '')) byTicker[r.ticker] = r;
+  });
+  return Object.values(byTicker);
+}
+
+function rlMatches(r, q) {
+  if (!q) return true;
+  const hay = (r.ticker + ' ' + (r.company || '')).toLowerCase();
+  return hay.includes(q.toLowerCase());
+}
+
+function syncRLViewButtons() {
+  document.querySelectorAll('#rl-view button').forEach(b => b.classList.toggle('on', b.dataset.w === RL.view));
+}
+
+function buildResearchLibrary() {
+  const all = rlLatestReports();
+  const cnt = k => all.filter(r => k === 'all' || shortRec(r.recommendation) === k).length;
+  const avgConv = all.length ? (all.reduce((s, r) => s + (r.convictionAvg || 0), 0) / all.length).toFixed(1) : '—';
+  document.getElementById('rl-stats').innerHTML = [
+    ['Reports', all.length, ''], ['Buy', cnt('BUY'), 'pos'], ['Hold', cnt('HOLD') + cnt('WAIT'), 'warn'],
+    ['Avoid', cnt('AVOID'), 'neg'], ['Avg Conviction', avgConv, ''],
+  ].map(s => `<div class="stat-card"><div class="stat-label">${s[0]}</div><div class="stat-value"${s[2] ? ` style="color:var(--${s[2]})"` : ''}>${s[1]}</div></div>`).join('');
+
+  document.getElementById('rl-rating').innerHTML = [['all', 'All'], ['BUY', 'Buy'], ['HOLD', 'Hold'], ['AVOID', 'Avoid']]
+    .map(([k, l]) => `<button class="${RL.rating === k ? 'on' : ''}" onclick="RL.rating='${k}';buildResearchLibrary()">${l} ${cnt(k)}</button>`).join('');
+
+  const sectors = ['all', ...new Set(all.map(r => (r.sector || '').split('/')[0].trim()).filter(Boolean))].sort((a, b) => a === 'all' ? -1 : b === 'all' ? 1 : a.localeCompare(b));
+  document.getElementById('rl-sectors').innerHTML = sectors.map(s => `<button class="${RL.sector === s ? 'on' : ''}" onclick="RL.sector='${escapeHTML(s).replace(/'/g, "\\'")}';buildResearchLibrary()">${s === 'all' ? 'All sectors' : escapeHTML(s)}</button>`).join('');
+
+  let list = all.filter(r => (RL.rating === 'all' || shortRec(r.recommendation) === RL.rating) && (RL.sector === 'all' || (r.sector || '').split('/')[0].trim() === RL.sector) && rlMatches(r, RL.q));
+  list.sort(RL.sort === 'cheap' ? (a, b) => (stockMos(b.price, b.blendedFV) || -999) - (stockMos(a.price, a.blendedFV) || -999)
+    : RL.sort === 'cv' ? (a, b) => (b.convictionAvg || 0) - (a.convictionAvg || 0)
+    : (a, b) => (b.date || '').localeCompare(a.date || ''));
+
+  const el = document.getElementById('rl-list');
+  if (!list.length) { el.innerHTML = '<div class="card" style="padding:1.5rem;color:#8C7F63;">ไม่พบหุ้นที่ตรงกับตัวกรอง</div>'; return; }
+
+  if (RL.view === 'table') {
+    el.innerHTML = `<div class="card" style="overflow-x:auto;contain:layout;"><table style="width:100%;"><thead><tr>
+      <th>Stock</th><th>Price</th><th>Fair Value</th><th>vs FV</th><th>Rating</th><th>Conviction</th><th>Sector</th><th>Analyzed</th>
+    </tr></thead><tbody>${list.map(r => {
+      const mos = stockMos(r.price, r.blendedFV);
+      const rec = shortRec(r.recommendation);
+      return `<tr style="cursor:pointer;" onclick="openDetail('${r.ticker}')">
+        <td><span class="st-ticker">${r.ticker}</span><span class="st-company">${escapeHTML(r.company || '')}</span></td>
+        <td style="font-family:'JetBrains Mono',monospace;">$${(r.price || 0).toFixed(2)}</td>
+        <td style="font-family:'JetBrains Mono',monospace;">$${(r.blendedFV || 0).toFixed(2)}</td>
+        <td class="${mos >= 0 ? 'delta-pos' : 'delta-neg'}">${mos != null ? fmtPct(mos.toFixed(1)) : '—'}</td>
+        <td><span class="badge badge-${rec}">${rec}</span></td>
+        <td style="color:${convColor(r.convictionAvg)};">${r.convictionAvg != null ? r.convictionAvg.toFixed(1) : '—'}/10</td>
+        <td style="color:var(--text-3);font-size:.78rem;">${escapeHTML((r.sector || '').split('/')[0])}</td>
+        <td style="color:var(--text-3);font-size:.78rem;">${r.date || '—'}</td>
+      </tr>`;
+    }).join('')}</tbody></table></div>`;
+    return;
+  }
+
+  el.innerHTML = `<div class="rl-grid">${list.map(r => {
+    const mos = stockMos(r.price, r.blendedFV);
+    const rec = shortRec(r.recommendation);
+    const mosLabel = mos == null ? '' : (mos >= 0 ? `<span class="badge badge-BUY">ถูกกว่า ${Math.round(mos)}%</span>` : `<span class="badge badge-AVOID">แพงกว่า ${Math.round(-mos)}%</span>`);
+    return `<div class="rl-card" onclick="openDetail('${r.ticker}')">
+      <div class="rl-head"><div><span class="st-ticker">${r.ticker}</span><div class="st-company" style="margin-top:2px;">${escapeHTML(r.company || '')}</div></div><span class="badge badge-${rec}">${rec}</span></div>
+      <div class="rl-headline">${escapeHTML(rlHeadline(r))}</div>
+      <div class="rl-nums">
+        <div><div style="color:var(--text-3);font-size:.7rem;">Price</div><div class="rl-num-val">$${(r.price || 0).toFixed(2)}</div></div>
+        <div><div style="color:var(--text-3);font-size:.7rem;">Fair Value</div><div class="rl-num-val">$${(r.blendedFV || 0).toFixed(2)}</div></div>
+        ${mosLabel}
+      </div>
+      <div class="rl-foot"><span>${escapeHTML((r.sector || '').split('/')[0])}</span><span>Conviction ${r.convictionAvg != null ? r.convictionAvg.toFixed(1) : '—'}/10 · ${r.date || '—'}</span></div>
+    </div>`;
+  }).join('')}</div>`;
 }
 
 function buildStockTable() {
