@@ -686,7 +686,14 @@
   <!-- QUICK TABLE (moved from Overview, WP-DB1) -->
   <div class="card" style="margin-bottom:1.5rem;">
     <div class="section-title">All Analysis</div>
-    <div style="overflow-x:auto;">
+    <div style="display:flex;gap:.6rem;margin-bottom:.75rem;flex-wrap:wrap;">
+      <select id="ov-filter-rating" onchange="buildOverviewTable()" style="background:#332C24;color:#F0E6D2;border:1px solid #4A4032;border-radius:8px;padding:.4rem .6rem;font-size:.78rem;">
+        <option value="">ทุก Rating</option>
+        <option value="BUY">BUY</option><option value="HOLD">HOLD</option><option value="WAIT">WAIT</option><option value="AVOID">AVOID</option>
+      </select>
+      <select id="ov-filter-sector" onchange="buildOverviewTable()" style="background:#332C24;color:#F0E6D2;border:1px solid #4A4032;border-radius:8px;padding:.4rem .6rem;font-size:.78rem;"></select>
+    </div>
+    <div style="overflow-x:auto;contain:layout;">
       <table class="tbl" id="overview-table"></table>
     </div>
   </div>
@@ -715,7 +722,7 @@
 
   <div class="card">
     <div class="section-title">Decision Log</div>
-    <div style="overflow-x:auto;">
+    <div style="overflow-x:auto;contain:layout;">
       <table class="tbl" id="track-table"></table>
     </div>
   </div>
@@ -773,7 +780,7 @@
       <div class="section-title" style="margin:0;">Current Positions</div>
       <span id="pos-count" style="font-size:.75rem;color:#B8A88A;"></span>
     </div>
-    <div style="overflow-x:auto;" id="pos-table-wrap">
+    <div style="overflow-x:auto;contain:layout;" id="pos-table-wrap">
       <table class="tbl" id="pos-table"></table>
     </div>
   </div>
@@ -798,7 +805,7 @@
       <div class="section-title" style="margin:0;">Trade Log</div>
       <span id="trade-count" style="font-size:.75rem;color:#B8A88A;"></span>
     </div>
-    <div style="overflow-x:auto;" id="trade-table-wrap">
+    <div style="overflow-x:auto;contain:layout;" id="trade-table-wrap">
       <table class="tbl" id="trade-table"></table>
     </div>
   </div>
@@ -885,7 +892,7 @@
   </div>
   <div class="card">
     <div class="section-title">Regime Call History <span style="text-transform:none;letter-spacing:0;color:#8C7F63;">(newest first)</span></div>
-    <div style="overflow-x:auto;">
+    <div style="overflow-x:auto;contain:layout;">
       <table class="tbl" id="macro-history-table"></table>
     </div>
   </div>
@@ -1212,7 +1219,7 @@ function buildCompetitorProfiles(r) {
   return `
     <div class="card-sm" style="margin-bottom:1rem;">
       <div class="section-title">Competitor Profiles</div>
-      <div style="overflow-x:auto;">
+      <div style="overflow-x:auto;contain:layout;">
         <table class="tbl" style="font-size:.78rem;">
           <thead><tr>
             <th>Competitor</th><th>Strengths</th><th>Weaknesses</th><th>Threat</th>
@@ -1623,36 +1630,38 @@ function buildReportsStats() {
     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#C7B99C', font: { family: 'Prompt' } } } } }
   });
 
+  // WP-DB2 กราฟ: Conviction Scores เดิมเป็น bar 61 ตัว x 3 คน (183 แท่ง) อ่านไม่ออกและทำให้มือถือล้นจอ
+  // เปลี่ยนเป็น histogram ของ conviction เฉลี่ย (ทีม) แทน ตามสเปกหน้าตา
+  const convBins = ['0-2','2-4','4-5','5-6','6-7','7-8','8-10'];
+  const convCounts = [0,0,0,0,0,0,0];
+  REPORTS.forEach(r => {
+    const v = r.convictionAvg;
+    if (v == null) return;
+    if (v < 2) convCounts[0]++; else if (v < 4) convCounts[1]++; else if (v < 5) convCounts[2]++;
+    else if (v < 6) convCounts[3]++; else if (v < 7) convCounts[4]++; else if (v < 8) convCounts[5]++;
+    else convCounts[6]++;
+  });
   new Chart(document.getElementById('chart-conviction'), {
     type: 'bar',
-    data: {
-      labels: REPORTS.map(r => r.ticker),
-      datasets: [
-        { label: 'Emma', data: REPORTS.map(r => r.convictionEmma), backgroundColor: '#E0824E' },
-        { label: 'Quinn', data: REPORTS.map(r => r.convictionQuinn), backgroundColor: '#B87A9E' },
-        { label: 'Bear', data: REPORTS.map(r => r.convictionBear), backgroundColor: '#E2795F' },
-      ]
-    },
+    data: { labels: convBins, datasets: [{ label: 'จำนวนหุ้น', data: convCounts, backgroundColor: convBins.map((_, i) => i >= 4 ? '#4C8F52' : i >= 2 ? '#B8863A' : '#B85B45') }] },
     options: {
       responsive: true, maintainAspectRatio: false,
-      scales: { x: { ticks: { color: '#B8A88A' }, grid: { color: '#4A4032' } }, y: { min: 0, max: 10, ticks: { color: '#B8A88A' }, grid: { color: '#4A4032' } } },
-      plugins: { legend: { labels: { color: '#C7B99C', font: { family: 'Prompt' }, boxWidth: 10 } } }
+      scales: { x: { title: { display: true, text: 'Conviction เฉลี่ย (ทีม)', color: '#B8A88A' }, ticks: { color: '#B8A88A' }, grid: { color: '#4A4032' } }, y: { ticks: { color: '#B8A88A', stepSize: 1 }, grid: { color: '#4A4032' } } },
+      plugins: { legend: { display: false } }
     }
   });
 
+  // WP-DB2 กราฟ: Fair Value vs Market Price เดิมเทียบราคา $ ดิบของหุ้นคนละระดับราคากัน (เทียบกันไม่ได้)
+  // เปลี่ยนเป็นแท่ง MOS% เรียงจากมากไปน้อย 15 ตัวแรก ตามสเปกหน้าตา
+  const mosRanked = REPORTS.map(r => ({ ticker: r.ticker, mos: parseFloat(pct(r.price, r.blendedFV)) }))
+    .sort((a, b) => b.mos - a.mos).slice(0, 15);
   new Chart(document.getElementById('chart-fv'), {
     type: 'bar',
-    data: {
-      labels: REPORTS.map(r => r.ticker),
-      datasets: [
-        { label: 'Market Price', data: REPORTS.map(r => r.price), backgroundColor: '#4A4032' },
-        { label: 'Blended FV', data: REPORTS.map(r => r.blendedFV), backgroundColor: REPORTS.map(r => r.blendedFV > r.price ? '#4C8F52' : '#B85B45'), borderColor: REPORTS.map(r => r.blendedFV > r.price ? '#6FCB78' : '#E2725A'), borderWidth: 1 },
-      ]
-    },
+    data: { labels: mosRanked.map(r => r.ticker), datasets: [{ label: 'MOS% (ถูก/แพงกว่า FV)', data: mosRanked.map(r => r.mos), backgroundColor: mosRanked.map(r => r.mos >= 0 ? '#4C8F52' : '#B85B45'), borderColor: mosRanked.map(r => r.mos >= 0 ? '#6FCB78' : '#E2725A'), borderWidth: 1 }] },
     options: {
       responsive: true, maintainAspectRatio: false,
-      scales: { x: { ticks: { color: '#B8A88A' }, grid: { color: '#4A4032' } }, y: { ticks: { color: '#B8A88A' }, grid: { color: '#4A4032' } } },
-      plugins: { legend: { labels: { color: '#C7B99C', font: { family: 'Prompt' }, boxWidth: 10 } } }
+      scales: { x: { ticks: { color: '#B8A88A' }, grid: { color: '#4A4032' } }, y: { title: { display: true, text: 'MOS %', color: '#B8A88A' }, ticks: { color: '#B8A88A' }, grid: { color: '#4A4032' } } },
+      plugins: { legend: { display: false } }
     }
   });
 
@@ -1717,15 +1726,29 @@ function buildReportsStats() {
     plugins: [scatterLabelPlugin],
   });
 
-  // Overview table
+  // Overview table — extracted into buildOverviewTable() so rating/sector filters can re-run it
+  buildOverviewTable();
+}
+
+function buildOverviewTable() {
   const tbl = document.getElementById('overview-table');
+  if (!tbl) return;
+  const sectorSel = document.getElementById('ov-filter-sector');
+  if (sectorSel && sectorSel.options.length === 0) {
+    const sectors = [...new Set(REPORTS.map(r => r.sector.split('/')[0].trim()))].sort();
+    sectorSel.innerHTML = '<option value="">ทุก Sector</option>' + sectors.map(s => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join('');
+  }
+  const ratingF = document.getElementById('ov-filter-rating')?.value || '';
+  const sectorF = document.getElementById('ov-filter-sector')?.value || '';
+  const rows = REPORTS.filter(r => (!ratingF || shortRec(r.recommendation) === ratingF) && (!sectorF || r.sector.split('/')[0].trim() === sectorF));
   tbl.innerHTML = `<thead><tr>
     <th>Ticker</th><th>Company</th><th>Sector</th><th>Price</th>
     <th>Blended FV</th><th>Gap</th><th>Rating</th><th>Conviction</th><th>Moat</th><th>ESG</th>
   </tr></thead><tbody>` +
-  REPORTS.map(r => {
+  rows.map(r => {
     const gap = parseFloat(pct(r.price, r.blendedFV));
     const stale = STALE_AUDIT[r.ticker];
+    const rec = shortRec(r.recommendation);
     return `<tr style="cursor:pointer;" onclick="openDetail('${r.ticker}')">
       <td style="font-weight:700;color:#E0824E;font-family:'Oswald',sans-serif;">${r.ticker}${stale ? ' <span class="tag-pill warn">STALE</span>' : ''}</td>
       <td style="color:#C7B99C;font-size:.8rem;">${r.company}</td>
@@ -1733,17 +1756,18 @@ function buildReportsStats() {
       <td style="font-family:'JetBrains Mono','Prompt',sans-serif;">$${r.price.toFixed(2)}</td>
       <td style="font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;">$${r.blendedFV.toFixed(2)}</td>
       <td class="${deltaClass(gap)}" style="font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;">${fmtPct(gap)}%</td>
-      <td><span class="badge badge-${r.recommendation}">${r.recommendation}</span></td>
+      <td><span class="badge badge-${rec}" title="${escapeHTML(r.recommendation)}">${rec}</span></td>
       <td>
         <div style="display:flex;align-items:center;gap:6px;">
           <div class="conv-bar" style="width:60px;"><div class="conv-fill" style="width:${r.convictionAvg*10}%;background:${convColor(r.convictionAvg)};"></div></div>
           <span style="font-size:.78rem;color:${convColor(r.convictionAvg)};">${r.convictionAvg}</span>
         </div>
       </td>
-      <td class="moat-${r.moat}">${r.moat}</td>
+      <td class="moat-${r.moat}" style="white-space:nowrap;">${r.moat}</td>
       <td><span class="esg-dot esg-${r.esgRating}"></span><span style="font-size:.78rem;">${r.esgRating}</span></td>
     </tr>`;
-  }).join('') + '</tbody>';
+  }).join('') + `</tbody>`;
+  if (rows.length === 0) tbl.querySelector('tbody').innerHTML = '<tr><td colspan="10" class="stock-empty">ไม่มีข้อมูลตรงตัวกรอง</td></tr>';
 }
 
 // ─── PAGE: OVERVIEW — Command Center (WP-DB1) ────────────
@@ -3089,9 +3113,9 @@ function buildCrashPlaybook() {
     <div class="thesis-card">
       <div class="thesis-card-header"><span class="thesis-ticker">Position Sizing</span></div>
       ${label('Cash floor ตาม regime (Macro Regime Gate)')}
-      <div style="overflow-x:auto;"><table class="tbl" style="font-size:.78rem;"><thead><tr><th>Regime</th><th>Floor</th><th>Multiplier</th><th>Open ใหม่</th><th>Cash เหนือ floor (สด)</th><th>Note</th></tr></thead><tbody>${floorRows}</tbody></table></div>
+      <div style="overflow-x:auto;contain:layout;"><table class="tbl" style="font-size:.78rem;"><thead><tr><th>Regime</th><th>Floor</th><th>Multiplier</th><th>Open ใหม่</th><th>Cash เหนือ floor (สด)</th><th>Note</th></tr></thead><tbody>${floorRows}</tbody></table></div>
       ${label('Tranche + caps')}
-      <div style="overflow-x:auto;"><table class="tbl" style="font-size:.78rem;"><thead><tr><th>Item</th><th>Rule</th><th>อ้างอิง</th></tr></thead><tbody>${sizingRows}</tbody></table></div>
+      <div style="overflow-x:auto;contain:layout;"><table class="tbl" style="font-size:.78rem;"><thead><tr><th>Item</th><th>Rule</th><th>อ้างอิง</th></tr></thead><tbody>${sizingRows}</tbody></table></div>
     </div>`;
 
   // ── A. Priority ranking ──
@@ -3109,7 +3133,7 @@ function buildCrashPlaybook() {
     <div class="thesis-card">
       <div class="thesis-card-header"><span class="thesis-ticker">Priority Ranking</span><span class="thesis-live-tag">Score = R + 2×M + G + T + D</span></div>
       <div class="thesis-verdict">R = readiness (มี team FV แค่ไหน) · M = moat (ถ่วง 2 เท่า) · G = gate ที่ผ่านง่าย · T = ระยะถึง trigger · D = diversification จากพอร์ต software-heavy · คะแนนเท่ากัน → ชื่อที่ใกล้ trigger กว่าก่อน</div>
-      <div style="overflow-x:auto;"><table class="tbl" style="font-size:.76rem;"><thead><tr><th>#</th><th>Ticker</th><th>Score</th><th>ราคา</th><th>Trigger</th><th>ต้องลง</th><th>Blocker</th><th>Scenario fit</th></tr></thead><tbody>${prRows}</tbody></table></div>
+      <div style="overflow-x:auto;contain:layout;"><table class="tbl" style="font-size:.76rem;"><thead><tr><th>#</th><th>Ticker</th><th>Score</th><th>ราคา</th><th>Trigger</th><th>ต้องลง</th><th>Blocker</th><th>Scenario fit</th></tr></thead><tbody>${prRows}</tbody></table></div>
       <div class="thesis-catalyst-box">${cp.priorityNote}</div>
     </div>`;
 
@@ -3529,7 +3553,7 @@ function buildMethodology() {
         </table>
       </div>
       <div style="font-size:.74rem;color:#8C7F63;margin-bottom:.4rem;">ตัวชี้วัดที่ใช้ตัดสิน regime:</div>
-      <div style="overflow-x:auto;">
+      <div style="overflow-x:auto;contain:layout;">
         <table style="width:100%;border-collapse:collapse;font-size:.74rem;">
           <thead><tr style="border-bottom:1px solid #4A4032;"><th style="padding:.4rem .6rem;text-align:left;color:#8C7F63;">ตัวชี้วัด</th><th style="padding:.4rem .6rem;text-align:left;color:#7FCB86;">RISK-ON</th><th style="padding:.4rem .6rem;text-align:left;color:#E8B454;">TRANSITIONAL</th><th style="padding:.4rem .6rem;text-align:left;color:#E2725A;">RISK-OFF</th></tr></thead>
           <tbody>${regimeIndicatorRows}</tbody>
@@ -3550,7 +3574,7 @@ function buildMethodology() {
       </p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.5rem;margin-bottom:.85rem;">${dataSourcesHTML}</div>
       <div style="font-size:.74rem;color:#8C7F63;margin-bottom:.4rem;">เหตุผลที่กฎนี้เข้มงวดมาก — เคยเกิดขึ้นจริงมาก่อน:</div>
-      <div style="overflow-x:auto;">
+      <div style="overflow-x:auto;contain:layout;">
         <table style="width:100%;border-collapse:collapse;font-size:.78rem;">
           <thead><tr style="border-bottom:1px solid #4A4032;"><th style="padding:.4rem .6rem;text-align:left;color:#8C7F63;">หุ้น</th><th style="padding:.4rem .6rem;text-align:left;color:#8C7F63;">ตอนใช้ความจำ AI</th><th style="padding:.4rem .6rem;text-align:left;color:#8C7F63;">ราคาจริง</th><th style="padding:.4rem .6rem;text-align:left;color:#8C7F63;">ผลกระทบ</th></tr></thead>
           <tbody>${incidentsHTML}</tbody>
