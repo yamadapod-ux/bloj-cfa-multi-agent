@@ -150,6 +150,33 @@
     @media (max-width: 640px) { .rl-grid { grid-template-columns: 1fr; } .rl-search { width: 100%; } }
     .badge-WAIT { background: #4A4032; color: #F0E6D2; border: 1px solid #8C7F63; }
 
+    /* WP-DB2: Overview page rebuilt to match CFA-ops/design/dashboard_mockup.html */
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: .72rem; font-weight: 600; white-space: nowrap; }
+    .pill.g { background: rgba(76,195,138,.15); color: var(--pos); }
+    .pill.r { background: rgba(239,107,91,.15); color: var(--neg); }
+    .pill.y { background: rgba(233,185,73,.15); color: var(--warn); }
+    .pill.m { background: var(--surface-2); color: var(--text-2); }
+    .ov-hero-sub { color: var(--text-2); font-size: .85rem; margin-top: .35rem; }
+    .ov-tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .ov-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; min-width: 0; overflow-wrap: anywhere; }
+    .ov-tile-label { font-size: .72rem; color: var(--text-3); text-transform: uppercase; letter-spacing: .4px; margin-bottom: .35rem; }
+    .ov-tile-val { font-size: 1.5rem; font-weight: 700; font-family: 'JetBrains Mono','Prompt',sans-serif; margin-bottom: .4rem; overflow-wrap: anywhere; }
+    .ov-meter { height: 6px; border-radius: 9px; background: var(--surface-2); overflow: hidden; position: relative; margin-top: .3rem; }
+    .ov-meter i { position: absolute; inset: 0 auto 0 0; border-radius: 9px; background: var(--accent); }
+    .ov-meter .floor { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text-3); }
+    .ov-seg-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: .85rem; }
+    .ov-search { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: .45rem .75rem; font-size: .82rem; color: var(--text); width: 200px; }
+    .ov-viewall { color: var(--accent); font-weight: 600; font-size: .85rem; display: inline-block; margin-top: .85rem; }
+    .ov-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.25rem; }
+    .ov-feed { list-style: none; margin: .5rem 0 0; padding: 0; }
+    .ov-feed li { display: flex; gap: .75rem; padding: .6rem 0; border-bottom: 1px solid var(--border); font-size: .85rem; min-width: 0; overflow-wrap: anywhere; }
+    .ov-feed li:last-child { border-bottom: 0; }
+    .ov-feed .ov-when { color: var(--text-3); font-size: .72rem; width: 46px; flex: none; font-family: 'JetBrains Mono',monospace; }
+    .ov-buyzone-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .55rem 0; border-bottom: 1px solid var(--border); font-size: .85rem; min-width: 0; }
+    .ov-buyzone-row:last-child { border-bottom: 0; }
+    @media (max-width: 900px) { .ov-tiles { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 640px) { .ov-tiles, .ov-grid2 { grid-template-columns: 1fr !important; } .ov-search { width: 100%; } }
+
     /* MOAT BADGES */
     .moat-Wide    { background: #22321F; color: #7FCB86; font-weight: 400; border-radius: 3px; padding: .05rem .28rem; font-size: .78rem; display: inline-block; }
     .moat-Narrow  { background: #362B18; color: #E8B454; font-weight: 400; border-radius: 3px; padding: .05rem .28rem; font-size: .78rem; display: inline-block; }
@@ -493,12 +520,16 @@
       .logo-mark { height: 46px; flex: 1 1 auto; min-width: 0; }
       .logo { font-size: 1.05rem; }
       .updated-tag { margin-left: 0; font-size: .62rem; line-height: 1.2; text-align: right; max-width: 38%; overflow-wrap: anywhere; order: 2; }
-      .nav-tabs { order: 3; flex: 0 0 100%; width: 100%; height: 44px; align-items: stretch; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -.75rem; padding: 0 .75rem; width: calc(100% + 1.5rem); flex-basis: calc(100% + 1.5rem); border-top: 1px solid #3A3226; }
+      /* WP-DB2: flat 6-item nav (Overview/Portfolio/Research/Market/About/System) — grid of 6
+         equal columns so the row doesn't need horizontal scroll on a 390px screen. */
+      .nav-tabs { order: 3; flex: 0 0 100%; width: 100%; height: auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; overflow: visible; margin: 0 -.75rem; padding: .25rem .4rem; width: calc(100% + 1.5rem); flex-basis: calc(100% + 1.5rem); border-top: 1px solid #3A3226; }
       .nav-group { flex-shrink: 0; }
       .nav-group-label { display: none; }
-      .nav-divider { flex-shrink: 0; margin: 10px 4px; }
+      .nav-divider { display: none; }
       .nav-tab { font-size: .85rem; padding: .6rem .8rem; min-height: 44px; }
       .nav-tab::before, .nav-tab::after { display: none; } /* paint-drip hover is desktop-only */
+      .nav-tabs .nav-tab { font-size: .64rem; padding: .5rem .1rem; min-height: 38px; white-space: normal; line-height: 1.15; text-align: center; }
+      .nav-tabs .nav-tab .decisions-badge { display: block; margin: .15rem auto 0; }
       .marquee-strip { top: 91px; }
       #detail-panel { top: 121px; height: calc(100vh - 121px); padding: 1rem; }
 
@@ -541,7 +572,7 @@
 </head>
 <body>
 
-<!-- NAVBAR — 5 groups per spec: หน้าแรก · พอร์ต · วิจัย · ตลาด · ระบบ (WP-DB2) -->
+<!-- NAVBAR — 6 flat items per mockup: Overview · Portfolio · Research · Market · About · System (WP-DB2) -->
 <nav>
   <div class="logo-mark">
     <img class="logo-img" src="assets/logo-mark.png" alt="">
@@ -549,40 +580,12 @@
     <span class="logo-est">est. 2026</span>
   </div>
   <div class="nav-tabs" id="nav-tabs">
-    <div class="nav-group">
-      <button class="nav-tab active" data-page="overview" onclick="showPage('overview')">หน้าแรก <span id="nav-decisions-badge" class="decisions-badge" style="display:none;">0</span></button>
-    </div>
-    <div class="nav-divider"></div>
-    <div class="nav-group" title="พอร์ต">
-      <span class="nav-group-label">พอร์ต</span>
-      <button class="nav-tab" data-page="portfolio" onclick="showPage('portfolio')">Portfolio</button>
-      <button class="nav-tab" data-page="tradelog" onclick="showPage('tradelog')">Trade Log</button>
-      <button class="nav-tab" data-page="thesiswatch" onclick="showPage('thesiswatch')">Thesis Watch</button>
-      <button class="nav-tab" data-page="track" onclick="showPage('track')">Track Record</button>
-    </div>
-    <div class="nav-divider"></div>
-    <div class="nav-group" title="วิจัย">
-      <span class="nav-group-label">วิจัย</span>
-      <button class="nav-tab" data-page="research" onclick="showPage('research')">Research</button>
-      <button class="nav-tab" data-page="reports" onclick="showPage('reports')">Reports</button>
-      <button class="nav-tab" data-page="watchlist" onclick="showPage('watchlist')">Watchlist</button>
-      <button class="nav-tab" data-page="researchnotes" onclick="showPage('researchnotes')">🔍 Sector Notes</button>
-      <button class="nav-tab" data-page="sectorviews" onclick="showPage('sectorviews')">Sector Views</button>
-    </div>
-    <div class="nav-divider"></div>
-    <div class="nav-group" title="ตลาด">
-      <span class="nav-group-label">ตลาด</span>
-      <button class="nav-tab" data-page="macro" onclick="showPage('macro')">🌡️ Macro</button>
-      <button class="nav-tab" data-page="news" onclick="showPage('news')">News</button>
-      <button class="nav-tab" data-page="crashplaybook" onclick="showPage('crashplaybook')">Crash Playbook</button>
-    </div>
-    <div class="nav-divider"></div>
-    <div class="nav-group" title="ระบบ">
-      <span class="nav-group-label">ระบบ</span>
-      <button class="nav-tab" data-page="todo" onclick="showPage('todo')">💡 Todo</button>
-      <button class="nav-tab" data-page="methodology" onclick="showPage('methodology')">⚙️ How We Work</button>
-      <button class="nav-tab" data-page="glossary" onclick="showPage('glossary')">📖 Glossary</button>
-    </div>
+    <button class="nav-tab active" data-page="overview" onclick="showPage('overview')">Overview <span id="nav-decisions-badge" class="decisions-badge" style="display:none;">0</span></button>
+    <button class="nav-tab" data-page="portfolio" onclick="showPage('portfolio')">Portfolio</button>
+    <button class="nav-tab" data-page="research" onclick="showPage('research')">Research</button>
+    <button class="nav-tab" data-page="market" onclick="showPage('market')">Market</button>
+    <button class="nav-tab" data-page="about" onclick="showPage('about')">About</button>
+    <button class="nav-tab" data-page="system" onclick="showPage('system')">System</button>
   </div>
   <span class="updated-tag">Updated: <span id="last-updated"></span></span>
 </nav>
@@ -614,45 +617,123 @@
 <!-- ══════════════════════════════════════════ -->
 <div id="page-overview" class="page active">
 
-  <div style="margin-bottom:1.25rem;">
-    <div class="page-kicker">01 / Dashboard</div>
-    <h1 class="page-title">Command <span class="script">Center</span></h1>
-    <div class="page-sub">Vantage Bureau Research — AI-Driven Equity Analysis</div>
-  </div>
-
-  <!-- 1. ต้องตัดสินใจ — collapsed by default, click to expand (WP-DB2) -->
+  <!-- Action needed banner (WP-DB2, matches mockup's collapsible "Action needed" bar) -->
   <div class="card oc-section" id="decisions-card">
-    <div class="section-title decision-bar-toggle" onclick="toggleDecisionsBar()" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
-      <span>⚡ ต้องตัดสินใจ <span id="decisions-count-inline"></span></span>
-      <span id="decisions-chevron" style="font-size:.9rem;">▸</span>
+    <div class="decision-bar-toggle" onclick="toggleDecisionsBar()" style="cursor:pointer;display:flex;align-items:center;gap:.65rem;">
+      <span style="font-size:1.05rem;">⚑</span>
+      <span style="flex:1;"><b>ต้องตัดสินใจ</b> <span id="decisions-count-inline"></span></span>
+      <span id="decisions-chevron" style="font-size:.9rem;color:var(--text-3);">▸</span>
     </div>
     <div id="decisions-required" style="display:none;margin-top:.85rem;"></div>
   </div>
 
-  <!-- 2. สถานะพอร์ต -->
-  <div class="card oc-section">
-    <div class="section-title">สถานะพอร์ต</div>
-    <div id="portfolio-status" class="mini-kpi-grid"></div>
+  <div style="margin:1.5rem 0 1rem;">
+    <h1 class="page-title" style="text-transform:none;font-size:1.9rem;">Portfolio <span class="script">Overview</span></h1>
+    <div class="ov-hero-sub" id="ov-hero-sub"></div>
   </div>
 
-  <!-- 3. ตารางหุ้นแบบอ่านง่าย (WP-DB2 ชั้นที่ 1) -->
+  <!-- KPI tiles: Portfolio Value · Alpha vs S&P 500 · Cash · Market Regime -->
+  <div class="ov-tiles" id="ov-tiles"></div>
+
+  <!-- Stock table: Holdings / Watchlist / Analyzed tabs (engine built in WP-DB2 ชั้นที่ 1) -->
   <div class="card oc-section">
-    <div class="section-title">หุ้น</div>
-    <div class="stock-tabs" id="stock-tabs">
-      <button class="stock-tab active" data-stab="holding" onclick="setStockTab('holding',this)">ถืออยู่</button>
-      <button class="stock-tab" data-stab="buylist" onclick="setStockTab('buylist',this)">รอซื้อ</button>
-      <button class="stock-tab" data-stab="all" onclick="setStockTab('all',this)">วิเคราะห์แล้วทั้งหมด</button>
+    <div class="ov-seg-row">
+      <div class="stock-tabs" id="stock-tabs">
+        <button class="stock-tab active" data-stab="holding" onclick="setStockTab('holding',this)">Holdings</button>
+        <button class="stock-tab" data-stab="buylist" onclick="setStockTab('buylist',this)">Watchlist</button>
+        <button class="stock-tab" data-stab="all" onclick="setStockTab('all',this)">Analyzed</button>
+      </div>
+      <input class="ov-search" id="ov-stock-search" placeholder="Search…" oninput="buildStockTable()">
     </div>
     <div class="stock-table-wrap"><table class="tbl stock-tbl" id="stock-table"></table></div>
+    <a class="ov-viewall" href="#research">View all research →</a>
   </div>
 
-  <!-- 4. งานค้างของทีม -->
+  <!-- Team Activity + Closest to Buy Zone -->
+  <div class="ov-grid2 oc-section">
+    <div class="card">
+      <div class="section-title">Team Activity</div>
+      <ul class="ov-feed" id="ov-team-activity"></ul>
+    </div>
+    <div class="card">
+      <div class="section-title">Closest to Buy Zone</div>
+      <div id="ov-closest-buy" style="margin-top:.5rem;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE: MARKET (placeholder — full build pending, links to System for detail) -->
+<!-- ══════════════════════════════════════════ -->
+<div id="page-market" class="page">
+  <div style="margin-bottom:1.25rem;">
+    <div class="page-kicker">03 / Market</div>
+    <h1 class="page-title">Market <span class="script">Regime</span></h1>
+    <div class="page-sub">ทีมใช้ 4 สัญญาณตัดสินว่าตลาดอยู่โหมดไหน แล้วปรับขนาดการซื้อตาม รายละเอียดเต็มอยู่ในเมนู System</div>
+  </div>
+  <div class="card oc-section">
+    <div class="section-title">สรุปสั้น</div>
+    <div id="market-summary-mini" style="margin-top:.6rem;"></div>
+  </div>
+  <div class="card oc-section">
+    <div class="section-title">ดูเพิ่ม</div>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem;">
+      <button class="nav-tab" onclick="showPage('macro')">🌡️ Macro Indicators</button>
+      <button class="nav-tab" onclick="showPage('crashplaybook')">Crash Playbook</button>
+      <button class="nav-tab" onclick="showPage('news')">News</button>
+      <button class="nav-tab" onclick="showPage('sectorviews')">Sector Views</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE: ABOUT (placeholder — full bilingual build pending) -->
+<!-- ══════════════════════════════════════════ -->
+<div id="page-about" class="page">
+  <div class="card" style="padding:2rem;">
+    <span class="tag-pill" style="background:var(--accent);color:#1E1A15;">AI Investment Lab</span>
+    <h1 class="page-title" style="margin-top:.75rem;text-transform:none;">9 AI Analysts Running a Simulated US Equity Fund</h1>
+    <div class="page-sub" style="max-width:640px;">โปรเจกต์ทดลองว่า AI ทำงานแทนนักวิเคราะห์และผู้จัดการกองทุนได้จริงในขั้นตอนไหน ทุกการตัดสินใจถูกบันทึกและวัดผลเทียบกับมืออาชีพ</div>
+    <div class="ov-tiles" id="about-stats" style="margin-top:1.5rem;"></div>
+  </div>
+  <div class="section-title" style="margin:1.5rem 0 .75rem;">The Team</div>
+  <div class="ov-tiles" id="about-team" style="grid-template-columns:repeat(3,minmax(0,1fr));"></div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE: SYSTEM — old pages (ไม่ได้รื้อในรอบนี้) + งานค้างของทีม + ความคืบหน้าแผน -->
+<!-- ══════════════════════════════════════════ -->
+<div id="page-system" class="page">
+  <div style="margin-bottom:1.25rem;">
+    <div class="page-kicker">06 / System</div>
+    <h1 class="page-title">System <span class="script">& Internal Pages</span></h1>
+    <div class="page-sub">หน้าเดิมของทีม งานค้าง และความคืบหน้าแผนปรับปรุง — สำหรับทีมงานและผู้ตรวจ</div>
+  </div>
+
+  <div class="card oc-section">
+    <div class="section-title">หน้าเดิม (ยังไม่ถูกรื้อ)</div>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem;">
+      <button class="nav-tab" onclick="showPage('reports')">Reports</button>
+      <button class="nav-tab" onclick="showPage('watchlist')">Watchlist</button>
+      <button class="nav-tab" onclick="showPage('researchnotes')">🔍 Sector Notes</button>
+      <button class="nav-tab" onclick="showPage('sectorviews')">Sector Views</button>
+      <button class="nav-tab" onclick="showPage('tradelog')">Trade Log</button>
+      <button class="nav-tab" onclick="showPage('thesiswatch')">Thesis Watch</button>
+      <button class="nav-tab" onclick="showPage('track')">Track Record</button>
+      <button class="nav-tab" onclick="showPage('macro')">🌡️ Macro</button>
+      <button class="nav-tab" onclick="showPage('news')">News</button>
+      <button class="nav-tab" onclick="showPage('crashplaybook')">Crash Playbook</button>
+      <button class="nav-tab" onclick="showPage('todo')">💡 Todo</button>
+      <button class="nav-tab" onclick="showPage('methodology')">⚙️ How We Work</button>
+      <button class="nav-tab" onclick="showPage('glossary')">📖 Glossary</button>
+    </div>
+  </div>
+
   <div class="card oc-section">
     <div class="section-title">งานค้างของทีม</div>
     <div id="team-backlog"></div>
   </div>
 
-  <!-- 4. ความคืบหน้าแผนปรับปรุง -->
   <div class="card oc-section">
     <div class="section-title">ความคืบหน้าแผนปรับปรุง</div>
     <div id="plan-progress"></div>
@@ -1153,6 +1234,9 @@ function showPage(id) {
   if (id === 'overview') buildOverview();
   if (id === 'macro') buildMacroDashboard();
   if (id === 'research') buildResearchLibrary();
+  if (id === 'market') buildMarketMini();
+  if (id === 'about') buildAbout();
+  if (id === 'system') { buildTeamBacklog(); buildPlanProgress(); }
   if (location.hash.replace('#', '') !== id) history.replaceState(null, '', '#' + id);
 }
 
@@ -1984,10 +2068,164 @@ function buildAiAutonomy() {
 
 function buildOverview() {
   buildDecisionsRequired();
-  buildPortfolioStatusMini();
+  buildOverviewHeroSub();
+  buildOverviewTiles();
+  syncStockTabCounts();
   buildStockTable();
-  buildTeamBacklog();
-  buildPlanProgress();
+  buildTeamActivity();
+  buildClosestToBuy();
+}
+
+// WP-DB2: short human sub-line under the "Portfolio Overview" h1 — facts about the project,
+// not mockup sample data (inception date/capital/team size match actions.js and CLAUDE.md).
+function buildOverviewHeroSub() {
+  const el = document.getElementById('ov-hero-sub');
+  if (!el) return;
+  el.textContent = 'พอร์ตจำลอง $10,000 · เริ่ม 9 พ.ค. 2026 · ทีม AI 9 ตัวดูแล';
+}
+
+// WP-DB2: 4 KPI tiles (Portfolio Value / Alpha vs S&P 500 / Cash / Market Regime) reading the
+// same PORTFOLIO.summary fields buildPortfolioStatusMini() used to show in a plain KPI grid.
+function buildOverviewTiles() {
+  const el = document.getElementById('ov-tiles');
+  if (typeof PORTFOLIO === 'undefined' || !PORTFOLIO.summary) {
+    el.innerHTML = '<div class="muted-empty">ไม่พบข้อมูลพอร์ต (dashboard/portfolio.js)</div>';
+    return;
+  }
+  const s = PORTFOLIO.summary;
+  const regimeText = s.macroRegime || '';
+  const floorMatch = regimeText.match(/cash floor\s*(\d+(?:\.\d+)?)%/i);
+  const floorPct = floorMatch ? parseFloat(floorMatch[1]) : null;
+  const regimeClean = regimeText.replace(/^[^\wก-๙]+/, '').split('(')[0].split('|')[0].trim() || 'ไม่ทราบ';
+  const retPos = s.totalReturnPct >= 0;
+  const alphaPos = s.alpha >= 0;
+  el.innerHTML = `
+    <div class="ov-tile">
+      <div class="ov-tile-label">Portfolio Value</div>
+      <div class="ov-tile-val">$${s.totalValue.toLocaleString(undefined, {minimumFractionDigits:0,maximumFractionDigits:0})}</div>
+      <span class="pill ${retPos ? 'g' : 'r'}">${retPos ? '▲' : '▼'} ${Math.abs(s.totalReturnPct).toFixed(1)}% ตั้งแต่เริ่ม</span>
+    </div>
+    <div class="ov-tile">
+      <div class="ov-tile-label">Alpha vs S&amp;P 500</div>
+      <div class="ov-tile-val">${alphaPos ? '+' : ''}${s.alpha.toFixed(1)}%</div>
+      <span class="pill ${alphaPos ? 'g' : 'r'}">${alphaPos ? 'ชนะตลาด' : 'แพ้ตลาด'}</span>
+    </div>
+    <div class="ov-tile">
+      <div class="ov-tile-label">Cash</div>
+      <div class="ov-tile-val">${s.cashPct.toFixed(1)}%</div>
+      <div class="ov-meter"><i style="width:${Math.min(100, s.cashPct)}%"></i>${floorPct != null ? `<span class="floor" style="left:${floorPct}%"></span>` : ''}</div>
+      <div style="margin-top:.4rem;font-size:.72rem;color:var(--text-3);">${floorPct != null ? `ขั้นต่ำช่วงนี้ ${floorPct}%` : 'ไม่พบ cash floor ในข้อความ regime'}</div>
+    </div>
+    <div class="ov-tile">
+      <div class="ov-tile-label">Market Regime</div>
+      <div class="ov-tile-val" style="font-size:1.2rem;">${escapeHTML(regimeClean)}</div>
+      <span class="pill m">${s.regimeMultiplier != null ? 'Multiplier ' + s.regimeMultiplier + 'x' : ''}</span>
+    </div>`;
+}
+
+// WP-DB2: tab labels show live counts like the mockup ("Holdings 5 · Watchlist 3 · Analyzed 61").
+function stockCounts() {
+  const holding = (typeof PORTFOLIO !== 'undefined' && Array.isArray(PORTFOLIO.positions)) ? PORTFOLIO.positions.length : 0;
+  const buylist = (typeof REPORTS !== 'undefined') ? REPORTS.filter(r => shortRec(r.recommendation) === 'BUY').length : 0;
+  const all = (typeof REPORTS !== 'undefined') ? REPORTS.length : 0;
+  return { holding, buylist, all };
+}
+function syncStockTabCounts() {
+  const c = stockCounts();
+  const label = { holding: 'Holdings', buylist: 'Watchlist', all: 'Analyzed' };
+  document.querySelectorAll('#stock-tabs .stock-tab').forEach(b => {
+    const k = b.dataset.stab;
+    if (label[k] != null) b.textContent = `${label[k]} ${c[k]}`;
+  });
+}
+
+// WP-DB2: Team Activity feed — real data only (performanceHistory notes, latest regime call),
+// no internal codes (rule 3). No script generates a dedicated activity log yet (WP-DB1 §5 asked
+// for one eventually) so this reads the same files the rest of Overview already reads.
+function teamActivityItems() {
+  const items = [];
+  if (typeof MACRO_REGIME_HISTORY !== 'undefined' && MACRO_REGIME_HISTORY.length > 0) {
+    const latest = MACRO_REGIME_HISTORY[MACRO_REGIME_HISTORY.length - 1];
+    items.push({ when: (latest.date || '').slice(5) || '—', text: `Atlas ประกาศ regime: ${latest.regime}` });
+  }
+  if (typeof PORTFOLIO !== 'undefined' && Array.isArray(PORTFOLIO.performanceHistory)) {
+    PORTFOLIO.performanceHistory.slice(0, 4).forEach(h => {
+      let note = (h.note || '').replace(/Portfolio Review Mode 3\s*[-–—]*\s*/i, '');
+      note = note.split(/\. /)[0];
+      if (note.length > 100) note = note.slice(0, 99) + '…';
+      items.push({ when: (h.date || '').slice(5) || '—', text: `Max อัปเดตราคาพอร์ต — ${note}` });
+    });
+  }
+  return items.slice(0, 5);
+}
+function buildTeamActivity() {
+  const el = document.getElementById('ov-team-activity');
+  const items = teamActivityItems();
+  if (!items.length) { el.innerHTML = '<li class="muted-empty">ยังไม่มีกิจกรรมล่าสุด</li>'; return; }
+  el.innerHTML = items.map(i => `<li><span class="ov-when">${escapeHTML(i.when)}</span><div>${escapeHTML(i.text)}</div></li>`).join('');
+}
+
+// WP-DB2: "Closest to Buy Zone" — same BUY-rated REPORTS + entry-zone distance calc the
+// Watchlist tab of the stock table already uses, just re-sorted by proximity and capped to 5.
+function closestToBuyRows() {
+  if (typeof REPORTS === 'undefined') return [];
+  return REPORTS.filter(r => shortRec(r.recommendation) === 'BUY').map(r => {
+    const z = parseEntryZone(r.entryZone);
+    const distToEntry = z ? (r.price > z.high ? ((r.price - z.high) / z.high * 100) : (r.price < z.low ? ((r.price - z.low) / z.low * 100) : 0)) : null;
+    return { ticker: r.ticker, company: r.company || '', price: r.price, distToEntry };
+  }).filter(r => r.distToEntry != null).sort((a, b) => Math.abs(a.distToEntry) - Math.abs(b.distToEntry)).slice(0, 5);
+}
+function buildClosestToBuy() {
+  const el = document.getElementById('ov-closest-buy');
+  const rows = closestToBuyRows();
+  if (!rows.length) { el.innerHTML = '<div class="muted-empty">ไม่มีหุ้นในรายการรอซื้อ</div>'; return; }
+  el.innerHTML = rows.map(r => `<div class="ov-buyzone-row">
+    <div><span class="st-ticker">${r.ticker}</span><span class="st-company" style="display:block;">${escapeHTML(r.company)}</span></div>
+    <div style="text-align:right;">
+      <div style="font-family:'JetBrains Mono',monospace;">$${(r.price || 0).toFixed(2)}</div>
+      <div style="color:var(--text-3);font-size:.72rem;">${r.distToEntry >= 0 ? 'ต้องลงอีก' : 'เข้าโซนแล้ว'} ${Math.abs(r.distToEntry).toFixed(1)}%</div>
+    </div>
+  </div>`).join('');
+}
+
+// WP-DB2: Market page placeholder — short real summary, full detail stays in System for now.
+function buildMarketMini() {
+  const el = document.getElementById('market-summary-mini');
+  if (typeof PORTFOLIO === 'undefined' || !PORTFOLIO.summary) { el.innerHTML = '<div class="muted-empty">ไม่พบข้อมูล</div>'; return; }
+  const s = PORTFOLIO.summary;
+  const regimeText = s.macroRegime || '';
+  const regimeClean = regimeText.replace(/^[^\wก-๙]+/, '').split('(')[0].split('|')[0].trim() || 'ไม่ทราบ';
+  el.innerHTML = `<div class="mini-kpi-grid">
+    <div class="mini-kpi"><div class="mini-kpi-label">Regime ปัจจุบัน</div><div class="mini-kpi-value">${escapeHTML(regimeClean)}</div></div>
+    <div class="mini-kpi"><div class="mini-kpi-label">Position Multiplier</div><div class="mini-kpi-value">${s.regimeMultiplier != null ? s.regimeMultiplier + 'x' : '—'}</div></div>
+    <div class="mini-kpi"><div class="mini-kpi-label">เงินสด</div><div class="mini-kpi-value">${s.cashPct.toFixed(1)}%</div></div>
+  </div>`;
+}
+
+// WP-DB2: About page placeholder — real counts (REPORTS.length) + known project facts, no TH/EN
+// toggle yet (full bilingual build is future scope per the plan's WP-DB2 update note).
+function buildAbout() {
+  const stats = document.getElementById('about-stats');
+  if (stats) {
+    const reportCount = typeof REPORTS !== 'undefined' ? REPORTS.length : 0;
+    stats.innerHTML = [['Research Reports', reportCount], ['AI Agents', 9], ['Started', 'May 2026']]
+      .map(([l, v]) => `<div class="ov-tile"><div class="ov-tile-val" style="font-size:1.6rem;">${v}</div><div class="ov-tile-label">${l}</div></div>`).join('');
+  }
+  const team = document.getElementById('about-team');
+  if (team && !team.innerHTML) {
+    const roster = [
+      ['Charlie', 'Research Lead', 'ประสานงานและเขียนรายงาน'],
+      ['Atlas', 'Macro Analyst', 'เก็บข้อมูลให้ทั้งทีม'],
+      ['Emma', 'Equity Analyst', 'ประเมินมูลค่าแบบ DCF'],
+      ['Quinn', 'Quant Analyst', 'สถิติและฉากทัศน์'],
+      ['Bear', "Devil's Advocate", 'หาจุดอ่อนของทุกข้อเสนอ'],
+      ['Morgan', 'QA Analyst', 'ตรวจตัวเลขและแหล่งที่มา'],
+      ['Max', 'Portfolio Manager', 'ตัดสินใจซื้อขาย'],
+      ['Vera', 'Performance Tracker', 'เทียบกับตลาดและมืออาชีพ'],
+      ['Leo', 'Learning Log', 'จดทุกการตัดสินใจและบทเรียน'],
+    ];
+    team.innerHTML = roster.map(a => `<div class="ov-tile"><div class="ov-tile-label">${escapeHTML(a[0])} · ${escapeHTML(a[1])}</div><div style="font-size:.82rem;color:var(--text-2);margin-top:.3rem;">${escapeHTML(a[2])}</div></div>`).join('');
+  }
 }
 
 // ─── WP-DB2: Overview stock table (ถืออยู่ / รอซื้อ / วิเคราะห์แล้วทั้งหมด) ──────
@@ -2165,7 +2403,9 @@ function buildResearchLibrary() {
 function buildStockTable() {
   const el = document.getElementById('stock-table');
   if (!el) return;
-  const rows = sortStockRows(buildStockRows());
+  const q = (document.getElementById('ov-stock-search') || {}).value || '';
+  let rows = sortStockRows(buildStockRows());
+  if (q) rows = rows.filter(r => (r.ticker + ' ' + (r.company || '')).toLowerCase().includes(q.toLowerCase()));
   const th = (label, col) => {
     const sorted = stockSort.col === col;
     return `<th class="${sorted ? 'sorted ' + (stockSort.dir === 'asc' ? 'asc' : '') : ''}" onclick="clickStockSort('${col}')">${label}</th>`;
@@ -3811,6 +4051,10 @@ function buildMarquee() {
 // ─── INIT ALL PAGES ──────────────────────────────────────
 buildMarquee();
 buildOverview();
+buildMarketMini();
+buildAbout();
+buildTeamBacklog();
+buildPlanProgress();
 buildReportsStats();
 buildReports();
 buildTrack();
