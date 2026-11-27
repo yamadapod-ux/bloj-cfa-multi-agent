@@ -1763,7 +1763,7 @@ function buildOverviewTable() {
           <span style="font-size:.78rem;color:${convColor(r.convictionAvg)};">${r.convictionAvg}</span>
         </div>
       </td>
-      <td class="moat-${r.moat}" style="white-space:nowrap;">${r.moat}</td>
+      <td class="moat-${r.moat}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px;display:block;" title="${escapeHTML(String(r.moat))}">${r.moat}</td>
       <td><span class="esg-dot esg-${r.esgRating}"></span><span style="font-size:.78rem;">${r.esgRating}</span></td>
     </tr>`;
   }).join('') + `</tbody>`;
