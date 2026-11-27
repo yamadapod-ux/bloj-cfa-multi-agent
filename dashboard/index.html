@@ -22,13 +22,26 @@
        the Overview code uses typeof checks and shows a graceful placeholder instead. -->
   <script src="actionsData.js"></script>
   <script src="planProgress.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* WP-DB2 สเปกหน้าตา: โทนเข้ม + ส้มแบรนด์เดิม ย้ายมาเป็นตัวแปร :root
+       (ยังไม่ได้ย้าย hex literal นับพันจุดในฟังก์ชัน build* ที่ generate HTML — ดู improvement_log) */
+    :root {
+      --bg: #14110f; --surface: #1d1916; --surface-2: #26211d; --border: #3a322b;
+      --text: #f2ece6; --text-2: #b9ada2; --text-3: #968a7f;
+      --accent: #e8893a; --pos: #4cc38a; --neg: #ef6b5b; --warn: #e9b949; --info: #6aa6e8;
+    }
     * { box-sizing: border-box; }
-    body { font-family: 'Inter', 'Prompt', sans-serif; background: #1E1A15; color: #F0E6D2; margin: 0; }
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Sarabun', 'Inter', 'Prompt', sans-serif;
+      font-size: 15px; line-height: 1.6; font-variant-numeric: tabular-nums;
+      background: var(--bg); color: var(--text); margin: 0;
+    }
+    /* เลิกใช้ฟอนต์ตัวเขียนในหัวข้อ — .script เคยเป็น Caveat (cursive), ตอนนี้สืบทอดฟอนต์หัวข้อปกติ */
+    .script { font-family: inherit; font-style: normal; color: var(--accent); }
 
     /* NAV */
-    nav { background: #2A2420; border-bottom: 2px solid #F0E6D2; padding: 0 1.5rem; display: flex; align-items: center; gap: 1.75rem; position: sticky; top: 0; z-index: 100; height: 60px; overflow: hidden; }
+    nav { background: var(--surface); border-bottom: 2px solid var(--text); padding: 0 1.5rem; display: flex; align-items: center; gap: 1.75rem; position: sticky; top: 0; z-index: 100; height: 60px; overflow: hidden; }
     .logo-mark { display: flex; align-items: center; gap: .55rem; white-space: nowrap; flex-shrink: 0; }
     .logo-img { height: 30px; width: auto; display: block; }
     .logo { font-family: 'Oswald', sans-serif; font-size: 1.25rem; font-weight: 700; color: #F0E6D2; letter-spacing: .5px; text-transform: uppercase; white-space: nowrap; }
@@ -60,7 +73,7 @@
     .nav-tab:hover { color: #F5EFE0; }
     .nav-tab:hover::before { opacity: .92; transform: translate(-50%,-50%) scale(1) rotate(-3deg); }
     .nav-tab:hover::after { opacity: .92; transform: scaleY(1); }
-    .nav-tab.active { color: #E0824E; border-bottom-color: #E0824E; font-weight: 700; }
+    .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 700; }
     .nav-tab.active::before { border-radius: 45% 55% 58% 42% / 56% 44% 60% 40%; }
     .nav-tab.active:hover { color: #F5EFE0; }
 
@@ -78,10 +91,10 @@
     .page.active { display: block; }
 
     /* PAGE HEADER — numbered kicker + display title */
-    .page-kicker { font-family: 'JetBrains Mono', monospace; font-size: .7rem; letter-spacing: 2.5px; text-transform: uppercase; color: #E0824E; font-weight: 700; display: flex; align-items: center; gap: .65rem; margin-bottom: .5rem; }
-    .page-kicker::before { content: ''; display: inline-block; width: 28px; height: 2px; background: #E0824E; }
-    .page-title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.9rem; text-transform: uppercase; letter-spacing: .3px; color: #F0E6D2; line-height: 1.08; margin: 0; }
-    .page-title .script { font-family: 'Caveat', cursive; text-transform: none; color: #E0824E; font-weight: 600; font-size: 1.15em; }
+    .page-kicker { font-family: 'JetBrains Mono', monospace; font-size: .7rem; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); font-weight: 700; display: flex; align-items: center; gap: .65rem; margin-bottom: .5rem; }
+    .page-kicker::before { content: ''; display: inline-block; width: 28px; height: 2px; background: var(--accent); }
+    .page-title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.9rem; text-transform: uppercase; letter-spacing: .3px; color: var(--text); line-height: 1.08; margin: 0; }
+    .page-title .script { font-family: inherit; text-transform: none; color: var(--accent); font-weight: 700; font-size: 1em; }
     .page-sub { font-size: 0.82rem; color: #B8A88A; margin-top: .35rem; }
     @media (max-width: 768px) { .page-title { font-size: 1.5rem; } }
 
@@ -96,13 +109,13 @@
     .tint-AVOID { background: linear-gradient(155deg, #33241F 0%, #2A2420 45%); }
 
     /* CARDS */
-    .card { background: #2A2420; border: 1px solid #4A4032; border-radius: 12px; padding: 1.25rem; box-shadow: 0 1px 5px rgba(0,0,0,0.35); }
-    .card-sm { background: #332C24; border: 1px solid #4A4032; border-radius: 10px; padding: 1rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; box-shadow: 0 1px 5px rgba(0,0,0,0.35); }
+    .card-sm { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
 
     /* STAT CARDS */
     .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
     .stat-card { background: #2A2420; border: 1px solid #4A4032; border-radius: 10px; padding: 1rem 1.25rem; box-shadow: 0 1px 5px rgba(0,0,0,0.35); }
-    .stat-label { font-size: 0.72rem; color: #B8A88A; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; }
+    .stat-label { font-size: 0.72rem; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.4rem; }
     .stat-value { font-size: 1.6rem; font-weight: 700; line-height: 1; font-family: 'JetBrains Mono', 'Prompt', sans-serif; }
     .stat-sub { font-size: 0.75rem; color: #B8A88A; margin-top: 0.3rem; }
 
@@ -125,7 +138,7 @@
 
     /* TABLE */
     .tbl { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    .tbl th { text-align: left; padding: 0.6rem 0.75rem; color: #B8A88A; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 1px solid #4A4032; font-weight: 500; }
+    .tbl th { text-align: left; padding: 0.6rem 0.75rem; color: var(--text-2); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--border); font-weight: 500; }
     .tbl td { padding: 0.75rem; border-bottom: 1px solid #3A3228; vertical-align: middle; }
     .tbl tr:hover td { background: #332C24; }
     .tbl tr:last-child td { border-bottom: none; }
@@ -134,8 +147,8 @@
     .clip-toggle:hover { color: #F0E6D2; }
 
     /* DELTA */
-    .delta-pos { color: #6FCB78; font-weight: 600; font-family: 'JetBrains Mono', 'Prompt', sans-serif; }
-    .delta-neg { color: #E2725A; font-weight: 600; font-family: 'JetBrains Mono', 'Prompt', sans-serif; }
+    .delta-pos { color: var(--pos); font-weight: 600; font-family: 'JetBrains Mono', 'Prompt', sans-serif; }
+    .delta-neg { color: var(--neg); font-weight: 600; font-family: 'JetBrains Mono', 'Prompt', sans-serif; }
 
     /* REPORT CARD */
     .report-card { background: #2A2420; border: 1px solid #4A4032; border-radius: 12px; padding: 1.25rem; cursor: pointer; transition: all .2s; box-shadow: 0 1px 5px rgba(0,0,0,0.35); }
@@ -149,7 +162,7 @@
     #detail-panel.open { display: block; }
 
     /* SECTION TITLE */
-    .section-title { font-size: 0.72rem; color: #B8A88A; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.75rem; font-weight: 600; }
+    .section-title { font-size: 0.72rem; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 0.75rem; font-weight: 600; }
 
     /* CHART */
     .chart-wrap { position: relative; height: 180px; }
@@ -230,8 +243,8 @@
 
     /* SCROLLBAR */
     ::-webkit-scrollbar { width: 4px; height: 4px; }
-    ::-webkit-scrollbar-track { background: #1E1A15; }
-    ::-webkit-scrollbar-thumb { background: #8C7F63; border-radius: 2px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--text-3); border-radius: 2px; }
 
     /* UPDATED BADGE */
     .updated-tag { font-size: 0.7rem; color: #F0E6D2; margin-left: auto; }
