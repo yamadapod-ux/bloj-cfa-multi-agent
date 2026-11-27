@@ -29,13 +29,13 @@
 
     /* NAV */
     nav { background: #2A2420; border-bottom: 2px solid #F0E6D2; padding: 0 1.5rem; display: flex; align-items: center; gap: 1.75rem; position: sticky; top: 0; z-index: 100; height: 60px; overflow: hidden; }
-    .logo-mark { display: flex; align-items: center; gap: .55rem; white-space: nowrap; }
+    .logo-mark { display: flex; align-items: center; gap: .55rem; white-space: nowrap; flex-shrink: 0; }
     .logo-img { height: 30px; width: auto; display: block; }
     .logo { font-family: 'Oswald', sans-serif; font-size: 1.25rem; font-weight: 700; color: #F0E6D2; letter-spacing: .5px; text-transform: uppercase; white-space: nowrap; }
     .logo-est { font-family: 'JetBrains Mono', monospace; font-size: .62rem; color: #E0824E; background: #3A3226; border: 1px solid #4A4032; border-radius: 20px; padding: .12rem .55rem; text-transform: uppercase; letter-spacing: .5px; }
     .nav-divider { width: 1px; align-self: stretch; margin: 14px 0; background: #4A4032; flex-shrink: 0; }
     .nav-group { display: flex; gap: 0.1rem; align-items: center; }
-    .nav-tabs { display: flex; gap: 0.1rem; overflow-x: auto; scrollbar-width: none; }
+    .nav-tabs { display: flex; gap: 0.1rem; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; min-width: 0; }
     .nav-tabs::-webkit-scrollbar { display: none; }
     .nav-tab { position: relative; background: none; border: none; border-bottom: 2px solid transparent; color: #B8A88A; font-family: 'Inter', 'Prompt', sans-serif; font-weight: 500; font-size: 0.82rem; padding: 0.55rem 0.7rem; cursor: pointer; white-space: nowrap; transition: color .15s; z-index: 0; }
     .nav-tab::before {
@@ -178,7 +178,7 @@
       .stat-value { font-size: 1.25rem; }
       .card { padding: .85rem; }
       .decision-row, .backlog-row { padding: .65rem .75rem; }
-      .mini-kpi-grid { grid-template-columns: 1fr; }
+      .mini-kpi-grid { grid-template-columns: 1fr !important; }
       .nav-tabs { gap: 0; }
       .nav-tab { padding: .5rem .45rem; font-size: .74rem; }
       table.tbl { font-size: .72rem; }
@@ -194,10 +194,17 @@
     .decision-due { color: #E0A040; font-weight: 600; }
     .decision-due.overdue { color: #E2725A; }
     .muted-empty { color: #8C7F63; font-size: .85rem; padding: .75rem 0; }
+    /* minmax(150px,100%,1fr) self-collapses to 1 column on narrow containers; also kept a
+       media-query override below with !important as a second line of defense (Opus
+       Checkpoint A fix #2 found the un-!important version losing the cascade because the
+       override was declared earlier in source order than this rule). */
     .mini-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .85rem; }
     .mini-kpi { background: #332C24; border: 1px solid #4A4032; border-radius: 8px; padding: .75rem .9rem; min-width: 0; overflow-wrap: break-word; }
     .mini-kpi-label { font-size: .68rem; color: #B8A88A; text-transform: uppercase; letter-spacing: .5px; margin-bottom: .3rem; }
-    .mini-kpi-value { font-size: 1.1rem; font-weight: 700; font-family: 'JetBrains Mono','Prompt',sans-serif; word-break: break-word; }
+    /* word-break:normal + overflow-wrap:break-word lets long words like TRANSITIONAL-CAUTIOUS
+       wrap at the hyphen first; break-word only kicks in as a last resort instead of cutting
+       mid-letter the way word-break:break-word did (Opus Checkpoint A fix #2 follow-up). */
+    .mini-kpi-value { font-size: 1.1rem; font-weight: 700; font-family: 'JetBrains Mono','Prompt',sans-serif; word-break: normal; overflow-wrap: break-word; }
     .plan-wp-row { display: flex; align-items: center; gap: .6rem; padding: .4rem 0; border-bottom: 1px solid #3A3228; font-size: .8rem; flex-wrap: wrap; }
     .plan-wp-row:last-child { border-bottom: none; }
     .plan-wp-id { font-family: 'JetBrains Mono', monospace; color: #B8A88A; min-width: 85px; }
@@ -205,6 +212,20 @@
     .plan-status-done { background: #6FCB78; }
     .plan-status-in_progress { background: #E0A040; }
     .plan-status-pending { background: #4A4032; border: 1px solid #6B5D46; }
+
+    /* WP-DB2: Overview stock table — 3 tabs (holding / buy list / all analyzed), sortable */
+    .stock-tabs { display: flex; gap: .4rem; margin-bottom: .85rem; flex-wrap: wrap; }
+    .stock-tab { background: #332C24; border: 1px solid #4A4032; color: #B8A88A; font-size: .78rem; font-weight: 600; padding: .4rem .85rem; border-radius: 20px; cursor: pointer; }
+    .stock-tab.active { background: #E0824E; color: #1E1A15; border-color: #E0824E; }
+    .stock-table-wrap { overflow-x: auto; }
+    .stock-tbl { white-space: nowrap; }
+    .stock-tbl th { cursor: pointer; user-select: none; }
+    .stock-tbl th.sorted::after { content: ' ▾'; color: #E0824E; }
+    .stock-tbl th.sorted.asc::after { content: ' ▴'; color: #E0824E; }
+    .stock-tbl tr { cursor: pointer; }
+    .stock-tbl .st-ticker { font-weight: 700; color: #E0824E; font-family: 'Oswald', sans-serif; }
+    .stock-tbl .st-company { font-size: .7rem; color: #8C7F63; font-weight: 400; display: block; white-space: normal; }
+    .stock-empty { color: #8C7F63; font-size: .85rem; padding: 1rem 0; text-align: center; }
 
     /* SCROLLBAR */
     ::-webkit-scrollbar { width: 4px; height: 4px; }
@@ -567,7 +588,18 @@
     <div id="portfolio-status" class="mini-kpi-grid"></div>
   </div>
 
-  <!-- 3. งานค้างของทีม -->
+  <!-- 3. ตารางหุ้นแบบอ่านง่าย (WP-DB2 ชั้นที่ 1) -->
+  <div class="card oc-section">
+    <div class="section-title">หุ้น</div>
+    <div class="stock-tabs" id="stock-tabs">
+      <button class="stock-tab active" data-stab="holding" onclick="setStockTab('holding',this)">ถืออยู่</button>
+      <button class="stock-tab" data-stab="buylist" onclick="setStockTab('buylist',this)">รอซื้อ</button>
+      <button class="stock-tab" data-stab="all" onclick="setStockTab('all',this)">วิเคราะห์แล้วทั้งหมด</button>
+    </div>
+    <div class="stock-table-wrap"><table class="tbl stock-tbl" id="stock-table"></table></div>
+  </div>
+
+  <!-- 4. งานค้างของทีม -->
   <div class="card oc-section">
     <div class="section-title">งานค้างของทีม</div>
     <div id="team-backlog"></div>
@@ -1823,8 +1855,125 @@ function buildAiAutonomy() {
 function buildOverview() {
   buildDecisionsRequired();
   buildPortfolioStatusMini();
+  buildStockTable();
   buildTeamBacklog();
   buildPlanProgress();
+}
+
+// ─── WP-DB2: Overview stock table (ถืออยู่ / รอซื้อ / วิเคราะห์แล้วทั้งหมด) ──────
+let stockTab = 'holding';
+let stockSort = { col: 'mos', dir: 'desc' };
+
+function setStockTab(tab, btn) {
+  stockTab = tab;
+  document.querySelectorAll('#stock-tabs .stock-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  stockSort = { col: 'mos', dir: 'desc' };
+  buildStockTable();
+}
+
+function shortRec(rec) {
+  const r = (rec || '').toUpperCase();
+  if (r.includes('AVOID')) return 'AVOID';
+  if (r.includes('BUY')) return 'BUY';
+  if (r.includes('WAIT')) return 'WAIT';
+  if (r.includes('HOLD')) return 'HOLD';
+  return (rec || '—').split(' ')[0].slice(0, 8) || '—';
+}
+
+function stockMos(price, fv) {
+  if (price == null || fv == null || !price) return null;
+  return ((fv - price) / price) * 100;
+}
+
+function buildStockRows() {
+  // Returns a normalized row array for the current tab — read-only views over
+  // PORTFOLIO.positions / REPORTS, no data-file structure changes (WP-DB2 rule).
+  if (stockTab === 'holding') {
+    if (typeof PORTFOLIO === 'undefined' || !Array.isArray(PORTFOLIO.positions)) return [];
+    return PORTFOLIO.positions.map(p => ({
+      ticker: p.ticker, company: p.company || '', price: p.currentPrice, fv: p.blendedFV,
+      mos: p.mosPct != null ? p.mosPct : stockMos(p.currentPrice, p.blendedFV),
+      rec: shortRec(p.recommendation), conviction: p.conviction, date: p.fvVerifiedDate || p.priceUpdated || '—',
+      returnPct: p.returnPct, stopDistancePct: p.stopDistancePct,
+    }));
+  }
+  if (stockTab === 'buylist') {
+    if (typeof REPORTS === 'undefined') return [];
+    return REPORTS.filter(r => shortRec(r.recommendation) === 'BUY').map(r => {
+      const z = parseEntryZone(r.entryZone);
+      const distToEntry = z ? (r.price > z.high ? ((r.price - z.high) / z.high * 100) : (r.price < z.low ? ((r.price - z.low) / z.low * 100) : 0)) : null;
+      return {
+        ticker: r.ticker, company: r.company || '', price: r.price, fv: r.blendedFV,
+        mos: stockMos(r.price, r.blendedFV), rec: 'BUY', conviction: r.convictionAvg, date: r.date,
+        entryZone: r.entryZone, distToEntry,
+      };
+    });
+  }
+  // all analyzed
+  if (typeof REPORTS === 'undefined') return [];
+  return REPORTS.map(r => ({
+    ticker: r.ticker, company: r.company || '', price: r.price, fv: r.blendedFV,
+    mos: stockMos(r.price, r.blendedFV), rec: shortRec(r.recommendation), conviction: r.convictionAvg, date: r.date,
+  }));
+}
+
+function sortStockRows(rows) {
+  const { col, dir } = stockSort;
+  const mul = dir === 'asc' ? 1 : -1;
+  return rows.slice().sort((a, b) => {
+    let av = a[col], bv = b[col];
+    if (av == null) av = -Infinity; if (bv == null) bv = -Infinity;
+    if (typeof av === 'string') { av = av.toLowerCase(); bv = (bv || '').toLowerCase(); return av < bv ? -mul : av > bv ? mul : 0; }
+    return (av - bv) * mul;
+  });
+}
+
+function clickStockSort(col) {
+  if (stockSort.col === col) stockSort.dir = stockSort.dir === 'desc' ? 'asc' : 'desc';
+  else stockSort = { col, dir: 'desc' };
+  buildStockTable();
+}
+
+function buildStockTable() {
+  const el = document.getElementById('stock-table');
+  if (!el) return;
+  const rows = sortStockRows(buildStockRows());
+  const th = (label, col) => {
+    const sorted = stockSort.col === col;
+    return `<th class="${sorted ? 'sorted ' + (stockSort.dir === 'asc' ? 'asc' : '') : ''}" onclick="clickStockSort('${col}')">${label}</th>`;
+  };
+  let headCols = [th('หุ้น', 'ticker'), th('ราคาล่าสุด', 'price'), th('FV (Blended)', 'fv'), th('MOS vs FV', 'mos'), th('คำแนะนำ', 'rec'), th('Conviction', 'conviction'), th('วันที่วิเคราะห์', 'date')];
+  if (stockTab === 'holding') headCols.splice(5, 0, th('กำไร/ขาดทุน', 'returnPct'), th('ห่าง Stop', 'stopDistancePct'));
+  if (stockTab === 'buylist') headCols.push(th('Entry Zone', 'entryZone'), th('ห่าง Entry', 'distToEntry'));
+  if (rows.length === 0) {
+    el.innerHTML = `<thead><tr>${headCols.join('')}</tr></thead><tbody><tr><td colspan="9" class="stock-empty">ไม่มีข้อมูลในแท็บนี้</td></tr></tbody>`;
+    return;
+  }
+  const body = rows.map(r => {
+    const mosCls = r.mos == null ? '' : (r.mos >= 0 ? 'delta-pos' : 'delta-neg');
+    let cells = [
+      `<td><span class="st-ticker">${r.ticker}</span><span class="st-company">${escapeHTML(r.company)}</span></td>`,
+      `<td style="font-family:'JetBrains Mono','Prompt',sans-serif;">${r.price != null ? '$' + r.price.toFixed(2) : '—'}</td>`,
+      `<td style="font-family:'JetBrains Mono','Prompt',sans-serif;">${r.fv != null ? '$' + r.fv.toFixed(2) : '—'}</td>`,
+      `<td class="${mosCls}" style="font-weight:600;">${r.mos != null ? fmtPct(r.mos.toFixed(1)) : '—'}</td>`,
+      `<td><span class="badge badge-${r.rec}">${r.rec}</span></td>`,
+      `<td style="color:${r.conviction != null ? convColor(r.conviction) : '#8C7F63'};font-weight:600;">${r.conviction != null ? r.conviction + '/10' : '—'}</td>`,
+      `<td style="color:#8C7F63;font-size:.78rem;">${r.date || '—'}</td>`,
+    ];
+    if (stockTab === 'holding') {
+      cells.splice(5, 0,
+        `<td class="${r.returnPct >= 0 ? 'delta-pos' : 'delta-neg'}">${r.returnPct != null ? fmtPct(r.returnPct.toFixed(1)) : '—'}</td>`,
+        `<td class="${r.stopDistancePct != null && r.stopDistancePct < 0 ? 'delta-neg' : ''}">${r.stopDistancePct != null ? (r.stopDistancePct < 0 ? 'ต่ำกว่า stop ' + Math.abs(r.stopDistancePct).toFixed(1) + '%' : fmtPct(r.stopDistancePct.toFixed(1))) : '—'}</td>`);
+    }
+    if (stockTab === 'buylist') {
+      cells.push(
+        `<td style="font-size:.78rem;color:#C7B99C;white-space:normal;max-width:220px;">${escapeHTML(r.entryZone || '—')}</td>`,
+        `<td>${r.distToEntry != null ? fmtPct(r.distToEntry.toFixed(1)) : '—'}</td>`);
+    }
+    return `<tr onclick="openDetail('${r.ticker.replace(/_T2$/, '')}')">${cells.join('')}</tr>`;
+  }).join('');
+  el.innerHTML = `<thead><tr>${headCols.join('')}</tr></thead><tbody>${body}</tbody>`;
 }
 
 // ─── PAGE: REPORTS ───────────────────────────────────────
