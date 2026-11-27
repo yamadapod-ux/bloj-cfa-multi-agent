@@ -576,10 +576,13 @@
     <div class="page-sub">Vantage Bureau Research — AI-Driven Equity Analysis</div>
   </div>
 
-  <!-- 1. ต้องตัดสินใจ -->
-  <div class="card oc-section">
-    <div class="section-title">⚡ ต้องตัดสินใจ</div>
-    <div id="decisions-required"></div>
+  <!-- 1. ต้องตัดสินใจ — collapsed by default, click to expand (WP-DB2) -->
+  <div class="card oc-section" id="decisions-card">
+    <div class="section-title decision-bar-toggle" onclick="toggleDecisionsBar()" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+      <span>⚡ ต้องตัดสินใจ <span id="decisions-count-inline"></span></span>
+      <span id="decisions-chevron" style="font-size:.9rem;">▸</span>
+    </div>
+    <div id="decisions-required" style="display:none;margin-top:.85rem;"></div>
   </div>
 
   <!-- 2. สถานะพอร์ต -->
@@ -1714,9 +1717,12 @@ function buildReportsStats() {
 function buildDecisionsRequired() {
   const el = document.getElementById('decisions-required');
   const badge = document.getElementById('nav-decisions-badge');
+  const card = document.getElementById('decisions-card');
+  const countInline = document.getElementById('decisions-count-inline');
   if (typeof ACTIONS_DATA === 'undefined' || !Array.isArray(ACTIONS_DATA.items)) {
     el.innerHTML = '<div class="muted-empty">ไม่มีเรื่องรอคุณตัดสินใจ (ไม่พบ dashboard/actionsData.js — รัน node scripts/actions.js check)</div>';
     if (badge) badge.style.display = 'none';
+    if (card) card.style.display = 'none';
     return;
   }
   const decisive = ACTIONS_DATA.items.filter(i => i.status === 'open' && (i.owner === 'CIO' || i.escalation_level === 2));
@@ -1731,10 +1737,15 @@ function buildDecisionsRequired() {
     if (decisive.length > 0) { badge.textContent = decisive.length; badge.style.display = 'inline-block'; }
     else badge.style.display = 'none';
   }
+  // WP-DB2: hide the whole bar when there's nothing to decide, so the first screenful of the
+  // homepage isn't spent on an empty state — the spec asks for "แถบเดียว ... ถ้าไม่มีเรื่องให้ซ่อน".
   if (decisive.length === 0) {
+    if (card) card.style.display = 'none';
     el.innerHTML = '<div class="muted-empty">✅ ไม่มีเรื่องรอคุณตัดสินใจ</div>';
     return;
   }
+  if (card) card.style.display = '';
+  if (countInline) countInline.innerHTML = `<span class="decisions-badge" style="display:inline-block;">${decisive.length}</span>`;
   decisive.sort((a, b) => (a.daysUntilDue ?? 999) - (b.daysUntilDue ?? 999));
   el.innerHTML = decisive.map(i => {
     let dueLabel, dueCls = '';
@@ -1750,6 +1761,14 @@ function buildDecisionsRequired() {
       <div class="decision-default">ถ้าไม่ตัดสินใจ: ${i.default_on_timeout ? escapeHTML(i.default_on_timeout) : 'ไม่ระบุ default — ต้องตัดสินด้วยคน'}</div>
     </div>`;
   }).join('');
+}
+
+function toggleDecisionsBar() {
+  const el = document.getElementById('decisions-required');
+  const chevron = document.getElementById('decisions-chevron');
+  const open = el.style.display !== 'none';
+  el.style.display = open ? 'none' : '';
+  if (chevron) chevron.textContent = open ? '▸' : '▾';
 }
 
 function buildPortfolioStatusMini() {
