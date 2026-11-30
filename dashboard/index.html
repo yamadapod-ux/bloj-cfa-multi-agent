@@ -175,7 +175,7 @@
     .ov-buyzone-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .55rem 0; border-bottom: 1px solid var(--border); font-size: .85rem; min-width: 0; }
     .ov-buyzone-row:last-child { border-bottom: 0; }
     @media (max-width: 900px) { .ov-tiles { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-    @media (max-width: 640px) { .ov-tiles, .ov-grid2 { grid-template-columns: 1fr !important; } .ov-search { width: 100%; } }
+    @media (max-width: 640px) { .ov-tiles { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: .6rem; } .ov-grid2 { grid-template-columns: 1fr !important; } .ov-search { width: 100%; } }
 
     /* MOAT BADGES */
     .moat-Wide    { background: #22321F; color: #7FCB86; font-weight: 400; border-radius: 3px; padding: .05rem .28rem; font-size: .78rem; display: inline-block; }
@@ -573,6 +573,49 @@
       .frm-content { padding: .85rem; border-radius: 8px; }
       #reports-grid, #watchlist-grid { grid-template-columns: 1fr !important; }
     }
+    /* ═══ MOBILE FIX (Opus 2026-11-30 · CIO: "หน้าจอ mobile ยังแสดงผลแปลกๆ") ═══
+       ต้นเหตุหลัก: ที่ ≤768px .card ได้ overflow-wrap:anywhere ตารางข้างในรับค่าไปด้วย ตารางเลยบีบทุกคอลัมน์เหลือ 1 ตัวอักษร
+       (ตัวหนังสือเรียงลงแนวตั้ง) · แก้: ในตารางห้ามตัดกลางคำ ตารางเลื่อนแนวนอนในกรอบของตัวเอง
+       ช่องข้อความยาว (tagLongCells() ติด data-lc="1") ตัดบรรทัดที่ความกว้างอ่านได้ ช่องสั้นอยู่บรรทัดเดียว */
+    .port-upd-more { display: none; background: none; border: 0; padding: 0; color: var(--accent); font-size: .75rem; cursor: pointer; }
+    .rl-sector-select { display: none; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 7px 12px; font-size: .85rem; color: var(--text); }
+    /* overflow-x:hidden บน body ทำให้ body กลายเป็นกล่อง scroll เมนู sticky เลยไม่ติดด้านบน (ทุกขนาดจอ ตั้งแต่ WP-DB1)
+       clip ตัดส่วนล้นเหมือนเดิมแต่ไม่สร้างกล่อง scroll · เบราว์เซอร์เก่าที่ไม่รู้จัก clip ยังใช้ hidden ตามเดิม */
+    html, body { overflow-x: clip; }
+    @media (max-width: 768px) {
+      .tbl, .cycle-table, .md-prose table { overflow-wrap: normal; word-break: normal; }
+      .tbl th, .tbl td, .cycle-table th, .cycle-table td, .md-prose th, .md-prose td { overflow-wrap: normal; word-break: normal; white-space: nowrap; }
+      .tbl td[data-lc="1"], .cycle-table td[data-lc="1"], .md-prose td[data-lc="1"] { white-space: normal; min-width: 15rem; }
+      .stock-tbl .st-company { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 8.5rem; }
+      /* คอลัมน์ ticker ค้างไว้ตอนเลื่อนตารางกว้างไปด้านข้าง */
+      .stock-tbl th:first-child, .stock-tbl td:first-child, #pos-table th:first-child, #pos-table td:first-child,
+      #overview-table th:first-child, #overview-table td:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+      /* ไม่มีแถบตัวเลขวิ่งบนมือถือ (ตัวเลขเดียวกันอยู่ในกล่อง KPI แล้ว) · แผงหุ้นเปิดใต้เมนูพอดีทุกจอ */
+      .marquee-strip { display: none; }
+      #detail-panel { top: var(--nav-h, 93px); height: calc(100vh - var(--nav-h, 93px)); height: calc(100dvh - var(--nav-h, 93px)); }
+      /* เมนู: ป้ายตัวเลขอยู่มุมปุ่ม ปุ่ม Overview จะได้ไม่สูงกว่าปุ่มอื่น */
+      .nav-tabs .nav-tab { position: relative; font-size: .7rem; }
+      .nav-tabs .nav-tab .decisions-badge { position: absolute; top: 5px; right: 4px; margin: 0; min-width: 0; width: 7px; height: 7px; padding: 0; font-size: 0; line-height: 0; border-radius: 50%; }
+      select { max-width: 100%; }
+      .ov-tile { padding: .8rem .85rem; }
+      .ov-tile-val { font-size: 1.25rem; }
+      /* Portfolio: ข้อความอัปเดตยาว ย่อไว้ 3 บรรทัด กด "อ่านเพิ่ม" */
+      .port-upd { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .port-upd.expanded { display: block; }
+      .port-upd-more { display: inline-block; margin-top: .25rem; }
+      .chart-wrap { height: 280px; }
+      /* แผงหุ้น · Revenue Breakdown: กราฟอยู่บน ตารางอยู่ล่าง (เดิมตารางได้กว้าง ~187px สำหรับ 5 คอลัมน์) */
+      .seg-grid { grid-template-columns: 1fr !important; }
+      .seg-grid > div:first-child { width: 150px; height: 150px !important; margin: 0 auto; }
+      .seg-tbl { display: block; overflow-x: auto; overflow-wrap: normal; word-break: normal; }
+      .seg-tbl th, .seg-tbl td { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+      .seg-tbl td:first-child { white-space: normal; min-width: 8rem; }
+    }
+    @media (max-width: 640px) {
+      /* Research Library: dropdown แทนปุ่ม sector ~50 ปุ่มที่กินจอเกินหนึ่งหน้า */
+      .rl-pills { display: none; }
+      .rl-sector-select { display: block; width: 100%; margin-top: .6rem; }
+    }
   </style>
 </head>
 <body>
@@ -864,9 +907,9 @@
     <div>
       <div class="page-kicker">05 / Portfolio</div>
       <h1 class="page-title">Simulated <span class="script">Trading</span></h1>
-      <div class="page-sub">Managed by Max · Starting Capital $1,000,000 (Simulated)</div>
+      <div class="page-sub">Managed by Max · Starting Capital $10,000 (Simulated)</div>
     </div>
-    <span style="font-size:.72rem;color:#8C7F63;">Updated: <span id="port-updated"></span></span>
+    <div style="font-size:.72rem;color:#8C7F63;"><span class="port-upd" id="port-upd">Updated: <span id="port-updated"></span></span> <button class="port-upd-more" onclick="togglePortUpd(this)">อ่านเพิ่ม</button></div>
   </div>
 
   <!-- SUMMARY STAT CARDS -->
@@ -1074,6 +1117,7 @@
       </div>
     </div>
     <div class="rl-pills" id="rl-sectors"></div>
+    <select class="rl-sector-select" id="rl-sector-select" aria-label="Sector" onchange="RL.sector=this.value;buildResearchLibrary()"></select>
   </div>
   <div id="rl-list"></div>
 </div>
@@ -1479,8 +1523,8 @@ function buildDetailHTML(r) {
       ${(() => {
         const zs = zoneStatus(r);
         const zHtml = zs
-          ? `<div style="margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem;">
-               <span style="font-size:.7rem;color:#B8A88A;">Entry Zone Status</span>
+          ? `<div style="margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">
+               <span style="font-size:.7rem;color:#B8A88A;white-space:nowrap;">Entry Zone Status</span>
                <span class="${zs.cls}">${zs.label}</span>
                <span style="font-size:.7rem;color:#8C7F63;">(zone: ${r.entryZone})</span>
              </div>`
@@ -1618,9 +1662,9 @@ function buildDetailHTML(r) {
     ${(r.revenueSegments && r.revenueSegments.length > 0) ? `
     <div class="card-sm" style="margin-bottom:1rem;">
       <div class="section-title">Revenue Breakdown</div>
-      <div style="display:grid;grid-template-columns:120px 1fr;gap:.75rem;align-items:start;">
+      <div class="seg-grid" style="display:grid;grid-template-columns:120px 1fr;gap:.75rem;align-items:start;">
         <div style="position:relative;height:120px;"><canvas id="dp-chart-segments"></canvas></div>
-        <table style="width:100%;font-size:.72rem;border-collapse:collapse;">
+        <table class="seg-tbl" style="width:100%;font-size:.72rem;border-collapse:collapse;">
           <thead><tr>
             <th style="color:#B8A88A;padding:.25rem .4rem;text-align:left;border-bottom:1px solid #4A4032;font-weight:500;">Segment</th>
             <th style="color:#B8A88A;padding:.25rem .4rem;text-align:right;border-bottom:1px solid #4A4032;font-weight:500;">%</th>
@@ -2155,7 +2199,7 @@ function buildOverviewTiles() {
     </div>
     <div class="ov-tile">
       <div class="ov-tile-label">Market Regime</div>
-      <div class="ov-tile-val" style="font-size:1.2rem;">${escapeHTML(regimeClean)}</div>
+      <div class="ov-tile-val" style="font-size:1.2rem;" title="${escapeHTML(regimeClean)}">${/RISK-OFF/i.test(regimeClean) ? 'Risk-off' : /TRANSITIONAL|CAUTIOUS/i.test(regimeClean) ? 'Caution' : /RISK-ON/i.test(regimeClean) ? 'Risk-on' : escapeHTML(regimeClean)}</div>
       <span class="pill m">${s.regimeMultiplier != null ? 'Multiplier ' + s.regimeMultiplier + 'x' : ''}</span>
     </div>`;
 }
@@ -2406,10 +2450,12 @@ function syncRLViewButtons() {
 
 function buildResearchLibrary() {
   const all = rlLatestReports();
-  const cnt = k => all.filter(r => k === 'all' || shortRec(r.recommendation) === k).length;
+  // WAIT นับเป็น Hold (ไม่มีปุ่มกรอง WAIT แยก) กล่อง Hold กับปุ่มกรอง Hold จะได้ตัวเลขตรงกัน
+  const rlRec = r => { const k = shortRec(r.recommendation); return k === 'WAIT' ? 'HOLD' : k; };
+  const cnt = k => all.filter(r => k === 'all' || rlRec(r) === k).length;
   const avgConv = all.length ? (all.reduce((s, r) => s + (r.convictionAvg || 0), 0) / all.length).toFixed(1) : '—';
   document.getElementById('rl-stats').innerHTML = [
-    ['Reports', all.length, ''], ['Buy', cnt('BUY'), 'pos'], ['Hold', cnt('HOLD') + cnt('WAIT'), 'warn'],
+    ['Reports', all.length, ''], ['Buy', cnt('BUY'), 'pos'], ['Hold', cnt('HOLD'), 'warn'],
     ['Avoid', cnt('AVOID'), 'neg'], ['Avg Conviction', avgConv, ''],
   ].map(s => `<div class="stat-card"><div class="stat-label">${s[0]}</div><div class="stat-value"${s[2] ? ` style="color:var(--${s[2]})"` : ''}>${s[1]}</div></div>`).join('');
 
@@ -2418,8 +2464,10 @@ function buildResearchLibrary() {
 
   const sectors = ['all', ...new Set(all.map(r => (r.sector || '').split('/')[0].trim()).filter(Boolean))].sort((a, b) => a === 'all' ? -1 : b === 'all' ? 1 : a.localeCompare(b));
   document.getElementById('rl-sectors').innerHTML = sectors.map(s => `<button class="${RL.sector === s ? 'on' : ''}" onclick="RL.sector='${escapeHTML(s).replace(/'/g, "\\'")}';buildResearchLibrary()">${s === 'all' ? 'All sectors' : escapeHTML(s)}</button>`).join('');
+  const rlSel = document.getElementById('rl-sector-select');
+  if (rlSel) rlSel.innerHTML = sectors.map(s => `<option value="${escapeHTML(s)}"${RL.sector === s ? ' selected' : ''}>${s === 'all' ? 'All sectors' : escapeHTML(s)}</option>`).join('');
 
-  let list = all.filter(r => (RL.rating === 'all' || shortRec(r.recommendation) === RL.rating) && (RL.sector === 'all' || (r.sector || '').split('/')[0].trim() === RL.sector) && rlMatches(r, RL.q));
+  let list = all.filter(r => (RL.rating === 'all' || rlRec(r) === RL.rating) && (RL.sector === 'all' || (r.sector || '').split('/')[0].trim() === RL.sector) && rlMatches(r, RL.q));
   list.sort(RL.sort === 'cheap' ? (a, b) => (stockMos(b.price, b.blendedFV) || -999) - (stockMos(a.price, a.blendedFV) || -999)
     : RL.sort === 'cv' ? (a, b) => (b.convictionAvg || 0) - (a.convictionAvg || 0)
     : (a, b) => (b.date || '').localeCompare(a.date || ''));
@@ -2749,7 +2797,7 @@ function buildPortfolio() {
         labels: Object.keys(sectorMap),
         datasets: [{ data: Object.values(sectorMap), backgroundColor: sColors, borderColor: sColors.map(c => c + 'aa'), borderWidth: 2 }]
       },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#C7B99C', font: { family: 'Prompt' }, boxWidth: 10 } } } }
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#C7B99C', font: { family: 'Prompt', size: window.innerWidth <= 640 ? 11 : 12 }, boxWidth: 10, padding: window.innerWidth <= 640 ? 6 : 10 } } } }
     });
 
     // P&L bar chart
@@ -2781,7 +2829,7 @@ function buildPortfolio() {
   // ── Performance history chart (always render if data exists) ──
   if (typeof perfChart !== 'undefined' && perfChart) { perfChart.destroy(); perfChart = null; }
   if (P.performanceHistory && P.performanceHistory.length > 0) {
-    const ph = P.performanceHistory;
+    const ph = [...P.performanceHistory].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
     perfChart = new Chart(document.getElementById('chart-performance'), {
       type: 'line',
       data: {
@@ -2793,7 +2841,7 @@ function buildPortfolio() {
             borderColor: '#E0824E',
             backgroundColor: 'rgba(224,130,78,0.14)',
             borderWidth: 2,
-            pointRadius: 4,
+            pointRadius: window.innerWidth <= 640 ? 1.5 : 4,
             pointHoverRadius: 6,
             fill: true,
             tension: 0.3,
@@ -2815,7 +2863,7 @@ function buildPortfolio() {
         responsive: true,
         maintainAspectRatio: false,
         scales: {
-          x: { ticks: { color: '#C7B99C', font: { size: 11 } }, grid: { color: '#4A4032' } },
+          x: { ticks: { color: '#C7B99C', font: { size: 11 }, ...(window.innerWidth <= 640 ? { maxRotation: 0, autoSkip: true, maxTicksLimit: 4 } : {}) }, grid: { color: '#4A4032' } },
           y: {
             ticks: { color: '#C7B99C', callback: v => (v >= 0 ? '+' : '') + v.toFixed(1) + '%' },
             grid: { color: '#4A4032' },
@@ -2855,7 +2903,7 @@ function buildPortfolio() {
       return `<tr onclick="openDetail('${pos.ticker}')" style="cursor:pointer;">
         <td style="font-weight:700;color:#E0824E;">${pos.ticker}</td>
         <td style="color:#C7B99C;font-size:.8rem;">${pos.company}</td>
-        <td style="color:#B8A88A;font-size:.8rem;">${pos.entryDate}</td>
+        <td style="color:#B8A88A;font-size:.8rem;">${posOpenDate(pos, P)}</td>
         <td style="text-align:right;font-family:'JetBrains Mono','Prompt',sans-serif;">$${pos.entryPrice.toFixed(2)}</td>
         <td style="text-align:right;font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;">$${pos.currentPrice.toFixed(2)}</td>
         <td style="text-align:right;font-family:'JetBrains Mono','Prompt',sans-serif;">${pos.shares}</td>
@@ -4110,6 +4158,38 @@ function buildMarquee() {
   }
   const html = items.map(t => `<span class="marquee-item">${t}<span class="marquee-dot">·</span></span>`).join('');
   track.innerHTML = html + html; // duplicate for seamless loop
+}
+
+// ─── MOBILE FIX (Opus 2026-11-30) ─────────────────────────
+// ช่องตารางที่ข้อความยาวเกิน 40 ตัวอักษรได้ data-lc="1" ให้ CSS มือถือตัดบรรทัดที่ความกว้างอ่านได้
+// ช่องสั้น (ตัวเลข วันที่ ticker) อยู่บรรทัดเดียว · ทำงานซ้ำเองทุกครั้งที่ตารางถูก render ใหม่
+function tagLongCells() {
+  document.querySelectorAll('table.tbl td:not([data-lc]), table.cycle-table td:not([data-lc]), .md-prose td:not([data-lc])')
+    .forEach(td => { td.dataset.lc = td.textContent.trim().length > 40 ? '1' : '0'; });
+}
+(function () {
+  let queued = false;
+  new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; tagLongCells(); });
+  }).observe(document.body, { childList: true, subtree: true });
+  // ความสูงเมนูจริง → --nav-h ให้แผงรายละเอียดหุ้นเปิดใต้เมนูพอดี
+  const nav = document.querySelector('nav');
+  if (!nav) return;
+  const setNavH = () => document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
+  setNavH();
+  if (window.ResizeObserver) new ResizeObserver(setNavH).observe(nav); else window.addEventListener('resize', setNavH);
+})();
+function togglePortUpd(btn) {
+  const open = document.getElementById('port-upd').classList.toggle('expanded');
+  btn.textContent = open ? 'ย่อ' : 'อ่านเพิ่ม';
+}
+// วันเปิด position: field ของ position ถ้ามี → tranche แรก → BUY แรกใน trade log
+function posOpenDate(pos, P) {
+  const tr = Array.isArray(pos.tranches) && pos.tranches[0];
+  const buy = ((P && P.tradeLog) || []).filter(t => t.ticker === pos.ticker && /BUY/i.test(t.action || '')).map(t => t.date).sort()[0];
+  return pos.entryDate || (tr && (tr.entryDate || tr.date)) || buy || '—';
 }
 
 // ─── INIT ALL PAGES ──────────────────────────────────────
