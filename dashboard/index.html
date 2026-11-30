@@ -696,9 +696,15 @@
 <!-- ══════════════════════════════════════════ -->
 <div id="page-about" class="page">
   <div class="card" style="padding:2rem;">
-    <span class="tag-pill" style="background:var(--accent);color:#1E1A15;">AI Investment Lab</span>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;">
+      <span class="tag-pill" style="background:var(--accent);color:#1E1A15;">AI Investment Lab</span>
+      <div class="rl-seg" id="about-lang-toggle">
+        <button data-lang="th" class="on" onclick="setAboutLang('th')">TH</button>
+        <button data-lang="en" onclick="setAboutLang('en')">EN</button>
+      </div>
+    </div>
     <h1 class="page-title" style="margin-top:.75rem;text-transform:none;">9 AI Analysts Running a Simulated US Equity Fund</h1>
-    <div class="page-sub" style="max-width:640px;">โปรเจกต์ทดลองว่า AI ทำงานแทนนักวิเคราะห์และผู้จัดการกองทุนได้จริงในขั้นตอนไหน ทุกการตัดสินใจถูกบันทึกและวัดผลเทียบกับมืออาชีพ</div>
+    <div class="page-sub" id="about-sub" style="max-width:640px;"></div>
     <div class="ov-tiles" id="about-stats" style="margin-top:1.5rem;"></div>
   </div>
   <div class="section-title" style="margin:1.5rem 0 .75rem;">The Team</div>
@@ -2235,6 +2241,47 @@ function buildMarketMini() {
 
 // WP-DB2: About page placeholder — real counts (REPORTS.length) + known project facts, no TH/EN
 // toggle yet (full bilingual build is future scope per the plan's WP-DB2 update note).
+// WP-DB2: TH/EN toggle เฉพาะหน้า About (สเปก CIO 2026-11-27 — ให้ผู้สัมภาษณ์ต่างชาติอ่านได้)
+// เนื้อหาหน้า About อื่นๆ (team roster, intro) เป็น static content ของหน้านี้เท่านั้น ไม่กระทบ
+// Dashboard Sync / ข้อความยาวในไฟล์ data (ไม่ใช่ entry จาก agent)
+let ABOUT_LANG = 'th';
+const ABOUT_I18N = {
+  sub: {
+    th: 'โปรเจกต์ทดลองว่า AI ทำงานแทนนักวิเคราะห์และผู้จัดการกองทุนได้จริงในขั้นตอนไหน ทุกการตัดสินใจถูกบันทึกและวัดผลเทียบกับมืออาชีพ',
+    en: 'An experiment testing exactly where AI can replace human analysts and portfolio managers. Every decision is logged and benchmarked against real-world professionals.',
+  },
+  team: [
+    ['Charlie', 'Research Lead', 'ประสานงานและเขียนรายงาน', 'Coordinates the team and writes the final reports'],
+    ['Atlas', 'Macro Analyst', 'เก็บข้อมูลให้ทั้งทีม', 'Gathers macro and company data for the whole team'],
+    ['Emma', 'Equity Analyst', 'ประเมินมูลค่าแบบ DCF', 'Values companies using DCF'],
+    ['Quinn', 'Quant Analyst', 'สถิติและฉากทัศน์', 'Runs statistics and scenario analysis'],
+    ['Bear', "Devil's Advocate", 'หาจุดอ่อนของทุกข้อเสนอ', 'Finds the weak point in every thesis'],
+    ['Morgan', 'QA Analyst', 'ตรวจตัวเลขและแหล่งที่มา', 'Verifies numbers and sources'],
+    ['Max', 'Portfolio Manager', 'ตัดสินใจซื้อขาย', 'Decides trades'],
+    ['Vera', 'Performance Tracker', 'เทียบกับตลาดและมืออาชีพ', 'Benchmarks against the market and professionals'],
+    ['Leo', 'Learning Log', 'จดทุกการตัดสินใจและบทเรียน', 'Records every decision and lesson learned'],
+  ],
+};
+
+function setAboutLang(lang) {
+  ABOUT_LANG = (lang === 'en') ? 'en' : 'th';
+  const toggle = document.getElementById('about-lang-toggle');
+  if (toggle) toggle.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.getAttribute('data-lang') === ABOUT_LANG));
+  renderAboutContent();
+}
+
+function renderAboutContent() {
+  const sub = document.getElementById('about-sub');
+  if (sub) sub.textContent = ABOUT_I18N.sub[ABOUT_LANG];
+  const team = document.getElementById('about-team');
+  if (team) {
+    team.innerHTML = ABOUT_I18N.team.map(a => {
+      const desc = ABOUT_LANG === 'en' ? a[3] : a[2];
+      return `<div class="ov-tile"><div class="ov-tile-label">${escapeHTML(a[0])} · ${escapeHTML(a[1])}</div><div style="font-size:.82rem;color:var(--text-2);margin-top:.3rem;">${escapeHTML(desc)}</div></div>`;
+    }).join('');
+  }
+}
+
 function buildAbout() {
   const stats = document.getElementById('about-stats');
   if (stats) {
@@ -2242,21 +2289,7 @@ function buildAbout() {
     stats.innerHTML = [['Research Reports', reportCount], ['AI Agents', 9], ['Started', 'May 2026']]
       .map(([l, v]) => `<div class="ov-tile"><div class="ov-tile-val" style="font-size:1.6rem;">${v}</div><div class="ov-tile-label">${l}</div></div>`).join('');
   }
-  const team = document.getElementById('about-team');
-  if (team && !team.innerHTML) {
-    const roster = [
-      ['Charlie', 'Research Lead', 'ประสานงานและเขียนรายงาน'],
-      ['Atlas', 'Macro Analyst', 'เก็บข้อมูลให้ทั้งทีม'],
-      ['Emma', 'Equity Analyst', 'ประเมินมูลค่าแบบ DCF'],
-      ['Quinn', 'Quant Analyst', 'สถิติและฉากทัศน์'],
-      ['Bear', "Devil's Advocate", 'หาจุดอ่อนของทุกข้อเสนอ'],
-      ['Morgan', 'QA Analyst', 'ตรวจตัวเลขและแหล่งที่มา'],
-      ['Max', 'Portfolio Manager', 'ตัดสินใจซื้อขาย'],
-      ['Vera', 'Performance Tracker', 'เทียบกับตลาดและมืออาชีพ'],
-      ['Leo', 'Learning Log', 'จดทุกการตัดสินใจและบทเรียน'],
-    ];
-    team.innerHTML = roster.map(a => `<div class="ov-tile"><div class="ov-tile-label">${escapeHTML(a[0])} · ${escapeHTML(a[1])}</div><div style="font-size:.82rem;color:var(--text-2);margin-top:.3rem;">${escapeHTML(a[2])}</div></div>`).join('');
-  }
+  renderAboutContent();
 }
 
 // ─── WP-DB2: Overview stock table (ถืออยู่ / รอซื้อ / วิเคราะห์แล้วทั้งหมด) ──────
