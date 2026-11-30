@@ -9,7 +9,7 @@
     "open_decision": 7,
     "other": 7
   },
-  "next_seq": 24,
+  "next_seq": 25,
   "items": [
     {
       "id": "ACT-0001",
@@ -35,6 +35,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "note",
+          "by": "Charlie",
+          "detail": "2026-11-30 Charlie: Escalation to full pipeline CONFIRMED (Emma's 09-11 recommendation reaffirmed + strengthened - Citi Sell downgrade 11-04 PT$207, CEO transition effective 12-01, Street PT gap -29.5%/-36.4% still firing Trigger #5, next earnings/FY27 guide 12-09). Stage 1 (Atlas macro brief + data package) ไม่ต้องทำใหม่ - พบว่าเสร็จสมบูรณ์แล้วจริงตั้งแต่ 2026-11-08 (agent_notes/atlas/2026-11-08_ADBE.md, closing signature ครบ). Stage 2 (Emma||Quinn) เลื่อนตั้งใจรอหลัง earnings 2026-12-09 เพื่อไม่ต้อง re-run DCF ซ้ำภายใน 9 วัน (event-driven per CLAUDE.md, ไม่ใช่ทำไม่ทัน). ไม่ปิด item นี้ - งานยังไม่เสร็จ. decision record: portfolio/decisions.md 2026-11-30 ADBE row. ไม่มี trade action รอบนี้ (routine HOLD)."
         }
       ]
     },
@@ -46,7 +52,7 @@
       "owner": "Charlie",
       "created": "2026-11-24",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "portfolio/decisions.md:150 (2026-09-12/13 WATCH ITEM: ถ้า MOS แคบต่อ/พลิกลบรอบหน้าต้อง treat เป็น STRONG SELL)",
@@ -62,6 +68,18 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "done",
+          "by": "Charlie",
+          "detail": "Lightweight re-verify เสร็จสมบูรณ์ 2026-11-30: price 51.88 (2-source) vs Blended FV 21.79 (unchanged, fvVerifiedDate 09-12) -> MOS +4.42%->-11.95% (พลิกลบ). Q3 FY27 (24 พ.ย.) beat ทุกตัว + raised guide แต่ยังไม่ model เข้า FV - price-driven MOS flip คล้าย REGN precedent. ตาม pre-committed STRONG-SELL watch-item (decisions.md 09-12/13) + swing 16.4pp เกินเกณฑ์ lightweight -> ESCALATE to full pipeline แยก (ดู ACT ใหม่). ไม่มี trade action รอบนี้. decision record: portfolio/decisions.md 2026-11-30 ADSK row."
+        },
+        {
+          "date": "2026-11-30",
+          "action": "note",
+          "by": "Charlie",
+          "detail": "Superseded-by: ACT-0024 (ADSK full pipeline escalation, opened 2026-11-30)"
         }
       ]
     },
@@ -594,6 +612,27 @@
           "action": "note",
           "by": "Hermes",
           "detail": "vix_tier:TRANSITIONAL-CAUTIOUS"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0024",
+      "type": "qa_reanalysis",
+      "ticker": "ADSK",
+      "title": "ADSK escalate to full pipeline (MOS พลิกลบ -11.95% จาก lightweight re-verify พ.ย., Q3 FY27 beat ยังไม่ model)",
+      "owner": "Charlie",
+      "created": "2026-11-30",
+      "due": null,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "portfolio/decisions.md 2026-11-30 ADSK row (lightweight re-verify); superseded ACT-0002. Trigger #1+#2 (earnings-driven + MOS flip). ต้อง Atlas->Emma||Quinn->Bear->Morgan ก่อนตัดสิน sell/trim ใดๆ",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "action": "created",
+          "by": "Charlie",
+          "detail": "ADSK escalate to full pipeline (MOS พลิกลบ -11.95% จาก lightweight re-verify พ.ย., Q3 FY27 beat ยังไม่ model)"
         }
       ]
     }

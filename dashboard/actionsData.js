@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-11-30T00:09:07.465Z",
+  "generatedAt": "2026-11-30T01:07:58.552Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -31,7 +31,7 @@ const ACTIONS_DATA = {
       "created": "2026-11-24",
       "due": "2026-11-29",
       "daysUntilDue": -1,
-      "status": "open",
+      "status": "done",
       "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "portfolio/decisions.md:150 (2026-09-12/13 WATCH ITEM: ถ้า MOS แคบต่อ/พลิกลบรอบหน้าต้อง treat เป็น STRONG SELL)"
@@ -329,6 +329,20 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/macroRegime.js MACRO_REGIME_HISTORY[-1].indicators.vix = {\"value\":\"28.29 (11/25 close, Cboe)\",\"classification\":\"TRANSITIONAL-CAUTIOUS\"}"
+    },
+    {
+      "id": "ACT-0024",
+      "type": "qa_reanalysis",
+      "ticker": "ADSK",
+      "title": "ADSK escalate to full pipeline (MOS พลิกลบ -11.95% จาก lightweight re-verify พ.ย., Q3 FY27 beat ยังไม่ model)",
+      "owner": "Charlie",
+      "created": "2026-11-30",
+      "due": "2026-12-05",
+      "daysUntilDue": 5,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "portfolio/decisions.md 2026-11-30 ADSK row (lightweight re-verify); superseded ACT-0002. Trigger #1+#2 (earnings-driven + MOS flip). ต้อง Atlas->Emma||Quinn->Bear->Morgan ก่อนตัดสิน sell/trim ใดๆ"
     }
   ]
 };
