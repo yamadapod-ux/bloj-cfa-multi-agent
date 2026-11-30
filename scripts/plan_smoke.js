@@ -72,6 +72,21 @@ run('node scripts/actions.js check (schema valid)', () => {
   execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'actions.js'), 'check'], { stdio: 'pipe', cwd: ROOT });
 });
 
+// 5b. runtime check: เปิด dashboard จริงด้วย headless Chrome (ไม่ใช่แค่ syntax)
+// WARN (exit 2) ไม่นับเป็น FAIL ถ้าหา Chrome ไม่ได้ — กันบล็อก job อื่นบนเครื่องที่ไม่มี Chrome
+{
+  const { spawnSync } = require('child_process');
+  const runtimeScript = path.join(ROOT, 'scripts', 'check_dashboard_runtime.js');
+  const r = spawnSync(process.execPath, [runtimeScript], { encoding: 'utf8', cwd: ROOT });
+  const out = (r.stdout || '') + (r.stderr || '');
+  console.log(out.trim());
+  if (r.status === 1) {
+    failures.push('check_dashboard_runtime.js (dashboard จริงพัง — ดู error ด้านบน)');
+  } else if (r.status === 2) {
+    // WARN — ไม่นับเป็น FAIL
+  }
+}
+
 // 5. node scripts/validate.js (WP5) — only if it exists yet
 const validatePath = path.join(ROOT, 'scripts', 'validate.js');
 if (fs.existsSync(validatePath)) {

@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# scripts/hooks/pre-commit — รัน plan_smoke.js เมื่อมีไฟล์ใน dashboard/ ถูก stage
+# ครอบทุก job (ไม่ใช่แค่ Autopilot) กัน WP ครึ่งทางหลุดขึ้น GitHub
+# ติดตั้ง: cp scripts/hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+# ห้ามใช้ `git commit --no-verify` ข้าม hook นี้ (ตามกฎใน improvement plan)
+
+set -e
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+staged_dashboard=$(git diff --cached --name-only --diff-filter=ACM | grep -E '^dashboard/' || true)
+
+if [ -z "$staged_dashboard" ]; then
+  exit 0
+fi
+
+echo "pre-commit: พบไฟล์ dashboard/ ถูก stage -> รัน plan_smoke.js ก่อน commit"
+if ! node scripts/plan_smoke.js; then
+  echo ""
+  echo "pre-commit: BLOCKED — plan_smoke.js ไม่ผ่าน ห้ามใช้ --no-verify ข้าม ให้แก้ก่อน commit"
+  exit 1
+fi
+
+exit 0
