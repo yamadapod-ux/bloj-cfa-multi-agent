@@ -1,5 +1,58 @@
 # Simulated Portfolio — บลจ. CFA
 
+## 📊 Portfolio Review — 2026-11-30 (Mode 3 — Full Re-Mark to Nov 27 2026 Close, Black Friday Half-Day) — Tesla/SpaceX Merger Talks Escalate to Formal Stage; 🔴 NOW Stop-Loss Breach Continues 9th Session (Narrows Sharply); 🟠🟠 REGN MOS Compresses to Razor-Thin +0.21%
+
+> **Regime = 🟡 TRANSITIONAL-CAUTIOUS** (Atlas re-call 2026-11-26, `agent_notes/atlas/2026-11-26_regime.md`, now **4 days old** — not overdue). First new US trading session since Nov 25 — Thanksgiving (Nov 26) was a full holiday, Nov 28-29 weekend non-trading. S&P 500 rallied **+1.60%** to **7,297.49** (+114.71 pts; thebostonreport.com + stockamaze.com + 247wallst.com + bbntimes.com, 4-source exact match) in the Black Friday shortened session (9:30am-1pm ET) as AI/chip stocks rebounded — Nasdaq +2.31% (best Black Friday since 2000), Dow +1.18% — capping a +5.6% weekly gain for the S&P 500. All 5 OPEN positions rose: ADBE +1.04%, NOW +0.68%, CRM +0.83%, REGN +1.05%, ADSK +2.07%. **No trades this session.**
+
+| Ticker | Price (Nov 27 close, Black Friday half-day) | Sources | Day Move | MOS % | StopDist % | Weight % |
+|--------|----------------------|---------|----------|-------|------------|----------|
+| ADBE | $234.79 | Yahoo Finance + keenable.ai + investing.com, exact match | +1.04% | +36.37% | 26.91% | 9.14% |
+| NOW | $92.80 | Yahoo Finance + keenable.ai, exact match | +0.68% | +15.79% | 🔴 **-0.22% (BREACH, 9th session, narrows sharply)** | 0.90% |
+| CRM | $198.21 | Yahoo Finance + keenable.ai + marketbeat.com, exact match | +0.83% | +42.68% | 36.88% | 5.79% |
+| REGN | $992.14 | Yahoo Finance + keenable.ai + investing.com, exact match | +1.05% | +0.21% ⚠️⚠️ razor-thin, edge of STRONG SELL | 105.84% | 4.06% |
+| ADSK | $251.88 | Yahoo Finance + keenable.ai + investing.com, exact match | +2.07% | -13.57% (stale v1 FV, VS2 re-verify still outstanding) | 58.71% | 5.88% |
+
+**Totals:** Invested $2,647.80 · Cash $7,625.96 (74.25%) · Total Value **$10,273.76** (+0.33% vs prior review) · Total Return **+2.74%** · S&P 500 Return **-1.37%** · **Alpha +4.11%** (narrowed from +5.32% — the S&P's AI/chip-led rebound outpaced the book's more modest gains this session).
+
+Cash accrual (Cash Yield Rule, 3.8% Fed funds proxy, 3 days since last review 11-27→11-30): $7,623.58 × 3.8%/365 × 3 days = +$2.38 → $7,625.96.
+
+### 🔴 Stop Loss Check — NOW BREACH CONTINUES (9th consecutive session, narrows sharply)
+**NOW closed at $92.80, its 9th consecutive close below the $93.00 stop loss** (stopDist narrows sharply to -0.22%, from -0.89%) — price is now within $0.20 of clearing the stop entirely. Per Max Exit Rules table this remains `🟠 REVIEW THESIS` (stop-loss hit) — not `🔴 AUTO-SELL`. Thesis check unchanged: Bear Flip #5 (GAAP gross margin <74%) fired 2026-11-01; Thesis Invalidation remains 0/4. **The pre-committed full-pipeline escalation deadline (2026-11-14) has now passed 16 days without action, and the Max×Charlie consultation flagged as urgent across 8 prior breach sessions has still not actually taken place.** Residual position remains tiny (1sh, 0.90% weight) so capital risk is minimal.
+
+### 🟠🟠 REGN — MOS Compresses Sharply Further to Razor-Thin +0.21% (Escalating Watch Item)
+REGN's MOS compressed further from +1.24% to **+0.21%** on a +1.05% price move to $992.14 — no REGN-specific catalyst, part of the broad AI/chip-led market rally (S&P +1.60%). Blended FV $994.20 unchanged (fvVerifiedDate 2026-10-31, 30 days old). MOS is now effectively at the edge of STRONG SELL territory (MOS≤0%) — **one more adverse-to-REGN session is likely to flip it negative**, which would formally fire Re-Analysis Trigger #2. Recommend Emma run a lightweight FV re-verify proactively before the next review rather than waiting for the formal trigger to fire.
+
+### 🟠 ADSK — VS2 Re-Verify Still Outstanding (Carried Action Item, 4th Session)
+ADSK rose +2.07% to $251.88 as part of the broad AI/chip-led rally — no idiosyncratic catalyst. MOS on the stale v1 FV ($221.79, fvVerifiedDate 2026-09-12, 79 days old) deepened further to -13.57%. **Emma's VS2 lightweight re-verify has still not been run** — now the single most urgent outstanding action item in the book, carried a 4th session. This is also tracked in the Action Ledger as ACT-0002 (owner Charlie, now overdue 1 day per Step 0 this session).
+
+### 🔍 Re-Analysis Trigger Check (all 5 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| ADBE | No new earnings | FV 80d, MOS +36.37% (positive) | N/A | -4.8% vs $246.69 reference, well under 30% | Street median $260-268 vs FV $369 = -27 to -29% | **1/5 — #5 fires, carried** |
+| NOW | No new earnings | FV 30d (<90d), MOS +15.79% (positive — separate Stop Loss breach above, not a Re-Analysis trigger) | N/A | -11.7% vs $105.12 (Oct 30/31), under 30% | Street avg ~$155.82 vs FV $110.20 = +41.4% | **1/5 — #5 fires, carried** |
+| CRM | No new earnings | FV 80d, MOS +42.68% (positive) | N/A | -20.0% vs $247.72 (Sep 11), under 30% | Street median ~$287 vs FV $345.77 = -17.0% | 0/5 |
+| REGN | No new earnings | FV 30d (<90d), MOS +0.21% (razor-thin, positive — not formally firing yet) | N/A | +6.9% vs $927.89 (Oct 30/31) | Street median ~$982 vs FV $994.20 = -1.2% | 0/5 — but MOS watch item escalated (see above) |
+| ADSK | Earnings already reported 11-24 (Trigger #1 fired that session); VS2 re-verify still outstanding | FV 79d, MOS -13.57% on stale v1 FV (age <90d, so #2 doesn't formally fire) | N/A | +18.6% vs $212.40 (Sep 11 close), under 30% | Street avg ~$320 vs FV $221.79 = +44% | **1/5 — #5 fires, carried; #1 action item still open** |
+
+**3/5 positions carry formal Trigger #5 (Street PT divergence ≥25%) — all previously flagged, no new fires this session.** REGN's MOS compression is a watch item approaching the formal trigger threshold, not yet a formal fire. ADSK's earnings-driven Trigger #1 action item (Emma VS2 re-verify) remains open — still unresolved, now 4 sessions carried.
+
+### ⚠️ Process Note — Atlas Regime Re-call Fresh
+Regime TRANSITIONAL-CAUTIOUS was re-called by Atlas 2026-11-26 (`agent_notes/atlas/2026-11-26_regime.md`) — now only 4 days old, not overdue. No action needed this session.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-11-27 07:00, all 5 OPEN tickers + Big 10 watchlist)
+**1 NEW HIGH-IMPACT item.**
+1. **TSLA** (Big 10, no OPEN position): Tesla/SpaceX merger talks escalated to a formal negotiating stage — Financial Times (Nov 24) reported both companies appointed special committees of independent directors plus 3 investment banks (Evercore for Tesla; Goldman Sachs + Morgan Stanley for SpaceX) to negotiate a proposed all-stock merger valued near $3.5T combined. The Wall Street Journal then reported (Nov 29) the two sides are "nearing" an agreement that could close before year-end 2026 or in early 2027 — a material escalation from the Oct 26/Nov 5 speculative-stage coverage already logged. Written to news.js.
+
+Assessed ROUTINE/already-covered (not written to news.js): Erste Group downgrading CRM to Hold from Buy (Nov 27, growth-vs-peers thesis, no explicit >15% PT change — stock already 26-30% below 52W high, already-known growth-deceleration narrative); continued NVDA governance/export-control coverage (S&P CreditWatch Negative, Commerce Dept Megaspeed blacklist, SE Asia chip-shipment pause) — all continuations of the already-logged Nov 25-26 items, no new independent catalyst; TD Cowen's prior CRM PT cut ($275 from $300, Nov 23, -8.3%, under threshold, already covered); general market-recap/AI-bubble-debate commentary pieces.
+
+### 💡 Cash Yield Rule — routine accrual (3 days since last review)
+$7,623.58 × 3.8%/365 × 3 = **+$2.38** → **$7,625.96**. Rate basis: Fed funds 3.75-4.00%, held since Oct 28 per the Atlas 11-26 record.
+
+### Max's Take
+วันนี้เป็น trading day ใหม่แรกตั้งแต่ 25 พ.ย. (26 พ.ย. Thanksgiving หยุดเต็มวัน, 28-29 พ.ย. เสาร์-อาทิตย์) — ตลาดสหรัฐฯ ปิดครึ่งวัน Black Friday (27 พ.ย., 9:30-13:00 ET) บวกแรง +1.60% สู่ 7,297.49 จากแรงรีบาวด์หุ้น AI/ชิป ทั้ง 5 positions ขึ้นหมด (ADBE +1.04%, NOW +0.68%, CRM +0.83%, REGN +1.05%, ADSK +2.07%) **NOW ยังหลุด stop loss ต่อเนื่องเป็นวันที่ 9 แต่ stopDist แคบลงมากเหลือ -0.22%** ใกล้จะกลับมาเหนือ stop แล้ว การปรึกษา Charlie ที่ค้างมา 8 รอบยังไม่เกิดขึ้น **REGN MOS บีบแคบลงจาก +1.24% เหลือ +0.21%** เกือบแตะ STRONG SELL territory แล้ว — แนะนำให้ Emma ทำ lightweight re-verify ก่อนที่จะพลิกลบจริง **ADSK ยัง pending VS2 re-verify จาก Emma เป็นรอบที่ 4 แล้ว** ยังเป็น action item เร่งด่วนที่สุดในพอร์ต Alpha แคบลงเป็น **+4.11%** (จาก +5.32%) เพราะตลาดรีบาวด์เร็วกว่าพอร์ต ข่าว HIGH-IMPACT วันนี้มี 1 รายการ: **TSLA/SpaceX merger** ยกระดับเป็นขั้นเจรจาทางการ (คณะกรรมการอิสระ + 3 ธนาคารที่ปรึกษา, มูลค่ารวม ~$3.5T, WSJ รายงานว่าใกล้บรรลุข้อตกลง) — Big 10 ไม่มี position Atlas regime re-call สดใหม่ (4 วัน) ไม่มี action item ด้าน regime Step 0 Action Ledger: ไม่มี item ที่ owner เป็น Max/Atlas ที่เลยกำหนด (ทั้ง 2 item ที่เลยกำหนดเป็นของ Charlie — ADBE escalation + ADSK re-verify, ตรงกับ action item ADSK ที่ flag ไว้ข้างต้น)
+
+---
+
 ## 📊 Portfolio Review — 2026-11-27 (Mode 3 — Black Friday Half-Day Pre-Market, No New Trading Day; Re-Mark Unchanged at Nov 25 2026 Close) — NVDA Halts AI-Server Shipments to 4 Southeast Asian Countries (Export-Control Compliance Fallout); 🔴 NOW Stop-Loss Breach Continues 8th Session (Unchanged)
 
 > **Regime = 🟡 TRANSITIONAL-CAUTIOUS** (Atlas re-call 2026-11-26, `agent_notes/atlas/2026-11-26_regime.md`, now **1 day old** — fresh, not overdue). Thanksgiving (Nov 26) was a full US market holiday — no new trading session closed. Black Friday (Nov 27) is a shortened session, 9:30am–1pm ET, which had **not yet closed** as of this cron's run time (Bangkok pre-market). All 5 OPEN positions and S&P 500 re-verified via fresh WebSearch and found **UNCHANGED at the Nov 25 2026 close**: ADBE $232.38, NOW $92.17, CRM $196.58, REGN $981.87, ADSK $246.78, S&P 500 $7,182.78 (confirmed closed-for-Thanksgiving coverage across multiple sources, no newer official close exists). **No trades this session.**

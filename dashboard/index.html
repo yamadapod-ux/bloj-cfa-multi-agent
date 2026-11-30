@@ -211,6 +211,11 @@
     /* DETAIL PANEL */
     #detail-panel { display: none; position: fixed; top: 89px; right: 0; width: min(500px, 100vw); height: calc(100vh - 89px); background: #2A2420; border-left: 1px solid #4A4032; overflow-y: auto; z-index: 50; padding: 1.5rem; box-shadow: -4px 0 20px rgba(0,0,0,0.35); }
     #detail-panel.open { display: block; }
+    /* WP-DB2: stock detail sub-tabs (ชั้นที่ 2) */
+    .dp-subtabs { display:flex; gap:4px; border-bottom:1px solid #4A4032; overflow-x:auto; scrollbar-width:none; margin-bottom:1rem; }
+    .dp-subtabs::-webkit-scrollbar { display:none; }
+    .dp-subtabs button { padding:.5rem .7rem; color:#B8A88A; font-weight:500; font-size:.78rem; border-bottom:2px solid transparent; white-space:nowrap; background:none; border-top:none; border-left:none; border-right:none; cursor:pointer; }
+    .dp-subtabs button.on { color:#F0E6D2; border-color:#E0824E; }
 
     /* SECTION TITLE */
     .section-title { font-size: 0.72rem; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 0.75rem; font-weight: 600; }
@@ -1255,23 +1260,48 @@ window.addEventListener('hashchange', routeFromHash);
 
 // ─── DETAIL PANEL ────────────────────────────────────────
 let dpCompetitorChart = null, dpSegmentsChart = null;
+let currentDetailReport = null; // WP-DB2: active report for sub-tab switching
 
 function openDetail(ticker) {
   const r = REPORTS.find(x => x.ticker === ticker);
   if (!r) return;
   if (dpCompetitorChart) { dpCompetitorChart.destroy(); dpCompetitorChart = null; }
   if (dpSegmentsChart) { dpSegmentsChart.destroy(); dpSegmentsChart = null; }
+  currentDetailReport = r;
   document.getElementById('dp-ticker').textContent = r.ticker + ' — ' + r.company;
-  document.getElementById('dp-body').innerHTML = buildDetailHTML(r);
+  document.getElementById('dp-body').innerHTML = buildDetailShell(r);
   document.getElementById('detail-panel').classList.add('open');
-  if (r.competitorData && r.competitorData.length > 0) initCompetitorChart(r);
-  if (r.revenueSegments && r.revenueSegments.length > 0) initSegmentsChart(r);
+  renderDetailTab('sum');
 }
 function closeDetail() {
   document.getElementById('detail-panel').classList.remove('open');
   if (dpCompetitorChart) { dpCompetitorChart.destroy(); dpCompetitorChart = null; }
   if (dpSegmentsChart) { dpSegmentsChart.destroy(); dpSegmentsChart = null; }
+  currentDetailReport = null;
 }
+// WP-DB2: ชั้นที่ 2 — 5 sub-tabs ตามสเปก mockup (Summary/Valuation/Business/Financials/Full Report)
+function renderDetailTab(tab) {
+  const r = currentDetailReport;
+  if (!r) return;
+  document.querySelectorAll('#dp-subtabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+  if (dpCompetitorChart) { dpCompetitorChart.destroy(); dpCompetitorChart = null; }
+  if (dpSegmentsChart) { dpSegmentsChart.destroy(); dpSegmentsChart = null; }
+  const el = document.getElementById('dp-tabcontent');
+  if (!el) return;
+  if (tab === 'val') el.innerHTML = buildTabValuation(r);
+  else if (tab === 'biz') {
+    el.innerHTML = buildTabBusiness(r);
+    if (r.competitorData && r.competitorData.length > 0) initCompetitorChart(r);
+    if (r.revenueSegments && r.revenueSegments.length > 0) initSegmentsChart(r);
+  }
+  else if (tab === 'fin') el.innerHTML = buildTabFinancials(r);
+  else if (tab === 'full') el.innerHTML = buildTabFull(r);
+  else el.innerHTML = buildTabSummary(r); // default 'sum'
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('#dp-subtabs button');
+  if (b) renderDetailTab(b.dataset.t);
+});
 
 function initCompetitorChart(r) {
   const canvas = document.getElementById('dp-chart-competitor');

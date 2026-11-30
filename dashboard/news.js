@@ -3,9 +3,18 @@
 // Category "AI" — เพิ่มมือได้ ไม่ต้องรอ script (Claude/Anthropic updates)
 // ห้ามแก้ category อื่น — ใช้ atlas-news-scan script เท่านั้น
 
-const NEWS_LAST_UPDATED = "2026-11-27 07:00";
+const NEWS_LAST_UPDATED = "2026-11-30 07:00";
 
 const NEWS = [
+
+  // ── 2026-11-30 (Atlas scan 2026-11-27→11-30, Portfolio Review Mode 3 cron cycle, weekend-spanning) ──
+  {
+    date: "2026-11-29", category: "M&A",
+    headline: "🔴 Tesla/SpaceX merger talks escalate to formal stage — special committees + 3 banks engaged (FT, Nov 24), WSJ reports deal 'nearing' completion before year-end (Nov 29)",
+    summary: "Tesla and SpaceX (TSLA, Big 10 watchlist, no OPEN position) have moved merger discussions from speculation into a formal negotiating stage. The Financial Times reported (Nov 24) that both companies appointed special committees of independent directors — Tesla: Robyn Denholm, Kathleen Wilson-Thompson, Jack Hartung; SpaceX: Roelof Botha, Randy Glein — to negotiate a proposed all-stock merger valued near $3.5T combined (SpaceX ~$1.8T, Tesla ~$1.6T). Evercore advises Tesla; Goldman Sachs and Morgan Stanley advise SpaceX. The core open issue is the share-exchange ratio; investors cited believe Tesla holders would need roughly a 20%+ premium to approve. The Wall Street Journal then reported (Nov 29, citing people familiar with the matter) that the two sides are 'nearing' an agreement that could close before year-end 2026 or in early 2027 — a material escalation from the Oct 26/Nov 5 speculative-stage coverage already logged. Musk, barred from the negotiations due to conflict of interest, holds ~84-85% of SpaceX's voting power via super-voting shares vs ~20% at Tesla; a completed deal on favorable terms could hand him majority voting control of the combined entity. Tesla's SEC Q3 10-Q previously confirmed an independent committee was exploring the combination; no final agreement or terms have been announced, and shareholder approval (>50% of all outstanding Tesla shares, not just votes cast) would still be required. This would be the largest corporate merger in history if completed. นัยพอร์ต: TSLA เป็น Big 10 watchlist เท่านั้น ไม่มี OPEN position — ไม่มี trade action โดยตรง แต่เป็น M&A escalation ขนาดใหญ่ที่สุดเท่าที่ทีมเคย track มา ควรติดตามต่อเพื่อประเมินผลกระทบต่อ sector/valuation ภาพกว้างถ้าเกี่ยวข้องกับ scout ในอนาคต.",
+    impact: "NEUTRAL", tickers: ["TSLA"],
+    url: "https://www.cnbc.com/2026/11/29/stock-market-today-live-updates.html",
+  },
 
   // ── 2026-11-27 (Atlas scan 2026-11-26→11-27, Portfolio Review Mode 3 cron cycle) ──
   {

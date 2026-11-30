@@ -9,7 +9,7 @@
     "open_decision": 7,
     "other": 7
   },
-  "next_seq": 23,
+  "next_seq": 24,
   "items": [
     {
       "id": "ACT-0001",
@@ -20,7 +20,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "portfolio/decisions.md:148 (2026-09-11 lightweight re-verify, Emma recommend escalate, 2.5 เดือนแล้วยังไม่ทำ)",
       "history": [
@@ -29,6 +29,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "ADBE escalate to full pipeline (Emma แนะนำ 2026-09-11 ยังไม่ทำ)"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },
@@ -41,7 +47,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "portfolio/decisions.md:150 (2026-09-12/13 WATCH ITEM: ถ้า MOS แคบต่อ/พลิกลบรอบหน้าต้อง treat เป็น STRONG SELL)",
       "history": [
@@ -50,6 +56,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "ADSK re-verify รอบ พ.ย. (Q3 FY27 catalyst ผ่านไปแล้ว ยังไม่เช็ค MOS บีบแคบ)"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },
@@ -555,6 +567,33 @@
           "action": "done",
           "by": "Hermes",
           "detail": "CIO สั่งทำ WP3 ส่วนที่ค้าง (cron prompt 3 ตัว + Vera weekly/monthly) ทำเสร็จในแชตนี้แล้ว"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0023",
+      "type": "regime_recall",
+      "ticker": null,
+      "title": "VIX tier เปลี่ยนเป็น TRANSITIONAL-CAUTIOUS (vix=28.29 (11/25 close, Cboe), record 2026-11-26) — Atlas ต้อง re-call regime",
+      "owner": "Atlas",
+      "created": "2026-11-27",
+      "due": null,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/macroRegime.js MACRO_REGIME_HISTORY[-1].indicators.vix = {\"value\":\"28.29 (11/25 close, Cboe)\",\"classification\":\"TRANSITIONAL-CAUTIOUS\"}",
+      "history": [
+        {
+          "date": "2026-11-27",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "VIX tier เปลี่ยนเป็น TRANSITIONAL-CAUTIOUS (vix=28.29 (11/25 close, Cboe), record 2026-11-26) — Atlas ต้อง re-call regime"
+        },
+        {
+          "date": "2026-11-27",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "vix_tier:TRANSITIONAL-CAUTIOUS"
         }
       ]
     }
