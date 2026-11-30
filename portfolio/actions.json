@@ -639,6 +639,12 @@
           "action": "created",
           "by": "Charlie",
           "detail": "ADSK escalate to full pipeline (MOS พลิกลบ -11.95% จาก lightweight re-verify พ.ย., Q3 FY27 beat ยังไม่ model)"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "note",
+          "by": "Atlas",
+          "detail": "Stage 1 (macro brief + data package) เสร็จแล้ว ดู agent_notes/atlas/2026-11-30_ADSK.md — รอ Emma/Quinn ทำ Stage 2 ไม่เกิน 2 stage/วันตาม D3"
         }
       ]
     }
