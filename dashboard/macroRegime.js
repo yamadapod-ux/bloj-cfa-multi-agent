@@ -6,7 +6,7 @@
 // เหตุผล: entry เก่าคือ audit trail ว่า Atlas เคย call regime อะไรไว้ ณ วันไหน
 // Source ทุก entry: agent_notes/atlas/YYYY-MM-DD_regime.md (ตัวจริงในโค้ดฐาน)
 
-const MACRO_LAST_UPDATED = "2026-11-26";
+const MACRO_LAST_UPDATED = "2026-11-30";
 
 // เรียงตามลำดับเวลา (เก่า -> ใหม่) — dashboard จะ sort ใหม่ (ใหม่ -> เก่า) เอง
 const MACRO_REGIME_HISTORY = [
@@ -510,5 +510,19 @@ const MACRO_REGIME_HISTORY = [
     override: "Maintained from 2026-11-22/11-03: VIX still in TC band post-rebound (35.89->28.29, not back to <20), Fed clearly hawkish (99% hike priced, not cuts), HY trending wider. Market rebounded from the Nov 20 selloff but not enough to flip regime.",
     note: "Re-call closing ACT-0003 (overdue). Confirms no regime change despite 23-24 Nov rally.",
     source: "agent_notes/atlas/2026-11-26_regime.md",
+  },
+  {
+    date: "2026-11-30",
+    indicators: {
+      vix: { value: "23.81 (11/27 close, Black Friday half-day)", classification: "TRANSITIONAL-CAUTIOUS" },
+      yieldCurve: { value: "+25 bps (10Y 4.94% / 2Y 4.69%, 11/27)", classification: "RISK-ON" },
+      hySpread: { value: "377 bps (11/26, FRED BAMLH0A0HYM2, widest in 1yr)", classification: "RISK-ON" },
+      fedStance: { value: "97-99% prob of 25bp HIKE at Dec 8-9 FOMC (3.75-4.00% -> 4.00-4.25%), Waller floated 50bp", classification: "RISK-OFF" },
+    },
+    vote: "2/4 RISK-ON (curve, HY) vs 1/4 TC (VIX) vs 1/4 RISK-OFF (Fed) — no 3/4 majority",
+    regime: "TRANSITIONAL-CAUTIOUS",
+    override: "Maintained from 2026-11-26: VIX improved sharply (28.29->23.81) but still inside TC band (not <20); Fed clearly hawkish (97-99% hike priced, Waller even proposed 50bp); HY OAS technically under 400bps threshold but widest in a year (+97bps from Sept low, 3bps from +100bps red-flag rule) with concentrated AI-infra credit stress (CoreWeave CDS +140bps despite stock +12%, NVDA AA on CreditWatch negative) not fully reflected in the raw OAS number.",
+    note: "Re-call closing ACT-0023 (VIX tier flagged TC on 2026-11-27). Confirms no regime change despite further VIX decline.",
+    source: "agent_notes/atlas/2026-11-30_regime.md",
   },
 ];

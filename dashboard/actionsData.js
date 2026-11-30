@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-11-30T01:08:16.155Z",
+  "generatedAt": "2026-11-30T04:04:22.842Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -325,7 +325,7 @@ const ACTIONS_DATA = {
       "created": "2026-11-27",
       "due": "2026-12-02",
       "daysUntilDue": 2,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/macroRegime.js MACRO_REGIME_HISTORY[-1].indicators.vix = {\"value\":\"28.29 (11/25 close, Cboe)\",\"classification\":\"TRANSITIONAL-CAUTIOUS\"}"

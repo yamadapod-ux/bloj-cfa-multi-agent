@@ -596,7 +596,7 @@
       "owner": "Atlas",
       "created": "2026-11-27",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/macroRegime.js MACRO_REGIME_HISTORY[-1].indicators.vix = {\"value\":\"28.29 (11/25 close, Cboe)\",\"classification\":\"TRANSITIONAL-CAUTIOUS\"}",
@@ -612,6 +612,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "vix_tier:TRANSITIONAL-CAUTIOUS"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "Re-call เสร็จ 2026-11-30 (agent_notes/atlas/2026-11-30_regime.md): VIX 23.81 (11/27, TC band 20-30) / Yield Curve +25bps (11/27, RISK-ON) / HY OAS 377bps (11/26 FRED, widest in 1yr, RISK-ON ตามเกณฑ์) / Fed Stance 97-99% hike priced Dec 9 FOMC (RISK-OFF). Vote 2/4 RISK-ON vs 1/4 TC vs 1/4 RISK-OFF - no majority. Judgment override: คง TRANSITIONAL-CAUTIOUS (VIX ยังไม่เข้า <20, Fed hawkish ชัด, HY spread trending up เร็วใกล้ red-flag +100bps rule, AI-infra credit stress concentration). Regime ไม่เปลี่ยนจาก 2026-11-26 - ไม่แตะ portfolio.js macroRegime field. append MACRO_REGIME_HISTORY + LAST_UPDATED แล้ว, node --check + plan_smoke.js PASS ทั้งหมด."
         }
       ]
     },
