@@ -1268,3 +1268,16 @@
 - **Data:** ราคา Yahoo chart + Nasdaq API (close 2026-11-25, ต่างกัน ≤0.1%) · SEC XBRL companyfacts + 10-Q/10-K/8-K. ตารางเต็ม: `portfolio/watchlist.md` § Scout Report Round 107
 
 *Max — 2026-11-26 | Scout Round 107 — 0 fast-track, 0 learning-queue, 5 QUICK-SCREEN SKIP; no trade.*
+
+## 2026-11-30 — Scout Round 109 (For-Profit Education / EdTech)
+
+| Ticker | Tag | Detail | ruleset |
+|---|---|---|---|
+| PRDO | `LEARNING-QUEUE` | ก้ำกึ่ง: D 0.73–0.97× naive FV, E 1/3 (กฎ E 1/3 ใน CLAUDE.md ชนกัน — รอ Charlie ยืนยัน lane) | RULESET 2026-11-24 |
+| STRA | `QUICK-SCREEN SKIP` | $54.12 = 0.92× naive FV (5Y avg, WACC 10%; Check 2b) / 1.15× ที่ 13% + E 0/3 | RULESET 2026-11-24 |
+| APEI | `QUICK-SCREEN SKIP` | Tier 1 2a: $42.89 = 2.0–2.5× normalized naive FV | RULESET 2026-11-24 |
+
+- **Action:** ไม่มี trade · LAUR (−17.9%) / CHGG (permanent impairment) ตก A — ไม่นับเป็น QUICK-SCREEN SKIP · UDMY delist แล้ว · Regime TC (Atlas 2026-11-26) ห้ามเปิด Full/Half
+- **Data:** Yahoo chart + Nasdaq API (close 2026-11-27) · SEC XBRL companyfacts + Q3 releases. ตารางเต็ม: `portfolio/watchlist.md` § Scout Report Round 109
+
+*Max — 2026-11-30 | Scout Round 109 — 0 fast-track, 1 learning-queue, 2 QUICK-SCREEN SKIP; no trade.*
