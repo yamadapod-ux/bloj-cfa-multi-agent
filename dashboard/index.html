@@ -1269,9 +1269,10 @@ function openDetail(ticker) {
   if (dpSegmentsChart) { dpSegmentsChart.destroy(); dpSegmentsChart = null; }
   currentDetailReport = r;
   document.getElementById('dp-ticker').textContent = r.ticker + ' — ' + r.company;
-  document.getElementById('dp-body').innerHTML = buildDetailShell(r);
+  document.getElementById('dp-body').innerHTML = buildDetailHTML(r);
   document.getElementById('detail-panel').classList.add('open');
-  renderDetailTab('sum');
+  if (r.competitorData && r.competitorData.length > 0) initCompetitorChart(r);
+  if (r.revenueSegments && r.revenueSegments.length > 0) initSegmentsChart(r);
 }
 function closeDetail() {
   document.getElementById('detail-panel').classList.remove('open');
