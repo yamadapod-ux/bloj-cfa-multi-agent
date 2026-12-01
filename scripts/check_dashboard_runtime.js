@@ -160,7 +160,77 @@ ifr.onload = function() {
     process.exit(1);
   }
   console.log('OK   check_dashboard_runtime (ไม่มี JS error, ทุกหน้า + stock detail เปิดได้)');
+
+  // ── รอบ iframe 390px (Opus 2026-12-01) ──
+  // ครอบทุกหน้า + openDetail + ทุกแท็บย่อยของหุ้นตัวอย่าง: หาช่องตาราง <30px ที่มีข้อความ >3 ตัว
+  // (บีบเป็นตัวหนังสือแนวตั้ง) และ element ที่ล้นจอนอกกล่องเลื่อน — ตรรกะยกมาจาก
+  // C:\Users\user\Desktop\บลจ\CFA-ops\tools\measure390.js (สคริปต์ที่ Opus ใช้วัดบั๊กแท็บรายงานเต็มจริง)
+  const res390 = run390Check(chrome, pageIds, tmpDashboard, tmpRoot);
+  if (res390 === null) {
+    console.log('WARN check_dashboard_runtime (390px): รันไม่สำเร็จ — ข้าม (ไม่บล็อก commit)');
+    process.exit(0);
+  }
+  let bad390 = 0;
+  for (const group of ['pages', 'detail']) {
+    for (const [key, v] of Object.entries(res390[group] || {})) {
+      const flag = v.err || v.crushed || v.overflow;
+      if (flag) bad390++;
+      console.log((flag ? 'XX ' : 'ok ') + '390px ' + group + ' ' + key + ' ' + JSON.stringify(v));
+    }
+  }
+  console.log('390px checked', Object.keys(res390.pages || {}).length, 'pages +', Object.keys(res390.detail || {}).length, 'detail tabs · problems:', bad390);
+  if (bad390 > 0) {
+    console.log('FAIL check_dashboard_runtime (390px) — เจอช่องตารางถูกบีบหรือ element ล้นจอ');
+    process.exit(1);
+  }
+  console.log('OK   check_dashboard_runtime (390px) — ไม่มีช่องตารางถูกบีบ ไม่มี element ล้นจอ');
   process.exit(0);
+}
+
+function run390Check(chrome, pageIds, tmpDashboard, tmpRoot) {
+  const outDir = path.join(tmpRoot, '390');
+  fs.mkdirSync(outDir, { recursive: true });
+  const wrap390Path = path.join(outDir, 'wrap390.html');
+  const wrap390 = `<!doctype html><body style="margin:0"><div id="out"></div><script>
+var pages=${JSON.stringify(pageIds)},res={pages:{},detail:{}},ifr=document.createElement('iframe');
+ifr.style.cssText='width:390px;height:844px;border:0';ifr.src='../dashboard/index.html';document.body.appendChild(ifr);
+function meas(win,root){var doc=win.document,vw=doc.documentElement.clientWidth,cr=[],ov=[];
+ root.querySelectorAll('td,th').forEach(function(c){var r=c.getBoundingClientRect(),t=(c.textContent||'').trim();if(r.width>0&&r.height>0&&r.width<30&&t.length>3)cr.push(Math.round(r.width)+'px:'+t.slice(0,20));});
+ root.querySelectorAll('*').forEach(function(el){var r=el.getBoundingClientRect();if(!r.width||!r.height||r.right<=vw+1)return;var p=el.parentElement;while(p&&p!==root.parentElement){if(win.getComputedStyle(p).overflowX!=='visible')return;p=p.parentElement;}ov.push((el.id?'#'+el.id:el.tagName+'.'+String(el.className).split(' ')[0])+' r='+Math.round(r.right));});
+ return {crushed:cr.length,cs:cr.slice(0,4),overflow:ov.length,os:ov.slice(0,4),sw:doc.documentElement.scrollWidth};}
+function seq(steps,i,done){if(i>=steps.length)return done();steps[i]();setTimeout(function(){seq(steps,i+1,done)},350);}
+ifr.onload=function(){setTimeout(function(){var win=ifr.contentWindow,steps=[];
+ pages.forEach(function(p){steps.push(function(){try{win.showPage(p);}catch(e){res.pages[p]={err:e.message};}});steps.push(function(){if(!res.pages[p]){var el=win.document.getElementById('page-'+p);res.pages[p]=meas(win,el);}});});
+ var tks=[];try{tks=win.eval('REPORTS.map(function(r){return r.ticker})');}catch(e){}
+ ['ADSK','AMZN','NOW',tks[0]].filter(function(t,i,a){return t&&a.indexOf(t)===i&&tks.indexOf(t)>=0;}).forEach(function(t){
+  steps.push(function(){try{win.showPage('research');win.openDetail(t);}catch(e){res.detail[t]={err:e.message};}});
+  for(var k=0;k<6;k++)(function(k){steps.push(function(){var b=win.document.querySelectorAll('#dp-subtabs button')[k];if(b)b.click();});steps.push(function(){var b=win.document.querySelectorAll('#dp-subtabs button')[k];if(b)res.detail[t+':'+(b.textContent||k).trim()]=meas(win,win.document.getElementById('detail-panel'));});})(k);
+  steps.push(function(){try{win.closeDetail&&win.closeDetail();}catch(e){}});});
+ seq(steps,0,function(){document.getElementById('out').setAttribute('data-res',JSON.stringify(res));});},1500);};
+</script></body>`;
+  fs.writeFileSync(wrap390Path, wrap390, 'utf8');
+  const dump390Path = path.join(outDir, 'dump390.html');
+  try {
+    execFileSync(chrome, [
+      '--headless=new',
+      '--allow-file-access-from-files',
+      '--disable-web-security',
+      '--dump-dom',
+      '--virtual-time-budget=90000',
+      '--window-size=600,1000',
+      toFileUrl(wrap390Path),
+    ], { stdio: ['ignore', fs.openSync(dump390Path, 'w'), 'ignore'], timeout: 120000 });
+  } catch (e) {
+    return null;
+  }
+  const dump = fs.readFileSync(dump390Path, 'utf8');
+  const m = dump.match(/data-res="([^"]*)"/);
+  if (!m) return null;
+  try {
+    return JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'));
+  } catch (e) {
+    return null;
+  }
 }
 
 main();

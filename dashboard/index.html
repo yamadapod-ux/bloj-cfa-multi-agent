@@ -1829,7 +1829,7 @@ function buildTabFull(r) {
     } catch (e) {
       html = '<pre style="white-space:pre-wrap;color:#F0E6D2;font-family:JetBrains Mono,monospace;font-size:.8rem;">' + escapeHTML(r.fullContent) + '</pre>';
     }
-    return `<div class="card-sm markdown-body" style="font-size:.82rem;line-height:1.6;">${html}</div>`;
+    return `<div class="card-sm md-prose" style="font-size:.82rem;line-height:1.6;">${html}</div>`;
   }
   return `
     <div class="card-sm" style="margin-bottom:1rem;">
