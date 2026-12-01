@@ -3,9 +3,18 @@
 // Category "AI" — เพิ่มมือได้ ไม่ต้องรอ script (Claude/Anthropic updates)
 // ห้ามแก้ category อื่น — ใช้ atlas-news-scan script เท่านั้น
 
-const NEWS_LAST_UPDATED = "2026-11-30 07:00";
+const NEWS_LAST_UPDATED = "2026-12-01 07:00";
 
 const NEWS = [
+
+  // ── 2026-12-01 (Atlas scan 2026-11-30→12-01, Portfolio Review Mode 3 cron cycle) ──
+  {
+    date: "2026-11-30", category: "AI",
+    headline: "🔴 Anthropic CEO Dario Amodei's essay confirms plan to replace third-party software with in-house tools — triggers 2nd Anthropic-linked software selloff this month, hitting Adobe/Salesforce/ServiceNow directly",
+    summary: "Anthropic CEO Dario Amodei published an essay (\"We Must Pace the Frontier, Part 2\") laying out security steps the company is taking, including a 6-week delay to its next model's pretraining and fixes for over 18,000 internal security flaws. One line reignited 'AI-replaces-SaaS-seats' fears across application software: Amodei wrote that Anthropic is 'currently working to replace as many third-party dependencies as we can with internally built software, the secure construction of which has been sped up by Claude.' The essay did not name any specific vendor Anthropic plans to replace, but markets reacted immediately — six major application-software stocks lost nearly $12 billion in combined market cap same-session (BeInCrypto, citing Wall St Engine): Workday -4.9%, DocuSign -3.6%, HubSpot -3.6%, Adobe -3.3% to -3.6%, Salesforce -1.9% to -2.4%, ServiceNow -1.7% to -2.9% (figures vary slightly by intraday snapshot vs official close; closing-day moves for OPEN positions confirmed in this session's price re-mark: ADBE -3.56%, NOW -2.28%, CRM -2.35%). The iShares Expanded Tech-Software ETF (IGV), a market-cap-weighted basket, was actually UP +1.9% intraday — confirming the decline was concentrated specifically in application/seat-based software, not software broadly. This is the 2nd such Anthropic-linked selloff this month: on Nov 17, ahead of Anthropic's Nasdaq IPO debut, Salesforce fell -9.4% and ServiceNow -6.5% on the same investor worry (whether AI agents could shrink paid seat counts). Salesforce has pushed back on the replacement fear before — in August it posted a record quarter and expanded its own Anthropic partnership. Salesforce reports Q3 FY27 results Wednesday Dec 2 after market close; its subscription/seat-count figures will be the most direct real-world test yet of whether this fear is materializing. นัยพอร์ต: ADBE/NOW/CRM เป็น OPEN positions ทั้ง 3 ตัว — ได้รับผลกระทบราคาตรงในวันนี้ MOS ยังเป็นบวกมากทั้ง 3 ตัว (ADBE +38.65%, NOW +17.72%, CRM +44.03%) ไม่มี gate ไหนยิง แต่เป็น pattern ที่เกิดซ้ำเป็นครั้งที่ 2 ในเดือนนี้ ควร flag ให้ Bear/Emma พิจารณาเป็น thesis risk ที่ชัดเจนในรอบ re-verify ถัดไป ไม่ใช่แค่ price noise.",
+    impact: "NEGATIVE", tickers: ["ADBE", "NOW", "CRM"],
+    url: "https://beincrypto.com/anthropic-essay-software-stocks-12-billion-slide/",
+  },
 
   // ── 2026-11-30 (Atlas scan 2026-11-27→11-30, Portfolio Review Mode 3 cron cycle, weekend-spanning) ──
   {

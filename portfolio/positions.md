@@ -1,5 +1,64 @@
 # Simulated Portfolio — บลจ. CFA
 
+## 📊 Portfolio Review — 2026-12-01 (Mode 3 — Full Re-Mark to Nov 30 2026 Close) — Anthropic "In-House Software" Essay Triggers Sector-Specific Software Selloff (ADBE/NOW/CRM Named Directly); 🔴 NOW Stop-Loss Breach Deepens Back; 🟢 REGN MOS Recovers to +2.47%
+
+> **Regime = 🟡 TRANSITIONAL-CAUTIOUS** (Atlas re-call 2026-11-26, `agent_notes/atlas/2026-11-26_regime.md`, now **5 days old** — not overdue). First new US trading day since Nov 27 (Black Friday half-day). S&P 500 rose **+0.65%** to **7,344.73** (+47.24 pts; Yahoo Finance/Fool.com + Reuters + CNBC + AP, 4-source exact match) as AI-linked megacaps rotated back in (GOOGL +7.35%, posting its 2nd straight monthly loss month overall but a strong single-session bounce) — Nasdaq's worst November since 2008 closed out with a 2-day winning streak. **All 5 OPEN positions FELL despite the index rising — a real sector-specific decoupling, not noise:** Anthropic CEO Dario Amodei published an essay ("We Must Pace the Frontier, Part 2") confirming Anthropic is actively replacing third-party software with internally built tools, sped up by Claude — this reignited "AI-replaces-SaaS-seats" fears and hit application-software names directly (named across multiple sources: Salesforce, ServiceNow, Adobe, Workday, DocuSign, HubSpot). This is the **2nd such Anthropic-linked software selloff this month** (1st: Nov 17, ahead of Anthropic's Nasdaq debut, CRM -9.4%/NOW -6.5%). ADBE -3.56% to $226.43, NOW -2.28% to $90.68 (🔴 stop-loss breach deepens back to -2.49% after nearly resolving), CRM -2.35% to $193.55, REGN -2.27% to $969.60 (no REGN-specific catalyst — MOS mechanically recovers to +2.47% from razor-thin +0.21%), ADSK -4.10% to $241.56 (no independent catalyst found, continued post-earnings digestion compounded by the sector-wide move). **No trades this session.**
+
+| Ticker | Price (Nov 30 2026 close) | Sources | Day Move | MOS % | StopDist % | Weight % |
+|--------|----------------------------|---------|----------|-------|------------|----------|
+| ADBE | $226.43 | fiscal.ai + financialcontent.com, exact match | -3.56% | +38.65% | 22.39% | 8.89% |
+| NOW | $90.68 | fiscal.ai + keenable.ai, exact match | -2.28% | +17.72% | 🔴 **-2.49% (BREACH DEEPENS BACK)** | 0.89% |
+| CRM | $193.55 | avg fiscal.ai $193.56 + chartexchange $193.54 (0.01% diff) | -2.35% | +44.03% | 33.67% | 5.70% |
+| REGN | $969.60 | investing.com + keenable.ai, exact match | -2.27% | +2.47% | 101.16% | 4.00% |
+| ADSK | $241.56 | morningstar + keenable.ai, exact match | -4.10% | -8.91% (stale v1 FV) | 52.21% | 5.69% |
+
+**Totals:** Invested $2,564.02 · Cash $7,626.75 (74.84%) · Total Value **$10,190.77** (-0.81% vs prior review) · Total Return **+1.91%** · S&P 500 Return **-0.73%** · **Alpha +2.64%** (narrowed sharply from +4.11% — the book's software-sector concentration caused it to fall today while the broader AI-led index rose).
+
+Cash accrual (Cash Yield Rule, 3.8% Fed funds proxy, 1 day since last review 11-30→12-01): $7,625.96 × 3.8%/365 × 1 day = +$0.79 → $7,626.75.
+
+### 🔴 Stop Loss Check — NOW BREACH DEEPENS BACK
+**NOW closed at $90.68, falling back below the $93.00 stop** after narrowing to within $0.20 of clearing it last session — stopDist deepens back to -2.49% (from -0.22%) on today's -2.28% Anthropic-driven software selloff. Per Max Exit Rules table this remains `🟠 REVIEW THESIS` (stop-loss hit) — not `🔴 AUTO-SELL`. Thesis check unchanged: Bear Flip #5 (GAAP gross margin <74%) fired 2026-11-01; Thesis Invalidation remains 0/4. **The pre-committed full-pipeline escalation deadline (2026-11-14) has now passed 17 days without action, and the Max×Charlie consultation flagged as urgent across multiple prior breach sessions has still not actually taken place.** Residual position remains tiny (1sh, 0.89% weight) so capital risk is minimal.
+
+### 🔴 Anthropic "In-House Software" Essay — Recurring Sector-Wide Thesis Risk (ADBE/NOW/CRM)
+Anthropic CEO Dario Amodei published an essay confirming the company is "working to replace as many third-party dependencies as we can with internally built software, the secure construction of which has been sped up by Claude." Multiple outlets (BeInCrypto, Wall Street Observer, Yahoo Finance) named Salesforce, ServiceNow, Adobe, Workday, DocuSign, HubSpot, Intuit, and Atlassian as decliners on the news, with ~$12B in combined software-sector market cap lost same-session. This is the **2nd occurrence this month** of an Anthropic-linked headline moving this exact group of names (1st: Nov 17, ahead of Anthropic's Nasdaq IPO debut). CRM reports Q3 FY27 earnings **Wednesday Dec 2 after close** — subscription/seat-count figures will be the most direct test yet of whether this fear is materializing in real financials. MOS remains comfortably positive on all 3 named OPEN positions (ADBE +38.65%, NOW +17.72%, CRM +44.03%) — no gate fires, but flagged for Bear/Emma to weigh explicitly at the next full or lightweight re-verify given the recurring pattern.
+
+### 🟢 REGN — MOS Recovers to +2.47% (Price-Driven, Not a Re-Verify)
+REGN pulled back -2.27% to $969.60 along with the rest of the book (no REGN-specific catalyst), lifting MOS back to +2.47% from last session's razor-thin +0.21%. Blended FV $994.20 unchanged (fvVerifiedDate 2026-10-31, 31 days old) — this is mechanical price-driven relief, not a resolution; Emma's lightweight FV re-verify recommended 2026-11-30 is still outstanding and remains worth doing proactively.
+
+### 🟠 ADSK — VS2 Re-Verify Still Outstanding (Carried Action Item, 5th Session)
+ADSK fell -4.10% to $241.56 with no independent idiosyncratic catalyst found — continued post-earnings billings/AI-monetization-timeline digestion (same pattern as 11-25/11-26) compounded by today's broad Anthropic-driven selloff. MOS on the stale v1 FV ($221.79, fvVerifiedDate 2026-09-12, 80 days old) improved to -8.91% (price fell toward FV) from -13.57%. **Emma's VS2 lightweight re-verify has still not been run** — now carried a 5th consecutive review session, still the single most urgent outstanding action item in the book. Tracked in the Action Ledger as ACT-0002 (owner Charlie, overdue).
+
+### 🔍 Re-Analysis Trigger Check (all 5 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| ADBE | No new earnings | FV 81d, MOS +38.65% (positive) | N/A | -8.2% vs $246.69 reference, under 30% | Street median $260-268 vs FV $369 = -27 to -29% | **1/5 — #5 fires, carried** |
+| NOW | No new earnings | FV 31d (<90d), MOS +17.72% (positive — separate Stop Loss breach above, not a Re-Analysis trigger) | N/A | -13.7% vs $105.12 (Oct 30/31), under 30% | Street avg ~$155.82 vs FV $110.20 = +41.4% | **1/5 — #5 fires, carried** |
+| CRM | No new earnings | FV 81d, MOS +44.03% (positive) | N/A | -21.9% vs $247.72 (Sep 11), under 30% | Street median ~$287 vs FV $345.77 = -17.0% | 0/5 |
+| REGN | No new earnings | FV 31d (<90d), MOS +2.47% (positive, improved from razor-thin) | N/A | +4.5% vs $927.89 (Oct 30/31) | Street median ~$982 vs FV $994.20 = -1.2% | 0/5 |
+| ADSK | Earnings already reported 11-24 (Trigger #1 fired that session); VS2 re-verify still outstanding | FV 80d, MOS -8.91% on stale v1 FV (age <90d, so #2 doesn't formally fire) | N/A | +13.7% vs $212.40 (Sep 11 close), under 30% | Street avg ~$320 vs FV $221.79 = +44% | **1/5 — #5 fires, carried; #1 action item still open** |
+
+**3/5 positions carry formal Trigger #5 (Street PT divergence ≥25%) — all previously flagged, no new fires this session.** ADSK's earnings-driven Trigger #1 action item (Emma VS2 re-verify) remains open — still unresolved, now 5 sessions carried.
+
+### ⚠️ Process Note — Atlas Regime Re-call Fresh
+Regime TRANSITIONAL-CAUTIOUS was re-called by Atlas 2026-11-26 (`agent_notes/atlas/2026-11-26_regime.md`) — now 5 days old, not overdue. No action needed this session.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-11-30 07:00, all 5 OPEN tickers + Big 10 watchlist)
+**1 NEW HIGH-IMPACT item.**
+1. **ADBE/NOW/CRM** (OPEN positions): Anthropic CEO Dario Amodei's essay confirming the company is replacing third-party software with in-house tools, sped up by Claude, triggered a sector-specific software selloff — ~$12B in combined market cap lost same-session across Salesforce, ServiceNow, Adobe, Workday, DocuSign, HubSpot (BeInCrypto, Wall Street Observer, Yahoo Finance). 2nd such Anthropic-linked selloff this month. Written to news.js.
+
+Assessed ROUTINE/already-covered (not written to news.js): ADSK's continued post-earnings billings/AI-monetization-timeline digestion (no new idiosyncratic catalyst, extension of the already-logged 11-25/11-26 pattern); GOOGL's +7.35% single-session rally on AI-megacap rotation (Big 10, no OPEN position, routine market commentary, no new catalyst); general Nasdaq "worst November since 2008" recap commentary.
+
+### 💡 Cash Yield Rule — routine accrual (1 day since last review)
+$7,625.96 × 3.8%/365 × 1 = **+$0.79** → **$7,626.75**. Rate basis: Fed funds 3.75-4.00%, held since Oct 28 per the Atlas 11-26 record.
+
+### Step 0 — Action Ledger (WP1)
+`node scripts/actions.js escalate` + `check` run first this session — 14 OPEN items total: 1 overdue (ACT-0001, owner Charlie, ADBE pipeline escalation) and 5 due-today (ACT-0009 through ACT-0013, all owner Hermes, WP4-WP8 remediation-plan items). **No item owned by Max or Atlas is overdue this session** — both items genuinely overdue belong to Charlie, consistent with prior sessions. No ledger action taken by Max/Atlas this run.
+
+### Max's Take
+วันนี้เป็น trading day แรกตั้งแต่ 27 พ.ย. (Black Friday half-day) — ตลาดสหรัฐฯ ปิด +0.65% ที่ 7,344.73 จากแรงหมุนกลับเข้าหุ้น AI megacap (GOOGL +7.35%) แต่ทั้ง 5 positions ในพอร์ตกลับ**ร่วงทั้งหมด** สวนทางตลาด — สาเหตุจริงคือ essay ของ Dario Amodei (CEO Anthropic) ที่ยืนยันว่า Anthropic กำลังเปลี่ยนไปใช้ software ที่สร้างเองแทน third-party ซึ่งจุดประเด็นความกลัว "AI แทนที่ SaaS seat" ขึ้นมาอีกรอบ กระทบ ADBE/NOW/CRM โดยตรง (ถูกระบุชื่อในหลายแหล่งข่าว) — เป็นครั้งที่ 2 ในเดือนนี้ที่ข่าวจาก Anthropic กระทบกลุ่มหุ้นนี้ **NOW หลุด stop loss กลับมาอีกครั้งที่ -2.49%** หลังจากใกล้จะกลับมาเหนือ stop ไปแล้ว การปรึกษา Charlie ยังไม่เกิดขึ้น **REGN MOS ฟื้นกลับมาเป็น +2.47%** จากราคาที่ร่วงลงมา (ไม่ใช่การ re-verify จริง) **ADSK ยัง pending VS2 re-verify จาก Emma เป็นรอบที่ 5 แล้ว** ยังเป็น action item เร่งด่วนที่สุดในพอร์ต Alpha แคบลงเป็น **+2.64%** (จาก +4.11%) เพราะพอร์ตกระจุกตัวใน software sector ที่ร่วงสวนตลาดวันนี้ ข่าว HIGH-IMPACT วันนี้มี 1 รายการ: **Anthropic in-house-software essay** กระทบ ADBE/NOW/CRM โดยตรง Step 0 Action Ledger: ไม่มี item ที่ owner เป็น Max/Atlas ที่เลยกำหนด (ทั้ง 6 item ที่เลยกำหนด/ครบกำหนดวันนี้เป็นของ Charlie หรือ Hermes)
+
+---
+
 ## 📊 Portfolio Review — 2026-11-30 (Mode 3 — Full Re-Mark to Nov 27 2026 Close, Black Friday Half-Day) — Tesla/SpaceX Merger Talks Escalate to Formal Stage; 🔴 NOW Stop-Loss Breach Continues 9th Session (Narrows Sharply); 🟠🟠 REGN MOS Compresses to Razor-Thin +0.21%
 
 > **Regime = 🟡 TRANSITIONAL-CAUTIOUS** (Atlas re-call 2026-11-26, `agent_notes/atlas/2026-11-26_regime.md`, now **4 days old** — not overdue). First new US trading session since Nov 25 — Thanksgiving (Nov 26) was a full holiday, Nov 28-29 weekend non-trading. S&P 500 rallied **+1.60%** to **7,297.49** (+114.71 pts; thebostonreport.com + stockamaze.com + 247wallst.com + bbntimes.com, 4-source exact match) in the Black Friday shortened session (9:30am-1pm ET) as AI/chip stocks rebounded — Nasdaq +2.31% (best Black Friday since 2000), Dow +1.18% — capping a +5.6% weekly gain for the S&P 500. All 5 OPEN positions rose: ADBE +1.04%, NOW +0.68%, CRM +0.83%, REGN +1.05%, ADSK +2.07%. **No trades this session.**
