@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-01T00:09:08.889Z",
+  "generatedAt": "2026-12-01T01:07:15.841Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -343,6 +343,20 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "portfolio/decisions.md 2026-11-30 ADSK row (lightweight re-verify); superseded ACT-0002. Trigger #1+#2 (earnings-driven + MOS flip). ต้อง Atlas->Emma||Quinn->Bear->Morgan ก่อนตัดสิน sell/trim ใดๆ"
+    },
+    {
+      "id": "ACT-0025",
+      "type": "consultation",
+      "ticker": "ADSK",
+      "title": "Max Consultation Rule: ADSK TRIM decision (post ACT-0024 full pipeline, Morgan PASS)",
+      "owner": "Max",
+      "created": "2026-12-01",
+      "due": "2026-12-03",
+      "daysUntilDue": 2,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "ACT-0024 Stage 1-4 เสร็จครบ (Atlas/Emma/Quinn/Bear/Morgan). Blended FV $216.69, MOS -13.97%, conviction avg 5.67/10. Morgan เสนอ TRIM ไม่ใช่ SELL/HOLD. ต้อง Charlie+Max consult ก่อน trim จริงตาม Max Consultation Rule (CLAUDE.md)"
     }
   ]
 };

@@ -9,7 +9,7 @@
     "open_decision": 7,
     "other": 7
   },
-  "next_seq": 25,
+  "next_seq": 26,
   "items": [
     {
       "id": "ACT-0001",
@@ -657,6 +657,33 @@
           "action": "note",
           "by": "Hermes",
           "detail": "Stage 3 (Bear) เสร็จ 2026-12-01: FV 192.12 conv 6/10 (agent_notes/bear/2026-12-01_ADSK.md). Charlie pre-QA synthesis: Blended FV = Emma 215.72x0.40+Quinn 242.56x0.30+Bear 192.12x0.30 = 216.69, MOS -13.97%, conviction avg 5.67/10 -> appended reports/ADSK_2026-06-09.md Update Log + portfolio/decisions.md 2026-12-01 row. D3 quota วันนี้ใช้ 1/2 stage. ค้าง: Morgan QA Stage 4/4 ก่อน Max Consultation Rule, ไม่มี trim/add จนกว่า QA+consult เสร็จ."
+        },
+        {
+          "date": "2026-12-01",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "Stage 4/4 (Morgan QA) เสร็จแล้ว: PASS (Data Quality 8.2/10, 1 MEDIUM VS2 1.4 FV5Y missing + 1 LOW TGR bull-scenario). ไม่มี Bear Flip Trigger/Thesis Invalidation ยิง. Morgan เสนอ recommendation = TRIM (ไม่ SELL เต็ม ไม่ HOLD เฉยๆ) เพราะ MOS -13.97% ยืนยันตรงกัน 3 analysts แต่ ROIC ยังแข็งแกร่ง >>WACC. ไฟล์: agent_notes/morgan/2026-12-01_ADSK_qa.md. Full pipeline Stage 1-4 ครบแล้ว — รอ Max Consultation Rule ก่อนตัดสินใจ trim จริง (สร้าง ledger แยกสำหรับ consultation)"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0025",
+      "type": "consultation",
+      "ticker": "ADSK",
+      "title": "Max Consultation Rule: ADSK TRIM decision (post ACT-0024 full pipeline, Morgan PASS)",
+      "owner": "Max",
+      "created": "2026-12-01",
+      "due": null,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "ACT-0024 Stage 1-4 เสร็จครบ (Atlas/Emma/Quinn/Bear/Morgan). Blended FV $216.69, MOS -13.97%, conviction avg 5.67/10. Morgan เสนอ TRIM ไม่ใช่ SELL/HOLD. ต้อง Charlie+Max consult ก่อน trim จริงตาม Max Consultation Rule (CLAUDE.md)",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "Max Consultation Rule: ADSK TRIM decision (post ACT-0024 full pipeline, Morgan PASS)"
         }
       ]
     }
