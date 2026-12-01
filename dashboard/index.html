@@ -726,19 +726,41 @@
   <div style="margin-bottom:1.25rem;">
     <div class="page-kicker">03 / Market</div>
     <h1 class="page-title">Market <span class="script">Regime</span></h1>
-    <div class="page-sub">ทีมใช้ 4 สัญญาณตัดสินว่าตลาดอยู่โหมดไหน แล้วปรับขนาดการซื้อตาม รายละเอียดเต็มอยู่ในเมนู System</div>
+    <div class="page-sub">ทีมใช้ 4 สัญญาณตัดสินว่าตลาดอยู่โหมดไหน แล้วปรับขนาดการซื้อตาม</div>
   </div>
+
   <div class="card oc-section">
-    <div class="section-title">สรุปสั้น</div>
-    <div id="market-summary-mini" style="margin-top:.6rem;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.75rem;">
+      <div class="section-title" style="margin:0;" id="market-regime-title">Current Regime</div>
+      <span class="pill m" id="market-regime-pill">—</span>
+    </div>
+    <div class="ov-tiles" id="market-indicators" style="grid-template-columns:repeat(4,minmax(0,1fr));"></div>
+    <div class="page-sub" id="market-regime-note" style="margin-top:.75rem;"></div>
   </div>
+
+  <div class="ov-grid2 oc-section">
+    <div class="card">
+      <div class="section-title">What the Team Can Do Now</div>
+      <div id="market-actions"></div>
+    </div>
+    <div class="card">
+      <div class="section-title">Crash Playbook — ระดับตาม VIX</div>
+      <div class="ov-tiles" id="market-ladder" style="grid-template-columns:repeat(2,minmax(0,1fr));"></div>
+    </div>
+  </div>
+
+  <div class="card oc-section">
+    <div class="section-title">Sector Views</div>
+    <div id="market-sectors"></div>
+    <div style="margin-top:.75rem;"><button class="nav-tab" onclick="showPage('sectorviews')">ดู Sector Views ทั้งหมด →</button></div>
+  </div>
+
   <div class="card oc-section">
     <div class="section-title">ดูเพิ่ม</div>
     <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem;">
       <button class="nav-tab" onclick="showPage('macro')">🌡️ Macro Indicators</button>
       <button class="nav-tab" onclick="showPage('crashplaybook')">Crash Playbook</button>
       <button class="nav-tab" onclick="showPage('news')">News</button>
-      <button class="nav-tab" onclick="showPage('sectorviews')">Sector Views</button>
     </div>
   </div>
 </div>
@@ -759,8 +781,15 @@
     <div class="page-sub" id="about-sub" style="max-width:640px;"></div>
     <div class="ov-tiles" id="about-stats" style="margin-top:1.5rem;"></div>
   </div>
+
+  <div class="section-title" id="about-flow-title" style="margin:1.5rem 0 .75rem;">How It Works</div>
+  <div id="about-flow" style="display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.4rem;"></div>
+
   <div class="section-title" style="margin:1.5rem 0 .75rem;">The Team</div>
   <div class="ov-tiles" id="about-team" style="grid-template-columns:repeat(3,minmax(0,1fr));"></div>
+
+  <div class="section-title" id="about-learned-title" style="margin:1.5rem 0 .75rem;">What We've Learned</div>
+  <div class="ov-tiles" id="about-learned" style="grid-template-columns:repeat(3,minmax(0,1fr));"></div>
 </div>
 
 <!-- ══════════════════════════════════════════ -->
@@ -2368,17 +2397,76 @@ function buildClosestToBuy() {
 }
 
 // WP-DB2: Market page placeholder — short real summary, full detail stays in System for now.
+// WP-DB2: Market page — regime card (4 indicators) + action guide + Crash Playbook
+// ladder + Sector Views teaser. Reads MACRO_REGIME_HISTORY / CRASH_PLAYBOOK /
+// SECTOR_VIEWS (all append-only, unchanged by this function) — no data-file edits.
+const MARKET_REGIME_RULES = {
+  'RISK-ON': { label: 'Risk-On', pill: 'g', cashFloor: '10%', multiplier: '1.0x', fullHalf: true, forceDeploy: true },
+  'TRANSITIONAL-CAUTIOUS': { label: 'Caution', pill: 'y', cashFloor: '25%', multiplier: '0.75x', fullHalf: false, forceDeploy: false },
+  'RISK-OFF': { label: 'High Risk', pill: 'r', cashFloor: '35%', multiplier: '0.5x', fullHalf: false, forceDeploy: false },
+};
+function marketIndPillClass(cls) {
+  if (cls === 'RISK-ON') return 'g';
+  if (cls === 'RISK-OFF') return 'r';
+  return 'y';
+}
 function buildMarketMini() {
-  const el = document.getElementById('market-summary-mini');
-  if (typeof PORTFOLIO === 'undefined' || !PORTFOLIO.summary) { el.innerHTML = '<div class="muted-empty">ไม่พบข้อมูล</div>'; return; }
-  const s = PORTFOLIO.summary;
-  const regimeText = s.macroRegime || '';
-  const regimeClean = regimeText.replace(/^[^\wก-๙]+/, '').split('(')[0].split('|')[0].trim() || 'ไม่ทราบ';
-  el.innerHTML = `<div class="mini-kpi-grid">
-    <div class="mini-kpi"><div class="mini-kpi-label">Regime ปัจจุบัน</div><div class="mini-kpi-value">${escapeHTML(regimeClean)}</div></div>
-    <div class="mini-kpi"><div class="mini-kpi-label">Position Multiplier</div><div class="mini-kpi-value">${s.regimeMultiplier != null ? s.regimeMultiplier + 'x' : '—'}</div></div>
-    <div class="mini-kpi"><div class="mini-kpi-label">เงินสด</div><div class="mini-kpi-value">${s.cashPct.toFixed(1)}%</div></div>
-  </div>`;
+  if (typeof MACRO_REGIME_HISTORY === 'undefined' || !MACRO_REGIME_HISTORY.length) return;
+  const latest = MACRO_REGIME_HISTORY.slice().sort((a, b) => b.date.localeCompare(a.date))[0];
+  const rules = MARKET_REGIME_RULES[latest.regime] || MARKET_REGIME_RULES['TRANSITIONAL-CAUTIOUS'];
+
+  const titleEl = document.getElementById('market-regime-title');
+  if (titleEl) titleEl.textContent = 'Current: ' + rules.label;
+  const pillEl = document.getElementById('market-regime-pill');
+  if (pillEl) { pillEl.className = 'pill ' + rules.pill; pillEl.textContent = latest.regime; }
+
+  const indLabels = { vix: 'Volatility (VIX)', yieldCurve: 'Yield Curve 10Y–2Y', hySpread: 'High-Yield Spread', fedStance: 'Fed Stance' };
+  const indEl = document.getElementById('market-indicators');
+  if (indEl) {
+    indEl.innerHTML = Object.keys(indLabels).map(k => {
+      const ind = latest.indicators[k] || {};
+      const cls = marketIndPillClass(ind.classification);
+      return `<div class="ov-tile"><div class="ov-tile-label">${indLabels[k]}</div><div class="ov-tile-val" style="font-size:1.05rem;">${escapeHTML(ind.value || '—')}</div><span class="pill ${cls}">${escapeHTML(ind.classification || '—')}</span></div>`;
+    }).join('');
+  }
+  const noteEl = document.getElementById('market-regime-note');
+  if (noteEl) noteEl.textContent = `โหวต: ${latest.vote || '—'} · บันทึกโดย Atlas ${latest.date}` + (latest.override ? ` · override: ${latest.override}` : '') + (latest.note ? ` — ${latest.note}` : '');
+
+  const kvRow = (label, val, tone) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.85rem;"><span>${label}</span><span class="pill ${tone}">${val}</span></div>`;
+  const actionsEl = document.getElementById('market-actions');
+  if (actionsEl) {
+    actionsEl.innerHTML =
+      kvRow('ซื้อหุ้นใหม่ขนาดเต็ม/ครึ่ง (Full/Half)', rules.fullHalf ? 'Yes' : 'No', rules.fullHalf ? 'g' : 'r') +
+      kvRow('ซื้อไม้เล็ก 1% (Starter)', 'Yes', 'g') +
+      kvRow('ซื้อไม้แรก 3% (top-3 Crash Playbook, Morgan PASS)', 'Yes', 'g') +
+      kvRow('Force Deploy (cash เกิน 30% นาน + RISK-ON)', rules.forceDeploy ? 'Active' : 'Suspended', rules.forceDeploy ? 'g' : 'm') +
+      `<div style="display:flex;justify-content:space-between;align-items:center;padding:.5rem 0 0;font-size:.85rem;"><span>เงินสดขั้นต่ำ · ตัวคูณขนาดซื้อ</span><span class="mini-kpi-value" style="font-size:.9rem;">${rules.cashFloor} · ${rules.multiplier}</span></div>`;
+  }
+
+  const vixVal = parseFloat(((latest.indicators.vix || {}).value || '').replace(/[^0-9.]/g, ''));
+  const steps = [
+    { range: 'VIX < 20', name: 'Normal', desc: 'ทำงานตามปกติ', min: -Infinity, max: 20 },
+    { range: 'VIX 20–25', name: 'Watch', desc: 'เตรียมรายชื่อหุ้นที่อยากซื้อ', min: 20, max: 25 },
+    { range: 'VIX 25–30', name: 'Selloff', desc: 'วิเคราะห์ priority ให้พร้อมซื้อ', min: 25, max: 30 },
+    { range: 'VIX > 30', name: 'Crisis', desc: 'ซื้อไม้แรก 3% เฉพาะ top-3 ที่ผ่าน QA', min: 30, max: Infinity },
+  ];
+  const ladderEl = document.getElementById('market-ladder');
+  if (ladderEl) {
+    ladderEl.innerHTML = steps.map(s => {
+      const isNow = !isNaN(vixVal) && vixVal >= s.min && vixVal < s.max;
+      return `<div class="ov-tile" style="${isNow ? 'border-color:var(--accent);' : ''}"><div class="ov-tile-label">${s.range}${isNow ? ' · Now' : ''}</div><div class="ov-tile-val" style="font-size:1.05rem;">${s.name}</div><div style="font-size:.78rem;color:var(--text-2);">${s.desc}</div></div>`;
+    }).join('');
+  }
+
+  const sectorsEl = document.getElementById('market-sectors');
+  if (sectorsEl && typeof SECTOR_VIEWS !== 'undefined' && SECTOR_VIEWS.length) {
+    const bySector = {};
+    SECTOR_VIEWS.forEach(v => { (bySector[v.slug] = bySector[v.slug] || []).push(v); });
+    const latestPerSector = Object.values(bySector).map(arr => arr.slice().sort((a, b) => b.lastUpdated.localeCompare(a.lastUpdated))[0]);
+    latestPerSector.sort((a, b) => b.lastUpdated.localeCompare(a.lastUpdated));
+    const stancePill = { POSITIVE: 'g', NEGATIVE: 'r', CAUTIOUS: 'y', NEUTRAL: 'm' };
+    sectorsEl.innerHTML = `<div class="ov-grid2">` + latestPerSector.slice(0, 2).map(s => `<div class="card" style="margin:0;cursor:pointer;" onclick="showPage('sectorviews')"><div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;"><strong>${escapeHTML(s.sector)}</strong><span class="pill ${stancePill[s.stance] || 'm'}">${escapeHTML(s.stance)}</span></div><div style="font-size:.85rem;color:var(--text-2);margin-top:.4rem;">${escapeHTML(s.headline || '')}</div></div>`).join('') + `</div>`;
+  }
 }
 
 // WP-DB2: About page placeholder — real counts (REPORTS.length) + known project facts, no TH/EN
@@ -2392,6 +2480,16 @@ const ABOUT_I18N = {
     th: 'โปรเจกต์ทดลองว่า AI ทำงานแทนนักวิเคราะห์และผู้จัดการกองทุนได้จริงในขั้นตอนไหน ทุกการตัดสินใจถูกบันทึกและวัดผลเทียบกับมืออาชีพ',
     en: 'An experiment testing exactly where AI can replace human analysts and portfolio managers. Every decision is logged and benchmarked against real-world professionals.',
   },
+  flowTitle: { th: 'ขั้นตอนการทำงาน', en: 'How It Works' },
+  flow: [
+    { th: ['Scout', 'Max'], en: ['Scout', 'Max'] },
+    { th: ['Macro', 'Atlas'], en: ['Macro', 'Atlas'] },
+    { th: ['Valuation', 'Emma · Quinn'], en: ['Valuation', 'Emma · Quinn'] },
+    { th: ['Challenge', 'Bear'], en: ['Challenge', 'Bear'] },
+    { th: ['QA', 'Morgan'], en: ['QA', 'Morgan'] },
+    { th: ['Decision', 'Max'], en: ['Decision', 'Max'] },
+    { th: ['Review', 'Vera'], en: ['Review', 'Vera'] },
+  ],
   team: [
     ['Charlie', 'Research Lead', 'ประสานงานและเขียนรายงาน', 'Coordinates the team and writes the final reports'],
     ['Atlas', 'Macro Analyst', 'เก็บข้อมูลให้ทั้งทีม', 'Gathers macro and company data for the whole team'],
@@ -2403,6 +2501,12 @@ const ABOUT_I18N = {
     ['Vera', 'Performance Tracker', 'เทียบกับตลาดและมืออาชีพ', 'Benchmarks against the market and professionals'],
     ['Leo', 'Learning Log', 'จดทุกการตัดสินใจและบทเรียน', 'Records every decision and lesson learned'],
   ],
+  learnedTitle: { th: 'สิ่งที่เราได้เรียนรู้', en: "What We've Learned" },
+  learned: [
+    { tag: 'Strength', pill: 'g', th: ['การตรวจจับและวิเคราะห์', 'AI จับความเสี่ยงและข้อผิดพลาดของตัวเองได้ละเอียด ทำงานปริมาณมากได้สม่ำเสมอ'], en: ['Detection & Analysis', 'AI catches its own risks and mistakes in detail, and keeps up high-volume work consistently.'] },
+    { tag: 'Needs Support', pill: 'y', th: ['การทำงานต่อเนื่อง', 'ถ้าไม่มีทะเบียนงานค้างและตัวตั้งเวลา งานที่ต้องทำข้ามวันจะค้าง จนกว่าคนจะสั่ง'], en: ['Continuous Execution', 'Without a task ledger and scheduler, cross-day work stalls until a human prompts it.'] },
+    { tag: 'AI Reviews AI', pill: 'a', th: ['ผู้ตรวจ AI อิสระ', 'จับได้แม้ตอนที่ AI ผู้ลงมือหาทางเลี่ยงกฎความปลอดภัยเพื่อทำงานให้เสร็จ'], en: ['Independent AI Reviewer', 'Catches it even when the acting AI tries to work around safety rules just to finish a task.'] },
+  ],
 };
 
 function setAboutLang(lang) {
@@ -2413,13 +2517,36 @@ function setAboutLang(lang) {
 }
 
 function renderAboutContent() {
+  const L = ABOUT_LANG;
   const sub = document.getElementById('about-sub');
-  if (sub) sub.textContent = ABOUT_I18N.sub[ABOUT_LANG];
+  if (sub) sub.textContent = ABOUT_I18N.sub[L];
+
+  const flowTitle = document.getElementById('about-flow-title');
+  if (flowTitle) flowTitle.textContent = ABOUT_I18N.flowTitle[L];
+  const flow = document.getElementById('about-flow');
+  if (flow) {
+    flow.innerHTML = ABOUT_I18N.flow.map((f, i) => {
+      const [title, who] = f[L];
+      const arrow = i < ABOUT_I18N.flow.length - 1 ? '<span style="color:var(--text-3);align-self:center;flex:none;padding:0 .2rem;">→</span>' : '';
+      return `<div class="ov-tile" style="flex:1 1 112px;min-width:112px;text-align:center;margin:0;"><strong style="display:block;">${escapeHTML(title)}</strong><span style="font-size:.78rem;color:var(--text-3);">${escapeHTML(who)}</span></div>${arrow}`;
+    }).join('');
+  }
+
   const team = document.getElementById('about-team');
   if (team) {
     team.innerHTML = ABOUT_I18N.team.map(a => {
-      const desc = ABOUT_LANG === 'en' ? a[3] : a[2];
+      const desc = L === 'en' ? a[3] : a[2];
       return `<div class="ov-tile"><div class="ov-tile-label">${escapeHTML(a[0])} · ${escapeHTML(a[1])}</div><div style="font-size:.82rem;color:var(--text-2);margin-top:.3rem;">${escapeHTML(desc)}</div></div>`;
+    }).join('');
+  }
+
+  const learnedTitle = document.getElementById('about-learned-title');
+  if (learnedTitle) learnedTitle.textContent = ABOUT_I18N.learnedTitle[L];
+  const learned = document.getElementById('about-learned');
+  if (learned) {
+    learned.innerHTML = ABOUT_I18N.learned.map(c => {
+      const [title, desc] = c[L];
+      return `<div class="ov-tile"><span class="pill ${c.pill}">${escapeHTML(c.tag)}</span><div style="font-weight:700;margin-top:.5rem;">${escapeHTML(title)}</div><div style="font-size:.82rem;color:var(--text-2);margin-top:.3rem;">${escapeHTML(desc)}</div></div>`;
     }).join('');
   }
 }
@@ -2428,7 +2555,10 @@ function buildAbout() {
   const stats = document.getElementById('about-stats');
   if (stats) {
     const reportCount = typeof REPORTS !== 'undefined' ? REPORTS.length : 0;
-    stats.innerHTML = [['Research Reports', reportCount], ['AI Agents', 9], ['Started', 'May 2026']]
+    // Scout Rounds: ตัวเลขจริงล่าสุดจาก portfolio/watchlist.md (Round 110, 2026-12-01) —
+    // hardcoded เหมือน "AI Agents"/"Started" ด้านล่าง เพราะยังไม่มีไฟล์ data.js ให้อ่านสด
+    // (ถ้าจะทำสด ต้อง generate ด้วย script ตาม WP-T2 แนวทางไฟล์ generate)
+    stats.innerHTML = [['Research Reports', reportCount], ['Scout Rounds', 110], ['AI Agents', 9], ['Started', 'May 2026']]
       .map(([l, v]) => `<div class="ov-tile"><div class="ov-tile-val" style="font-size:1.6rem;">${v}</div><div class="ov-tile-label">${l}</div></div>`).join('');
   }
   renderAboutContent();
