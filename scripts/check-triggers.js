@@ -59,6 +59,13 @@ function businessDaysBetween(fromStr, toStr) {
   return count;
 }
 
+// นับวันตามปฏิทิน (ไม่หักเสาร์-อาทิตย์) — ใช้เช็ค staleness ของ market_pulse.json เอง (T8/T8b)
+function calendarDaysBetween(fromStr, toStr) {
+  const from = new Date(fromStr + 'T00:00:00Z');
+  const to = new Date(toStr + 'T00:00:00Z');
+  return Math.round((to - from) / 86400000);
+}
+
 // เวลาไทย (Asia/Bangkok) เสมอ — เหมือน scripts/actions.js formatDateBangkok (บั๊ก toISOString()
 // UTC เดิมแก้แล้วที่นั่น ไม่ต้องแก้ซ้ำที่นี่ แต่ไม่ import ข้าม module เพราะ actions.js ไม่ export)
 function todayStr() {
@@ -200,6 +207,13 @@ function main() {
   } else if (marketPulse.status === 'DATA_NOT_AVAILABLE') {
     console.log(`[warn] market_pulse.json status=DATA_NOT_AVAILABLE — ข้าม check 3 (${marketPulse.note || ''})`);
   } else {
+    const today = marketPulse.sp500.date || todayStr();
+    const todayReal = todayStr();
+    const staleDays = calendarDaysBetween(today, todayReal);
+    if (staleDays > 4) {
+      // (แก้ Opus ตรวจ 2026-12-02 ข้อ 4, T8/T8b) ข้อมูลเก่าเกิน 4 วันปฏิทิน ห้ามใช้ตัดสิน fire/ไม่ fire
+      console.log(`[warn] market_pulse ข้อมูลเก่า (${today}, ห่างจากวันนี้ ${todayReal} อยู่ ${staleDays} วัน) — ข้าม check 3`);
+    } else {
     const vixClose = marketPulse.vix.close;
     const spxClose = marketPulse.sp500.close;
     const refHigh = marketPulse.sp500.referenceHigh.value;
@@ -209,13 +223,7 @@ function main() {
     if (!fired) {
       console.log(`[ok] market pulse ปกติ — VIX ${vixClose}, S&P ${spxClose} (ต่ำกว่าจุดสูงสุด ${belowHighPct}%, ${dayChangePct >= 0 ? '+' : ''}${dayChangePct}% ในวัน) — ไม่ fire`);
     } else {
-      const today = marketPulse.sp500.date || todayStr();
-      const todayReal = todayStr();
-      const dueSameDay = (() => {
-        const d = new Date(todayReal + 'T00:00:00Z');
-        d.setUTCDate(d.getUTCDate() + 5);
-        return d.toISOString().slice(0, 10);
-      })();
+      const dueSameDay = todayReal;
       const lastAny = ledger.items
         .filter(i => i.type === 'market_crash')
         .sort((a, b) => (a.created < b.created ? -1 : 1))
@@ -229,15 +237,25 @@ function main() {
           .pop();
         if (lastPulseNote) {
           const prev = JSON.parse(lastPulseNote.detail.slice('pulse:'.length));
-          const bdSince = businessDaysBetween(lastPulseNote.date, todayReal);
-          const deeper = vixClose > 40 || belowHighPct >= prev.belowHighPct + 5;
-          if (bdSince < 3 && !deeper) {
+          if (prev.date && prev.date === today) {
+            // (แก้ Opus ตรวจ 2026-12-02 ข้อ 3) วันตลาดเดียวกับครั้งก่อน — ไม่ยิงซ้ำไม่ว่า VIX จะสูงแค่ไหน
             shouldFire = false;
-            reason = `เพิ่งยิงเมื่อ ${lastPulseNote.date} (${bdSince} วันทำการก่อน) และยังไม่ลึกขึ้น — ไม่ fire ซ้ำ`;
-          } else if (deeper) {
-            reason = `ลึกขึ้นอีกขั้น (VIX ${vixClose} vs เดิม ${prev.vix}, ต่ำกว่าสูงสุด ${belowHighPct}% vs เดิม ${prev.belowHighPct}%) — fire ใหม่แม้ไม่ถึง 3 วันทำการ`;
+            reason = `วันตลาดเดียวกับครั้งก่อน (${today}) — ไม่ยิงซ้ำ`;
           } else {
-            reason = `ผ่าน 3 วันทำการแล้ว (${bdSince} วัน) นับจาก ${lastPulseNote.date} — fire ใหม่`;
+            const bdSince = businessDaysBetween(lastPulseNote.date, todayReal);
+            // (แก้ Opus ตรวจ 2026-12-02 ข้อ 3, T7b) "ลึกขึ้น" ด้าน VIX ต้องเป็นการ "ข้าม" 40 ครั้งใหม่
+            // (ครั้งก่อน <=40, ครั้งนี้ >40) ไม่ใช่แค่ยัง >40 อยู่ ไม่อย่างนั้น VIX ที่ค้างเหนือ 40 หลายวัน
+            // จะยิงซ้ำทุกรอบที่รัน
+            const vixCrossedHigher = vixClose > 40 && !(prev.vix > 40);
+            const deeper = vixCrossedHigher || belowHighPct >= prev.belowHighPct + 5;
+            if (bdSince < 3 && !deeper) {
+              shouldFire = false;
+              reason = `เพิ่งยิงเมื่อ ${lastPulseNote.date} (${bdSince} วันทำการก่อน) และยังไม่ลึกขึ้น — ไม่ fire ซ้ำ`;
+            } else if (deeper) {
+              reason = `ลึกขึ้นอีกขั้น (VIX ${vixClose} vs เดิม ${prev.vix}, ต่ำกว่าสูงสุด ${belowHighPct}% vs เดิม ${prev.belowHighPct}%) — fire ใหม่แม้ไม่ถึง 3 วันทำการ`;
+            } else {
+              reason = `ผ่าน 3 วันทำการแล้ว (${bdSince} วัน) นับจาก ${lastPulseNote.date} — fire ใหม่`;
+            }
           }
         }
       }
@@ -254,7 +272,7 @@ function main() {
           const addedId = /เพิ่ม (ACT-\d+)/.exec(outA);
           if (addedId) {
             execFileSync('node', [path.join(__dirname, 'actions.js'), 'note', '--id', addedId[1],
-              '--note', `pulse:${JSON.stringify({ vix: vixClose, belowHighPct, dayChangePct })}`, '--file', ledgerFile], { encoding: 'utf8' });
+              '--note', `pulse:${JSON.stringify({ vix: vixClose, belowHighPct, dayChangePct, date: today })}`, '--file', ledgerFile], { encoding: 'utf8' });
           }
         }
         const outB = actionsAdd(ledgerFile, {
@@ -265,6 +283,7 @@ function main() {
         console.log(`[fire] charlie_prioritize: ${outB}`);
         actions.push({ type: 'market_crash', vix: vixClose, belowHighPct, dayChangePct });
       }
+    }
     }
   }
 
