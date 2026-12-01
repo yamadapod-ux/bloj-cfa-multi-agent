@@ -645,10 +645,19 @@
 
 <!-- DETAIL PANEL (slide-in) -->
 <div id="detail-panel">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
     <span style="font-size:1.1rem;font-weight:700;color:#E0824E;font-family:'Oswald',sans-serif;" id="dp-ticker"></span>
     <button onclick="closeDetail()" style="background:none;border:none;color:#B8A88A;font-size:1.2rem;cursor:pointer;">✕</button>
   </div>
+  <div id="dp-header"></div>
+  <div class="dp-subtabs" id="dp-subtabs">
+    <button class="on" data-t="sum">สรุป</button>
+    <button data-t="val">มูลค่า</button>
+    <button data-t="biz">ธุรกิจ</button>
+    <button data-t="fin">งบการเงิน</button>
+    <button data-t="full">รายงานเต็ม</button>
+  </div>
+  <div id="dp-tabcontent"></div>
   <div id="dp-body"></div>
 </div>
 
@@ -1319,10 +1328,9 @@ function openDetail(ticker) {
   if (dpSegmentsChart) { dpSegmentsChart.destroy(); dpSegmentsChart = null; }
   currentDetailReport = r;
   document.getElementById('dp-ticker').textContent = r.ticker + ' — ' + r.company;
-  document.getElementById('dp-body').innerHTML = buildDetailHTML(r);
+  document.getElementById('dp-header').innerHTML = buildDetailHeader(r);
   document.getElementById('detail-panel').classList.add('open');
-  if (r.competitorData && r.competitorData.length > 0) initCompetitorChart(r);
-  if (r.revenueSegments && r.revenueSegments.length > 0) initSegmentsChart(r);
+  renderDetailTab('sum');
 }
 function closeDetail() {
   document.getElementById('detail-panel').classList.remove('open');
@@ -1456,7 +1464,79 @@ function buildCompetitorProfiles(r) {
     </div>`;
 }
 
-function buildDetailHTML(r) {
+// WP-DB2: ชั้นที่ 2 — header (badge+sector) อยู่นอกแท็บ ใช้กับทุกแท็บ
+function buildDetailHeader(r) {
+  return `
+    <div style="margin-bottom:1rem;">
+      <span class="badge badge-${r.recommendation}" style="margin-right:.5rem;">${r.recommendation}</span>
+      <span style="font-size:.8rem;color:#B8A88A;">${r.sector}</span>
+    </div>`;
+}
+
+// ── Tab: สรุป (default) — ทำไมแนะนำแบบนี้ · ความเสี่ยงหลัก · อะไรจะทำให้เปลี่ยนใจ ──
+function buildTabSummary(r) {
+  const gap = parseFloat(pct(r.price, r.blendedFV));
+  const gapClass = gap >= 0 ? 'delta-pos' : 'delta-neg';
+  return `
+    <div class="card-sm" style="margin-bottom:1rem;">
+      <div class="section-title">Valuation</div>
+      ${(() => {
+        const zs = zoneStatus(r);
+        return zs
+          ? `<div style="margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">
+               <span style="font-size:.7rem;color:#B8A88A;white-space:nowrap;">Entry Zone Status</span>
+               <span class="${zs.cls}">${zs.label}</span>
+               <span style="font-size:.7rem;color:#8C7F63;">(zone: ${r.entryZone})</span>
+             </div>`
+          : '';
+      })()}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+        ${[
+          ['Current Price', '$' + r.price.toFixed(2), ''],
+          ['Blended FV', '$' + r.blendedFV.toFixed(2), gapClass],
+          ['Price Gap vs FV', fmtPct(gap), gapClass],
+          ['Stop Loss', r.stopLoss != null ? '$' + r.stopLoss.toFixed(2) : '—', 'delta-neg'],
+        ].map(([l,v,c]) => `<div><div style="font-size:.7rem;color:#B8A88A;">${l}</div><div style="font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;" class="${c}">${v}</div></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card-sm" style="margin-bottom:1rem;">
+      <div class="section-title">Investment Thesis</div>
+      ${r.thesisBullets ? r.thesisBullets.map((b, i) => `
+        <div style="margin-bottom:.6rem;padding-bottom:.6rem;${i < r.thesisBullets.length - 1 ? 'border-bottom:1px solid #4A4032;' : ''}">
+          <div style="font-size:.77rem;font-weight:600;color:#E0824E;margin-bottom:.2rem;">💡 ${b.title}</div>
+          <div style="font-size:.75rem;color:#C7B99C;line-height:1.55;">${b.why}</div>
+        </div>`).join('') : `<p style="font-size:.82rem;color:#F0E6D2;line-height:1.6;margin:0;">${r.keyThesis}</p>`}
+    </div>
+
+    <div class="card-sm" style="margin-bottom:1rem;">
+      <div class="section-title">Top Risk</div>
+      <p style="font-size:.82rem;color:#E2725A;line-height:1.6;margin:0;">⚠️ ${r.topRisk}</p>
+    </div>
+
+    ${(r.bullFlipTriggers || r.bearFlipTriggers) ? `
+    <div class="card-sm" style="margin-bottom:1rem;">
+      <div class="section-title">What Would Change Our Mind</div>
+      ${r.bullFlipTriggers ? `<div style="margin-bottom:.6rem;"><span style="color:#6FCB78;font-size:.78rem;font-weight:600;">↗ Bull Flip Triggers</span><ul style="font-size:.78rem;color:#F0E6D2;margin:.3rem 0 0;padding-left:1.2rem;line-height:1.6;">${r.bullFlipTriggers.map(t=>`<li>${t}</li>`).join('')}</ul></div>` : ''}
+      ${r.bearFlipTriggers ? `<div style="margin-bottom:.6rem;"><span style="color:#E2725A;font-size:.78rem;font-weight:600;">↘ Bear Flip Triggers</span><ul style="font-size:.78rem;color:#F0E6D2;margin:.3rem 0 0;padding-left:1.2rem;line-height:1.6;">${r.bearFlipTriggers.map(t=>`<li>${t}</li>`).join('')}</ul></div>` : ''}
+      ${r.thesisInvalidation ? `<div style="font-size:.78rem;color:#E0A040;border-top:1px solid #4A4032;padding-top:.5rem;margin-top:.5rem;"><strong>⚠ Thesis Invalidation:</strong> ${r.thesisInvalidation}</div>` : ''}
+    </div>` : ''}
+
+    <button class="btn-primary" style="width:100%;margin-bottom:1rem;" onclick="renderDetailTab('full')">📄 View Full Research Report</button>
+
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
+      <div style="background:#332C24;border:1px solid #4A4032;border-radius:8px;padding:.5rem .85rem;font-size:.75rem;">
+        <span style="color:#B8A88A;">Entry Zone:</span> <span style="color:#E0824E;font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;">${r.entryZone}</span>
+      </div>
+      <div style="background:#332C24;border:1px solid #4A4032;border-radius:8px;padding:.5rem .85rem;font-size:.75rem;">
+        <span style="color:#B8A88A;">Date:</span> <span style="color:#C7B99C;">${r.date}</span>
+      </div>
+    </div>
+  `;
+}
+
+// ── Tab: มูลค่า — FV ของแต่ละคน (40/30/30), conviction, risk metrics, ESG ──
+function buildTabValuation(r) {
   const gap = parseFloat(pct(r.price, r.blendedFV));
   const gapClass = gap >= 0 ? 'delta-pos' : 'delta-neg';
   const convItems = [
@@ -1466,71 +1546,8 @@ function buildDetailHTML(r) {
     { label: 'Average', val: r.convictionAvg },
   ];
   return `
-    <div style="margin-bottom:1.25rem;">
-      <span class="badge badge-${r.recommendation}" style="margin-right:.5rem;">${r.recommendation}</span>
-      <span style="font-size:.8rem;color:#B8A88A;">${r.sector}</span>
-    </div>
-
-    ${r.businessSummary ? `
-    <div class="card-sm" style="margin-bottom:1rem;border-color:#E0824E;">
-      <div class="section-title">🏢 Business Overview</div>
-
-      ${r.businessSummary.oneLiner ? `
-      <p style="font-size:.85rem;color:#F0E6D2;font-weight:500;line-height:1.55;margin:0 0 .85rem;">${r.businessSummary.oneLiner}</p>` : ''}
-
-      ${r.businessSummary.analogy ? `
-      <div style="margin-bottom:.85rem;padding:.6rem .75rem;background:rgba(224,130,78,0.12);border-left:3px solid #E0824E;border-radius:0 6px 6px 0;">
-        <div style="font-size:.67rem;color:#E0824E;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.3rem;">Comparable to</div>
-        <div style="font-size:.79rem;color:#F0E6D2;line-height:1.55;">${r.businessSummary.analogy}</div>
-      </div>` : ''}
-
-      ${r.businessSummary.moneyFlow && r.businessSummary.moneyFlow.length > 0 ? `
-      <div style="margin-bottom:.85rem;">
-        <div style="font-size:.67rem;color:#B8A88A;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.5rem;">How does it make money?</div>
-        <div style="display:flex;flex-direction:column;gap:.25rem;">
-          ${r.businessSummary.moneyFlow.map((step, i) => `
-            <div style="display:flex;align-items:flex-start;gap:.5rem;">
-              <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;margin-top:.15rem;">
-                <div style="width:20px;height:20px;border-radius:50%;background:#3A3226;border:1px solid #E0824E;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#E0824E;font-weight:700;">${i+1}</div>
-                ${i < r.businessSummary.moneyFlow.length - 1 ? '<div style="width:1px;height:10px;background:#4A4032;margin-top:2px;"></div>' : ''}
-              </div>
-              <div style="font-size:.79rem;color:#F0E6D2;line-height:1.5;padding-bottom:.15rem;">${step}</div>
-            </div>`).join('')}
-        </div>
-      </div>` : ''}
-
-      ${r.businessSummary.whyDifferent ? `
-      <div style="margin-bottom:.75rem;">
-        <div style="font-size:.67rem;color:#B8A88A;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.3rem;">Why is it hard to compete?</div>
-        <div style="font-size:.79rem;color:#7FCB86;line-height:1.55;padding:.45rem .65rem;background:#332C24;border-left:2px solid #6FCB78;border-radius:0 5px 5px 0;">${r.businessSummary.whyDifferent}</div>
-      </div>` : (r.businessSummary.differentiator ? `
-      <div style="margin-bottom:.75rem;">
-        <div style="font-size:.67rem;color:#B8A88A;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.3rem;">Why is it hard to compete?</div>
-        <div style="font-size:.79rem;color:#7FCB86;line-height:1.55;padding:.45rem .65rem;background:#332C24;border-left:2px solid #6FCB78;border-radius:0 5px 5px 0;">${r.businessSummary.differentiator}</div>
-      </div>` : '')}
-
-      ${r.businessSummary.simpleRisk ? `
-      <div style="font-size:.76rem;color:#E2725A;line-height:1.5;border-top:1px solid #4A4032;padding-top:.55rem;margin-top:.55rem;">
-        ⚠️ <strong>Key Risk:</strong> ${r.businessSummary.simpleRisk}
-      </div>` : (r.businessSummary.revenueNote ? `
-      <div style="font-size:.74rem;color:#C7B99C;line-height:1.5;border-top:1px solid #4A4032;padding-top:.5rem;margin-top:.5rem;">
-        💰 ${r.businessSummary.revenueNote}
-      </div>` : '')}
-    </div>` : ''}
-
     <div class="card-sm" style="margin-bottom:1rem;">
-      <div class="section-title">Valuation</div>
-      ${(() => {
-        const zs = zoneStatus(r);
-        const zHtml = zs
-          ? `<div style="margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">
-               <span style="font-size:.7rem;color:#B8A88A;white-space:nowrap;">Entry Zone Status</span>
-               <span class="${zs.cls}">${zs.label}</span>
-               <span style="font-size:.7rem;color:#8C7F63;">(zone: ${r.entryZone})</span>
-             </div>`
-          : '';
-        return zHtml;
-      })()}
+      <div class="section-title">Valuation (Blended 40/30/30)</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
         ${[
           ['Current Price', '$' + r.price.toFixed(2), ''],
@@ -1588,15 +1605,58 @@ function buildDetailHTML(r) {
         </div>` : ''}
       </div>
     </div>` : ''}
+  `;
+}
 
-    <div class="card-sm" style="margin-bottom:1rem;">
-      <div class="section-title">Investment Thesis</div>
-      ${r.thesisBullets ? r.thesisBullets.map((b, i) => `
-        <div style="margin-bottom:.6rem;padding-bottom:.6rem;${i < r.thesisBullets.length - 1 ? 'border-bottom:1px solid #4A4032;' : ''}">
-          <div style="font-size:.77rem;font-weight:600;color:#E0824E;margin-bottom:.2rem;">💡 ${b.title}</div>
-          <div style="font-size:.75rem;color:#C7B99C;line-height:1.55;">${b.why}</div>
-        </div>`).join('') : `<p style="font-size:.82rem;color:#F0E6D2;line-height:1.6;margin:0;">${r.keyThesis}</p>`}
-    </div>
+// ── Tab: ธุรกิจ — ทำเงินยังไง, moat, คู่แข่ง, รายได้ตามภูมิภาค ──
+function buildTabBusiness(r) {
+  return `
+    ${r.businessSummary ? `
+    <div class="card-sm" style="margin-bottom:1rem;border-color:#E0824E;">
+      <div class="section-title">🏢 Business Overview</div>
+
+      ${r.businessSummary.oneLiner ? `
+      <p style="font-size:.85rem;color:#F0E6D2;font-weight:500;line-height:1.55;margin:0 0 .85rem;">${r.businessSummary.oneLiner}</p>` : ''}
+
+      ${r.businessSummary.analogy ? `
+      <div style="margin-bottom:.85rem;padding:.6rem .75rem;background:rgba(224,130,78,0.12);border-left:3px solid #E0824E;border-radius:0 6px 6px 0;">
+        <div style="font-size:.67rem;color:#E0824E;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.3rem;">Comparable to</div>
+        <div style="font-size:.79rem;color:#F0E6D2;line-height:1.55;">${r.businessSummary.analogy}</div>
+      </div>` : ''}
+
+      ${r.businessSummary.moneyFlow && r.businessSummary.moneyFlow.length > 0 ? `
+      <div style="margin-bottom:.85rem;">
+        <div style="font-size:.67rem;color:#B8A88A;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.5rem;">How does it make money?</div>
+        <div style="display:flex;flex-direction:column;gap:.25rem;">
+          ${r.businessSummary.moneyFlow.map((step, i) => `
+            <div style="display:flex;align-items:flex-start;gap:.5rem;">
+              <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;margin-top:.15rem;">
+                <div style="width:20px;height:20px;border-radius:50%;background:#3A3226;border:1px solid #E0824E;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#E0824E;font-weight:700;">${i+1}</div>
+                ${i < r.businessSummary.moneyFlow.length - 1 ? '<div style="width:1px;height:10px;background:#4A4032;margin-top:2px;"></div>' : ''}
+              </div>
+              <div style="font-size:.79rem;color:#F0E6D2;line-height:1.5;padding-bottom:.15rem;">${step}</div>
+            </div>`).join('')}
+        </div>
+      </div>` : ''}
+
+      ${r.businessSummary.whyDifferent ? `
+      <div style="margin-bottom:.75rem;">
+        <div style="font-size:.67rem;color:#B8A88A;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.3rem;">Why is it hard to compete?</div>
+        <div style="font-size:.79rem;color:#7FCB86;line-height:1.55;padding:.45rem .65rem;background:#332C24;border-left:2px solid #6FCB78;border-radius:0 5px 5px 0;">${r.businessSummary.whyDifferent}</div>
+      </div>` : (r.businessSummary.differentiator ? `
+      <div style="margin-bottom:.75rem;">
+        <div style="font-size:.67rem;color:#B8A88A;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.3rem;">Why is it hard to compete?</div>
+        <div style="font-size:.79rem;color:#7FCB86;line-height:1.55;padding:.45rem .65rem;background:#332C24;border-left:2px solid #6FCB78;border-radius:0 5px 5px 0;">${r.businessSummary.differentiator}</div>
+      </div>` : '')}
+
+      ${r.businessSummary.simpleRisk ? `
+      <div style="font-size:.76rem;color:#E2725A;line-height:1.5;border-top:1px solid #4A4032;padding-top:.55rem;margin-top:.55rem;">
+        ⚠️ <strong>Key Risk:</strong> ${r.businessSummary.simpleRisk}
+      </div>` : (r.businessSummary.revenueNote ? `
+      <div style="font-size:.74rem;color:#C7B99C;line-height:1.5;border-top:1px solid #4A4032;padding-top:.5rem;margin-top:.5rem;">
+        💰 ${r.businessSummary.revenueNote}
+      </div>` : '')}
+    </div>` : ''}
 
     ${r.portersFiveForces ? `
     <div class="card-sm" style="margin-bottom:1rem;">
@@ -1635,19 +1695,6 @@ function buildDetailHTML(r) {
             <span style="font-size:.7rem;color:#B8A88A;">Impact: <strong style="color:#E2725A;">${b.impact}</strong></span>
           </div>
         </div>`).join('')}
-    </div>` : ''}
-
-    <div class="card-sm" style="margin-bottom:1rem;">
-      <div class="section-title">Top Risk</div>
-      <p style="font-size:.82rem;color:#E2725A;line-height:1.6;margin:0;">⚠️ ${r.topRisk}</p>
-    </div>
-
-    ${(r.bullFlipTriggers || r.bearFlipTriggers) ? `
-    <div class="card-sm" style="margin-bottom:1rem;">
-      <div class="section-title">What Would Change Our Mind</div>
-      ${r.bullFlipTriggers ? `<div style="margin-bottom:.6rem;"><span style="color:#6FCB78;font-size:.78rem;font-weight:600;">↗ Bull Flip Triggers</span><ul style="font-size:.78rem;color:#F0E6D2;margin:.3rem 0 0;padding-left:1.2rem;line-height:1.6;">${r.bullFlipTriggers.map(t=>`<li>${t}</li>`).join('')}</ul></div>` : ''}
-      ${r.bearFlipTriggers ? `<div style="margin-bottom:.6rem;"><span style="color:#E2725A;font-size:.78rem;font-weight:600;">↘ Bear Flip Triggers</span><ul style="font-size:.78rem;color:#F0E6D2;margin:.3rem 0 0;padding-left:1.2rem;line-height:1.6;">${r.bearFlipTriggers.map(t=>`<li>${t}</li>`).join('')}</ul></div>` : ''}
-      ${r.thesisInvalidation ? `<div style="font-size:.78rem;color:#E0A040;border-top:1px solid #4A4032;padding-top:.5rem;margin-top:.5rem;"><strong>⚠ Thesis Invalidation:</strong> ${r.thesisInvalidation}</div>` : ''}
     </div>` : ''}
 
     ${(r.competitorData && r.competitorData.length > 0) ? `
@@ -1726,18 +1773,69 @@ function buildDetailHTML(r) {
         </div>
       </div>`;
     })() : ''}
+  `;
+}
 
-    <button class="btn-primary" style="width:100%;margin-bottom:1rem;" onclick="openFullReport('${r.ticker}')">📄 View Full Research Report</button>
-
-    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
-      <div style="background:#332C24;border:1px solid #4A4032;border-radius:8px;padding:.5rem .85rem;font-size:.75rem;">
-        <span style="color:#B8A88A;">Entry Zone:</span> <span style="color:#E0824E;font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;">${r.entryZone}</span>
+// ── Tab: งบการเงิน — ใช้ตัวเลขที่มีใน data.js ถ้าไม่มีให้ขึ้น "ยังไม่มีข้อมูล" (รอ WP-T3) ──
+function buildTabFinancials(r) {
+  const hasSegFinancials = r.revenueSegments && r.revenueSegments.some(s => s.revenue || s.margin);
+  return `
+    <div class="card-sm" style="margin-bottom:1rem;">
+      <div class="section-title">Risk & Position Metrics</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+        ${[
+          ['Beta', r.beta != null ? r.beta.toFixed(2) : '—'],
+          ['Sharpe (1Y)', r.sharpe1Y != null ? r.sharpe1Y.toFixed(2) : '—'],
+          ['Max Drawdown', r.maxDrawdown != null ? (r.maxDrawdown*100).toFixed(0)+'%' : '—'],
+          ['Position Size', r.positionSize || '—'],
+          ['Stop Loss', r.stopLoss != null ? '$' + r.stopLoss.toFixed(2) : '—'],
+          ['Entry Zone', r.entryZone || '—'],
+        ].map(([l,v]) => `<div><div style="font-size:.7rem;color:#B8A88A;">${l}</div><div style="font-weight:600;font-size:.85rem;">${v}</div></div>`).join('')}
       </div>
-      <div style="background:#332C24;border:1px solid #4A4032;border-radius:8px;padding:.5rem .85rem;font-size:.75rem;">
-        <span style="color:#B8A88A;">Date:</span> <span style="color:#C7B99C;">${r.date}</span>
+    </div>
+
+    ${hasSegFinancials ? `
+    <div class="card-sm" style="margin-bottom:1rem;">
+      <div class="section-title">Revenue by Segment</div>
+      <table class="seg-tbl" style="width:100%;font-size:.72rem;border-collapse:collapse;">
+        <thead><tr>
+          <th style="color:#B8A88A;padding:.25rem .4rem;text-align:left;border-bottom:1px solid #4A4032;font-weight:500;">Segment</th>
+          <th style="color:#B8A88A;padding:.25rem .4rem;text-align:right;border-bottom:1px solid #4A4032;font-weight:500;">Revenue</th>
+          <th style="color:#B8A88A;padding:.25rem .4rem;text-align:right;border-bottom:1px solid #4A4032;font-weight:500;">Margin</th>
+        </tr></thead>
+        <tbody>${r.revenueSegments.map(s => `<tr>
+          <td style="padding:.25rem .4rem;color:#F0E6D2;">${s.label}</td>
+          <td style="padding:.25rem .4rem;text-align:right;color:#C7B99C;">${s.revenue || '—'}</td>
+          <td style="padding:.25rem .4rem;text-align:right;color:#C7B99C;">${s.margin || '—'}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>` : ''}
+
+    <div class="card-sm" style="margin-bottom:1rem;">
+      <div style="font-size:.78rem;color:#B8A88A;line-height:1.6;">
+        📊 ยังไม่มีข้อมูลงบการเงินละเอียด (รายได้/กำไรรายปี, งบดุล, cash flow) ในระบบ — รอ <strong>WP-T3</strong> ที่จะเก็บไว้ที่ <code>data/fundamentals/${r.ticker}.json</code> พร้อม source และวันที่ดึงข้อมูล
       </div>
     </div>
   `;
+}
+
+// ── Tab: รายงานเต็ม — โหลด fullContent ตรงในแท็บ ──
+function buildTabFull(r) {
+  if (r.fullContent) {
+    let html;
+    try {
+      html = (typeof marked !== 'undefined') ? marked.parse(r.fullContent)
+        : '<pre style="white-space:pre-wrap;color:#F0E6D2;font-family:JetBrains Mono,monospace;font-size:.8rem;">' + escapeHTML(r.fullContent) + '</pre>';
+    } catch (e) {
+      html = '<pre style="white-space:pre-wrap;color:#F0E6D2;font-family:JetBrains Mono,monospace;font-size:.8rem;">' + escapeHTML(r.fullContent) + '</pre>';
+    }
+    return `<div class="card-sm markdown-body" style="font-size:.82rem;line-height:1.6;">${html}</div>`;
+  }
+  return `
+    <div class="card-sm" style="margin-bottom:1rem;">
+      <p style="color:#E0A040;">⚠ ยังไม่มี <code>fullContent</code> ฝังไว้ใน <code>data.js</code> สำหรับรายงานนี้</p>
+      <p style="font-size:.8rem;color:#C7B99C;">เปิดไฟล์ markdown ตรงได้ที่: <code>${r.reportFile || 'reports/' + r.ticker + '_' + r.date + '.md'}</code></p>
+    </div>`;
 }
 
 // ─── FULL REPORT MODAL ───────────────────────────────────
