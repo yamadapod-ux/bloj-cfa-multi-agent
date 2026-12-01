@@ -2546,6 +2546,20 @@ function syncRLViewButtons() {
   document.querySelectorAll('#rl-view button').forEach(b => b.classList.toggle('on', b.dataset.w === RL.view));
 }
 
+// Spec (WP-DB2 Research Library): show the analysis-date price by default, tagged "at
+// analysis"; if PORTFOLIO.positions (OPEN position) has a newer priceUpdated than the report
+// date, show that live price instead with its own date — and the cheaper/pricier badge must be
+// computed off whichever price is shown. buy_list.md cross-reference is NOT done here (it's a
+// markdown table, not a safe structure to parse — logged as an open gap in improvement_log).
+function rlDisplayPrice(r) {
+  const base = { price: r.price, date: r.date, isLive: false };
+  if (typeof PORTFOLIO === 'undefined' || !Array.isArray(PORTFOLIO.positions)) return base;
+  const pos = PORTFOLIO.positions.find(p => p.ticker === r.ticker);
+  if (!pos || typeof pos.currentPrice !== 'number' || !pos.priceUpdated) return base;
+  if ((pos.priceUpdated || '') > (r.date || '')) return { price: pos.currentPrice, date: pos.priceUpdated, isLive: true };
+  return base;
+}
+
 function buildResearchLibrary() {
   const all = rlLatestReports();
   // WAIT นับเป็น Hold (ไม่มีปุ่มกรอง WAIT แยก) กล่อง Hold กับปุ่มกรอง Hold จะได้ตัวเลขตรงกัน
@@ -2566,7 +2580,7 @@ function buildResearchLibrary() {
   if (rlSel) rlSel.innerHTML = sectors.map(s => `<option value="${escapeHTML(s)}"${RL.sector === s ? ' selected' : ''}>${s === 'all' ? 'All sectors' : escapeHTML(s)}</option>`).join('');
 
   let list = all.filter(r => (RL.rating === 'all' || rlRec(r) === RL.rating) && (RL.sector === 'all' || (r.sector || '').split('/')[0].trim() === RL.sector) && rlMatches(r, RL.q));
-  list.sort(RL.sort === 'cheap' ? (a, b) => (stockMos(b.price, b.blendedFV) || -999) - (stockMos(a.price, a.blendedFV) || -999)
+  list.sort(RL.sort === 'cheap' ? (a, b) => (stockMos(rlDisplayPrice(b).price, b.blendedFV) || -999) - (stockMos(rlDisplayPrice(a).price, a.blendedFV) || -999)
     : RL.sort === 'cv' ? (a, b) => (b.convictionAvg || 0) - (a.convictionAvg || 0)
     : (a, b) => (b.date || '').localeCompare(a.date || ''));
 
@@ -2577,11 +2591,12 @@ function buildResearchLibrary() {
     el.innerHTML = `<div class="card" style="overflow-x:auto;contain:layout;"><table style="width:100%;"><thead><tr>
       <th>Stock</th><th>Price</th><th>Fair Value</th><th>vs FV</th><th>Rating</th><th>Conviction</th><th>Sector</th><th>Analyzed</th>
     </tr></thead><tbody>${list.map(r => {
-      const mos = stockMos(r.price, r.blendedFV);
+      const dp = rlDisplayPrice(r);
+      const mos = stockMos(dp.price, r.blendedFV);
       const rec = shortRec(r.recommendation);
       return `<tr style="cursor:pointer;" onclick="openDetail('${r.ticker}')">
         <td><span class="st-ticker">${r.ticker}</span><span class="st-company">${escapeHTML(r.company || '')}</span></td>
-        <td style="font-family:'JetBrains Mono',monospace;">$${(r.price || 0).toFixed(2)}</td>
+        <td style="font-family:'JetBrains Mono',monospace;">$${(dp.price || 0).toFixed(2)}<div style="color:var(--text-3);font-size:.68rem;font-family:inherit;">${dp.isLive ? 'updated ' + dp.date : 'at analysis'}</div></td>
         <td style="font-family:'JetBrains Mono',monospace;">$${(r.blendedFV || 0).toFixed(2)}</td>
         <td class="${mos >= 0 ? 'delta-pos' : 'delta-neg'}">${mos != null ? fmtPct(mos.toFixed(1)) : '—'}</td>
         <td><span class="badge badge-${rec}">${rec}</span></td>
@@ -2594,14 +2609,15 @@ function buildResearchLibrary() {
   }
 
   el.innerHTML = `<div class="rl-grid">${list.map(r => {
-    const mos = stockMos(r.price, r.blendedFV);
+    const dp = rlDisplayPrice(r);
+    const mos = stockMos(dp.price, r.blendedFV);
     const rec = shortRec(r.recommendation);
     const mosLabel = mos == null ? '' : (mos >= 0 ? `<span class="badge badge-BUY">ถูกกว่า ${Math.round(mos)}%</span>` : `<span class="badge badge-AVOID">แพงกว่า ${Math.round(-mos)}%</span>`);
     return `<div class="rl-card" onclick="openDetail('${r.ticker}')">
       <div class="rl-head"><div><span class="st-ticker">${r.ticker}</span><div class="st-company" style="margin-top:2px;">${escapeHTML(r.company || '')}</div></div><span class="badge badge-${rec}">${rec}</span></div>
       <div class="rl-headline">${escapeHTML(rlHeadline(r))}</div>
       <div class="rl-nums">
-        <div><div style="color:var(--text-3);font-size:.7rem;">Price</div><div class="rl-num-val">$${(r.price || 0).toFixed(2)}</div></div>
+        <div><div style="color:var(--text-3);font-size:.7rem;">Price <span style="opacity:.7;">(${dp.isLive ? dp.date : 'at analysis'})</span></div><div class="rl-num-val">$${(dp.price || 0).toFixed(2)}</div></div>
         <div><div style="color:var(--text-3);font-size:.7rem;">Fair Value</div><div class="rl-num-val">$${(r.blendedFV || 0).toFixed(2)}</div></div>
         ${mosLabel}
       </div>
