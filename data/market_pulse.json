@@ -1,0 +1,46 @@
+{
+  "status": "OK",
+  "generatedAt": "2026-12-01T19:12:30.787Z",
+  "sp500": {
+    "close": 7403.97,
+    "date": "2026-12-01",
+    "pctChangeDay": 0.81,
+    "referenceHigh": {
+      "value": 7844.52,
+      "date": "2026-10-06",
+      "source": "cnbc .SPX yrhiprice"
+    },
+    "sources": [
+      {
+        "name": "yahoo-chart-api",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=5d&interval=1d",
+        "close": 7403.97,
+        "date": "2026-12-01"
+      },
+      {
+        "name": "cnbc-quote-api",
+        "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=.SPX",
+        "close": 7404.07,
+        "previousDayClosing": 7344.73
+      }
+    ]
+  },
+  "vix": {
+    "close": 19.37,
+    "date": "2026-12-01",
+    "pctChangeDay": -11.79,
+    "sources": [
+      {
+        "name": "yahoo-chart-api",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?range=5d&interval=1d",
+        "close": 19.37,
+        "date": "2026-12-01"
+      },
+      {
+        "name": "cnbc-quote-api",
+        "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=.VIX",
+        "close": 19.48
+      }
+    ]
+  }
+}

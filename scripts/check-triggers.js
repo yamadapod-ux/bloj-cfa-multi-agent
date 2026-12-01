@@ -33,6 +33,8 @@ function loadJsConst(file, constNames) {
   return out;
 }
 
+function round1(n) { return Math.round(n * 10) / 10; }
+
 function parseArgs(argv) {
   const out = {};
   for (let i = 0; i < argv.length; i++) {
@@ -41,6 +43,20 @@ function parseArgs(argv) {
     if (a.startsWith('--')) { out[a.slice(2)] = argv[i + 1]; i++; }
   }
   return out;
+}
+
+// นับวันทำการ (จ-ศ, ไม่หักวันหยุดราชการ/ตลาด — ยอมรับความคลาดเคลื่อนเล็กน้อยตามสเปก CR-1 ข้อ 2)
+function businessDaysBetween(fromStr, toStr) {
+  const from = new Date(fromStr + 'T00:00:00Z');
+  const to = new Date(toStr + 'T00:00:00Z');
+  let count = 0;
+  const d = new Date(from);
+  while (d < to) {
+    d.setUTCDate(d.getUTCDate() + 1);
+    const dow = d.getUTCDay();
+    if (dow !== 0 && dow !== 6) count++;
+  }
+  return count;
 }
 
 // เวลาไทย (Asia/Bangkok) เสมอ — เหมือน scripts/actions.js formatDateBangkok (บั๊ก toISOString()
@@ -67,6 +83,7 @@ function main() {
   const portfolioFile = args.portfolio || path.join(root, 'dashboard', 'portfolio.js');
   const macroFile = args.macro || path.join(root, 'dashboard', 'macroRegime.js');
   const ledgerFile = args.ledger || path.join(root, 'portfolio', 'actions.json');
+  const marketFile = args.market || path.join(root, 'data', 'market_pulse.json');
   const dryRun = !!args.dryRun;
 
   let PORTFOLIO, MACRO_REGIME_HISTORY;
@@ -172,6 +189,83 @@ function main() {
     }
   } else {
     console.log('[warn] ไม่พบ vix.classification ใน MACRO_REGIME_HISTORY entry ล่าสุด — ข้าม check VIX');
+  }
+
+  // --- Check 3: market-wide crash pulse (CR-1 งานด่วน, Opus 2026-12-02) ---
+  // deterministic — อ่านจาก data/market_pulse.json (เขียนโดย scripts/market_pulse.js, ไม่ใช้ LLM)
+  let marketPulse = null;
+  try { marketPulse = JSON.parse(fs.readFileSync(marketFile, 'utf8')); } catch (e) { /* ยังไม่มีไฟล์ หรืออ่านไม่ได้ */ }
+  if (!marketPulse) {
+    console.log(`[warn] ไม่พบ ${marketFile} — ข้าม check 3 (ยังไม่เคยรัน market_pulse.js)`);
+  } else if (marketPulse.status === 'DATA_NOT_AVAILABLE') {
+    console.log(`[warn] market_pulse.json status=DATA_NOT_AVAILABLE — ข้าม check 3 (${marketPulse.note || ''})`);
+  } else {
+    const vixClose = marketPulse.vix.close;
+    const spxClose = marketPulse.sp500.close;
+    const refHigh = marketPulse.sp500.referenceHigh.value;
+    const belowHighPct = round1((1 - spxClose / refHigh) * 100);
+    const dayChangePct = marketPulse.sp500.pctChangeDay;
+    const fired = vixClose > 30 || belowHighPct >= 10 || dayChangePct <= -3;
+    if (!fired) {
+      console.log(`[ok] market pulse ปกติ — VIX ${vixClose}, S&P ${spxClose} (ต่ำกว่าจุดสูงสุด ${belowHighPct}%, ${dayChangePct >= 0 ? '+' : ''}${dayChangePct}% ในวัน) — ไม่ fire`);
+    } else {
+      const today = marketPulse.sp500.date || todayStr();
+      const todayReal = todayStr();
+      const dueSameDay = (() => {
+        const d = new Date(todayReal + 'T00:00:00Z');
+        d.setUTCDate(d.getUTCDate() + 5);
+        return d.toISOString().slice(0, 10);
+      })();
+      const lastAny = ledger.items
+        .filter(i => i.type === 'market_crash')
+        .sort((a, b) => (a.created < b.created ? -1 : 1))
+        .pop();
+      let shouldFire = true;
+      let reason = 'ยังไม่มี market_crash item — fire ใหม่';
+      if (lastAny) {
+        const lastPulseNote = (lastAny.history || [])
+          .filter(h => h.detail && h.detail.startsWith('pulse:'))
+          .sort((a, b) => (a.date < b.date ? -1 : 1))
+          .pop();
+        if (lastPulseNote) {
+          const prev = JSON.parse(lastPulseNote.detail.slice('pulse:'.length));
+          const bdSince = businessDaysBetween(lastPulseNote.date, todayReal);
+          const deeper = vixClose > 40 || belowHighPct >= prev.belowHighPct + 5;
+          if (bdSince < 3 && !deeper) {
+            shouldFire = false;
+            reason = `เพิ่งยิงเมื่อ ${lastPulseNote.date} (${bdSince} วันทำการก่อน) และยังไม่ลึกขึ้น — ไม่ fire ซ้ำ`;
+          } else if (deeper) {
+            reason = `ลึกขึ้นอีกขั้น (VIX ${vixClose} vs เดิม ${prev.vix}, ต่ำกว่าสูงสุด ${belowHighPct}% vs เดิม ${prev.belowHighPct}%) — fire ใหม่แม้ไม่ถึง 3 วันทำการ`;
+          } else {
+            reason = `ผ่าน 3 วันทำการแล้ว (${bdSince} วัน) นับจาก ${lastPulseNote.date} — fire ใหม่`;
+          }
+        }
+      }
+      if (!shouldFire) {
+        console.log(`[skip] market crash pulse — ${reason}`);
+      } else {
+        const title = `Market crash pulse: VIX ${vixClose}, S&P ${spxClose} ต่ำกว่าจุดสูงสุด ${belowHighPct}%, ${dayChangePct >= 0 ? '+' : ''}${dayChangePct}% ในวัน (${today}) — ${reason}`;
+        const outA = actionsAdd(ledgerFile, {
+          type: 'market_crash', title, owner: 'Atlas', due: dueSameDay,
+          evidence: `data/market_pulse.json: vix=${vixClose}, sp500=${spxClose}, referenceHigh=${refHigh} (${marketPulse.sp500.referenceHigh.date}), belowHighPct=${belowHighPct}, dayChangePct=${dayChangePct}`,
+        }, dryRun);
+        console.log(`[fire] market_crash: ${outA}`);
+        if (!dryRun) {
+          const addedId = /เพิ่ม (ACT-\d+)/.exec(outA);
+          if (addedId) {
+            execFileSync('node', [path.join(__dirname, 'actions.js'), 'note', '--id', addedId[1],
+              '--note', `pulse:${JSON.stringify({ vix: vixClose, belowHighPct, dayChangePct })}`, '--file', ledgerFile], { encoding: 'utf8' });
+          }
+        }
+        const outB = actionsAdd(ledgerFile, {
+          type: 'other', owner: 'Charlie', due: dueSameDay,
+          title: `Charlie: จัดลำดับหุ้นที่แตะราคาเป้าส่ง pipeline ก่อน (market crash pulse ${today}, VIX ${vixClose})`,
+          evidence: `ดู portfolio/watchlist.md, portfolio/buy_list.md, dashboard/crashPlaybook.js — ตัวที่แตะราคาเป้าจากผลวิเคราะห์เต็ม`,
+        }, dryRun);
+        console.log(`[fire] charlie_prioritize: ${outB}`);
+        actions.push({ type: 'market_crash', vix: vixClose, belowHighPct, dayChangePct });
+      }
+    }
   }
 
   console.log(`\n=== check-triggers.js เสร็จ — fired ${actions.length} เรื่องใหม่ ===`);

@@ -7,6 +7,7 @@
     "qa_reanalysis": 5,
     "fv_stale": 10,
     "open_decision": 7,
+    "market_crash": 5,
     "other": 7
   },
   "next_seq": 26,
