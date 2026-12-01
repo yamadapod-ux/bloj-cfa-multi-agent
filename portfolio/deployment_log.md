@@ -1281,3 +1281,14 @@
 - **Data:** Yahoo chart + Nasdaq API (close 2026-11-27) · SEC XBRL companyfacts + Q3 releases. ตารางเต็ม: `portfolio/watchlist.md` § Scout Report Round 109
 
 *Max — 2026-11-30 | Scout Round 109 — 0 fast-track, 1 learning-queue, 2 QUICK-SCREEN SKIP; no trade.*
+
+## 2026-12-01 — Scout Round 110 (BDC / Specialty Finance / Alternative Credit)
+
+| Ticker | Tag | Detail | ruleset |
+|---|---|---|---|
+| FSK | `QUICK-SCREEN SKIP` | Tier 1 Check 1: ROE FY23→TTM 10.0% → 8.7% → 0.2% → −9.4% · C ❌ · D 0.94–1.22× (5FY ตัด merger gain 2021) · E 0/3 | RULESET 2026-11-24 |
+
+- **Action:** ไม่มี trade · ARCC/MAIN/OBDC/BXSL/HTGC/GBDC/OCSL ตก A ด้านราคา, PSEC ตก A ด้าน reason (permanent impairment) — ไม่นับเป็น QUICK-SCREEN SKIP · OBDC/BXSL ขาด 0.4pp · Regime TC (Atlas 2026-11-30) ห้ามเปิด Full/Half
+- **Data:** Yahoo chart + Nasdaq API (close 2026-11-30) · SEC XBRL companyfacts + 10-Q/earnings releases. ตารางเต็ม: `portfolio/watchlist.md` § Scout Report Round 110
+
+*Max — 2026-12-01 | Scout Round 110 — 0 fast-track, 0 learning-queue, 1 QUICK-SCREEN SKIP; no trade.*
