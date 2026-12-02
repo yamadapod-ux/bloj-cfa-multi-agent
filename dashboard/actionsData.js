@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-01T22:09:58.108Z",
+  "generatedAt": "2026-12-02T00:10:56.874Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -18,7 +18,7 @@ const ACTIONS_DATA = {
       "due": "2026-11-29",
       "daysUntilDue": -3,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "portfolio/decisions.md:148 (2026-09-11 lightweight re-verify, Emma recommend escalate, 2.5 เดือนแล้วยังไม่ทำ)"
     },
@@ -130,7 +130,7 @@ const ACTIONS_DATA = {
       "due": "2026-12-01",
       "daysUntilDue": -1,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 127-130"
     },
@@ -144,7 +144,7 @@ const ACTIONS_DATA = {
       "due": "2026-12-01",
       "daysUntilDue": -1,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 132-135"
     },
@@ -158,7 +158,7 @@ const ACTIONS_DATA = {
       "due": "2026-12-01",
       "daysUntilDue": -1,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 137-140"
     },
@@ -172,7 +172,7 @@ const ACTIONS_DATA = {
       "due": "2026-12-01",
       "daysUntilDue": -1,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 142-145"
     },
@@ -186,7 +186,7 @@ const ACTIONS_DATA = {
       "due": "2026-12-01",
       "daysUntilDue": -1,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 147-149"
     },
@@ -353,7 +353,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-01",
       "due": "2026-12-03",
       "daysUntilDue": 1,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "ACT-0024 Stage 1-4 เสร็จครบ (Atlas/Emma/Quinn/Bear/Morgan). Blended FV $216.69, MOS -13.97%, conviction avg 5.67/10. Morgan เสนอ TRIM ไม่ใช่ SELL/HOLD. ต้อง Charlie+Max consult ก่อน trim จริงตาม Max Consultation Rule (CLAUDE.md)"

@@ -21,7 +21,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "portfolio/decisions.md:148 (2026-09-11 lightweight re-verify, Emma recommend escalate, 2.5 เดือนแล้วยังไม่ทำ)",
       "history": [
@@ -42,6 +42,12 @@
           "action": "note",
           "by": "Charlie",
           "detail": "2026-11-30 Charlie: Escalation to full pipeline CONFIRMED (Emma's 09-11 recommendation reaffirmed + strengthened - Citi Sell downgrade 11-04 PT$207, CEO transition effective 12-01, Street PT gap -29.5%/-36.4% still firing Trigger #5, next earnings/FY27 guide 12-09). Stage 1 (Atlas macro brief + data package) ไม่ต้องทำใหม่ - พบว่าเสร็จสมบูรณ์แล้วจริงตั้งแต่ 2026-11-08 (agent_notes/atlas/2026-11-08_ADBE.md, closing signature ครบ). Stage 2 (Emma||Quinn) เลื่อนตั้งใจรอหลัง earnings 2026-12-09 เพื่อไม่ต้อง re-run DCF ซ้ำภายใน 9 วัน (event-driven per CLAUDE.md, ไม่ใช่ทำไม่ทัน). ไม่ปิด item นี้ - งานยังไม่เสร็จ. decision record: portfolio/decisions.md 2026-11-30 ADBE row. ไม่มี trade action รอบนี้ (routine HOLD)."
+        },
+        {
+          "date": "2026-12-02",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 3d"
         }
       ]
     },
@@ -243,7 +249,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 127-130",
       "history": [
@@ -252,6 +258,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "WP4 — digest ของ CIO + Open Decision มีวันตัดสิน"
+        },
+        {
+          "date": "2026-12-02",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },
@@ -264,7 +276,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 132-135",
       "history": [
@@ -273,6 +285,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "WP5 — validate.js กันข้อมูลค้าง"
+        },
+        {
+          "date": "2026-12-02",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },
@@ -285,7 +303,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 137-140",
       "history": [
@@ -294,6 +312,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "WP6 — LAST_UPDATED คำนวณเอง"
+        },
+        {
+          "date": "2026-12-02",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },
@@ -306,7 +330,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 142-145",
       "history": [
@@ -315,6 +339,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "WP7 — pipeline แบบมี checkpoint กันชน usage limit"
+        },
+        {
+          "date": "2026-12-02",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },
@@ -327,7 +357,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 147-149",
       "history": [
@@ -336,6 +366,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "WP8 — วัดต้นทุนของการไม่ลงมือ"
+        },
+        {
+          "date": "2026-12-02",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },
@@ -675,7 +711,7 @@
       "owner": "Max",
       "created": "2026-12-01",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "ACT-0024 Stage 1-4 เสร็จครบ (Atlas/Emma/Quinn/Bear/Morgan). Blended FV $216.69, MOS -13.97%, conviction avg 5.67/10. Morgan เสนอ TRIM ไม่ใช่ SELL/HOLD. ต้อง Charlie+Max consult ก่อน trim จริงตาม Max Consultation Rule (CLAUDE.md)",
@@ -685,6 +721,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "Max Consultation Rule: ADSK TRIM decision (post ACT-0024 full pipeline, Morgan PASS)"
+        },
+        {
+          "date": "2026-12-02",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "TRIM 50% executed 2026-12-02 — Max consultation resolved, decision record in portfolio/decisions.md same date. SOLD 1.2 of 2.4sh ADSK @ 247.66, realized +59.07."
         }
       ]
     }

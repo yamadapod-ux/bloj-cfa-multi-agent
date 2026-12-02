@@ -1,5 +1,65 @@
 # Simulated Portfolio — บลจ. CFA
 
+## 📊 Portfolio Review — 2026-12-02 (Mode 3 — Full Re-Mark to Dec 1 2026 Close) — 🔪 ADSK TRIMMED 50% (ACT-0025 Max Consultation Resolved); AI/Chip Rebound Extends 3rd Session; 🔴 NOW Stop-Loss Breach Continues (Held per ACT-0014)
+
+> First new US trading day since Nov 30. S&P 500 rose **+0.81%** to **7,404.20** (+59.47 pts; Yahoo Finance/Fool.com + straitstimes + ad-hoc-news.de, 3-source exact match) as the AI/chip rebound extended a 3rd straight session (Nasdaq +1.31%, Dow +0.22%). Regime = 🟡 **TRANSITIONAL-CAUTIOUS** (Atlas re-call 2026-11-26, now 6 days old, not overdue).
+
+### Step 0 — Action Ledger (WP1)
+`node scripts/actions.js escalate` + `check` run first this session — 15 OPEN items total before this run: 6 overdue (ACT-0001 owner Charlie [ADBE escalation, L2], ACT-0009 through ACT-0013 owner Hermes [WP4-WP8 remediation items, L1]). **No item owned by Max or Atlas is overdue this session** — all 6 overdue items belong to Charlie or Hermes. Per Step 0 scope, resolved the one clearly-actionable Max-owned open item instead: **ACT-0025** (Max Consultation Rule for ADSK TRIM, owner Max, due 2026-12-03, not yet overdue but fully actionable — ACT-0024 full pipeline + Morgan QA PASS already complete) — see TRIM section below. **ACT-0025 CLOSED this session.**
+
+### Prices (2-source cross-checked)
+| Ticker | Price (Dec 1 2026 close) | Sources | Day Move |
+|---|---|---|---|
+| ADBE | $223.14 | Yahoo Finance $223.14 + keenable.ai $223.09, 0.02% diff | -1.45% |
+| NOW  | $90.58 | stockanalysis.com + keenable.ai, exact match | -0.11% |
+| CRM  | $194.49 | fiscal.ai + financialcontent.com Official Closing Price, exact match | +0.49% |
+| REGN | $977.83 | stockanalysis.com + keenable.ai, exact match | +0.85% |
+| ADSK | $247.66 | fiscal.ai + keenable.ai, exact match | +2.53% |
+| S&P 500 | 7,404.20 | Yahoo Finance/Fool.com + straitstimes + ad-hoc-news.de, 3-source exact match | +0.81% |
+
+### 🔪 ADSK TRIMMED 50% — Max Consultation Rule (ACT-0025) Resolved
+Full VS2 pipeline (ACT-0024: Atlas 2026-11-30 → Emma‖Quinn 2026-11-30 → Bear 2026-12-01 → Morgan QA PASS 2026-12-01) landed on **Blended FV $216.69** = Emma NOPAT-DCF $215.72×0.40 + Quinn P-W EV $242.56×0.30 + Bear P-W EV $192.12×0.30. At today's price $247.66, **MOS = -14.30%**. Conviction avg **5.67/10** (Emma 5.0, Quinn 6.0, Bear 6.0) — falls in **Growth Half-tier (5.5-6.4)** per Tiered Position Sizing (CLAUDE.md, 2026-11-24), well below the Full-tier sizing the 2.4sh position was opened at (pre-tiered-rules era, June 2026). **0/5 Bear Flip Triggers, 0/5 Thesis Invalidation fired** — ROIC still comfortably >WACC, this is a valuation/sizing correction, not a business breakdown. Morgan's QA explicitly recommended **TRIM** over SELL or HOLD given 3 independent analysts converge on negative MOS.
+
+**Max×Charlie consultation (reconciled this session, no disagreement):** TRIM 50%, consistent with the NOW precedent (TRIM 50%, 2026-09-01) when conviction falls below the full-tier gate alongside negative MOS. **SOLD 1.2 of 2.4sh @ $247.66 = $297.19 proceeds, realized +$59.07 (+24.81%).** Remaining 1.2sh (cost basis $238.12) HOLD at Half-tier-appropriate size (weight 5.69%→2.91%). T2/T3 adds remain suspended until conviction re-confirmed ≥6.5. Decision record: `portfolio/decisions.md` 2026-12-02 ADSK row. `ACT-0025` closed.
+
+### P&L / MOS / Weight (post-trim)
+| Ticker | Shares | Cost Basis | Mkt Value | Return% | Blended FV | MOS% | Stop | StopDist% | Weight% |
+|---|---|---|---|---|---|---|---|---|---|
+| ADBE | 4 | $988.10 | $892.56 | -9.67% | $369.00 | +39.53% | $185.00 | 20.62% | 8.75% |
+| NOW | 1 | $89.47 | $90.58 | +1.24% | $110.20 | +17.80% | $93.00 | 🔴 -2.60% | 0.89% |
+| CRM | 3 | $543.00 | $583.47 | +7.45% | $345.77 | +43.75% | $144.80 | 34.32% | 5.72% |
+| REGN | 0.42 | $252.84 | $410.69 | +62.44% | $994.20 | +1.65% | $482.00 | 102.87% | 4.03% |
+| ADSK | 1.2 (post-trim) | $238.12 | $297.19 | +24.81% | $216.69 | -14.30% | $158.74 | 56.03% | 2.91% |
+
+**Totals:** Invested $2,274.49 · Cash $7,924.73 (77.70%, includes ADSK trim proceeds) · Total Value **$10,199.22** · Total Return **+1.99%** · S&P 500 Return **+0.07%** (7,398.93 → 7,404.20) · **Alpha +1.92%** (narrowed from +2.64% — ADSK trim reduced invested sleeve into a session where the broader index outran the book).
+
+Cash accrual (Cash Yield Rule, 3.8% Fed funds proxy): $7,626.75 × 3.8%/365 × 1 day = +$0.79 → $7,627.54, then +$297.19 ADSK trim proceeds → **$7,924.73**.
+
+### 🛑 Stop Loss Check
+🔴 **NOW** still below $93.00 stop at $90.58, stopDist -2.60% — held per the **ACT-0014 pre-committed decision** (CIO-ordered 2026-11-24/25/27) through the next scheduled review on 2026-12-31 without re-triggering Max Consultation each session. Residual position tiny (1sh, 0.89% weight) — minimal capital risk. All other positions comfortable (20.62% to 102.87%).
+
+### 🔍 Re-Analysis Trigger Check (all 5 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| ADBE | No new earnings (next 2026-12-09) | FV 82d (<90d), MOS +39.53% (positive) | N/A | small | Street PT $260-268 vs FV $369 = -27 to -29%, carried | 1/5 carried |
+| NOW | No new earnings | FV 32d (<90d), MOS +17.80% (positive — separate Stop Loss issue, covered by ACT-0014) | N/A | small vs reference | Street avg ~$155.82 vs FV $110.20 = +41.4%, carried | 1/5 carried |
+| CRM | Q3 FY27 earnings due TODAY after close — will fire next session if unmodeled | FV 82d (<90d), MOS +43.75% (positive) | N/A | small | Street median ~$287 vs FV = -17.0%, under threshold | 0/5 (watch earnings tonight) |
+| REGN | No new earnings | FV 32d (<90d), MOS +1.65% (razor-thin, positive) | N/A | small | Street median ~$982 vs FV $994.20 = -1.2% | 0/5 — razor-thin watch item continues |
+| ADSK | VS2 full pipeline just completed 2026-12-01, fvVerifiedDate 1 day old — not stale | FV 1d (fresh) | N/A | n/a (just re-verified) | n/a (fresh FV) | 0/5 — freshly re-verified, no formal trigger applicable |
+
+**0/5 formal triggers fire this session.** CRM reports Q3 FY27 earnings tonight after close — the Anthropic-replacement-thesis test; if unmodeled by next review, Trigger #1 fires.
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-11-26 re-call) is now **6 days old** — not overdue. No action needed this session.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-01 07:00, all 5 OPEN tickers + Big 10 watchlist)
+**0 NEW HIGH-IMPACT items.** News scan covered all 5 OPEN positions + NVDA/META/AAPL/MSFT/AMZN/GOOGL/JPM/LLY/WMT/TSLA/BRK.B. CRM's Q3 FY27 earnings report (due tonight after close) is a known future catalyst, not yet material news. No earnings beats/misses, M&A, management changes, SEC 8-Ks, >15% analyst PT changes, or >4% idiosyncratic moves found on any OPEN position or Big 10 name beyond the broad AI/chip-rebound market context (already covered as macro, not idiosyncratic). `dashboard/news.js` **unchanged**, NEWS_LAST_UPDATED stays "2026-12-01 07:00".
+
+### Max's Take
+วันนี้เป็น trading day แรกตั้งแต่ 30 พ.ย. — ตลาดสหรัฐฯ บวกต่อเนื่องเป็นวันที่ 3 ที่ +0.81% สู่ 7,404.20 จากแรง AI/chip rebound ต่อเนื่อง ส่วนพอร์ต 4 จาก 5 positions ขึ้นตาม (NOW -0.11% ยังหลุด stop แต่ถือตาม ACT-0014, CRM +0.49%, REGN +0.85%, ADSK +2.53%) ADBE -1.45% ตามหลัง **เรื่องหลักวันนี้คือ ADSK TRIMMED 50%** — ปิด ACT-0025 (Max Consultation Rule) หลัง full VS2 pipeline + Morgan QA PASS แนะนำ TRIM (ไม่ SELL/HOLD): Blended FV $216.69, MOS -14.30%, conviction 5.67/10 ตก Growth Half-tier ขณะที่ position เดิมขนาด Full-tier (เปิดก่อนมี tiered rules) — ขายออก 1.2 จาก 2.4sh ที่ $247.66 realized +$59.07 (+24.81%) เหลือ 1.2sh HOLD ที่ขนาด Half-tier Alpha แคบลงเป็น **+1.92%** (จาก +2.64%) ส่วนหนึ่งจากการ trim ลด invested sleeve ขณะตลาดวิ่งแรงกว่า ข่าว HIGH-IMPACT วันนี้ไม่มี — CRM รายงาน Q3 FY27 คืนนี้หลังปิดตลาด (ทดสอบ Anthropic-replacement thesis โดยตรง) Step 0 Action Ledger: ไม่มี item ที่ owner เป็น Max/Atlas ที่เลยกำหนด (6 item ที่เลยกำหนดเป็นของ Charlie/Hermes) — แต่ปิด ACT-0025 ที่ due พรุ่งนี้แทนเพราะ actionable เต็มที่แล้ว
+
+---
+
 ## 📊 Portfolio Review — 2026-12-01 (Mode 3 — Full Re-Mark to Nov 30 2026 Close) — Anthropic "In-House Software" Essay Triggers Sector-Specific Software Selloff (ADBE/NOW/CRM Named Directly); 🔴 NOW Stop-Loss Breach Deepens Back; 🟢 REGN MOS Recovers to +2.47%
 
 > **Regime = 🟡 TRANSITIONAL-CAUTIOUS** (Atlas re-call 2026-11-26, `agent_notes/atlas/2026-11-26_regime.md`, now **5 days old** — not overdue). First new US trading day since Nov 27 (Black Friday half-day). S&P 500 rose **+0.65%** to **7,344.73** (+47.24 pts; Yahoo Finance/Fool.com + Reuters + CNBC + AP, 4-source exact match) as AI-linked megacaps rotated back in (GOOGL +7.35%, posting its 2nd straight monthly loss month overall but a strong single-session bounce) — Nasdaq's worst November since 2008 closed out with a 2-day winning streak. **All 5 OPEN positions FELL despite the index rising — a real sector-specific decoupling, not noise:** Anthropic CEO Dario Amodei published an essay ("We Must Pace the Frontier, Part 2") confirming Anthropic is actively replacing third-party software with internally built tools, sped up by Claude — this reignited "AI-replaces-SaaS-seats" fears and hit application-software names directly (named across multiple sources: Salesforce, ServiceNow, Adobe, Workday, DocuSign, HubSpot). This is the **2nd such Anthropic-linked software selloff this month** (1st: Nov 17, ahead of Anthropic's Nasdaq debut, CRM -9.4%/NOW -6.5%). ADBE -3.56% to $226.43, NOW -2.28% to $90.68 (🔴 stop-loss breach deepens back to -2.49% after nearly resolving), CRM -2.35% to $193.55, REGN -2.27% to $969.60 (no REGN-specific catalyst — MOS mechanically recovers to +2.47% from razor-thin +0.21%), ADSK -4.10% to $241.56 (no independent catalyst found, continued post-earnings digestion compounded by the sector-wide move). **No trades this session.**

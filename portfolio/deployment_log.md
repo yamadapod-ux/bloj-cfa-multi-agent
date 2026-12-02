@@ -1292,3 +1292,11 @@
 - **Data:** Yahoo chart + Nasdaq API (close 2026-11-30) · SEC XBRL companyfacts + 10-Q/earnings releases. ตารางเต็ม: `portfolio/watchlist.md` § Scout Report Round 110
 
 *Max — 2026-12-01 | Scout Round 110 — 0 fast-track, 0 learning-queue, 1 QUICK-SCREEN SKIP; no trade.*
+
+## 2026-12-02 — ADSK TRIM 50% (ACT-0025 Max Consultation Resolved)
+
+| Date | Ticker | Action | Gate Status | Size | Tranche | Rationale | Counter-factual |
+|------|--------|--------|-------------|------|---------|-----------|-----------------|
+| 2026-12-02 | ADSK | TRIMMED 50% | Conv 5.67 (Growth Half-tier) ✓, MOS -14.30% (negative, confirmed VS2), TC regime (trim is risk-side, not blocked) | -$297.19 proceeds (2.91% post-trim weight, was 5.69%) | T1 (reduced) | Full VS2 pipeline (ACT-0024) + Morgan QA PASS recommended TRIM over SELL/HOLD — 3 independent analysts (Emma/Quinn/Bear) converge on negative MOS but 0/5 Bear Flip + 0/5 Thesis Invalidation fired (ROIC still >>WACC). Conviction 5.67 sits in Growth Half-tier per Tiered Position Sizing (CLAUDE.md 2026-11-24) — the existing 2.4sh position was sized at Full-tier under pre-tiered rules, now oversized for its conviction. TRIM 50% brings weight down toward Half-tier appropriate size. Max×Charlie consultation reconciled with no disagreement. | n/a (trim, not skip) — remaining 1.2sh still HOLD at MOS -14.30% |
+
+*Max — 2026-12-02 | ACT-0025 resolved via Max Consultation Rule; ACT-0024 full pipeline closed out.*

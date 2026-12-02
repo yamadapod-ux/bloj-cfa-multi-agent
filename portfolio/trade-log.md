@@ -68,3 +68,4 @@
 **GOOGL exit note:** Thesis Invalidation criterion (CapEx >$100B/yr, pre-committed 2026-05-21) fired — FY2026 capex guide $195-205B. Deepest negative Blended MOS in portfolio history (-52.0% raw / -56.4% ESG-adj). Not a business-quality issue (Cloud +81.9%, Search +19%, backlog $514B) — a valuation/capex-FCF thesis break under IPS Risk Rule 3. See `reports/GOOGL_2026-05-21.md` § Update Log 2026-09-11/12 for full re-analysis.
 
 ---
+| 2026-12-02 | **TRIM** | **ADSK** | **1.2** | **$247.66** | **$297.19** | **5.67/10** | **Max Consultation Rule (ACT-0025) resolved — Morgan QA PASS recommended TRIM** | TRIM 50% — VS2 full pipeline Blended FV $216.69, MOS -14.30%, conviction 5.67 (Growth Half-tier, below old Full-tier sizing). 0/5 Bear Flip, 0/5 Thesis Invalidation. Realized +$59.07 (+24.81%). Remaining 1.2sh HOLD. See decisions.md 2026-12-02 row. |
