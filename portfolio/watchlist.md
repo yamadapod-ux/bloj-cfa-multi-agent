@@ -11724,3 +11724,53 @@ Sources: [OBDC release](https://www.sec.gov/Archives/edgar/data/1655888/00016558
 **Sources (SEC companyfacts):** `https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json` (ARCC 0001287750 · MAIN 0001396440 · FSK 0001422183 · OBDC 0001655888 · BXSL 0001736035 · HTGC 0001280784 · GBDC 0001476765 · PSEC 0001287032 · OCSL 0001414932)
 
 *Max — 2026-12-01 | Scout Round 110 (BDC/Alternative Credit — 9 screened; 0 fast-track / 0 learning-queue / 9 reject [Filter A 8, QUICK-SCREEN SKIP 1: FSK]; prune 0 de-listed, SLA fixed 4, live 11)*
+
+## Scout Report § Round 111 (Insurance Brokers — shortened scope) — 2026-12-02
+
+**Step 0 (WP3):** `node scripts/actions.js check` ก่อนเริ่ม — เปิดอยู่ 15 เรื่อง, เลยกำหนด 6 รายการ: **ACT-0001 [L2] owner=Charlie "ADBE escalate to full pipeline" เลย 3 วัน** + 5 รายการ WP4-WP8 [L1] owner=Hermes เลย 1 วัน (infra งานของ Hermes ไม่ใช่ scout). ACT-0001 เป็นงานของ Charlie ไม่ใช่สิ่งที่ Max แก้ได้ตรงๆ ในรอบ scout แต่ L2+overdue 3 วันเป็นสัญญาณให้ **ย่อรอบ scout นี้ลง** ตามกฎ WP3 — เลือกสแกนสั้น (4 ticker) แทน full 9-14 ticker sweep ตามปกติ
+
+**Prune (Step 0):** ตรวจ `dashboard/portfolio.js` + Archive — ไม่มีตัวใด stale/thesis-dead ใหม่ที่ต้อง de-list รอบนี้ (คงค่าจาก R110: live 11, Archive ไม่เปลี่ยน)
+
+**Sector:** Insurance Brokers/Services — **เลือกเพราะเป็น gap เฉพาะจุด** ไม่ใช่ sector ใหม่ทั้งหมด: Round 78 (2026-10-17) สแกน BRO/RYAN/ERIE ด้วย finviz+stockanalysis (ไม่ใช่ SEC-primary) และ reject ทั้งหมดที่ Filter B. AON ถูก exclude ใน R78 ว่า "previously covered" (อ้างอิง Round 14/15 ยุคเก่า aggregator-based, อ่อนมาก) และ AJG/WTW/MMC/BWIN ถูก pre-screen เป็น finviz batch เดียวแต่ **ไม่เคยมี verdict row เป็นทางการ** — รอบนี้ปิด gap เฉพาะ 4 ชื่อที่ยังไม่มี verdict ที่ตรวจสอบแล้วจริง: **AON, MMC, WTW, GSHD**
+
+**Hard-exclusion check:** 4 ชื่อนี้ไม่อยู่ใน `dashboard/portfolio.js`, `decisions.md`, หรือมี verdict row ใน watchlist.md มาก่อน (grep ยืนยันแล้ว) — ไม่ซ้ำ exclusion list
+
+### Filter A (price vs 52W high, 2-source cross-check)
+
+| Ticker | Source 1 | Source 2 | % off 52W high | ผล |
+|---|---|---|---|---|
+| **AON** | Yahoo Finance: $348.43, 52W high $382.34 ([link](https://finance.yahoo.com/quote/AON)) | Google Finance: 52W high $382.34 ([link](https://google.com/finance/quote/AON:NYSE)) | **−8.9%** | ❌ Filter A (ไม่ถึง 20%) |
+| **MMC** | Robinhood: ~$218, 52W high $248.00 ([link](https://robinhood.com/us/en/stocks/MMC)) | MarketBeat (11-25): ทำ **new 52-week high ที่ $217** เมื่อสัปดาห์ก่อน ([link](https://marketbeat.com/instant-alerts/price-marsh-mclennan-companies-nyse-mrsh-reaches-new-12-month-high-heres-why-2026-11-25)) | **~0%** (ราคาปัจจุบันอยู่ใกล้/เป็น 52W high เอง — 2 source ไม่ตรงกันเรื่อง high เก่า/ใหม่ แต่ทั้งคู่ยืนยันว่าไม่ได้ beaten-down) | ❌ Filter A |
+| **WTW** | Yahoo Finance: $349.30, 52W high $360.22 ([link](https://finance.yahoo.com/quote/WTW/)) | Coinglass: $350.74, 52W high $360.22 ([link](https://www.coinglass.com/stocks/WTW)) | **−3.0%** | ❌ Filter A |
+| **GSHD** | Finabase: $42.97, 52W high $79.85 ([link](https://finabase.io/symbol/gshd/history)) | Robinhood/Yahoo: ~$44.25 (last trade, MarketBeat 11-30), 52W high $79.85 ([link](https://finance.yahoo.com/quote/GSHD)) | **−46.1% to −46.2%** | ✅ Filter A ตัวเลขผ่านชัดเจน — ไปต่อ beaten-down-reason gate |
+
+### GSHD — beaten-down-reason classification (Filter A qualitative gate)
+
+**ไม่ใช่ cyclical/sentiment.** สาเหตุคือ **GAAP accounting restatement ที่ยังไม่ปิดเคส**:
+- 2026-11-09: GSHD เปิดเผยว่า management พบว่าการบันทึกบัญชีต้นทุนการได้มาซึ่งสัญญาลูกค้า (customer-contract acquisition costs) ไม่ตรง GAAP มาตั้งแต่ FY2023 ถึง Q2 2026 ต้อง restate งบการเงินทั้งหมดในช่วงนั้น + พบปัญหาเพิ่มเรื่องการบันทึก franchise fee ([PR Newswire](https://morningstar.com/news/pr-newswire/20261126dc05158/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-goosehead-insurance-inc-gshd))
+- ราคาร่วง −15.65% ในวันเดียว (11-10) ตามข่าวนี้ ([PR Newswire](https://prnewswire.com/news-releases/goosehead-insurance-gshd-reveals-prior-financial-statements-unreliable-stock-tumbles-15----investigation-opened-by-hagens-berman-302945652.html))
+- **10-Q Q3 2026 ยังไม่ยื่น** — ได้รับ Nasdaq non-compliance notice, มีเวลาจนถึง 2027-01-19 ยื่น compliance plan ([scanx.trade](https://scanx.trade/stock-market-news/companies/goosehead-insurance-q3fy26-results-total-revenue-up-17-gaap/55804629))
+- **Active securities litigation investigation** โดย Pomerantz LLP และ Hagens Berman — ยังไม่มีการยื่นฟ้องจริงหรือ dismiss, อยู่ในขั้น investigation
+- ด้านบวก (เพื่อความสมดุล): revenue growth ยังแข็ง (+17% total, +13% core Q3 preliminary), policies-in-force +14%, แต่ **premium retention ร่วงจาก 93%→87%** (attrition สูงขึ้น) — ฝั่งธุรกิจยังไม่พังแต่ก็ไม่ใช่ภาพสวยทั้งหมด
+
+**สรุป:** นี่คือ **unresolved governance/accounting overhang** ตรงกับ Filter E.3 hard-exclusion เป๊ะ ("un-audited operational KPIs ที่เป็นแกน thesis", "active securities litigation ... ที่ยังไม่ถูก rebut") และยิ่งหนักกว่าเคสก้ำกึ่งในอดีต (เช่น PYPL/FICO ambiguous cases) เพราะ**ตัวเลขทางการเงินของบริษัทเองถูกประกาศว่า "should no longer be relied upon"** — SEC EDGAR companyfacts/10-Q ล่าสุดไม่สมบูรณ์ ไม่สามารถคำนวณ Filter B/C/D ให้น่าเชื่อถือได้จนกว่า restatement + 10-Q เสร็จ ไม่ใช่แค่ "ambiguous" แบบ default learning-queue — **classify เป็น REJECT ที่ Filter A (permanent/unresolved overhang) ไม่ผ่านต่อ B-E**
+
+### Final routing — Round 111
+
+| Ticker | ผล | ตกที่ | re-screen เมื่อ |
+|---|---|---|---|
+| AON | ❌ reject | Filter A (−8.9%) | ราคาลงแตะ ≤$305.87 (−20% จาก high $382.34) |
+| MMC | ❌ reject | Filter A (~0%, ใกล้/เป็น 52W high) | ราคาลงแตะ ≤20% จาก high (ติดตามรอบหน้าด้วยราคาที่ reconcile แล้ว) |
+| WTW | ❌ reject | Filter A (−3.0%) | ราคาลงแตะ ≤$288.18 (−20% จาก high $360.22) |
+| GSHD | ❌ reject | Filter A beaten-down-reason (governance/accounting restatement overhang, unresolved) | 10-Q restated ยื่นแล้ว + litigation resolve/dismiss + premium retention กลับมา ≥90% — ตอนนั้นค่อย re-run B-E ด้วยงบที่ restate แล้ว |
+
+**Funnel: 4 screened · 0 fast-track · 0 learning-queue · 4 reject** (Filter A ราคา 3, Filter A reason-gate 1: GSHD) · ไม่เพิ่ม Pending Analysis · ไม่เพิ่ม `buy_list.md` · ไม่มี fast-track → ไม่สร้าง ledger item
+
+**ข้อสังเกตส่ง Charlie/CIO:**
+1. **MMC 52-week-high discrepancy ยังไม่ reconcile** — Robinhood แสดง $248 (ดูเหมือนข้อมูลเก่า/ticker อื่นปนกัน) vs MarketBeat ที่ยืนยันว่า MMC เพิ่งทำ all-time high ใหม่ที่ ~$217 เมื่อ 11-25 — ไม่กระทบ verdict รอบนี้ (ไม่ผ่าน Filter A ทั้งสองกรณี) แต่ถ้า sector นี้ re-scout อีกควร reconcile ให้ชัดก่อน
+2. **GSHD เป็น watch item ที่ดี ไม่ใช่ archive ทิ้ง** — ธุรกิจยัง growth จริง (franchise same-store sales +17-29%) และ MOS เชิงราคาลึกมาก (−46%) แต่ overhang ด้าน accounting integrity ร้ายแรงกว่าปกติ (ตัวบริษัทเองประกาศว่างบเก่าใช้ไม่ได้) — เหมาะเป็น re-screen candidate เมื่อ restated 10-K/10-Q ยื่นเสร็จและ litigation มีความชัดเจนขึ้น ไม่ใช่ตัวที่ควรลืมไปเลย
+3. **Insurance Brokers sector โดยรวมไม่มี MOS ในตอนนี้** — ทุกชื่อ quality สูง (wide moat, high ROIC) แต่เทรดใกล้ ATH ยกเว้น GSHD ที่มีปัญหาเฉพาะตัว ไม่ใช่ sector-wide dislocation — ไม่แนะนำ re-scout sector นี้ซ้ำในเร็วๆนี้นอกจาก GSHD เฉพาะตัว
+
+**Sources:** Yahoo Finance (AON/WTW/GSHD), Google Finance (AON), Robinhood (MMC/GSHD), MarketBeat (MMC/GSHD), Coinglass (WTW), Finabase (GSHD), PR Newswire + scanx.trade (GSHD restatement/litigation/Nasdaq notice), GSHD IR preliminary Q3 2026 release
+
+*Max — 2026-12-02 | Scout Round 111 (Insurance Brokers, shortened scope เนื่องจาก ACT-0001 [L2] เลยกำหนด 3 วัน — 4 screened; 0 fast-track / 0 learning-queue / 4 reject [Filter A ราคา 3, Filter A reason-gate 1: GSHD]; prune 0 de-listed, live 11 คงเดิม)*
