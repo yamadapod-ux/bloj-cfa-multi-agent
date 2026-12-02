@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-02T00:10:56.874Z",
+  "generatedAt": "2026-12-02T01:03:54.216Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -357,6 +357,20 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "ACT-0024 Stage 1-4 เสร็จครบ (Atlas/Emma/Quinn/Bear/Morgan). Blended FV $216.69, MOS -13.97%, conviction avg 5.67/10. Morgan เสนอ TRIM ไม่ใช่ SELL/HOLD. ต้อง Charlie+Max consult ก่อน trim จริงตาม Max Consultation Rule (CLAUDE.md)"
+    },
+    {
+      "id": "ACT-0026",
+      "type": "other",
+      "ticker": null,
+      "title": "ตรวจ diff D5-D6 draft rule: CLAUDE.md.proposed + max/charlie/qa.md.proposed",
+      "owner": "Opus",
+      "created": "2026-12-02",
+      "due": "2026-12-04",
+      "daysUntilDue": 2,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null
     }
   ]
 };

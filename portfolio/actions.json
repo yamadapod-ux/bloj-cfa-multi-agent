@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 26,
+  "next_seq": 27,
   "items": [
     {
       "id": "ACT-0001",
@@ -727,6 +727,27 @@
           "action": "done",
           "by": "Hermes",
           "detail": "TRIM 50% executed 2026-12-02 — Max consultation resolved, decision record in portfolio/decisions.md same date. SOLD 1.2 of 2.4sh ADSK @ 247.66, realized +59.07."
+        }
+      ]
+    },
+    {
+      "id": "ACT-0026",
+      "type": "other",
+      "ticker": null,
+      "title": "ตรวจ diff D5-D6 draft rule: CLAUDE.md.proposed + max/charlie/qa.md.proposed",
+      "owner": "Opus",
+      "created": "2026-12-02",
+      "due": "2026-12-04",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-02",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "ตรวจ diff D5-D6 draft rule: CLAUDE.md.proposed + max/charlie/qa.md.proposed"
         }
       ]
     }
