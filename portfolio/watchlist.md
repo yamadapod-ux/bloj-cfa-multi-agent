@@ -11,25 +11,29 @@
 ### 📑 Full Pipeline Result 2026-11-21 (CIO-directed — 6 ตัวที่แตะ trigger) · Regime TC → ห้าม deploy
 | Ticker | Bucket | Blended FV | FV vs ราคา | Conviction avg | Dual gate | Action | Re-trigger |
 |---|---|---|---|---|---|---|---|
-| ALLY | Value | $45.51 | MOS +20.2% | 6.00 | MOS ✅ / Conv ❌ | WATCH | Conv ≥7.0 หลัง Q4-26 (ม.ค. 2027) หรือ ≤ $34 |
+| ALLY | Value | $45.51 | MOS +20.2% | 6.00 | MOS ✅ / Conv ❌ | WATCH | Conv ≥7.0 หลัง Q4-26 (ม.ค. 2027) หรือ ≤ $38.68 |
 | CMRE | Value | $11.47 | −6.1% | 4.83 | ❌ / ❌ | AVOID/WATCH | ≤ $9.75 |
 | HUBB | Value | $328.37 | −18.7% | 5.67 | ❌ / ❌ | WAIT | ≤ $279 |
 | MYRG | Growth* | $125.99 | −49.1% | 5.67 | ❌ / ❌ | AVOID | ≤ $107 |
 | NVT | Growth | $96.03 | −5.7% | 5.50 | ❌ / ❌ | WAIT | ≤ $81.6 |
-| MTZ | Growth* | $59.19 (หัก earn-out; raw $61.45) | −59.1% | 5.00 | ❌ / ❌ | AVOID | ≤ $52 |
+| MTZ | Growth* | $59.19 (หัก earn-out; raw $61.45) | −59.1% | 5.00 | ❌ / ❌ | AVOID | ≤ $50.3 |
+
+**CR-2 (2026-12-02):** Re-trigger/ราคาเป้าทั้ง 6 ตัวข้างบน = ขอบบน Entry Zone จาก `reports/TICKER_2026-11-21.md` โดยตรง (แก้ ALLY $34→$38.68, MTZ $52→$50.3 ให้ตรงรายงานจริง — ของเดิมพิมพ์คลาดเคลื่อน) สถานะ: **ต้อง re-verify** ก่อนใช้ซื้อจริง (รายงานอายุ 11 วัน ยังไม่เกิน 30 วัน แต่ dual gate ไม่ผ่านทุกตัวยกเว้น ALLY ที่ MOS ผ่านแล้ว conv ยังไม่ผ่าน) — ไม่มีตัวไหนอยู่ในสถานะ \"พร้อมซื้อ\" จนกว่า CR-3 สร้างรายชื่อ `buy_list.md` § พร้อมซื้อทันที
 
 **Morgan QA รอบ 2:** HUBB/MYRG/NVT = CONDITIONAL PASS · ALLY/MTZ = FAIL เชิงเอกสาร (แก้แล้ว รอตรวจรอบ 3) · CMRE = FAIL (จัดประเภท Cyclical ยัง PENDING อาจเปลี่ยน MOS sub-gate → ต้อง re-run Emma/Quinn) · ไม่มีข้อไหนเปลี่ยนผล dual gate เพราะ conviction ไม่ผ่านทุกตัว
 
 *ไม่มีตัวไหนเป็น "ready to deploy pending regime" · ทุกตัว lane STANDARD (ไม่เข้า AI/Infra) · รายงาน `reports/TICKER_2026-11-21.md` · *Growth bucket ตาม Atlas เชิงตัวเลข — ใช้ organic growth แล้ว MTZ/MYRG น่าจะเป็น Value (Morgan ตรวจ)*
 
+**CR-2 note:** ตารางนี้เป็น screen-level trigger (ก่อน full pipeline 2026-11-21) — 6 ตัวล่าง (NVT/MTZ/CMRE/ALLY/HUBB/MYRG) ถูกแทนที่ด้วยราคาเป้าจากรายงานเต็มในตาราง "📑 Full Pipeline Result" ด้านบนแล้ว (สถานะ `screen-only` → `ต้อง re-verify`) เก็บแถวเดิมไว้เป็นประวัติ ห้ามใช้ตัวเลขในตารางนี้ตัดสินใจซื้อ
+
 | Ticker | กลุ่ม | ราคา 11-20 | Trigger / watch | % ถึง trigger (+ = แตะแล้ว) | ลงจาก 52W high | สถานะ |
 |---|---|---|---|---|---|---|
-| NVT | B | $101.84 | ≤$122 | **+19.8%** | −44.8% | 🔴 แตะแล้ว |
-| MTZ | B | $144.71 | ≤$167 | **+15.4%** | −67.2% | 🔴 แตะแล้ว (Yahoo แหล่งเดียว) |
-| CMRE | D | $12.22 | zone $12.00–13.50 | **+10.5%** | −32.3% | 🔴 อยู่ใน zone |
-| ALLY | D | $36.32 | zone $34–38 | **+4.6%** | −23.2% | 🔴 อยู่ใน zone, ผ่าน A |
-| HUBB | B | $403.66 | ≤$409 | **+1.3%** | −28.6% | 🔴 แตะแล้ว |
-| MYRG | B | $247.71 | ≤$250 | **+0.9%** | −50.8% | 🔴 แตะแล้ว |
+| NVT | B | $101.84 | ≤$122 | **+19.8%** | −44.8% | 🔴 `screen-only` — ดู Full Pipeline Result ≤$81.6 |
+| MTZ | B | $144.71 | ≤$167 | **+15.4%** | −67.2% | 🔴 `screen-only` — ดู Full Pipeline Result ≤$50.3 |
+| CMRE | D | $12.22 | zone $12.00–13.50 | **+10.5%** | −32.3% | 🔴 `screen-only` — ดู Full Pipeline Result ≤$9.75 |
+| ALLY | D | $36.32 | zone $34–38 | **+4.6%** | −23.2% | 🔴 `screen-only` — ดู Full Pipeline Result ≤$38.68 |
+| HUBB | B | $403.66 | ≤$409 | **+1.3%** | −28.6% | 🔴 `screen-only` — ดู Full Pipeline Result ≤$279 |
+| MYRG | B | $247.71 | ≤$250 | **+0.9%** | −50.8% | 🔴 `screen-only` — ดู Full Pipeline Result ≤$107 |
 | MMS | D | $62.79 | zone $55–61 | −2.9% | −37.2% | 🟠 ≤5% เกิน zone |
 | WGO | D | $30.36 | zone $25–29 | −4.5% | −39.5% | 🟠 ≤5% เกิน zone |
 | BYD | D | $74.68 | zone $63–70 | −6.3% | −18.3% | 🟠 ใกล้ (ตก A) |
