@@ -14,6 +14,17 @@
 
 ---
 
+## 🟢 พร้อมซื้อทันที (WP-CR CR-3, เพิ่ม 2026-12-02)
+*เข้า section นี้ได้เมื่อมีครบ: รายงาน VS2 + Morgan PASS + 1.7 Blind Re-derivation ผ่าน (ห่าง ≤10%) — เตรียมไว้ล่วงหน้าตอนตลาดปกติ เพื่อให้ Max ทำได้ในวันเดียวตอนราคาถึงโดยไม่ต้องรัน pipeline ใหม่ (ดู CR-3 ข้อ 4 ในแผนปรับปรุง)*
+
+| Ticker | Bucket / Tier (conviction) | ราคาซื้อ (ขอบบน entry zone) | วันอนุมัติ | วันหมดอายุ | Morgan | 1.7 Blind | Binary Catalyst (Bear) | ขนาดตาม regime ปัจจุบัน |
+|---|---|---|---|---|---|---|---|---|
+| **ALLY** | Value — **Half tier** (conviction 6.00, gate ≥7.0 Full / 6.0–6.9 Half) | **≤ $38.68** (MOS ≥15% บน Blended FV $45.51, `reports/ALLY_2026-11-21.md`) | 2026-12-02 | 2027-01-01 (+30 วัน) หรือเมื่อมีงบ Q4-26 ใหม่ (คาด ม.ค. 2027) หรือ Bear Flip Trigger ยิง (Retail NCO >2.2% 2 ไตรมาสติด / CET1 <9%) แล้วแต่อะไรถึงก่อน | CONDITIONAL PASS รอบ 3 (2026-12-02, `agent_notes/morgan/2026-12-02_ALLY_qa.md`) — caveat: terminal-ROE source <2 และ Ally Ventures sizing ยังไม่ปิด (ไม่กระทบ gate ปัจจุบัน) | **PASS** — Blind RI FV $45.12 vs Emma RI FV $47.39 = **−4.79%** (≤10%) · ใช้ระบบ RI เฉพาะธนาคาร (`scripts/blind/emma_blind_system_ri.md`, ไม่ใช่ DCF/FCFF เพราะ ALLY เป็น VS2 ประเภท Bank/CoE) · prompt+ผล: `agent_notes/charlie/2026-12-02_ALLY_blind_prompt.md` / `_blind_result.md` | Retail NCO >2.2% สองไตรมาสติด; CET1 <9% จนหยุด buyback (ยังไม่ resolve — ไม่ใช่ unresolved *binary event ที่กำลังจะเกิด* จึงไม่ติด Binary Catalyst Guard ของการเปิด position ใหม่) | **RISK-ON:** Half tier ปกติ (50% ของ IPS 8–10%, ปัดขึ้นเป็น min 3% ถ้าต่ำกว่า) · **TC/RISK-OFF (ปัจจุบัน):** Half tier **ยังเปิดไม่ได้** ตามกฎเดิม (D5-D6 ยังเป็นร่าง `CLAUDE.md.proposed`, ACT-0026 รอ Opus+CIO อนุมัติ) — เมื่อ D5-D6 เขียนจริง: ALLY ผ่าน MOS gate + Morgan PASS + ไม่มี unresolved binary catalyst → เข้าเงื่อนไข top-3 ของ D6 (เป็นชื่อเดียวที่ Morgan-PASS+MOS-pass ในปัจจุบัน) ได้ **T1 3% ทันที** ตาม D1/D6 แทน 1% ของ D5 |
+
+*ไม่มีการซื้อจริงจาก entry นี้ — อยู่ระหว่างรอ (1) ราคาแตะ ≤$38.68 (ปัจจุบัน $36.32–$38.38 แกว่งใกล้โซนแล้ว) **และ** (2) regime อนุญาต (RISK-ON เต็มขนาด หรือ D5-D6 เขียนจริงแล้วเปิด T1 3% ได้ระหว่าง TC/RISK-OFF)*
+
+---
+
 ## Active — รอ pullback / catalyst
 
 | Ticker | Bucket | Last Analysis | Blended FV (raw / ESG-adj) | Entry Zone (mid) | Stop | Price (asof) | Gap to entry | Bull Flip Triggers (ย่อ) | Re-check |

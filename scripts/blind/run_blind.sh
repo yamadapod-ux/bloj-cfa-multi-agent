@@ -1,16 +1,18 @@
 #!/usr/bin/env bash
 # VS2 1.7 blind re-derivation — รัน claude -p แยก process นอก repo (ไม่เห็น CLAUDE.md / memory / tool ใดๆ)
-# usage: bash scripts/blind/run_blind.sh <prompt_file> <out_file> [model]
+# usage: bash scripts/blind/run_blind.sh <prompt_file> <out_file> [model] [system_file]
+# system_file default = emma_blind_system.md (DCF/FCFF) — ใช้ emma_blind_system_ri.md สำหรับ bank/insurance (Residual Income/DDM)
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 PROMPT="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 OUT="$(cd "$(dirname "$2")" && pwd -W)/$(basename "$2")"
 MODEL="${3:-}"
+SYSFILE="${4:-$REPO/scripts/blind/emma_blind_system.md}"
 WORK="$(mktemp -d)"
 case "$WORK" in "$REPO"*) echo "ABORT: work dir อยู่ใน repo" >&2; exit 1;; esac
 WORK_NATIVE="$(cd "$WORK" && pwd -W)"
 cp "$PROMPT" "$WORK/prompt.md"
-cp "$REPO/scripts/blind/emma_blind_system.md" "$WORK/system.md"
+cp "$SYSFILE" "$WORK/system.md"
 SHA="$(sha256sum "$PROMPT" | cut -d' ' -f1)"
 ( cd "$WORK" && claude -p --tools "" --strict-mcp-config \
     --system-prompt-file system.md ${MODEL:+--model "$MODEL"} \

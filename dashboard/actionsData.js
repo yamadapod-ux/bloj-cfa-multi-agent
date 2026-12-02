@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-02T04:17:37.702Z",
+  "generatedAt": "2026-12-02T10:06:17.907Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -367,6 +367,20 @@ const ACTIONS_DATA = {
       "created": "2026-12-02",
       "due": "2026-12-04",
       "daysUntilDue": 2,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null
+    },
+    {
+      "id": "ACT-0027",
+      "type": "other",
+      "ticker": null,
+      "title": "CR-3: เลือกส่ง DECK หรือ LVS full VS2 re-analysis ก่อน (ไม่เกิน 1 ตัว/สัปดาห์ เริ่มหลังโควตารีเซ็ต 6 ธ.ค. 20:00 และหลัง backlog pipeline)",
+      "owner": "Charlie",
+      "created": "2026-12-02",
+      "due": "2026-12-08",
+      "daysUntilDue": 6,
       "status": "open",
       "escalation_level": 0,
       "default_on_timeout": null,
