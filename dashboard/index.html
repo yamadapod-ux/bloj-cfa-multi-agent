@@ -602,6 +602,9 @@
       /* Research Library: dropdown แทนปุ่ม sector ~50 ปุ่มที่กินจอเกินหนึ่งหน้า */
       .rl-pills { display: none; }
       .rl-sector-select { display: block; width: 100%; margin-top: .6rem; }
+      /* เก็บตก Checkpoint D #6: Price vs Fair Value + Team Conviction ต้องเรียงคอลัมน์เดียว
+         บนมือถือ ไม่งั้นป้าย "Fair Value $xxx" ล้นขอบการ์ดซ้าย */
+      .stk-cards-grid { grid-template-columns: 1fr !important; }
     }
   </style>
 </head>
@@ -1513,6 +1516,19 @@ function buildCompetitorProfiles(r) {
 // ── Fix Checkpoint D #2: strip internal tracking codes (ACT-xxxx, WP-xxxx, raw git
 // hashes) from data.js free-text fields right before they are rendered. data.js itself
 // is never edited — this only cleans the string at render time.
+// เก็บตก Checkpoint D #4: ศัพท์ภายใน (MOS -13.97% / TRANSITIONAL-CAUTIOUS) ที่ฝังอยู่ใน
+// ข้อความอิสระของ data.js (topRisk, performanceHistory notes ฯลฯ) ก็ต้องแปลงเป็นภาษาคน
+// ตอน render ด้วยเหมือนกับ ACT-/WP- — เลยรวมไว้ในฟังก์ชันเดียวกันนี้
+function humanizeJargon(s) {
+  s = s.replace(/\bMOS\s*([+-]?\d+(?:\.\d+)?)%/gi, (m, num) => {
+    const v = parseFloat(num);
+    return v >= 0 ? `ถูกกว่า FV ${Math.abs(v).toFixed(1)}%` : `แพงกว่า FV ${Math.abs(v).toFixed(1)}%`;
+  });
+  s = s.replace(/\bTRANSITIONAL-CAUTIOUS\b/g, 'ตลาดระวัง (TC)');
+  s = s.replace(/\bRISK-ON\b/g, 'ตลาดกล้าเสี่ยง (RISK-ON)');
+  s = s.replace(/\bRISK-OFF\b/g, 'ตลาดหลบความเสี่ยง (RISK-OFF)');
+  return s;
+}
 function stripInternalCodes(str) {
   if (str == null) return str;
   let s = String(str);
@@ -1521,6 +1537,7 @@ function stripInternalCodes(str) {
   // Standalone git commit hash: 7-40 hex chars that actually contains a letter a-f,
   // so plain decimal numbers (prices, percentages, IDs) are never touched.
   s = s.replace(/\b[0-9a-f]{7,40}\b/gi, m => /[a-f]/i.test(m) ? '' : m);
+  s = humanizeJargon(s);
   // Tidy up punctuation left behind by the removals above.
   s = s.replace(/\(\s*[,–—-]*\s*\)/g, '')
        .replace(/,\s*,/g, ',')
@@ -1598,6 +1615,10 @@ function buildStockCards(r) {
   const vals = [fv, price].concat(bull != null ? [bull] : []);
   const lo = Math.min.apply(null, vals) * 0.95, hi = Math.max.apply(null, vals) * 1.05;
   const pos = x => (((x - lo) / (hi - lo)) * 100).toFixed(1);
+  // เก็บตก Checkpoint D #6: label "Fair Value $xxx" ถูก translateX(-50%) จากจุด pos(fv)% —
+  // ถ้า pos ใกล้ 0%/100% ครึ่งหนึ่งของข้อความล้นออกนอกการ์ด บน labelPos จึง clamp ไว้ 10–90%
+  // (จุดวงกลมราคายังใช้ pos ตรงของมันเหมือนเดิม ไม่กระทบตำแหน่งจริง)
+  const labelPos = x => Math.min(90, Math.max(10, parseFloat(pos(x)))).toFixed(1);
   const convItems = [['Emma', r.convictionEmma], ['Quinn', r.convictionQuinn], ['Bear', r.convictionBear]];
   return `
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;" class="stk-cards-grid">
@@ -1608,8 +1629,8 @@ function buildStockCards(r) {
       </div>
       <div style="position:relative;height:46px;margin-top:1.5rem;">
         <div style="position:absolute;top:18px;left:0;right:0;height:3px;background:#4A4032;border-radius:2px;"></div>
-        <div style="position:absolute;top:0;left:${pos(fv)}%;transform:translateX(-50%);font-size:.66rem;color:#E0824E;white-space:nowrap;">Fair Value $${fv.toFixed(0)}</div>
-        ${bull != null ? `<div style="position:absolute;top:0;left:${pos(bull)}%;transform:translateX(-50%);font-size:.66rem;color:#6FCB78;white-space:nowrap;">Bull $${bull.toFixed(0)}</div>` : ''}
+        <div style="position:absolute;top:0;left:${labelPos(fv)}%;transform:translateX(-50%);font-size:.66rem;color:#E0824E;white-space:nowrap;">Fair Value $${fv.toFixed(0)}</div>
+        ${bull != null ? `<div style="position:absolute;top:0;left:${labelPos(bull)}%;transform:translateX(-50%);font-size:.66rem;color:#6FCB78;white-space:nowrap;">Bull $${bull.toFixed(0)}</div>` : ''}
         <div style="position:absolute;top:13px;left:${pos(price)}%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#F0E6D2;border:2px solid #E0824E;" title="ราคาตอนนี้"></div>
       </div>
       <div style="font-size:.66rem;color:#8C7F63;margin-top:.5rem;">● ราคาตอนนี้ (${dp.isLive ? 'updated ' + dp.date : 'at analysis ' + r.date}) · Fair Value = ค่าถ่วงน้ำหนักของ 3 นักวิเคราะห์</div>
