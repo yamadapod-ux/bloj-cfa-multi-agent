@@ -96,10 +96,13 @@ ifr.onload = function() {
       // ต้องอ่านผ่าน eval ในบริบทของ iframe เอง (เข้าถึง lexical global ได้)
       try { firstTicker = win.eval('(typeof REPORTS !== "undefined" && REPORTS.length > 0) ? REPORTS[0].ticker : null'); } catch (e) {}
       if (firstTicker) {
-        win.openDetail(firstTicker);
-        var panel = win.document.getElementById('detail-panel');
-        var opened = panel && panel.classList.contains('open');
-        if (!opened) errors.push('openDetail(' + firstTicker + ') ไม่เปิด panel (ไม่มี exception แต่ opened=false)');
+        // Fix Checkpoint D #1: stock detail is now a full page (#page-stock), not a
+        // drawer — render it directly instead of relying on hashchange timing.
+        win.showPage('stock');
+        win.renderStockPage(firstTicker);
+        var panel = win.document.getElementById('page-stock');
+        var opened = panel && panel.classList.contains('active');
+        if (!opened) errors.push('renderStockPage(' + firstTicker + ') ไม่เปิดหน้า (ไม่มี exception แต่ opened=false)');
         var subBtns = win.document.querySelectorAll('#dp-subtabs button');
         for (var j = 0; j < subBtns.length; j++) {
           subBtns[j].click();
@@ -173,17 +176,17 @@ ifr.onload = function() {
   let bad390 = 0;
   for (const group of ['pages', 'detail']) {
     for (const [key, v] of Object.entries(res390[group] || {})) {
-      const flag = v.err || v.crushed || v.overflow;
+      const flag = v.err || v.crushed || v.overflow || v.textLeak;
       if (flag) bad390++;
       console.log((flag ? 'XX ' : 'ok ') + '390px ' + group + ' ' + key + ' ' + JSON.stringify(v));
     }
   }
   console.log('390px checked', Object.keys(res390.pages || {}).length, 'pages +', Object.keys(res390.detail || {}).length, 'detail tabs · problems:', bad390);
   if (bad390 > 0) {
-    console.log('FAIL check_dashboard_runtime (390px) — เจอช่องตารางถูกบีบหรือ element ล้นจอ');
+    console.log('FAIL check_dashboard_runtime (390px) — เจอช่องตารางถูกบีบ/element ล้นจอ หรือ internal code (ACT-/WP-) หลุดลงหน้าเว็บ');
     process.exit(1);
   }
-  console.log('OK   check_dashboard_runtime (390px) — ไม่มีช่องตารางถูกบีบ ไม่มี element ล้นจอ');
+  console.log('OK   check_dashboard_runtime (390px) — ไม่มีช่องตารางถูกบีบ ไม่มี element ล้นจอ ไม่มี internal code หลุด');
   process.exit(0);
 }
 
@@ -194,18 +197,36 @@ function run390Check(chrome, pageIds, tmpDashboard, tmpRoot) {
   const wrap390 = `<!doctype html><body style="margin:0"><div id="out"></div><script>
 var pages=${JSON.stringify(pageIds)},res={pages:{},detail:{}},ifr=document.createElement('iframe');
 ifr.style.cssText='width:390px;height:844px;border:0';ifr.src='../dashboard/index.html';document.body.appendChild(ifr);
-function meas(win,root){var doc=win.document,vw=doc.documentElement.clientWidth,cr=[],ov=[];
+// Fix Checkpoint D #2: also flag any rendered text that leaks internal tracking codes
+// (ACT-xxxx, WP-xxxx) — same problem-counting mechanism as crushed table cells/overflow.
+function leaky(t){return /ACT-\\d|WP-[A-Z0-9]/.test(t||'');}
+function meas(win,root,checkLeak){var doc=win.document,vw=doc.documentElement.clientWidth,cr=[],ov=[];
  root.querySelectorAll('td,th').forEach(function(c){var r=c.getBoundingClientRect(),t=(c.textContent||'').trim();if(r.width>0&&r.height>0&&r.width<30&&t.length>3)cr.push(Math.round(r.width)+'px:'+t.slice(0,20));});
  root.querySelectorAll('*').forEach(function(el){var r=el.getBoundingClientRect();if(!r.width||!r.height||r.right<=vw+1)return;var p=el.parentElement;while(p&&p!==root.parentElement){if(win.getComputedStyle(p).overflowX!=='visible')return;p=p.parentElement;}ov.push((el.id?'#'+el.id:el.tagName+'.'+String(el.className).split(' ')[0])+' r='+Math.round(r.right));});
- return {crushed:cr.length,cs:cr.slice(0,4),overflow:ov.length,os:ov.slice(0,4),sw:doc.documentElement.scrollWidth};}
+ var txt=(root.innerText||root.textContent||''),leak=checkLeak!==false&&leaky(txt),leakSample=null;
+ if(leak){var m=txt.match(/.{0,20}(ACT-\\d+|WP-[A-Z0-9]+).{0,20}/);leakSample=m?m[0].replace(/\\s+/g,' '):'leak';}
+ return {crushed:cr.length,cs:cr.slice(0,4),overflow:ov.length,os:ov.slice(0,4),sw:doc.documentElement.scrollWidth,textLeak:leak,leakSample:leakSample};}
 function seq(steps,i,done){if(i>=steps.length)return done();steps[i]();setTimeout(function(){seq(steps,i+1,done)},350);}
+// Fix Checkpoint D #2 is spec'd for the 5 main pages + stock detail only — other pages
+// (System/Reports/Track/TradeLog/Macro/CrashPlaybook/Methodology etc.) are out of scope
+// for this work package and keep showing ACT-/WP- IDs on purpose (e.g. the Decisions
+// backlog), so the leak check only runs against the in-scope pages.
+var leakPages=['overview','portfolio','research','market','about','stock'];
 ifr.onload=function(){setTimeout(function(){var win=ifr.contentWindow,steps=[];
- pages.forEach(function(p){steps.push(function(){try{win.showPage(p);}catch(e){res.pages[p]={err:e.message};}});steps.push(function(){if(!res.pages[p]){var el=win.document.getElementById('page-'+p);res.pages[p]=meas(win,el);}});});
+ pages.forEach(function(p){steps.push(function(){try{win.showPage(p);}catch(e){res.pages[p]={err:e.message};}});steps.push(function(){if(!res.pages[p]){var el=win.document.getElementById('page-'+p);res.pages[p]=meas(win,el,leakPages.indexOf(p)>=0);}});});
  var tks=[];try{tks=win.eval('REPORTS.map(function(r){return r.ticker})');}catch(e){}
+ // Fix Checkpoint D #1: stock detail is a full page now — render it directly + walk
+ // every sub-tab (except "รายงานเต็ม", the verbatim source report, intentionally
+ // excluded from the leak check — see check_dashboard_runtime.js comment below).
  ['ADSK','AMZN','NOW',tks[0]].filter(function(t,i,a){return t&&a.indexOf(t)===i&&tks.indexOf(t)>=0;}).forEach(function(t){
-  steps.push(function(){try{win.showPage('research');win.openDetail(t);}catch(e){res.detail[t]={err:e.message};}});
-  for(var k=0;k<6;k++)(function(k){steps.push(function(){var b=win.document.querySelectorAll('#dp-subtabs button')[k];if(b)b.click();});steps.push(function(){var b=win.document.querySelectorAll('#dp-subtabs button')[k];if(b)res.detail[t+':'+(b.textContent||k).trim()]=meas(win,win.document.getElementById('detail-panel'));});})(k);
+  steps.push(function(){try{win.showPage('stock');win.renderStockPage(t);}catch(e){res.detail[t]={err:e.message};}});
+  for(var k=0;k<6;k++)(function(k){steps.push(function(){var b=win.document.querySelectorAll('#dp-subtabs button')[k];if(b)b.click();});steps.push(function(){var b=win.document.querySelectorAll('#dp-subtabs button')[k];if(b){var key=t+':'+(b.textContent||k).trim();var r=meas(win,win.document.getElementById('page-stock'));if(b.dataset.t==='full')r.textLeak=false,r.leakSample=null;res.detail[key]=r;}});})(k);
   steps.push(function(){try{win.closeDetail&&win.closeDetail();}catch(e){}});});
+ // Fix Checkpoint D #2: leak-check the stock page (Summary tab + header) for EVERY
+ // ticker in REPORTS (~67), not just the 3-4 sampled above, per the plan's spec.
+ tks.forEach(function(t){
+  steps.push(function(){try{win.showPage('stock');win.renderStockPage(t);res.detail[t+':leakcheck']=meas(win,win.document.getElementById('page-stock'));}catch(e){res.detail[t+':leakcheck']={err:e.message};}});
+ });
  seq(steps,0,function(){document.getElementById('out').setAttribute('data-res',JSON.stringify(res));});},1500);};
 </script></body>`;
   fs.writeFileSync(wrap390Path, wrap390, 'utf8');
@@ -216,10 +237,10 @@ ifr.onload=function(){setTimeout(function(){var win=ifr.contentWindow,steps=[];
       '--allow-file-access-from-files',
       '--disable-web-security',
       '--dump-dom',
-      '--virtual-time-budget=90000',
+      '--virtual-time-budget=150000',
       '--window-size=600,1000',
       toFileUrl(wrap390Path),
-    ], { stdio: ['ignore', fs.openSync(dump390Path, 'w'), 'ignore'], timeout: 120000 });
+    ], { stdio: ['ignore', fs.openSync(dump390Path, 'w'), 'ignore'], timeout: 180000 });
   } catch (e) {
     return null;
   }

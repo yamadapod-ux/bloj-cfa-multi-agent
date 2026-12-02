@@ -77,15 +77,6 @@
     .nav-tab.active::before { border-radius: 45% 55% 58% 42% / 56% 44% 60% 40%; }
     .nav-tab.active:hover { color: #F5EFE0; }
 
-    /* MARQUEE STRIP */
-    .marquee-strip { background: #0F0D0A; overflow: hidden; white-space: nowrap; position: sticky; top: 60px; z-index: 99; border-bottom: 1px solid #332C24; }
-    .marquee-track { display: inline-flex; align-items: center; animation: marqueeScroll 38s linear infinite; padding: .5rem 0; }
-    .marquee-strip:hover .marquee-track { animation-play-state: paused; }
-    .marquee-item { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: #F0E6D2; letter-spacing: .3px; padding: 0 1.5rem; display: inline-flex; align-items: center; gap: .5rem; }
-    .marquee-item b { color: #E0A040; font-weight: 700; }
-    .marquee-dot { color: #6B5D46; }
-    @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
     /* LAYOUT */
     .page { display: none; padding: 1.5rem; max-width: 1400px; margin: 0 auto; }
     .page.active { display: block; }
@@ -208,9 +199,8 @@
     .ticker-sym { font-family: 'Oswald', sans-serif; }
     .report-card .company { font-size: 0.8rem; color: #B8A88A; margin-top: 1px; }
 
-    /* DETAIL PANEL */
-    #detail-panel { display: none; position: fixed; top: 89px; right: 0; width: min(500px, 100vw); height: calc(100vh - 89px); background: #2A2420; border-left: 1px solid #4A4032; overflow-y: auto; z-index: 50; padding: 1.5rem; box-shadow: -4px 0 20px rgba(0,0,0,0.35); }
-    #detail-panel.open { display: block; }
+    /* STOCK DETAIL PAGE (Fix Checkpoint D #1: full page, not drawer) */
+    #page-stock .back-btn { margin-bottom: 1rem; }
     /* WP-DB2: stock detail sub-tabs (ชั้นที่ 2) */
     .dp-subtabs { display:flex; gap:4px; border-bottom:1px solid #4A4032; overflow-x:auto; scrollbar-width:none; margin-bottom:1rem; }
     .dp-subtabs::-webkit-scrollbar { display:none; }
@@ -233,7 +223,7 @@
     /* RESPONSIVE */
     @media (max-width: 768px) {
       .page { padding: 1rem; }
-      #detail-panel { width: 100vw; }
+
       .stat-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -535,8 +525,7 @@
       .nav-tab::before, .nav-tab::after { display: none; } /* paint-drip hover is desktop-only */
       .nav-tabs .nav-tab { font-size: .64rem; padding: .5rem .1rem; min-height: 38px; white-space: normal; line-height: 1.15; text-align: center; }
       .nav-tabs .nav-tab .decisions-badge { display: block; margin: .15rem auto 0; }
-      .marquee-strip { top: 91px; }
-      #detail-panel { top: 121px; height: calc(100vh - 121px); padding: 1rem; }
+
 
       /* Text wrapping inside cards */
       .card, .card-sm, .stat-card, .report-card, .news-card, .sector-card, .thesis-card, .todo-card,
@@ -590,9 +579,7 @@
       /* คอลัมน์ ticker ค้างไว้ตอนเลื่อนตารางกว้างไปด้านข้าง */
       .stock-tbl th:first-child, .stock-tbl td:first-child, #pos-table th:first-child, #pos-table td:first-child,
       #overview-table th:first-child, #overview-table td:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); }
-      /* ไม่มีแถบตัวเลขวิ่งบนมือถือ (ตัวเลขเดียวกันอยู่ในกล่อง KPI แล้ว) · แผงหุ้นเปิดใต้เมนูพอดีทุกจอ */
-      .marquee-strip { display: none; }
-      #detail-panel { top: var(--nav-h, 93px); height: calc(100vh - var(--nav-h, 93px)); height: calc(100dvh - var(--nav-h, 93px)); }
+
       /* เมนู: ป้ายตัวเลขอยู่มุมปุ่ม ปุ่ม Overview จะได้ไม่สูงกว่าปุ่มอื่น */
       .nav-tabs .nav-tab { position: relative; font-size: .7rem; }
       .nav-tabs .nav-tab .decisions-badge { position: absolute; top: 5px; right: 4px; margin: 0; min-width: 0; width: 7px; height: 7px; padding: 0; font-size: 0; line-height: 0; border-radius: 50%; }
@@ -638,28 +625,26 @@
   <span class="updated-tag">Updated: <span id="last-updated"></span></span>
 </nav>
 
-<!-- MARQUEE STRIP -->
-<div class="marquee-strip">
-  <div class="marquee-track" id="marquee-track"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE: STOCK DETAIL (Fix Checkpoint D #1 — full page, not drawer) -->
+<!-- ══════════════════════════════════════════ -->
+<div id="page-stock" class="page">
+  <button class="btn-primary back-btn" onclick="history.length>1?history.back():(location.hash='research')">‹ Back</button>
+  <div id="stk-header"></div>
+  <div id="stk-cards"></div>
+  <div class="card" style="margin-top:1rem;">
+    <div class="dp-subtabs" id="dp-subtabs">
+      <button class="on" data-t="sum">สรุป</button>
+      <button data-t="val">มูลค่า</button>
+      <button data-t="biz">ธุรกิจ</button>
+      <button data-t="fin">งบการเงิน</button>
+      <button data-t="full">รายงานเต็ม</button>
+    </div>
+    <div id="dp-tabcontent"></div>
+  </div>
 </div>
 
-<!-- DETAIL PANEL (slide-in) -->
-<div id="detail-panel">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
-    <span style="font-size:1.1rem;font-weight:700;color:#E0824E;font-family:'Oswald',sans-serif;" id="dp-ticker"></span>
-    <button onclick="closeDetail()" style="background:none;border:none;color:#B8A88A;font-size:1.2rem;cursor:pointer;">✕</button>
-  </div>
-  <div id="dp-header"></div>
-  <div class="dp-subtabs" id="dp-subtabs">
-    <button class="on" data-t="sum">สรุป</button>
-    <button data-t="val">มูลค่า</button>
-    <button data-t="biz">ธุรกิจ</button>
-    <button data-t="fin">งบการเงิน</button>
-    <button data-t="full">รายงานเต็ม</button>
-  </div>
-  <div id="dp-tabcontent"></div>
-  <div id="dp-body"></div>
-</div>
 
 <!-- FULL REPORT MODAL -->
 <div id="full-report-modal" onclick="if(event.target.id==='full-report-modal') closeFullReport()">
@@ -1231,7 +1216,24 @@
 
 <script>
 // ─── INIT ────────────────────────────────────────────────
-document.getElementById('last-updated').textContent = LAST_UPDATED;
+document.getElementById('last-updated').textContent = latestDataDate();
+
+// Fix Checkpoint D #4: "Updated" header used a hardcoded/stale LAST_UPDATED even when
+// portfolio.js or REPORTS had newer dates — show max(LAST_UPDATED, PORTFOLIO_LAST_UPDATED,
+// latest REPORTS date). Simple stopgap until WP6 replaces this properly.
+function latestDataDate() {
+  const dates = [];
+  if (typeof LAST_UPDATED !== 'undefined' && LAST_UPDATED) dates.push(LAST_UPDATED);
+  if (typeof PORTFOLIO_LAST_UPDATED !== 'undefined' && PORTFOLIO_LAST_UPDATED) {
+    const m = String(PORTFOLIO_LAST_UPDATED).match(/^\d{4}-\d{2}-\d{2}/);
+    if (m) dates.push(m[0]);
+  }
+  if (typeof REPORTS !== 'undefined' && REPORTS.length) {
+    const maxReport = REPORTS.reduce((mx, r) => (r.date && r.date > mx) ? r.date : mx, '');
+    if (maxReport) dates.push(maxReport);
+  }
+  return dates.length ? dates.sort().slice(-1)[0] : ((typeof LAST_UPDATED !== 'undefined') ? LAST_UPDATED : '—');
+}
 
 // Price-audit lookup: PRICE_AUDIT_FAIL tickers → audit object
 const STALE_AUDIT = (typeof PORTFOLIO !== 'undefined' && PORTFOLIO.priceAudit)
@@ -1320,7 +1322,9 @@ function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   const pageEl = document.getElementById('page-' + id);
   if (pageEl) pageEl.classList.add('active');
-  document.querySelectorAll('.nav-tab[data-page]').forEach(t => t.classList.toggle('active', t.dataset.page === id));
+  // Fix Checkpoint D #1: stock detail page keeps the "Research" nav tab highlighted
+  const navId = id === 'stock' ? 'research' : id;
+  document.querySelectorAll('.nav-tab[data-page]').forEach(t => t.classList.toggle('active', t.dataset.page === navId));
   closeDetail();
   if (id === 'portfolio') buildPortfolio();
   if (id === 'tradelog') buildTradeLog();
@@ -1338,34 +1342,47 @@ function routeFromHash() {
   const h = (location.hash || '').replace('#', '');
   if (!h) return;
   if (h.startsWith('stock/')) {
-    showPage('overview');
-    openDetail(h.slice(6));
+    showPage('stock');
+    renderStockPage(h.slice(6));
     return;
   }
   if (document.getElementById('page-' + h)) showPage(h);
 }
 window.addEventListener('hashchange', routeFromHash);
 
-// ─── DETAIL PANEL ────────────────────────────────────────
+// ─── STOCK DETAIL (Fix Checkpoint D #1: full page, not a sliding drawer) ──
 let dpCompetitorChart = null, dpSegmentsChart = null;
 let currentDetailReport = null; // WP-DB2: active report for sub-tab switching
 
+// openDetail() is called from many onclick="openDetail('TICKER')" sites across the
+// dashboard (Research cards/table, Overview stock table, Portfolio, Watchlist, Reports…).
+// It now just routes to the full #stock/TICKER page instead of opening a drawer.
 function openDetail(ticker) {
-  const r = REPORTS.find(x => x.ticker === ticker);
-  if (!r) return;
-  if (dpCompetitorChart) { dpCompetitorChart.destroy(); dpCompetitorChart = null; }
-  if (dpSegmentsChart) { dpSegmentsChart.destroy(); dpSegmentsChart = null; }
-  currentDetailReport = r;
-  document.getElementById('dp-ticker').textContent = r.ticker + ' — ' + r.company;
-  document.getElementById('dp-header').innerHTML = buildDetailHeader(r);
-  document.getElementById('detail-panel').classList.add('open');
-  renderDetailTab('sum');
+  if (location.hash !== '#stock/' + ticker) {
+    location.hash = 'stock/' + ticker;
+  } else {
+    renderStockPage(ticker);
+  }
 }
 function closeDetail() {
-  document.getElementById('detail-panel').classList.remove('open');
   if (dpCompetitorChart) { dpCompetitorChart.destroy(); dpCompetitorChart = null; }
   if (dpSegmentsChart) { dpSegmentsChart.destroy(); dpSegmentsChart = null; }
   currentDetailReport = null;
+}
+function renderStockPage(ticker) {
+  const r = REPORTS.find(x => x.ticker === ticker);
+  if (!r) {
+    document.getElementById('stk-header').innerHTML = '<div class="card pad" style="padding:1.25rem;">ไม่พบข้อมูลหุ้นนี้</div>';
+    document.getElementById('stk-cards').innerHTML = '';
+    return;
+  }
+  if (dpCompetitorChart) { dpCompetitorChart.destroy(); dpCompetitorChart = null; }
+  if (dpSegmentsChart) { dpSegmentsChart.destroy(); dpSegmentsChart = null; }
+  currentDetailReport = r;
+  document.getElementById('stk-header').innerHTML = buildStockHeader(r);
+  document.getElementById('stk-cards').innerHTML = buildStockCards(r);
+  document.querySelectorAll('#dp-subtabs button').forEach(b => b.classList.toggle('on', b.dataset.t === 'sum'));
+  renderDetailTab('sum');
 }
 // WP-DB2: ชั้นที่ 2 — 5 sub-tabs ตามสเปก mockup (Summary/Valuation/Business/Financials/Full Report)
 function renderDetailTab(tab) {
@@ -1384,7 +1401,7 @@ function renderDetailTab(tab) {
   }
   else if (tab === 'fin') el.innerHTML = buildTabFinancials(r);
   else if (tab === 'full') el.innerHTML = buildTabFull(r);
-  else el.innerHTML = buildTabSummary(r); // default 'sum'
+  else el.innerHTML = buildStockSummaryTab(r); // default 'sum' — Fix Checkpoint D #1: 3-line real-data summary
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('#dp-subtabs button');
@@ -1493,13 +1510,142 @@ function buildCompetitorProfiles(r) {
     </div>`;
 }
 
+// ── Fix Checkpoint D #2: strip internal tracking codes (ACT-xxxx, WP-xxxx, raw git
+// hashes) from data.js free-text fields right before they are rendered. data.js itself
+// is never edited — this only cleans the string at render time.
+function stripInternalCodes(str) {
+  if (str == null) return str;
+  let s = String(str);
+  s = s.replace(/\bACT-\d+\b/g, '');
+  s = s.replace(/\bWP-[A-Z0-9]+\b/g, '');
+  // Standalone git commit hash: 7-40 hex chars that actually contains a letter a-f,
+  // so plain decimal numbers (prices, percentages, IDs) are never touched.
+  s = s.replace(/\b[0-9a-f]{7,40}\b/gi, m => /[a-f]/i.test(m) ? '' : m);
+  // Tidy up punctuation left behind by the removals above.
+  s = s.replace(/\(\s*[,–—-]*\s*\)/g, '')
+       .replace(/,\s*,/g, ',')
+       .replace(/\(\s*,/g, '(')
+       .replace(/,\s*\)/g, ')')
+       .replace(/\s{2,}/g, ' ')
+       .replace(/\s+([,.;)])/g, '$1')
+       .trim();
+  return s;
+}
+
+// ── Fix Checkpoint D #3: truncate long text to `limit` chars with a "Read more" /
+// "ย่อ" expansion toggle — same UX pattern as togglePortUpd() elsewhere in this file.
+let truncUid = 0;
+function truncReadMore(text, limit) {
+  const full = String(text || '');
+  if (full.length <= limit) return escapeHTML(full);
+  const uid = 'tr' + (++truncUid);
+  const short = full.slice(0, limit - 1) + '…';
+  return `<span id="${uid}-s">${escapeHTML(short)}</span><span id="${uid}-f" style="display:none;">${escapeHTML(full)}</span> ` +
+    `<button type="button" class="port-upd-more" style="display:inline-block;background:none;border:none;color:#E0824E;font-size:.72rem;cursor:pointer;padding:0;" onclick="toggleTrunc('${uid}', this)">อ่านเพิ่ม</button>`;
+}
+function toggleTrunc(uid, btn) {
+  const s = document.getElementById(uid + '-s'), f = document.getElementById(uid + '-f');
+  const opening = f.style.display === 'none';
+  f.style.display = opening ? 'inline' : 'none';
+  s.style.display = opening ? 'none' : 'inline';
+  btn.textContent = opening ? 'ย่อ' : 'อ่านเพิ่ม';
+}
+
 // WP-DB2: ชั้นที่ 2 — header (badge+sector) อยู่นอกแท็บ ใช้กับทุกแท็บ
 function buildDetailHeader(r) {
   return `
     <div style="margin-bottom:1rem;">
-      <span class="badge badge-${r.recommendation}" style="margin-right:.5rem;">${r.recommendation}</span>
-      <span style="font-size:.8rem;color:#B8A88A;">${r.sector}</span>
+      <span class="badge badge-${shortRec(r.recommendation)}" style="margin-right:.5rem;">${escapeHTML(stripInternalCodes(r.recommendation))}</span>
+      <span style="font-size:.8rem;color:#B8A88A;">${escapeHTML(r.sector)}</span>
     </div>`;
+}
+
+// Fix Checkpoint D #1 + #5: full-page header — ticker, company, sector pill, rating
+// badge, cheap/expensive badge computed off the SAME resolved price as Research Library
+// (rlDisplayPrice/stockMos, reused — no separate/duplicated price logic).
+function buildStockHeader(r) {
+  const dp = rlDisplayPrice(r);
+  const mos = stockMos(dp.price, r.blendedFV);
+  const rec = shortRec(r.recommendation);
+  const mosBadge = mos == null ? '' : (mos >= 0
+    ? `<span class="badge badge-BUY">ถูกกว่า FV ${Math.round(mos)}%</span>`
+    : `<span class="badge badge-AVOID">แพงกว่า FV ${Math.round(-mos)}%</span>`);
+  let sectorLabel = stripInternalCodes((r.sector || '—').split('/')[0].trim());
+  if (sectorLabel.length > 40) sectorLabel = sectorLabel.slice(0, 39) + '…';
+  return `
+    <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:1rem;max-width:100%;">
+      <div style="min-width:0;max-width:100%;">
+        <h1 style="margin:0;font-size:1.5rem;overflow-wrap:anywhere;">${escapeHTML(stripInternalCodes(r.company || ''))} <span style="font-weight:500;color:#B8A88A;font-size:1rem;">${escapeHTML(r.ticker)}</span></h1>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem;">
+          <span class="pill m">${escapeHTML(sectorLabel)}</span>
+          <span class="badge badge-${rec}">${escapeHTML(stripInternalCodes(r.recommendation || rec))}</span>
+          ${mosBadge}
+        </div>
+      </div>
+    </div>`;
+}
+
+// Fix Checkpoint D #1: "Price vs Fair Value" + "Team Conviction" cards for the full
+// stock page. Only real data.js fields are used — no invented bear/bull multipliers
+// like the mockup's placeholder `fv*1.28`; the Bull marker is only drawn when
+// `targetBull` actually exists on this report, and there is no bear-case field in
+// data.js today so no Bear marker is drawn (logged — future WP can add one).
+function buildStockCards(r) {
+  const dp = rlDisplayPrice(r);
+  const price = dp.price, fv = r.blendedFV;
+  const bull = (typeof r.targetBull === 'number') ? r.targetBull : null;
+  const mos = stockMos(price, fv);
+  const vals = [fv, price].concat(bull != null ? [bull] : []);
+  const lo = Math.min.apply(null, vals) * 0.95, hi = Math.max.apply(null, vals) * 1.05;
+  const pos = x => (((x - lo) / (hi - lo)) * 100).toFixed(1);
+  const convItems = [['Emma', r.convictionEmma], ['Quinn', r.convictionQuinn], ['Bear', r.convictionBear]];
+  return `
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;" class="stk-cards-grid">
+    <div class="card-sm">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="section-title" style="margin:0;">Price vs Fair Value</div>
+        <span style="font-family:'JetBrains Mono',monospace;font-weight:700;white-space:nowrap;">$${price.toFixed(2)}</span>
+      </div>
+      <div style="position:relative;height:46px;margin-top:1.5rem;">
+        <div style="position:absolute;top:18px;left:0;right:0;height:3px;background:#4A4032;border-radius:2px;"></div>
+        <div style="position:absolute;top:0;left:${pos(fv)}%;transform:translateX(-50%);font-size:.66rem;color:#E0824E;white-space:nowrap;">Fair Value $${fv.toFixed(0)}</div>
+        ${bull != null ? `<div style="position:absolute;top:0;left:${pos(bull)}%;transform:translateX(-50%);font-size:.66rem;color:#6FCB78;white-space:nowrap;">Bull $${bull.toFixed(0)}</div>` : ''}
+        <div style="position:absolute;top:13px;left:${pos(price)}%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#F0E6D2;border:2px solid #E0824E;" title="ราคาตอนนี้"></div>
+      </div>
+      <div style="font-size:.66rem;color:#8C7F63;margin-top:.5rem;">● ราคาตอนนี้ (${dp.isLive ? 'updated ' + dp.date : 'at analysis ' + r.date}) · Fair Value = ค่าถ่วงน้ำหนักของ 3 นักวิเคราะห์</div>
+      <p style="font-size:.8rem;color:#C7B99C;margin-top:.7rem;">${mos == null ? '' : (mos >= 0 ? `ราคาตอนนี้ถูกกว่ามูลค่าที่ประเมิน ${Math.round(mos)}% ทีมจึงมองว่ายังถูก` : `ราคาตอนนี้แพงกว่ามูลค่าที่ประเมิน ${Math.round(-mos)}% ทีมจึงมองว่าแพงเกินไป`)}</p>
+    </div>
+    <div class="card-sm">
+      <div class="section-title">Team Conviction</div>
+      ${convItems.map(([n, v]) => `<div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem;"><span style="font-size:.75rem;color:#C7B99C;width:50px;">${n}</span><div class="conv-bar" style="flex:1;"><div class="conv-fill" style="width:${(v || 0) * 10}%;background:${convColor(v || 0)};"></div></div><span style="font-size:.8rem;font-weight:600;color:${convColor(v || 0)};width:40px;text-align:right;white-space:nowrap;">${v != null ? v.toFixed(1) : '—'}/10</span></div>`).join('')}
+      <div style="margin-top:.8rem;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;">
+        <div><div style="font-size:.7rem;color:#B8A88A;">Entry Zone</div><div style="font-weight:600;font-family:'JetBrains Mono',monospace;">${r.entryZone ? escapeHTML(stripInternalCodes(r.entryZone)) : '—'}</div></div>
+        <div><div style="font-size:.7rem;color:#B8A88A;">Stop-loss</div><div style="font-weight:600;font-family:'JetBrains Mono',monospace;color:#E2725A;">${r.stopLoss != null ? '$' + r.stopLoss.toFixed(2) : '—'}</div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// Fix Checkpoint D #1 + #3: Summary sub-tab — 3 short real-data lines (Why / Key Risk /
+// What Would Change Our Mind), each capped to 90 chars with a "Read more" expansion
+// instead of dumping the full ACT-xxxx-laden paragraph straight onto the page.
+function buildStockSummaryTab(r) {
+  const why = stripInternalCodes((r.thesisBullets && r.thesisBullets[0] && (r.thesisBullets[0].why || r.thesisBullets[0].title)) || r.keyThesis || '—');
+  const risk = stripInternalCodes(r.topRisk || '—');
+  const change = stripInternalCodes(r.thesisInvalidation || (Array.isArray(r.bearFlipTriggers) && r.bearFlipTriggers[0]) || (Array.isArray(r.bullFlipTriggers) && r.bullFlipTriggers[0]) || '—');
+  const row = (icon, color, label, text) => `
+    <div style="display:flex;gap:.6rem;margin-bottom:.9rem;align-items:flex-start;">
+      <span style="color:${color};font-size:1rem;flex-shrink:0;">${icon}</span>
+      <div><div style="font-size:.78rem;font-weight:700;color:#F0E6D2;margin-bottom:.15rem;">${label}</div>
+      <div style="font-size:.82rem;color:#C7B99C;line-height:1.55;">${truncReadMore(text, 90)}</div></div>
+    </div>`;
+  return `
+    <div class="card-sm" style="margin-bottom:1rem;">
+      ${row('✓', '#6FCB78', 'Why', why)}
+      ${row('!', '#E2725A', 'Key Risk', risk)}
+      ${row('↺', '#E0A040', 'What Would Change Our Mind', change)}
+    </div>
+    <button class="btn-primary" style="width:100%;margin-bottom:1rem;" onclick="renderDetailTab('full')">📄 View Full Research Report</button>`;
 }
 
 // ── Tab: สรุป (default) — ทำไมแนะนำแบบนี้ · ความเสี่ยงหลัก · อะไรจะทำให้เปลี่ยนใจ ──
@@ -1609,7 +1755,7 @@ function buildTabValuation(r) {
           ['Max Drawdown', (r.maxDrawdown*100).toFixed(0)+'%'],
           ['Moat', `<span class="moat-${r.moat}">${r.moat}</span>`],
           ['ESG Rating', `<span class="esg-dot esg-${r.esgRating}"></span>${r.esgRating}`],
-          ['Position Size', r.positionSize],
+          ['Position Size', r.positionSize ? escapeHTML(stripInternalCodes(r.positionSize)) : '—'],
         ].map(([l,v]) => `<div><div style="font-size:.7rem;color:#B8A88A;">${l}</div><div style="font-weight:600;font-size:.85rem;">${v}</div></div>`).join('')}
       </div>
     </div>
@@ -1645,12 +1791,12 @@ function buildTabBusiness(r) {
       <div class="section-title">🏢 Business Overview</div>
 
       ${r.businessSummary.oneLiner ? `
-      <p style="font-size:.85rem;color:#F0E6D2;font-weight:500;line-height:1.55;margin:0 0 .85rem;">${r.businessSummary.oneLiner}</p>` : ''}
+      <p style="font-size:.85rem;color:#F0E6D2;font-weight:500;line-height:1.55;margin:0 0 .85rem;">${escapeHTML(stripInternalCodes(r.businessSummary.oneLiner))}</p>` : ''}
 
       ${r.businessSummary.analogy ? `
       <div style="margin-bottom:.85rem;padding:.6rem .75rem;background:rgba(224,130,78,0.12);border-left:3px solid #E0824E;border-radius:0 6px 6px 0;">
         <div style="font-size:.67rem;color:#E0824E;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.3rem;">Comparable to</div>
-        <div style="font-size:.79rem;color:#F0E6D2;line-height:1.55;">${r.businessSummary.analogy}</div>
+        <div style="font-size:.79rem;color:#F0E6D2;line-height:1.55;">${escapeHTML(stripInternalCodes(r.businessSummary.analogy))}</div>
       </div>` : ''}
 
       ${r.businessSummary.moneyFlow && r.businessSummary.moneyFlow.length > 0 ? `
@@ -1663,7 +1809,7 @@ function buildTabBusiness(r) {
                 <div style="width:20px;height:20px;border-radius:50%;background:#3A3226;border:1px solid #E0824E;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#E0824E;font-weight:700;">${i+1}</div>
                 ${i < r.businessSummary.moneyFlow.length - 1 ? '<div style="width:1px;height:10px;background:#4A4032;margin-top:2px;"></div>' : ''}
               </div>
-              <div style="font-size:.79rem;color:#F0E6D2;line-height:1.5;padding-bottom:.15rem;">${step}</div>
+              <div style="font-size:.79rem;color:#F0E6D2;line-height:1.5;padding-bottom:.15rem;">${escapeHTML(stripInternalCodes(step))}</div>
             </div>`).join('')}
         </div>
       </div>` : ''}
@@ -1671,19 +1817,19 @@ function buildTabBusiness(r) {
       ${r.businessSummary.whyDifferent ? `
       <div style="margin-bottom:.75rem;">
         <div style="font-size:.67rem;color:#B8A88A;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.3rem;">Why is it hard to compete?</div>
-        <div style="font-size:.79rem;color:#7FCB86;line-height:1.55;padding:.45rem .65rem;background:#332C24;border-left:2px solid #6FCB78;border-radius:0 5px 5px 0;">${r.businessSummary.whyDifferent}</div>
+        <div style="font-size:.79rem;color:#7FCB86;line-height:1.55;padding:.45rem .65rem;background:#332C24;border-left:2px solid #6FCB78;border-radius:0 5px 5px 0;">${escapeHTML(stripInternalCodes(r.businessSummary.whyDifferent))}</div>
       </div>` : (r.businessSummary.differentiator ? `
       <div style="margin-bottom:.75rem;">
         <div style="font-size:.67rem;color:#B8A88A;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.3rem;">Why is it hard to compete?</div>
-        <div style="font-size:.79rem;color:#7FCB86;line-height:1.55;padding:.45rem .65rem;background:#332C24;border-left:2px solid #6FCB78;border-radius:0 5px 5px 0;">${r.businessSummary.differentiator}</div>
+        <div style="font-size:.79rem;color:#7FCB86;line-height:1.55;padding:.45rem .65rem;background:#332C24;border-left:2px solid #6FCB78;border-radius:0 5px 5px 0;">${escapeHTML(stripInternalCodes(r.businessSummary.differentiator))}</div>
       </div>` : '')}
 
       ${r.businessSummary.simpleRisk ? `
       <div style="font-size:.76rem;color:#E2725A;line-height:1.5;border-top:1px solid #4A4032;padding-top:.55rem;margin-top:.55rem;">
-        ⚠️ <strong>Key Risk:</strong> ${r.businessSummary.simpleRisk}
+        ⚠️ <strong>Key Risk:</strong> ${escapeHTML(stripInternalCodes(r.businessSummary.simpleRisk))}
       </div>` : (r.businessSummary.revenueNote ? `
       <div style="font-size:.74rem;color:#C7B99C;line-height:1.5;border-top:1px solid #4A4032;padding-top:.5rem;margin-top:.5rem;">
-        💰 ${r.businessSummary.revenueNote}
+        💰 ${escapeHTML(stripInternalCodes(r.businessSummary.revenueNote))}
       </div>` : '')}
     </div>` : ''}
 
@@ -1816,9 +1962,9 @@ function buildTabFinancials(r) {
           ['Beta', r.beta != null ? r.beta.toFixed(2) : '—'],
           ['Sharpe (1Y)', r.sharpe1Y != null ? r.sharpe1Y.toFixed(2) : '—'],
           ['Max Drawdown', r.maxDrawdown != null ? (r.maxDrawdown*100).toFixed(0)+'%' : '—'],
-          ['Position Size', r.positionSize || '—'],
+          ['Position Size', r.positionSize ? escapeHTML(stripInternalCodes(r.positionSize)) : '—'],
           ['Stop Loss', r.stopLoss != null ? '$' + r.stopLoss.toFixed(2) : '—'],
-          ['Entry Zone', r.entryZone || '—'],
+          ['Entry Zone', r.entryZone ? escapeHTML(stripInternalCodes(r.entryZone)) : '—'],
         ].map(([l,v]) => `<div><div style="font-size:.7rem;color:#B8A88A;">${l}</div><div style="font-weight:600;font-size:.85rem;">${v}</div></div>`).join('')}
       </div>
     </div>
@@ -2370,7 +2516,7 @@ function buildTeamActivity() {
   const el = document.getElementById('ov-team-activity');
   const items = teamActivityItems();
   if (!items.length) { el.innerHTML = '<li class="muted-empty">ยังไม่มีกิจกรรมล่าสุด</li>'; return; }
-  el.innerHTML = items.map(i => `<li><span class="ov-when">${escapeHTML(i.when)}</span><div>${escapeHTML(i.text)}</div></li>`).join('');
+  el.innerHTML = items.map(i => `<li><span class="ov-when">${escapeHTML(i.when)}</span><div>${escapeHTML(stripInternalCodes(i.text))}</div></li>`).join('');
 }
 
 // WP-DB2: "Closest to Buy Zone" — same BUY-rated REPORTS + entry-zone distance calc the
@@ -2391,7 +2537,7 @@ function buildClosestToBuy() {
     <div><span class="st-ticker">${r.ticker}</span><span class="st-company" style="display:block;">${escapeHTML(r.company)}</span></div>
     <div style="text-align:right;">
       <div style="font-family:'JetBrains Mono',monospace;">$${(r.price || 0).toFixed(2)}</div>
-      <div style="color:var(--text-3);font-size:.72rem;">${r.distToEntry >= 0 ? 'ต้องลงอีก' : 'เข้าโซนแล้ว'} ${Math.abs(r.distToEntry).toFixed(1)}%</div>
+      <div style="color:var(--text-3);font-size:.72rem;">${r.distToEntry <= 0 ? 'ถึงโซนแล้ว' : 'ต้องลงอีก ' + r.distToEntry.toFixed(1) + '%'}</div>
     </div>
   </div>`).join('');
 }
@@ -2430,7 +2576,7 @@ function buildMarketMini() {
     }).join('');
   }
   const noteEl = document.getElementById('market-regime-note');
-  if (noteEl) noteEl.textContent = `โหวต: ${latest.vote || '—'} · บันทึกโดย Atlas ${latest.date}` + (latest.override ? ` · override: ${latest.override}` : '') + (latest.note ? ` — ${latest.note}` : '');
+  if (noteEl) noteEl.textContent = `โหวต: ${latest.vote || '—'} · บันทึกโดย Atlas ${latest.date}` + (latest.override ? ` · override: ${stripInternalCodes(latest.override)}` : '') + (latest.note ? ` — ${stripInternalCodes(latest.note)}` : '');
 
   const kvRow = (label, val, tone) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.85rem;"><span>${label}</span><span class="pill ${tone}">${val}</span></div>`;
   const actionsEl = document.getElementById('market-actions');
@@ -2651,7 +2797,7 @@ function rlHeadline(r) {
   if (!h && typeof SUMMARIES !== 'undefined' && SUMMARIES[r.ticker]) h = SUMMARIES[r.ticker];
   if (!h && Array.isArray(r.thesisBullets) && r.thesisBullets[0]) h = r.thesisBullets[0].why || r.thesisBullets[0].title || '';
   if (!h) h = r.keyThesis || '';
-  h = String(h || '').trim();
+  h = stripInternalCodes(String(h || '').trim());
   return h.length > 90 ? h.slice(0, 89) + '…' : h;
 }
 
@@ -4379,30 +4525,10 @@ function buildMethodology() {
 }
 
 // ─── MARQUEE STRIP ───────────────────────────────────────
-function buildMarquee() {
-  const track = document.getElementById('marquee-track');
-  if (!track) return;
-  const items = [];
-  items.push(`Updated <b>${LAST_UPDATED}</b>`);
-  items.push(`<b>${SUMMARY.totalAnalyzed}</b> analyzed · <b>${SUMMARY.byRating.BUY}</b> BUY · <b>${SUMMARY.byRating.AVOID}</b> AVOID`);
-  items.push(`Avg conviction <b>${SUMMARY.avgConviction}/10</b>`);
-  if (typeof PORTFOLIO !== 'undefined' && PORTFOLIO.summary) {
-    const S = PORTFOLIO.summary;
-    items.push(`Portfolio <b>${fmtUSD(S.totalValue)}</b>`);
-    items.push(`Return <b>${fmtRetPct(S.totalReturnPct)}</b>`);
-    if (S.alpha !== null) items.push(`Alpha vs S&amp;P 500 <b>${fmtRetPct(S.alpha)}</b>`);
-    items.push(`Cash <b>${S.cashPct.toFixed(1)}%</b>`);
-  }
-  if (typeof THESIS_WATCH !== 'undefined' && THESIS_WATCH.length) {
-    const firing = THESIS_WATCH.filter(t => t.healthStatus === 'FIRING').length;
-    if (firing > 0) items.push(`🔴 <b>${firing}</b> thesis firing — see Thesis Watch`);
-  }
-  if (typeof PORTFOLIO !== 'undefined' && PORTFOLIO.watchlist) {
-    items.push(`<b>${PORTFOLIO.watchlist.length}</b> on watchlist`);
-  }
-  const html = items.map(t => `<span class="marquee-item">${t}<span class="marquee-dot">·</span></span>`).join('');
-  track.innerHTML = html + html; // duplicate for seamless loop
-}
+// Fix Checkpoint D #4: removed — the scrolling marquee re-derived its own BUY/AVOID
+// counts from SUMMARY and drifted out of sync with Research's live counts. The
+// mockup has no marquee either; the KPI tiles already show these numbers statically.
+
 
 // ─── MOBILE FIX (Opus 2026-11-30) ─────────────────────────
 // ช่องตารางที่ข้อความยาวเกิน 40 ตัวอักษรได้ data-lc="1" ให้ CSS มือถือตัดบรรทัดที่ความกว้างอ่านได้
@@ -4437,7 +4563,6 @@ function posOpenDate(pos, P) {
 }
 
 // ─── INIT ALL PAGES ──────────────────────────────────────
-buildMarquee();
 buildOverview();
 buildMarketMini();
 buildAbout();
