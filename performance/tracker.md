@@ -1309,6 +1309,51 @@ Cash $6,894.47 → **$7,143.33** (69.5%). Positions 7 → **6**. Total value ~$1
 
 ---
 
+## ALLY / MTZ / CMRE / HUBB / MYRG / NVT Watchlist Entries (2026-11-21, Vera log — market-crash scout round, Regime TRANSITIONAL-CAUTIOUS)
+
+> 6 reports from the 2026-11-21 scout round, all CONDITIONAL PASS at Morgan QA, all non-deploy outcomes — logged in one batch per CLAUDE.md house rules 9/11/12. Regime TRANSITIONAL-CAUTIOUS (Atlas `2026-11-21_regime.md`) blocked new Full/Half positions at analysis time independently of gate outcome; none of the 6 passed their gate anyway, so this is a double-blocked batch (same pattern as FSLR/CNC 2026-09-03/04).
+> **S&P 500 reference for all 6: 6,910.39** (2026-11-20 close — `agent_notes/atlas/2026-11-21_regime.md` § S&P 500 Single Source of Truth; file flags this print as single-vendor Yahoo-only for 11-20 specifically and says not to use it for a hard alpha calc until FRED publishes 11-20 — recorded here per house rule 9 as the analysis-date reference; none of the 6 have a position open so no alpha calc is actually being made off it yet).
+
+### ALLY Watchlist Entry (2026-11-21)
+- **ALLY (Ally Financial Inc.)** — Auto lending / online bank, **Value bucket**
+- **WATCH (NO BUY)** — Blended FV **$45.51** (Emma $47.39×40% + Quinn $46.25×30% + Bear $42.27×30%) vs price **$36.32** → MOS **+20.2%** ✅ passes Value gate but Conviction **6.00/10** (Emma 6/Quinn 6/Bear 6) ❌ (<7.0 Value gate) → dual-gate fail on conviction only
+- Entry zone ≤$38.68 · hypothetical stop $30.94 (−20% from zone top, no position) · Regime TC also blocks new opens independently
+- See `reports/ALLY_2026-11-21.md`. No position — alpha PENDING (thesis tracking only, not deployed).
+
+### MTZ Watchlist Entry (2026-11-21)
+- **MTZ (MasTec, Inc.)** — Infrastructure construction, **Growth bucket (reported-basis lock, organic growth 14.7% < 20%)**
+- **AVOID** — Blended FV **$59.19** (earn-out-adjusted; raw $61.45) vs price **$144.71** → MOS **−59.1%** ❌, Conviction **5.00/10** (Emma 4/Quinn 5/Bear 6) ❌ — both bucket gates tested and fail
+- Entry zone ≤$50.30 · hypothetical stop $41.60 (−20% from report's $52 zone-top calc) · Regime TC also blocks new opens independently
+- See `reports/MTZ_2026-11-21.md`. No position — alpha PENDING (thesis tracking only, not deployed).
+
+### CMRE Watchlist Entry (2026-11-21)
+- **CMRE (Costamare Inc.)** — Marine shipping / container lessor, **Value/STANDARD**
+- **AVOID / WATCH** — Blended FV **$11.47** (Emma $14.32×40% + Quinn $10.07×30% + Bear $9.07×30%) vs price **$12.22** → MOS **−6.1%** ❌, Conviction **4.83/10** (Emma 4.5/Quinn 4/Bear 6) ❌
+- Entry zone ≤$9.75 · hypothetical stop $7.80 (−20% from zone top) · Regime TC also blocks new opens independently
+- See `reports/CMRE_2026-11-21.md`. No position — alpha PENDING (thesis tracking only, not deployed).
+
+### HUBB Watchlist Entry (2026-11-21)
+- **HUBB (Hubbell Incorporated)** — Electrical equipment, **Value/STANDARD (Growth gate fails: TTM growth 16.0% < 20%)**
+- **WAIT** — Blended FV **$328.37** (Emma $338.15×40% + Quinn $370.59×30% + Bear $273.10×30%) vs price **$403.66** → MOS **−18.7%** ❌, Conviction **5.67/10** (Emma 6/Quinn 5/Bear 6) ❌
+- Entry zone ≤$279 · hypothetical stop $223.20 (−20% from zone top) · Regime TC also blocks new opens independently
+- See `reports/HUBB_2026-11-21.md`. No position — alpha PENDING (thesis tracking only, not deployed).
+
+### MYRG Watchlist Entry (2026-11-21)
+- **MYRG (MYR Group Inc.)** — Electrical/transmission contractor, **Growth bucket (reported-basis lock, organic ≈19%)**
+- **AVOID** — Blended FV **$125.99** (Emma $135.64×40% + Quinn $126.78×30% + Bear $112.34×30%) vs price **$247.71** → MOS **−49.1%** ❌ (negative, Growth MOS gate fails both methods), Conviction **5.67/10** (Emma 4.5/Quinn 6/Bear 6.5) ❌
+- Entry zone ≤$107 · hypothetical stop $85.60 (−20% from zone top) · Regime TC also blocks new opens independently
+- See `reports/MYRG_2026-11-21.md`. No position — alpha PENDING (thesis tracking only, not deployed).
+
+### NVT Watchlist Entry (2026-11-21)
+- **NVT (nVent Electric plc)** — Electrical equipment / data-center power & cooling, **Growth/STANDARD**
+- **WAIT** — Blended FV **$96.03** (Emma $102.04×40% + Quinn $106.58×30% + Bear $77.48×30%) vs price **$101.84** → MOS **−5.7%** ❌, Conviction **5.50/10** (Emma 5.5/Quinn 5/Bear 6) ❌
+- Entry zone ≤$81.60 · hypothetical stop $65.28 (−20% from zone top) · Regime TC also blocks new opens independently
+- See `reports/NVT_2026-11-21.md`. No position — alpha PENDING (thesis tracking only, not deployed).
+
+**Batch note:** All 6 are non-deploy, no capital action — cash/positions tables elsewhere in this file are unaffected. Logged together per Leo's `portfolio/decisions.md` batch entry and Max's `portfolio/deployment_log.md` batch entry, same 2026-11-21 analysis date, same S&P 500 reference 6,910.39.
+
+---
+
 ## Weekly Reports
 
 > ⚠️ **Cadence Gap Flag (updated 2026-08-21, PARTIALLY RESOLVED 2026-09-04 — see Week 2026-W36 entry below):** Week 2026-W24 (Jun 9-15) ยังคงสถานะ "IN PROGRESS" และไม่มี weekly report ถูกสร้างสำหรับ W25-W34 (Jun 16 – Aug 21) แม้จะมี analysis ใหม่เกิดขึ้นต่อเนื่อง (TOST 2026-06-17, CRDO 2026-07-06, WPM 2026-07-12, PGR 2026-07-22, DXCM 2026-07-29, ABBV 2026-08-02, ETN 2026-08-05, VRT 2026-08-05, ICE 2026-08-10, NET 2026-08-10, ACGL re-analysis 2026-08-18, TDG 2026-08-18, VEEV re-analysis 2026-08-20, **SHOP 2026-08-21**) — เป็นหลายสัปดาห์ที่ไม่มี weekly output ตาม Vera Protocol บังคับ ("ห้าม run experiment โดยไม่มี Vera output") ควร escalate ให้ Charlie/CIO ทราบและพิจารณาให้ Vera ออก catch-up weekly/quarterly report ครอบคลุมช่วง Jun 16 – Aug 21 ในรอบถัดไป (นอกขอบเขต session นี้ — บันทึกเฉพาะ SHOP entry สำหรับตอนนี้). **เพิ่มเติม:** RDDT stop loss breach ครั้งแรก (2026-08-01, resolved 2026-08-04), NOW STRONG SELL territory ครั้งแรก (2026-08-09, resolved 2026-08-18), GOOGL stopDist หลุดต่ำกว่า 10% ครั้งแรก (2026-08-18), REGN + RDDT STRONG SELL territory (2026-08-18) ยังไม่มี weekly report ครอบคลุมด้วยเช่นกัน — สมควรมีความสำคัญสูงในรอบ catch-up ถัดไป
