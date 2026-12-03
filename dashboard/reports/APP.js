@@ -1,0 +1,2 @@
+window.REPORT_CONTENT = window.REPORT_CONTENT || {};
+window.REPORT_CONTENT["APP"] = "# APP — AppLovin Corporation\n### Equity Research Report · บลจ. CFA Multi-Strategy Aggressive Growth\n\n## คำแนะนำ: HOLD / WAIT FOR PULLBACK\nEntry Zone T1: $380-430 | T2: $330-380 | Blended FV: $460 | MOS: -8.2% | Stop: $330\n\nConviction: Emma 7/10 | Quinn 6/10 | Bear 7/10 | Avg 6.67/10\n\nSensitivity Matrix (Rev CAGR x Software GM): 8/25 cells justify $501 = 32%\nChina binary July 12, 2026 = IMMINENT highest risk\n\n*Report prepared by Charlie | Reviewed by Morgan | 2026-05-17*\n";

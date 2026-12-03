@@ -1,0 +1,2 @@
+window.REPORT_CONTENT = window.REPORT_CONTENT || {};
+window.REPORT_CONTENT["HIMS"] = "# HIMS — Hims & Hers Health, Inc.\n\n| Field | Detail |\n|-------|--------|\n| **Ticker** | NYSE: HIMS |\n| **Current Price** | ~$16.50 |\n| **Recommendation** | **AVOID** |\n| **Date** | 2026-04-24 |\n\n## Executive Summary\nP-W EV $12.75 < $16.50 — AVOID ณ ราคาปัจจุบัน FDA regulatory risk ยังไม่ resolve Kelly=0%\n\n*รายงานนี้จัดทำโดยทีม บลจ. CFA | วันที่ 2026-04-24*\n";

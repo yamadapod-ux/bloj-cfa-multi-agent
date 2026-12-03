@@ -1,0 +1,2 @@
+window.REPORT_CONTENT = window.REPORT_CONTENT || {};
+window.REPORT_CONTENT["STRL"] = "# STRL — Sterling Infrastructure, Inc.\n### Equity Research Report · บลจ. CFA Multi-Strategy Aggressive Growth\n\n## คำแนะนำ: HOLD / WAIT FOR PULLBACK\nEntry Zone $95-110 | Blended FV $96 | MOS -26% | Stop Loss $75 | Max Position 3-4%\n\nConviction: Emma 7/10 | Quinn 6/10 | Bear 5/10 | Avg 6.0/10\n\n*Report สร้างโดย: Charlie | Emma | Quinn | Bear | Leo | 2026-05-07*\n";

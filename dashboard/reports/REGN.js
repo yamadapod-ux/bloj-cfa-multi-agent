@@ -1,0 +1,2 @@
+window.REPORT_CONTENT = window.REPORT_CONTENT || {};
+window.REPORT_CONTENT["REGN"] = "# REGN — Regeneron Pharmaceuticals, Inc. (BUY)\n\nBlended FV $792 | MOS +31.6% | Conviction 7.2/10\n\nWide Moat Pharma at unwarranted discount. Dupixent COPD ramp = missed by market. P/E 14-15x lowest in peer group. FCF Yield ~7%. Value Bucket: MOS ≥ 15% ✅ + Conv ≥ 7.0 ✅\n\nTop Risk: IRA Medicare Drug Negotiation (25-30% prob FY2027) + Eylea Q3 2026 biosimilar negative surprise\n\nSee full report: reports/REGN_2026-06-03.md";

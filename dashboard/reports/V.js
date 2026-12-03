@@ -1,0 +1,2 @@
+window.REPORT_CONTENT = window.REPORT_CONTENT || {};
+window.REPORT_CONTENT["V"] = "# V — Visa Inc.\n### Equity Research Report · บลจ. CFA Multi-Strategy Aggressive Growth\n\nคำแนะนำ: HOLD / WAIT FOR PULLBACK | Entry Zone $285-310 | Blended FV $290.30 | MOS -18.2% | Stop $240\n\nConviction: Emma 7/10 | Quinn 6/10 | Bear 7/10 | Avg 6.7/10\n\n*Report สร้างโดย: Charlie | Emma | Quinn | Bear | Leo | 2026-05-07*\n";

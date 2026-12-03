@@ -1,0 +1,2 @@
+window.REPORT_CONTENT = window.REPORT_CONTENT || {};
+window.REPORT_CONTENT["MRVL"] = "# MRVL — Marvell Technology, Inc.\n### Equity Research Report · บลจ. CFA Multi-Strategy Aggressive Growth\n\n## คำแนะนำ: BUY — Staged Entry\nEntry Zone $65-75 | Blended FV $112 | MOS +56% | Stop Loss $52 | Max Position 3%\n\nConviction: Emma 7/10 | Quinn 6/10 | Bear 6/10 | Avg 6.3/10\n\n*Report สร้างโดย: Charlie | Emma | Quinn | Bear | Leo | 2026-05-06*\n";

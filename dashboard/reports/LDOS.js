@@ -1,0 +1,2 @@
+window.REPORT_CONTENT = window.REPORT_CONTENT || {};
+window.REPORT_CONTENT["LDOS"] = "# LDOS — Leidos Holdings, Inc.\n### Equity Research Report · บลจ. CFA Multi-Strategy Aggressive Growth\n\nคำแนะนำ: HOLD / WAIT FOR PULLBACK | Entry Zone $95-115 | Blended FV $105 | MOS -8.6% | Stop $80\n\nConviction: Emma 6/10 | Quinn 5/10 | Bear 8/10 | Avg 6.3/10\n\n*Report สร้างโดย: Charlie | Emma | Quinn | Bear | Leo | 2026-05-14*\n";

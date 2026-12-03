@@ -1,0 +1,2 @@
+window.REPORT_CONTENT = window.REPORT_CONTENT || {};
+window.REPORT_CONTENT["TMDX"] = "# TMDX — Equity Research Report\n\n| Field | Detail |\n|-------|--------|\n| **Ticker** | TMDX (NASDAQ) |\n| **Current Price** | ~$40.00 |\n| **Recommendation** | **AVOID / WAIT** |\n| **Date** | 2026-04-24 |\n\n## Executive Summary\nP-W EV $22.96 vs ราคา $40 = -42.6% expected downside. Kelly=0%. AVOID ณ ราคาปัจจุบัน รอ $15-22 หลัง investigation resolved\n\n*รายงานนี้จัดทำโดยทีม บลจ. CFA | วันที่ 2026-04-24*\n";

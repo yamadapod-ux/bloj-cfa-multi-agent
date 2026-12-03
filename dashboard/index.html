@@ -2025,23 +2025,42 @@ function buildTabFinancials(r) {
   `;
 }
 
-// ── Tab: รายงานเต็ม — โหลด fullContent ตรงในแท็บ ──
-function buildTabFull(r) {
-  if (r.fullContent) {
-    let html;
-    try {
-      html = (typeof marked !== 'undefined') ? marked.parse(r.fullContent)
-        : '<pre style="white-space:pre-wrap;color:#F0E6D2;font-family:JetBrains Mono,monospace;font-size:.8rem;">' + escapeHTML(r.fullContent) + '</pre>';
-    } catch (e) {
-      html = '<pre style="white-space:pre-wrap;color:#F0E6D2;font-family:JetBrains Mono,monospace;font-size:.8rem;">' + escapeHTML(r.fullContent) + '</pre>';
-    }
-    return `<div class="card-sm md-prose" style="font-size:.82rem;line-height:1.6;">${html}</div>`;
+// ── WP-T2 (2026-12-03): fullContent ถูกย้ายไป dashboard/reports/<TICKER>.js แล้ว
+// loadFullReport() คือจุดเดียวที่โหลด — ตอนนี้โหลดแบบ dynamic <script> ตอนกดเปิดรายงาน
+window.REPORT_CONTENT = window.REPORT_CONTENT || {};
+function loadFullReport(r, onReady) {
+  if (!r) { onReady(null); return; }
+  if (typeof r.fullContent === 'string' && r.fullContent.length > 0) { onReady(r.fullContent); return; } // เผื่อ entry เก่าที่ยังฝัง inline
+  if (window.REPORT_CONTENT[r.ticker]) { onReady(window.REPORT_CONTENT[r.ticker]); return; }
+  const s = document.createElement('script');
+  s.src = 'reports/' + encodeURIComponent(r.ticker) + '.js';
+  s.onload = () => onReady(window.REPORT_CONTENT[r.ticker] || null);
+  s.onerror = () => onReady(null);
+  document.head.appendChild(s);
+}
+function renderFullContentHTML(content) {
+  if (!content) return null;
+  try {
+    return (typeof marked !== 'undefined') ? marked.parse(content)
+      : '<pre style="white-space:pre-wrap;color:#F0E6D2;font-family:JetBrains Mono,monospace;font-size:.8rem;">' + escapeHTML(content) + '</pre>';
+  } catch (e) {
+    return '<pre style="white-space:pre-wrap;color:#F0E6D2;font-family:JetBrains Mono,monospace;font-size:.8rem;">' + escapeHTML(content) + '</pre>';
   }
-  return `
-    <div class="card-sm" style="margin-bottom:1rem;">
-      <p style="color:#E0A040;">⚠ ยังไม่มี <code>fullContent</code> ฝังไว้ใน <code>data.js</code> สำหรับรายงานนี้</p>
-      <p style="font-size:.8rem;color:#C7B99C;">เปิดไฟล์ markdown ตรงได้ที่: <code>${r.reportFile || 'reports/' + r.ticker + '_' + r.date + '.md'}</code></p>
-    </div>`;
+}
+
+// ── Tab: รายงานเต็ม — โหลดผ่าน loadFullReport() แบบ async ──
+function buildTabFull(r) {
+  loadFullReport(r, (content) => {
+    const el = document.getElementById('dp-tabcontent');
+    if (!el || !currentDetailReport || currentDetailReport.ticker !== r.ticker) return; // ผู้ใช้สลับแท็บ/หุ้นไปแล้ว
+    const html = renderFullContentHTML(content);
+    el.innerHTML = html ? `<div class="card-sm md-prose" style="font-size:.82rem;line-height:1.6;">${html}</div>` : `
+      <div class="card-sm" style="margin-bottom:1rem;">
+        <p style="color:#E0A040;">⚠ ยังไม่มีรายงานเต็มสำหรับหุ้นนี้ (<code>dashboard/reports/${escapeHTML(r.ticker)}.js</code> ไม่พบ)</p>
+        <p style="font-size:.8rem;color:#C7B99C;">เปิดไฟล์ markdown ตรงได้ที่: <code>${r.reportFile || 'reports/' + r.ticker + '_' + r.date + '.md'}</code></p>
+      </div>`;
+  });
+  return `<div class="card-sm" style="margin-bottom:1rem;"><p style="color:#B8A88A;font-size:.82rem;">⏳ กำลังโหลดรายงานเต็ม…</p></div>`;
 }
 
 // ─── FULL REPORT MODAL ───────────────────────────────────
@@ -2049,26 +2068,22 @@ function openFullReport(ticker) {
   const r = REPORTS.find(x => x.ticker === ticker);
   if (!r) return;
   const body = document.getElementById('frm-body');
-  if (r.fullContent) {
-    if (typeof marked !== 'undefined') {
-      try {
-        body.innerHTML = marked.parse(r.fullContent);
-      } catch (e) {
-        body.innerHTML = '<pre style="white-space:pre-wrap;color:#F0E6D2;font-family:JetBrains Mono,monospace;font-size:.8rem;">' + escapeHTML(r.fullContent) + '</pre>';
-      }
-    } else {
-      body.innerHTML = '<pre style="white-space:pre-wrap;color:#F0E6D2;font-family:JetBrains Mono,monospace;font-size:.8rem;">' + escapeHTML(r.fullContent) + '</pre>';
-    }
-  } else {
-    body.innerHTML = `
-      <h1>${r.ticker} — ${r.company}</h1>
-      <p style="color:#E0A040;">⚠ No <code>fullContent</code> embedded in <code>data.js</code> for this report.</p>
-      <p>Open the markdown file directly at: <code>${r.reportFile || 'reports/' + r.ticker + '_' + r.date + '.md'}</code></p>
-      <p style="color:#C7B99C;font-size:.85rem;">Leo will embed the full content into data.js on next analysis — for older reports, run <code>backfill</code> or open the .md file directly in Obsidian.</p>
-    `;
-  }
+  body.innerHTML = '<p style="color:#B8A88A;">⏳ กำลังโหลดรายงานเต็ม…</p>';
   document.getElementById('full-report-modal').classList.add('open');
   document.body.style.overflow = 'hidden';
+  loadFullReport(r, (content) => {
+    if (!document.getElementById('full-report-modal').classList.contains('open')) return; // ปิด modal ไปแล้ว
+    const html = renderFullContentHTML(content);
+    if (html) {
+      body.innerHTML = html;
+    } else {
+      body.innerHTML = `
+        <h1>${r.ticker} — ${r.company}</h1>
+        <p style="color:#E0A040;">⚠ No full report file found at <code>dashboard/reports/${escapeHTML(r.ticker)}.js</code>.</p>
+        <p>Open the markdown file directly at: <code>${r.reportFile || 'reports/' + r.ticker + '_' + r.date + '.md'}</code></p>
+      `;
+    }
+  });
 }
 function closeFullReport() {
   document.getElementById('full-report-modal').classList.remove('open');

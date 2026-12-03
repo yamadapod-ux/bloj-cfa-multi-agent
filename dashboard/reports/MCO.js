@@ -1,0 +1,2 @@
+window.REPORT_CONTENT = window.REPORT_CONTENT || {};
+window.REPORT_CONTENT["MCO"] = "MCO HOLD/WAIT | Price ~$448 | Blended FV $429 (Emma $445x40% + Quinn $441x35% + Bear $386x25%) | MOS -4.2% | Conviction 7.0/10 | Value Bucket | NRSRO oligopoly moat | Bond issuance Q1 2026 >$2T | MA Analytics 47% recurring | Entry zone $390-415 | Stop $359 (-20%) | Forward Sharpe -0.28 = no deploy at $448 | Kelly negative at $448 | Sector: Financial Data Infrastructure (NEW) | Morgan CONDITIONAL PASS | 2026-06-10";
