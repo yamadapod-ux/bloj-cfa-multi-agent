@@ -248,7 +248,7 @@
       "owner": "Hermes",
       "created": "2026-11-24",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 127-130",
@@ -264,6 +264,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "WP4 เสร็จ: เพิ่มคำสั่ง digest ใน actions.js (commit 41ab016) — crashPlaybook openDecision/resolvedDecisions มี id+date อยู่แล้วจาก D1/D5/D6 ไม่ต้องแก้เพิ่ม"
         }
       ]
     },

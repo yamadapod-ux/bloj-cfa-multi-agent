@@ -75,8 +75,8 @@ const PLAN_PROGRESS = [
   {
     "id": "WP4",
     "label": "WP4 — Digest ของ CIO",
-    "status": "in_progress",
-    "note": "ACT-0009 (open)"
+    "status": "done",
+    "note": "ACT-0009 (done)"
   },
   {
     "id": "WP-DB2",
