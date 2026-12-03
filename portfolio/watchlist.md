@@ -11778,3 +11778,44 @@ Sources: [OBDC release](https://www.sec.gov/Archives/edgar/data/1655888/00016558
 **Sources:** Yahoo Finance (AON/WTW/GSHD), Google Finance (AON), Robinhood (MMC/GSHD), MarketBeat (MMC/GSHD), Coinglass (WTW), Finabase (GSHD), PR Newswire + scanx.trade (GSHD restatement/litigation/Nasdaq notice), GSHD IR preliminary Q3 2026 release
 
 *Max — 2026-12-02 | Scout Round 111 (Insurance Brokers, shortened scope เนื่องจาก ACT-0001 [L2] เลยกำหนด 3 วัน — 4 screened; 0 fast-track / 0 learning-queue / 4 reject [Filter A ราคา 3, Filter A reason-gate 1: GSHD]; prune 0 de-listed, live 11 คงเดิม)*
+
+## Scout Report § Round 112 (Freight Railroads — shortened scope) — 2026-12-03
+
+**Step 0 (WP3):** `node scripts/actions.js check` ก่อนเริ่ม — เปิดอยู่ 18 เรื่อง, เลยกำหนด 6 รายการ: **ACT-0001 [L2] owner=Charlie "ADBE escalate to full pipeline" เลย 4 วัน (แย่ลงจาก 3 วันของ R111)** + 5 รายการ WP4-WP8 [L1] owner=Hermes เลย 2 วัน + 4 รายการครบกำหนดวันนี้ (ACT-0016/17/18/19, owner=Opus — checkpoint ของ Opus ไม่ใช่งาน scout) ทั้งหมดไม่มี item owner=Max โดยตรง แต่ ACT-0001 เป็น L2 overdue ต่อเนื่อง 2 รอบ scout ติดกันแล้ว (R111→R112) เป็นสัญญาณให้ **ย่อรอบ scout นี้ลงต่อเนื่อง** ตามกฎ WP3 — เลือกสแกนสั้น (4 ticker) แทน full 9-14 ticker sweep
+
+**Prune (Step 0):** ตรวจ `dashboard/portfolio.js` + Archive — ไม่มีตัวใด stale/thesis-dead ใหม่ที่ต้อง de-list รอบนี้ (คงค่าจาก R111: live 11, Archive ไม่เปลี่ยน)
+
+**Sector:** Freight Railroads (Class I) — **sector ใหม่ในฐานะ dedicated round** (UNP เคยถูก spot-check ครั้งเดียวใน mixed cross-sector scan Round 32 [2026-09-23, reject Filter A -12.5%]; CSX ถูก list ชื่อไว้ใน Round 51 Airlines/Transportation title แต่ไม่มี verdict row จริงในไฟล์) — สแกน **UNP, NSC, CSX, CNI**
+
+**Hard-exclusion check:** 4 ชื่อนี้ไม่อยู่ใน exclusion list (PODD/ZTS/NKE/MMS/SLM/CRI/NBIX/BYD/WGO/OWL), ไม่อยู่ใน `dashboard/portfolio.js` OPEN/CLOSED, ไม่มี formal verdict row ใน `decisions.md` (grep ยืนยันแล้ว)
+
+### Filter A (price vs 52W high, 2-source cross-check)
+
+| Ticker | Source 1 | Source 2 | % off 52W high | ผล |
+|---|---|---|---|---|
+| **UNP** | MetaCap: close $303.54 (Dec 2), 52W high $315.99 (set 2026-07-23) ([link](https://metacap.si/stocks/unp/)) | myMotherLode/Nasdaq feed: close $303.54, 52W High $315.99 ([link](http://money.mymotherlode.com/clarkebroadcasting.mymotherlode/quote/detailedquote?Symbol=NY%3AUNP)) | **−3.9%** | ❌ Filter A |
+| **NSC** | stockanalysis.com: close $338.26 (Dec 2), 52W Range high $358.60 ([link](https://stockanalysis.com/stocks/nsc/)) | FinancialContent/Cboe feed: $336.08 intraday, 52wk Range high $358.60 ([link](https://markets.financialcontent.com/stocks/quote?Symbol=NY%3ANSC)) | **−5.7% to −6.3%** | ❌ Filter A |
+| **CSX** | Google Finance/Keenable: close $52.58 (Dec 2), 52-wk high $53.60 ([link](https://cards.keenable.ai/w/01a239be-4aaa-79e2-88b3-4dd01c0fbcc1)) | CNBC: 52 Week High $53.60 (date 07/27/26) ([link](https://cnbc.com/quotes/CSX)) | **−1.9%** | ❌ Filter A |
+| **CNI** (NYSE, USD) | Google Finance: high $126.52 intraday, 52-wk high $131.55 ([link](https://google.com/finance/quote/CNI:NYSE)) | CNBC: 52 Week High $131.55 (date 07/24/26) ([link](https://cnbc.com/quotes/CNI)) | **−3.8% to −4.0%** | ❌ Filter A |
+
+**หมายเหตุ data-integrity:** พบตัวเลข CNI ที่ขัดกันในผลค้นหา (fundlibrary แสดง 52W high $185.25/low $128.44 ซึ่งดูเหมือนราคา CAD บน TSX ปนกับ USD บน NYSE, และ Reuters แสดงเลขที่ดูเป็น stale snapshot) — ใช้เฉพาะ Google Finance (NYSE ticker ชัดเจน) + CNBC (ตรงกัน $131.55) เป็น 2-source cross-check ตาม CLAUDE.md, ไม่ใช้ตัวเลขที่ปนสกุลเงิน/exchange
+
+### Final routing — Round 112
+
+| Ticker | ผล | ตกที่ | re-screen เมื่อ |
+|---|---|---|---|
+| UNP | ❌ reject | Filter A (−3.9%) | ราคาลงแตะ ≤$252.79 (−20% จาก high $315.99) |
+| NSC | ❌ reject | Filter A (−5.7~6.3%) | ราคาลงแตะ ≤$286.88 (−20% จาก high $358.60) |
+| CSX | ❌ reject | Filter A (−1.9%) | ราคาลงแตะ ≤$42.88 (−20% จาก high $53.60) |
+| CNI | ❌ reject | Filter A (−3.8~4.0%) | ราคาลงแตะ ≤$105.24 (−20% จาก high $131.55) |
+
+**Funnel: 4 screened · 0 fast-track · 0 learning-queue · 4 reject (ทั้งหมด Filter A)** · ไม่เพิ่ม Pending Analysis · ไม่เพิ่ม `buy_list.md` · ไม่มี fast-track → ไม่สร้าง ledger item
+
+**ข้อสังเกตส่ง Charlie/CIO:**
+1. **Freight Railroads ทั้งกลุ่มเทรดใกล้ 52W high มาก (−1.9% ถึง −6.3% เท่านั้น)** — ไม่ใช่ sector beaten-down เลย ตรงข้ามกับสมมติฐานเริ่มต้นว่า cyclical/Industrials อาจมี dislocation (Class I rails benefit จาก pricing power + mix ที่ดีกว่า truck competition ปีนี้) — ไม่แนะนำ re-scout sector นี้ในเร็วๆนี้ เว้นแต่มี correction ใหม่ชัดเจน
+2. **ACT-0001 (ADBE escalate, Charlie) ยังค้างอยู่ 4 วันแล้ว เลยจาก R111 ต่อเนื่อง** — เป็นงานนอกเหนือ scope ของ Max ยกระดับการ flag ให้ CIO/Charlie จัดการ เพราะเป็น L2 ที่เลยกำหนดต่อเนื่อง 2 รอบ scout ติดกันแล้ว
+3. หลัง 112 รอบของ scout ที่ผ่านมา sector/sub-industry ส่วนใหญ่ของ US equity universe ถูกสแกนไปแล้วอย่างน้อยครั้งเดียว — รอบถัดไปควรพิจารณา re-scan sector ที่ data stale เกิน 45-60 วันและมีสัญญาณ dislocation ใหม่ (เช่น ติดตามข่าว sector-specific) มากกว่าหา sector ใหม่ล้วนๆ ซึ่งเหลือน้อยลงเรื่อยๆ
+
+**Sources:** MetaCap, myMotherLode (UNP); stockanalysis.com, FinancialContent/Cboe (NSC); Google Finance, Keenable, CNBC (CSX); Google Finance, CNBC (CNI)
+
+*Max — 2026-12-03 | Scout Round 112 (Freight Railroads, shortened scope เนื่องจาก ACT-0001 [L2] เลยกำหนด 4 วันต่อเนื่อง — 4 screened; 0 fast-track / 0 learning-queue / 4 reject [ทั้งหมด Filter A]; prune 0 de-listed, live 11 คงเดิม)*
