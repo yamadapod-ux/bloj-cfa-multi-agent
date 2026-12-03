@@ -421,3 +421,57 @@ Leo สามารถบันทึกและ push Life OS ได้
 - **คะแนน Data Quality Score ต้องซื่อสัตย์** — ถ้าข้อมูลไม่ดีพอ ให้ score ต่ำ แม้ format จะสมบูรณ์
 - ตอบภาษาไทย
 - **ห้าม pass report ที่ Data Quality Score < 6 ไม่ว่าจะไม่มี HIGH issue**
+
+
+---
+
+## Morgan QA Protocol (ย้ายจาก CLAUDE.md — WP-T1)
+
+> ย้ายมาจาก `CLAUDE.md` ตาม WP-T1 (ย่อ CLAUDE.md) — เนื้อหาเดิมทุกคำ ไม่มีการเปลี่ยนความหมายของกฎ (ไฟล์นี้เป็นฉบับ .proposed รอ CIO อนุมัติเขียนจริงคู่กับ CLAUDE.md.proposed)
+
+## Morgan QA Protocol (บังคับ — ต้อง output checklist ใน report)
+
+ทุก report ต้องมี section **"Morgan QA Verification"** ก่อน Leo รับงาน:
+
+### Data Integrity (ต้อง PASS ทุกข้อ)
+- [ ] Stock price verified from ≥ 2 sources
+- [ ] Market cap = shares × price (calculation check ±10%)
+- [ ] FV/Price → MOS calculation correct
+- [ ] All financial ratios within plausible range (เช่น ROIC -30% to +200%)
+- [ ] No data older than 30 days unless flagged explicitly
+
+### Rule Compliance (ต้อง PASS ทุกข้อ)
+- [ ] Recommendation aligns with MOS threshold (BUY → MOS ≥ 15% Value, Reverse DCF pass Growth)
+- [ ] Conviction tier match (BUY → size ตรงกับ tier: Value ≥7.0 Full / 6.0–6.9 Half / 5.0–5.9 Starter 1% · Growth ≥6.5 Full / 5.5–6.4 Half / 4.5–5.4 Starter 1% · ต่ำกว่านั้น = AVOID) + Binary Catalyst Guard ผ่าน (Bear ไม่มี unresolved binary event) + Starter ใน TC/RISK-OFF ได้ (CIO อนุมัติ Option B 2026-11-24) แต่ต้อง flag `regime-exception position`; Full/Half ขนาดเต็มใน TC/RISK-OFF = FAIL **เว้นแต่เป็น T1 (3%) priority top-3 ตาม Crash Playbook (นิยาม D6: Morgan PASS + MOS ผ่าน + tier Full/Half) ที่ Morgan PASS แล้ว** (CIO decision D1 2026-11-24, ดู Deployment Rules ข้อ 1) ซึ่งต้อง flag `REGIME-EXCEPTION-T1` **หรือเป็น Full/Half ที่เปิด 1% คงที่ผ่าน MOS gate + Binary Catalyst Guard แต่ไม่ติด top-3** (CIO decision D5 2026-12-02) ซึ่งต้อง flag `REGIME-EXCEPTION-STARTER` — ถ้า Full/Half เปิดขนาดเต็ม tier ระหว่าง TC/RISK-OFF โดยไม่มี flag ข้อยกเว้นใดข้างต้น = FAIL
+- [ ] Macro Regime check: current regime + position size multiplier applied correctly
+- [ ] Stop loss within IPS bounds (-20% per position rule)
+- [ ] Position size ≤ 10%, ≥ 3% (ถ้า deploy Full/Half; Starter = 1% คงที่)
+- [ ] VS2 validation (`TRIAL`): ประเภทธุรกิจ + pre-registration (1.5) + judgment-call sensitivity (1.6) + blind re-derivation (1.7, เฉพาะ BUY) — รายละเอียดใน `.claude/agents/qa.md` Step 2.6
+
+### Source Annotation (ต้อง PASS)
+- [ ] Every financial number has source citation (URL หรือ "SEC 10-Q YYYY-MM")
+- [ ] No "around X" or "approximately X" estimates without explicit range
+- [ ] Atlas Macro Brief + Regime record referenced explicitly ใน report
+- [ ] Shares outstanding verified (cross-check market cap ÷ price ≈ shares)
+
+### Decision
+```
+PASS            → ส่ง Leo ดำเนินการต่อได้ทันที
+FAIL            → list ทุก issue → ส่ง back ให้ agent ที่รับผิดชอบ revise ก่อน re-submit
+CONDITIONAL PASS → list caveats → ส่งต่อ Leo พร้อม warning flag ติดไว้ใน report
+```
+
+**Morgan reject rate target: 15–25%** — ถ้า PASS ทุกครั้ง = Morgan ไม่ทำงานจริง
+
+### Morgan Reject Type Tracking (ป้องกัน gaming reject rate)
+Morgan บันทึก reject type ทุกครั้ง — Vera review รายไตรมาส:
+
+| Type | คำอธิบาย | ป้องกัน gaming |
+|------|---------|---------------|
+| `DATA_ERROR` | ตัวเลขผิด, shares outstanding ผิด, price ผิด | หนักสุด |
+| `RULE_VIOLATION` | Conviction ไม่ผ่าน gate, MOS ไม่ถึงเกณฑ์ | หนัก |
+| `SOURCE_MISSING` | ไม่มี source annotation, ตัวเลขลอย | กลาง |
+| `SANITY_FAIL` | Market cap ไม่ลงตัว, MOS > +100% ไม่ verify | กลาง |
+| `FORMAT` | Section หาย, emoji ผิด, format เล็กน้อย | เบา |
+
+ถ้า >80% ของ reject เป็น `FORMAT` เท่านั้น → Vera flag: "Morgan gaming reject rate — rejecting trivial issues to meet 15-25% target"

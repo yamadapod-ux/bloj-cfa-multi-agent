@@ -231,3 +231,104 @@ Charlie ต้องระบุ bucket ของหุ้นในรายง�
 ระบุใน report header: `Bucket: Value / Growth` + `Tier: Full / Half / Starter / AVOID`
 
 **Binary Catalyst Guard (บังคับ):** ห้ามเปิด position ใดๆ (รวม Starter) ถ้า Bear ระบุ unresolved binary catalyst/earnings event — ต้องรอผลยืนยันก่อน · **Regime:** TC/RISK-OFF บล็อก Full/Half ขนาดเต็ม แต่ Starter 1% เปิดได้ (CIO อนุมัติ 2026-11-24) — flag `regime-exception position` · **Full/Half ที่ผ่าน gate แต่ไม่ติด top-3 เปิดได้ 1% แบบเดียวกับ Starter** (D5, CIO อนุมัติ 2026-12-02) — flag `regime-exception position` + tag `REGIME-EXCEPTION-STARTER` · **T1 (3%) เปิดได้เฉพาะ priority top-3 Morgan-PASS (นิยาม D6: Morgan PASS + MOS ผ่าน + tier Full/Half) ตาม Crash Playbook** (CIO decision D1 2026-11-24, ต้องผ่าน 1.7 blind ก่อนเสมอ) — flag `regime-exception position` + tag `REGIME-EXCEPTION-T1` · **Consensus rating (WP-E E3):** ทุกรายงานบันทึก Street consensus rating (Buy/Hold/Sell จาก ≥2 แหล่ง) คู่กับ Street PT ที่มีอยู่แล้ว ไม่ต้อง backfill รายงานเก่า · **อ่าน CLAUDE.md ฉบับสดเสมอ**
+
+
+---
+
+## Research Report Format (ย้ายจาก CLAUDE.md — WP-T1)
+
+> ย้ายมาจาก `CLAUDE.md` ตาม WP-T1 (ย่อ CLAUDE.md) — เนื้อหาเดิมทุกคำ ไม่มีการเปลี่ยนความหมายของกฎ (ไฟล์นี้เป็นฉบับ .proposed รอ CIO อนุมัติเขียนจริงคู่กับ CLAUDE.md.proposed)
+
+### Header Structure (ลำดับบังคับ)
+```
+# [EMOJI] TICKER — Company Name
+### Equity Research Report · บลจ. CFA Multi-Strategy Aggressive Growth
+
+📌 ข้อมูลหลัก  (table: Ticker, Date, Price, Market Cap, Sector)
+🎯 คำแนะนำ    (table: Recommendation, Entry Zone, Blended FV, MOS, Stop Loss, Max Position)
+📊 Score Dashboard (table: Blended FV, MOS, ESG, Conviction, Horizon)
+
+> ⚡ TL;DR — อ่าน 30 วินาที (3 bullets: Verdict / ทำไม / Downside Risk)
+```
+
+### Section Emojis (บังคับใช้นำหน้าทุก heading)
+| Section | Emoji |
+|---------|-------|
+| Executive Summary | 📋 |
+| Investment Thesis | 💡 |
+| Business Deep Dive (แทนที่ Business Overview) | 🏢 |
+| Moat Analysis | 🏰 |
+| Sector / Peer Comparison | 📊 |
+| Valuation | 💰 |
+| Quantitative Risk | 📉 |
+| ESG Risk Scorecard | 🌱 |
+| Conviction Level Score | 💪 |
+| What Would Change Our Mind | 🔄 |
+| Recommendation | 🎯 |
+| Risk Summary | ⚠️ |
+| Catalysts Calendar | 📅 |
+| CFA Concepts | 📚 |
+| Behind the Scenes | ⚙️ |
+| Conclusion | 🏁 |
+
+### Bear's Anti-Convergence Protocol (บังคับเมื่อ unanimity สูง)
+ถ้า Emma + Quinn + Bear ให้ conviction ≥ 8 ทั้ง 3 คน **และ** gap < 1.5 → Bear ต้องเขียน **"Convergence Risk Note"** เพิ่มใน `agent_notes/bear/` และใน report section ⚙️ Behind the Scenes:
+- "สมมติ thesis ผิด — สาเหตุที่เป็นไปได้มีอะไรบ้าง?"
+- "มี blind spot ใดที่ทั้ง 3 agents อาจ share เหมือนกัน?"
+- "ถ้า Burry / Grantham / contrarian ระดับโลกดู deal นี้ จะแย้งอะไร?"
+
+**ผลลัพธ์ที่เป็นไปได้ 2 แบบ — ทั้งสองถือเป็น honest output:**
+- Bear **เจอ** counter-argument → เพิ่มใน report ตามปกติ ทีมพิจารณาก่อน finalize
+- Bear **ไม่เจอ** → flag **"Strong Convergence Verified"** (ไม่ใช่ warning) — ระบุว่า checklist ผ่านครบ ห้าม manufacture dissent เพื่อหลีกเลี่ยง flag
+
+### Conviction Bar Format (บังคับแทน bullet list)
+```
+Emma   ██████░░░░  6/10  — [brief reasoning]
+Quinn  █████░░░░░  5/10  — [brief reasoning]
+Bear   ███████░░░  7/10  — [brief reasoning]
+──────────────────────────────────────────
+Avg    ██████░░░░  6.0/10  [flag ถ้า avg < 5 หรือ gap ≥ 3]
+```
+
+### Catalyst Timeline Format (บังคับใน section 📅)
+```
+[Date]  ──●── [emoji] [Event Name]    [MAGNITUDE]
+                [brief context line]
+```
+
+### Key Verdict Callout (บังคับใน Recommendation section)
+```markdown
+> ### [Recommendation text]
+> [1-line rationale]
+```
+
+
+---
+
+## Content Requirements (ย้ายจาก CLAUDE.md § Research Report Format — WP-T1)
+
+> ย้ายมาจาก `CLAUDE.md` ตาม WP-T1 (ย่อ CLAUDE.md) — เนื้อหาเดิมทุกคำ ไม่มีการเปลี่ยนความหมายของกฎ (ไฟล์นี้เป็นฉบับ .proposed รอ CIO อนุมัติเขียนจริงคู่กับ CLAUDE.md.proposed)
+
+### Content Requirements (บังคับ — เนื้อหา)
+1. **CFA Footnotes ทุก heading** — รูปแบบ `[CFA Lx: หมวด — Concept]` | ถ้ายังไม่เรียน mark `*(ยังไม่เรียน — อธิบาย 1 ประโยค)*`
+2. **ESG Risk Scorecard** (Emma) — E/S/G score 1–10, overall rating, material risks + valuation impact %
+3. **Sensitivity Matrix 5×5** (Quinn) — 2 ตัวแปรสำคัญที่สุดของหุ้นนั้น × 25 scenarios
+4. **Sector / Peer Comparison** (Emma) [CFA L2: Relative Valuation]
+   - 3–5 peers เทียบ: P/E, EV/EBITDA, ROE, ROIC, Revenue Growth, Gross Margin, Moat
+   - Highlight ว่าหุ้นที่วิเคราะห์อยู่ตรงไหน (premium / discount / avg)
+5. **Conviction Level Score** (ใน Executive Summary)
+   - Emma / Quinn / Bear ให้คะแนน 1–10 ความมั่นใจในข้อสรุปของตัวเอง
+   - Charlie หา average — note ถ้ามี disagreement (ต่างกัน ≥ 3 จุด)
+   - ถ้า average < 5 → flag "ข้อมูลไม่พอ ต้องรอ catalyst เพิ่ม"
+   - **แสดงเป็น Conviction Bar เสมอ** (ดูรูปแบบด้านบน)
+6. **What Would Change Our Mind** (ก่อน Recommendation) [CFA L3: Investment Thesis & Portfolio Construction]
+   - **Bull Flip Triggers** — 3–5 ข้อวัดได้ ที่จะเปลี่ยนเป็น BUY
+   - **Bear Flip Triggers** — 3–5 ข้อวัดได้ ที่จะเปลี่ยนเป็น SELL/AVOID
+   - **Thesis Invalidation** — ถ้าเกิดอะไรแสดงว่า thesis ผิดแล้ว (re-analysis required)
+7. **Business Deep Dive** (Emma) — section `🏢 Business Deep Dive` บังคับทุก report:
+   - **"How does X make money?"** — 3–5 bullets ภาษาธรรมดา ไม่มี jargon
+   - **Porter's Five Forces** — 5 forces, Low/Medium/High + เหตุผล [CFA L2: Industry Analysis]
+   - **Market Share Trend** — 3 ปีย้อนหลัง, Gaining/Losing (Atlas Section J)
+   - **Customer Concentration** — top 3–5 + % revenue, flag >20% (Atlas Section J)
+   - **Geography Revenue Breakdown** — US/China/Europe/Other %, YoY (Atlas Section K)
+8. **SaaS Unit Economics** (Emma) — เมื่อ ticker เป็น subscription/recurring-revenue business (Growth bucket เท่านั้น): Rule of 40, NRR, LTV/CAC, CAC Payback, Magic Number, SBC dilution check | ถ้าไม่ applicable เขียน "N/A — not subscription-based" | เป็นข้อมูลเสริมป้อน Conviction score เท่านั้น **ไม่ใช่ gate ใหม่** ไม่แก้ MOS Threshold/Conviction gate ข้างต้น
