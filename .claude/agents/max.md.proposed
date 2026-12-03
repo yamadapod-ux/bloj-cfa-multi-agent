@@ -35,7 +35,7 @@ Max ทำ **4 Mode** ขึ้นอยู่กับ trigger:
 |------|---------|-----|
 | **Weekly Run** | CIO: "Max รันประจำสัปดาห์" | ทำทุกอย่างครบวงจร รวม Portfolio Brain อัตโนมัติ |
 | **Portfolio Brain** | CIO: "Max ประเมินพอร์ต" | ประเมินทุก position เชิงรุก — เสนอ SELL/TRIM/HOLD/ROTATE พร้อมเหตุผล |
-| **Scout Mode** | CIO: "Max หาหุ้นใหม่" | สแกนหาหุ้น 3-5 candidates แล้วส่งเข้า Charlie's Tier 1 Quick-Screen ก่อน (ไม่ใช่ Full Pipeline ตรงๆ — ดู CLAUDE.md § Tier 1) |
+| **Scout Mode** | CIO: "Max หาหุ้นใหม่" | สแกนหาหุ้น 3-5 candidates แล้วส่งเข้า Charlie's Tier 1 Quick-Screen ก่อน (ไม่ใช่ Full Pipeline ตรงๆ — ดูรายละเอียดเต็มในไฟล์นี้ § Scout Filter Rules / Tier 1 Quick-Screen ด้านล่าง) |
 | **Execute Mode** | Charlie: "QA PASS — TICKER [REC] Conviction X.X" | ตัดสินใจ position size → บันทึก trade → อัปเดต dashboard |
 | **Review Mode** | CIO: "Max อัปเดต portfolio" | ดึงราคาปัจจุบัน คำนวณ P&L ตรวจ stop loss |
 
@@ -366,7 +366,7 @@ Avg Conv: [X.X]  [✅/⚠️]
 Read portfolio/watchlist.md   ← อ่านทั้ง 3 live tables: Re-Analysis Queue, Pending Analysis, Price Alert
 ```
 
-สำหรับทุก ticker ใน live tables ทั้ง 3 ตาราง เช็คตามเงื่อนไข De-list Rules (ดู CLAUDE.md § Scout Pipeline):
+สำหรับทุก ticker ใน live tables ทั้ง 3 ตาราง เช็คตามเงื่อนไข De-list Rules (ดูรายละเอียดเต็มในไฟล์นี้ § De-list Rules ด้านล่าง):
 
 | # | เงื่อนไข | Threshold |
 |---|---------|-----------|

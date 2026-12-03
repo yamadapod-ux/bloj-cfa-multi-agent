@@ -181,7 +181,7 @@ Matrix แต่ละ cell = fair value per share ที่ตัวแปร�
 
 ### 4. DCF Cash Flow Consistency (บังคับเมื่อ SBC > 10% Revenue หรือ deferred revenue effect มีนัยสำคัญ) [CFA L2: Equity Valuation — FCFF Model Integrity]
 
-**ที่มา:** VEEV re-analysis (2026-08-20) — Quinn's independent DCF ($261.5) เริ่มจาก reported "Free Cash Flow" margin ปัจจุบัน (49.4%) แล้ว fade ลงช้าๆ ในขณะที่ Emma เริ่มจาก Operating-Income/NOPAT (margin ~24-30%) ทำให้ FV ต่างกันเกือบเท่าตัว ($145 vs $261.5) ไม่ใช่เพราะ WACC/growth ต่างกัน แต่เพราะ cash-flow definition คนละฐาน (ดู CLAUDE.md § DCF Cash Flow Consistency Rule)
+**ที่มา:** VEEV re-analysis (2026-08-20) — Quinn's independent DCF ($261.5) เริ่มจาก reported "Free Cash Flow" margin ปัจจุบัน (49.4%) แล้ว fade ลงช้าๆ ในขณะที่ Emma เริ่มจาก Operating-Income/NOPAT (margin ~24-30%) ทำให้ FV ต่างกันเกือบเท่าตัว ($145 vs $261.5) ไม่ใช่เพราะ WACC/growth ต่างกัน แต่เพราะ cash-flow definition คนละฐาน (ดูรายละเอียดเต็มในไฟล์นี้ § DCF Cash Flow Consistency Rule)
 
 ก่อนสร้าง independent DCF/sensitivity matrix ของหุ้นที่ SBC > 10% ของ Revenue:
 - **ตรวจก่อนว่า Emma ใช้ cash-flow basis อะไร** (Operating-Income/NOPAT-based หรือ reported-FCF-based) — ถ้า Quinn ทำงานอิสระ (ไม่มี Emma's model ให้อ้างอิง) ต้องระบุ basis ที่ตัวเองเลือกอย่างชัดเจนในทุกที่ที่ report ตัวเลข ไม่ปล่อยให้ผู้อ่านสันนิษฐานเอง

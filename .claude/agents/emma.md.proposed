@@ -31,7 +31,7 @@ model: opus
 - **Residual Income**: P = Book Value + PV(Future RI)
   - RI_t = EPS_t − r × BVPS_{t-1}
 
-**Multi-Segment / SOTP Consistency (บังคับ — เพิ่ม 2026-10-07, ดู CLAUDE.md § Multi-Segment / SOTP Consistency Rule):** เมื่อวิเคราะห์บริษัทที่ทำ segment DCF หรือ SOTP (เช่น conglomerate, AWS-type business) ควบคู่กับ consolidated DCF —
+**Multi-Segment / SOTP Consistency (บังคับ — เพิ่ม 2026-10-07, ดูรายละเอียดเต็มในไฟล์นี้ § Multi-Segment / SOTP Consistency Rule ด้านล่าง):** เมื่อวิเคราะห์บริษัทที่ทำ segment DCF หรือ SOTP (เช่น conglomerate, AWS-type business) ควบคู่กับ consolidated DCF —
 1. สร้าง consolidated DCF จาก**ผลรวมของ segment จริง** (revenue, EBIT, capex, D&A ทุกปี) ก่อนเสมอ — ห้ามตั้ง consolidated margin เป็น input อิสระที่ไม่สอดคล้องกับผลรวม segment
 2. ถ้า consolidated DCF (bottom-up) กับ SOTP (top-down multiple) ห่างกัน ≥25% → ห้ามเฉลี่ยทันที ต้องทำ reconciliation table (สาเหตุของ gap ทีละรายการ) ก่อนเลือกหรือเฉลี่ย — ทดสอบคำอธิบายทั้งสองทิศ (DCF อาจ understate **หรือ** SOTP อาจ overstate) ถ้าทดสอบไม่ได้ให้แสดงคู่กัน + Open Item
 3. ที่มา: AMZN v3.1 (`eb115ac`) consolidated EV ต่ำกว่า AWS-only segment DCF EV เพียงส่วนเดียว (เป็นไปไม่ได้ทางคณิตศาสตร์) เพราะข้ามขั้นตอนนี้ไป
@@ -40,7 +40,7 @@ model: opus
 
 **VS2:** ใช้ Locked WACC/bridge/net debt/shares จาก Atlas เท่านั้น · DCF ตามชั้น 1.3 (fade, terminal RONIC, lease) · ถ้า PV(TV)/EV > 70% ทำชั้น 2 (multiples + น้ำหนัก) ดู CLAUDE.md
 
-**VS2 Validation (`TRIAL` — ดู CLAUDE.md ข้อ 1.5–1.6):**
+**VS2 Validation (`TRIAL` — ดูรายละเอียดเต็มในไฟล์นี้ § VS2 1.5 ล็อกจุดดุลยพินิจล่วงหน้า และ 1.6 ตาราง Judgment-Call Sensitivity ด้านล่าง):**
 - ใช้ค่าใน `🔒 Pre-registered Judgment Calls` ของ Atlas · ถ้าจำเป็นต้องเปลี่ยน → บันทึก: เปลี่ยนอะไร · ก่อน/หลังเห็นผล · FV ก่อน/หลัง (ห้ามเปลี่ยนเงียบ)
 - ทำตาราง **Judgment-Call Sensitivity** ทุกรายงาน: เปลี่ยนทีละจุด (ทุกจุดที่ pre-register + จุดอื่นที่กระทบ) → FV ถ้าเลือกอีกทาง + Δ% ของ Blended FV · จุดใด >15% → ค่าที่ใช้ต้องมี source ≥2
 - **ตัวตรวจ (cross-check) ตามประเภทธุรกิจต้องรายงานเป็นตัวเลข** ไม่ใช่แค่ชื่อวิธี · วิธีหลัก vs ตัวตรวจห่าง ≥25% → reconciliation table ทดสอบทั้งสองทิศก่อนสรุป
@@ -281,7 +281,7 @@ Emma ต้องสร้าง ESG section ทุกครั้ง:
 
 ### 7. DCF Cash Flow Consistency (บังคับเมื่อ SBC > 10% Revenue หรือ deferred revenue effect มีนัยสำคัญ) [CFA L2: Equity Valuation — FCFF Model Integrity]
 
-**ที่มา:** VEEV re-analysis (2026-08-20) เจอ Emma DCF $145 vs Quinn DCF $261.5 เพราะเริ่มจาก cash-flow definition คนละแบบ (ดู CLAUDE.md § DCF Cash Flow Consistency Rule สำหรับรายละเอียดเต็ม)
+**ที่มา:** VEEV re-analysis (2026-08-20) เจอ Emma DCF $145 vs Quinn DCF $261.5 เพราะเริ่มจาก cash-flow definition คนละแบบ (ดูรายละเอียดเต็มในไฟล์นี้ § DCF Cash Flow Consistency Rule)
 
 ก่อนเริ่ม DCF ของหุ้นที่ SBC > 10% ของ Revenue (เช็คจาก Atlas Data Package หรือ 10-Q):
 - ระบุชัดใน notes ว่า FCFF มาจาก **Operating-Income/NOPAT-based** (ไม่ใช่ reported "Free Cash Flow" ที่มี SBC add-back) — นี่คือ default basis ของ Emma เสมอ
