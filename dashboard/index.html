@@ -1018,6 +1018,7 @@
     </div>
   </div>
   <div id="news-list"></div>
+  <div id="news-archive-loader" style="margin-top:1rem;"></div>
 </div>
 
 <!-- ══════════════════════════════════════════ -->
@@ -3407,8 +3408,12 @@ function buildTradeLog() {
 
 // ─── PAGE: NEWS ──────────────────────────────────────────
 // NEWS array โหลดจาก news.js (managed by Atlas · อัปเดตอัตโนมัติทุกวัน 08:00)
+// WP-T2: news.js เก็บแค่ 30 วันล่าสุด — เดือนเก่ากว่านั้นอยู่ใน dashboard/news_archive/YYYY-MM.js
+// โหลดแบบ dynamic <script> เฉพาะเมื่อผู้ใช้กด "ดูข่าวเก่ากว่านี้" (loadNewsArchiveMonth)
 
 let currentNewsFilter = 'ALL';
+const _loadedNewsArchiveMonths = []; // เดือนที่โหลดมาต่อแล้วในหน้านี้ (ไม่โหลดซ้ำ)
+
 function filterNews(f, btn) {
   currentNewsFilter = f;
   document.querySelectorAll('#news-filter-btns .nav-tab').forEach(b => b.classList.remove('active'));
@@ -3416,8 +3421,41 @@ function filterNews(f, btn) {
   buildNews();
 }
 
+function allNewsLoaded() {
+  let combined = NEWS.slice();
+  for (const m of _loadedNewsArchiveMonths) {
+    if (window.NEWS_ARCHIVE && window.NEWS_ARCHIVE[m]) combined = combined.concat(window.NEWS_ARCHIVE[m]);
+  }
+  return combined;
+}
+
+function loadNewsArchiveMonth(month, btn) {
+  if (_loadedNewsArchiveMonths.includes(month)) return;
+  if (btn) { btn.disabled = true; btn.textContent = 'กำลังโหลด…'; }
+  const s = document.createElement('script');
+  s.src = 'news_archive/' + month + '.js';
+  s.onload = () => { _loadedNewsArchiveMonths.push(month); buildNews(); };
+  s.onerror = () => { if (btn) { btn.disabled = false; btn.textContent = 'โหลดไม่สำเร็จ ลองใหม่'; } };
+  document.body.appendChild(s);
+}
+
+function renderNewsArchiveLoader() {
+  const el = document.getElementById('news-archive-loader');
+  if (!el) return;
+  const months = (typeof NEWS_ARCHIVED_MONTHS !== 'undefined' ? NEWS_ARCHIVED_MONTHS : [])
+    .filter(m => !_loadedNewsArchiveMonths.includes(m))
+    .sort().reverse();
+  if (months.length === 0) { el.innerHTML = ''; return; }
+  el.innerHTML = `<div style="font-size:.78rem;color:#8C7F63;margin-bottom:.5rem;">ดูข่าวเก่ากว่านี้:</div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;">` +
+    months.map(m => `<button class="nav-tab" onclick="loadNewsArchiveMonth('${m}', this)">${m}</button>`).join('') +
+    `</div>`;
+}
+
 function buildNews() {
-  const filtered = currentNewsFilter === 'ALL' ? NEWS : NEWS.filter(n => n.category === currentNewsFilter);
+  const all = allNewsLoaded();
+  const filtered = currentNewsFilter === 'ALL' ? all : all.filter(n => n.category === currentNewsFilter);
+  renderNewsArchiveLoader();
   if (filtered.length === 0) {
     document.getElementById('news-list').innerHTML = `<div class="news-empty"><div style="font-size:2rem;margin-bottom:.75rem;">📭</div><div>No news in this category</div></div>`;
     return;
