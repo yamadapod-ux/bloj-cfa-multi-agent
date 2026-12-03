@@ -1224,6 +1224,10 @@ document.getElementById('last-updated').textContent = latestDataDate();
 // Fix Checkpoint D #4: "Updated" header used a hardcoded/stale LAST_UPDATED even when
 // portfolio.js or REPORTS had newer dates — show max(LAST_UPDATED, PORTFOLIO_LAST_UPDATED,
 // latest REPORTS date). Simple stopgap until WP6 replaces this properly.
+// Fix จาก Checkpoint T1 ข้อ 6 (เก็บตก Checkpoint D #5): ยังขาดวันที่ของราคาที่ใช้แสดงจริง —
+// PORTFOLIO_LAST_UPDATED เป็นวันที่รัน Portfolio Review Mode 3 รอบล่าสุด แต่แต่ละ position มี
+// priceUpdated ของตัวเอง (อัปเดตจาก daily news-pulse/price-check แยกต่างหาก) ซึ่งอาจใหม่กว่า —
+// ต้องรวม max ของ priceUpdated ทุก position ด้วย ไม่ใช่แค่ 3 แหล่งเดิม
 function latestDataDate() {
   const dates = [];
   if (typeof LAST_UPDATED !== 'undefined' && LAST_UPDATED) dates.push(LAST_UPDATED);
@@ -1234,6 +1238,12 @@ function latestDataDate() {
   if (typeof REPORTS !== 'undefined' && REPORTS.length) {
     const maxReport = REPORTS.reduce((mx, r) => (r.date && r.date > mx) ? r.date : mx, '');
     if (maxReport) dates.push(maxReport);
+  }
+  if (typeof PORTFOLIO !== 'undefined' && Array.isArray(PORTFOLIO.positions)) {
+    for (const p of PORTFOLIO.positions) {
+      const m = String(p.priceUpdated || '').match(/^\d{4}-\d{2}-\d{2}/);
+      if (m) dates.push(m[0]);
+    }
   }
   return dates.length ? dates.sort().slice(-1)[0] : ((typeof LAST_UPDATED !== 'undefined') ? LAST_UPDATED : '—');
 }
@@ -2743,18 +2753,24 @@ function setStockTab(tab, btn) {
   buildStockTable();
 }
 
+// Fix จาก Checkpoint T1 ข้อ 6: เดิม .includes('HOLD') ค้นทั้งข้อความ จึงจับคำว่า "HOLD" ที่
+// แฝงอยู่กลางประโยคอธิบาย (เช่น ADSK recommendation "...recommended TRIM over SELL/HOLD...")
+// ผิดเป็นป้าย HOLD ทั้งที่ label จริงคือ TRIM — แก้ให้ดูจากคำแรกของ field recommendation ตรงๆ
+// แทน (ไม่ hardcode ค่าอื่น) ป้ายสั้นจึงมาจาก field เดียวกับที่หน้ารายละเอียดหุ้นแสดงเต็มๆ เสมอ
 function shortRec(rec) {
-  const r = (rec || '').toUpperCase();
-  if (r.includes('AVOID')) return 'AVOID';
-  if (r.includes('BUY')) return 'BUY';
-  if (r.includes('WAIT')) return 'WAIT';
-  if (r.includes('HOLD')) return 'HOLD';
-  return (rec || '—').split(' ')[0].slice(0, 8) || '—';
+  const first = (rec || '').trim().split(/\s+/)[0] || '';
+  const r = first.toUpperCase().replace(/[^A-Z]/g, '');
+  const known = { AVOID: 'AVOID', BUY: 'BUY', WAIT: 'WAIT', HOLD: 'HOLD', TRIM: 'TRIM', TRIMMED: 'TRIM', SELL: 'SELL' };
+  if (known[r]) return known[r];
+  return r.slice(0, 8) || (rec || '—').slice(0, 8) || '—';
 }
 
+// Fix จาก Checkpoint T1 ข้อ 6: ใช้สูตรเดียว (FV-ราคา)/FV ทุกหน้าที่แสดง MOS/ถูก-แพงกว่า FV
+// (เดิมหารด้วยราคาแทน FV ทำให้หน้ารายละเอียดหุ้นได้ตัวเลขต่างจาก Overview/portfolio.js ที่เก็บ
+// mosPct ไว้แล้วด้วยสูตรที่ถูกต้อง — เช่น ADSK Overview "-14.3%" vs หน้าหุ้นเดิม "แพงกว่า FV 13%")
 function stockMos(price, fv) {
-  if (price == null || fv == null || !price) return null;
-  return ((fv - price) / price) * 100;
+  if (price == null || fv == null || !fv) return null;
+  return ((fv - price) / fv) * 100;
 }
 
 function buildStockRows() {
