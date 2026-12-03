@@ -7,6 +7,7 @@
 //   node scripts/actions.js note --id ACT-0001 --note "..." [--dry-run] [--file path]
 //   node scripts/actions.js check [--owner X] [--json] [--file path]
 //   node scripts/actions.js escalate [--dry-run] [--file path]
+//   node scripts/actions.js digest [--json] [--file path]  (WP4: สรุปเรื่องรอ CIO + level2 ส่งผ่าน D4 — เงียบถ้าไม่มีอะไรค้าง)
 
 const fs = require('fs');
 const path = require('path');
@@ -336,6 +337,53 @@ function cmdEscalate(args, file) {
   console.log(`${args['dry-run'] ? '[dry-run] จะ' : ''}เลื่อนระดับ ${changed} เรื่อง`);
 }
 
+// cmdDigest — WP4: สรุปเรื่องที่รอ CIO (type=open_decision หรือ owner=CIO) + level 2
+// ส่งผ่าน D4 (ช่องทางที่ Hermes คุยกับ CIO อยู่แล้ว) วันละครั้ง — ถ้าไม่มีอะไรค้างไม่พิมพ์อะไร (empty output = ไม่ต้องส่ง)
+function cmdDigest(args, file) {
+  const data = loadLedger(file);
+  const today = todayStr();
+  const open = data.items.filter(i => i.status === 'open');
+  const rows = open.map(i => {
+    const due = effectiveDue(i, data.sla_days);
+    const overdueDays = daysBetween(due, today);
+    return { ...i, due, overdueDays };
+  });
+  const seen = new Set();
+  const decisionRows = rows.filter(r => r.type === 'open_decision' || r.owner === 'CIO');
+  decisionRows.forEach(r => seen.add(r.id));
+  const level2Only = rows.filter(r => r.escalation_level === 2 && !seen.has(r.id));
+
+  if (decisionRows.length === 0 && level2Only.length === 0) {
+    if (args.json) console.log(JSON.stringify({ empty: true, date: today }));
+    // ไม่มีอะไรค้าง — ไม่พิมพ์ข้อความ (ตามสเปก WP4: "ถ้าไม่มีอะไรค้างไม่ต้องส่ง")
+    return;
+  }
+
+  const lines = [];
+  lines.push(`📋 Digest ${today} — เรื่องรอ CIO / level 2`);
+  if (decisionRows.length) {
+    lines.push('');
+    lines.push(`Open Decision ที่รอ CIO (${decisionRows.length}):`);
+    decisionRows.forEach(r => {
+      const defOn = r.default_on_timeout ? ` · default ถ้าเลยกำหนด: ${r.default_on_timeout}` : '';
+      lines.push(`  - ${r.id} [L${r.escalation_level}] "${r.title}" — due ${r.due}${r.overdueDays > 0 ? ` (เลย ${r.overdueDays} วัน)` : ''}${defOn}`);
+    });
+  }
+  if (level2Only.length) {
+    lines.push('');
+    lines.push(`Level 2 — เลยกำหนดเกิน 2 วัน (${level2Only.length}):`);
+    level2Only.forEach(r => {
+      lines.push(`  - ${r.id} owner=${r.owner} "${r.title}" — เลย ${r.overdueDays} วัน (due ${r.due})`);
+    });
+  }
+  const text = lines.join('\n');
+  if (args.json) {
+    console.log(JSON.stringify({ empty: false, date: today, decisionRows, level2Only, text }, null, 2));
+    return;
+  }
+  console.log(text);
+}
+
 function main() {
   const argv = process.argv.slice(2);
   const cmd = argv[0];
@@ -348,8 +396,9 @@ function main() {
     case 'note': return cmdNote(args, file);
     case 'check': return cmdCheck(args, file);
     case 'escalate': return cmdEscalate(args, file);
+    case 'digest': return cmdDigest(args, file);
     default:
-      console.error('Usage: node scripts/actions.js <add|close|note|check|escalate> [options]');
+      console.error('Usage: node scripts/actions.js <add|close|note|check|escalate|digest> [options]');
       process.exit(2);
   }
 }
