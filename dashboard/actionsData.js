@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-03T00:11:32.009Z",
+  "generatedAt": "2026-12-03T01:12:37.702Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -392,6 +392,20 @@ const ACTIONS_DATA = {
       "ticker": "ADSK",
       "title": "1.7 Blind Re-derivation missing for ADSK TRIM (ACT-0025 executed 2026-12-02 without blind re-derivation check per CLAUDE.md VS2 1.7 trigger ข — MOS flipped sign on re-verify)",
       "owner": "Max",
+      "created": "2026-12-03",
+      "due": "2026-12-05",
+      "daysUntilDue": 2,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null
+    },
+    {
+      "id": "ACT-0029",
+      "type": "checkpoint",
+      "ticker": null,
+      "title": "Checkpoint T1 -- WP-T1 ยอ CLAUDE.md",
+      "owner": "Opus",
       "created": "2026-12-03",
       "due": "2026-12-05",
       "daysUntilDue": 2,

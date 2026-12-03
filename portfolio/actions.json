@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 29,
+  "next_seq": 30,
   "items": [
     {
       "id": "ACT-0001",
@@ -790,6 +790,27 @@
           "action": "created",
           "by": "Hermes",
           "detail": "1.7 Blind Re-derivation missing for ADSK TRIM (ACT-0025 executed 2026-12-02 without blind re-derivation check per CLAUDE.md VS2 1.7 trigger ข — MOS flipped sign on re-verify)"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0029",
+      "type": "checkpoint",
+      "ticker": null,
+      "title": "Checkpoint T1 -- WP-T1 ยอ CLAUDE.md",
+      "owner": "Opus",
+      "created": "2026-12-03",
+      "due": "2026-12-05",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "Checkpoint T1 -- WP-T1 ยอ CLAUDE.md"
         }
       ]
     }
