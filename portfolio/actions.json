@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 28,
+  "next_seq": 29,
   "items": [
     {
       "id": "ACT-0001",
@@ -769,6 +769,27 @@
           "action": "created",
           "by": "Hermes",
           "detail": "CR-3: เลือกส่ง DECK หรือ LVS full VS2 re-analysis ก่อน (ไม่เกิน 1 ตัว/สัปดาห์ เริ่มหลังโควตารีเซ็ต 6 ธ.ค. 20:00 และหลัง backlog pipeline)"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0028",
+      "type": "consultation",
+      "ticker": "ADSK",
+      "title": "1.7 Blind Re-derivation missing for ADSK TRIM (ACT-0025 executed 2026-12-02 without blind re-derivation check per CLAUDE.md VS2 1.7 trigger ข — MOS flipped sign on re-verify)",
+      "owner": "Max",
+      "created": "2026-12-03",
+      "due": "2026-12-05",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "1.7 Blind Re-derivation missing for ADSK TRIM (ACT-0025 executed 2026-12-02 without blind re-derivation check per CLAUDE.md VS2 1.7 trigger ข — MOS flipped sign on re-verify)"
         }
       ]
     }

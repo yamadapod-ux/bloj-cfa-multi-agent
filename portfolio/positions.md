@@ -1,5 +1,59 @@
 # Simulated Portfolio — บลจ. CFA
 
+## 📊 Portfolio Review — 2026-12-03 (Mode 3 — Full Re-Mark to Dec 2 2026 Close) — 🟠 REGN MOS Flips Negative (New Watch Item); 🔴 CRM Earnings Beat but Light Guide, -10% AH (Not Yet Marked); 🔴 NOW Stop-Loss Breach Continues (Held per ACT-0014)
+
+> First new US trading day since Dec 1. S&P 500 fell **-0.04%** to **7,401.26** (-2.94 pts; AP News + portfolio-terminal.com + ad-hoc-news.de, 3-source exact match) — nearly flat as Nvidia weighed on the index amid Jensen Huang's ongoing Congress testimony (Dow +0.63%, Nasdaq -0.45%). Regime = 🟡 **TRANSITIONAL-CAUTIOUS** (Atlas re-call 2026-11-26, now 7 days old, not overdue).
+
+### Step 0 — Action Ledger (WP1)
+`node scripts/actions.js escalate` + `check` run first this session — 16 OPEN items total before this run: 6 overdue (ACT-0001 owner Charlie [ADBE escalation, L2], ACT-0009 through ACT-0013 owner Hermes [WP4-WP8 remediation items, L1]) + 4 due-today (ACT-0016/0017/0018/0019, all owner Opus — checkpoints). **No item owned by Max or Atlas is overdue this session** — nothing to resolve under Step 0's primary scope. Separately checked (per this run's instructions): any OPEN position past Morgan QA with no recorded VS2 1.7 Blind Re-derivation result. Found one — **ADSK's 2026-12-02 TRIM** (ACT-0025/ACT-0024) executed without a logged 1.7 Blind Re-derivation, even though CLAUDE.md's trigger (ข) applies ("หุ้นที่ถืออยู่ ซึ่ง re-verify แล้ว MOS พลิกเครื่องหมาย" — ADSK's MOS flipped sign on the Nov 30 re-verify). Opened **ACT-0028** (type: consultation, owner: Max, due: 2026-12-05) to track. Not dispatched this run (session budget prioritized for Task 1/2 price update + news scan); queued for the next pipeline-capable session.
+
+### Prices (2-source cross-checked)
+| Ticker | Price (Dec 2 2026 close) | Sources | Day Move |
+|---|---|---|---|
+| ADBE | $222.81 | Morningstar + keenable.ai, exact match | -0.15% |
+| NOW  | $89.99 | avg keenable.ai $90.04 + marketbeat.com $89.93, 0.12% diff | -0.65% |
+| CRM  | $192.25 | avg Yahoo Finance/fiscal.ai $192.37 + ChartExchange $192.13, 0.12% diff (regular session — Q3 earnings reported AFTER close, see below) | -1.15% |
+| REGN | $998.61 | keenable.ai + marketbeat.com, exact match | +2.13% |
+| ADSK | $246.87 | keenable.ai + marketbeat.com, exact match | -0.32% |
+| S&P 500 | 7,401.26 | AP News + portfolio-terminal.com + ad-hoc-news.de, 3-source exact match | -0.04% |
+
+No idiosyncratic single-ticker catalyst for ADBE/NOW/ADSK — broad market roughly flat. REGN +2.13% with no REGN-specific news. CRM's regular-session close does not yet reflect its after-hours earnings reaction (see below).
+
+### 🟠 REGN MOS flips negative to -0.44% — new top watch item
+Price rose +2.13% to $998.61 with no idiosyncratic catalyst, against unchanged Blended FV $994.20 (fvVerifiedDate 2026-10-31, 32 days old). MOS = (994.20-998.61)/994.20 = **-0.44%** — the first negative reading since the Oct 31 re-verify (prior: +0.21% 11-30, +1.65% 12-02). FV age 32 days is well under the 90-day Trigger #2 threshold, so **no formal Re-Analysis Trigger fires** — but this continues a multi-session razor-thin pattern and is now the top watch item in the book. Residual position small (0.42sh, 4.11% weight). Emma lightweight re-verify (recommended since 2026-11-01's ESCALATE TO FULL PIPELINE call) remains outstanding. No trade this session.
+
+### 🔴 CRM — Q3 FY27 earnings beat, but light Q4 guide — ~-10% after-hours (not yet marked)
+Salesforce reported Q3 FY27 results after today's close: non-GAAP EPS $4.14 vs $3.44 consensus (+20% surprise), Revenue $11.63B vs $11.47B consensus (+13% YoY) — a clean beat on both lines, plus a modest full-year revenue guidance raise. But Q4 FY27 guidance disappointed the street: CRPO growth guided ~9-10% cc vs ~11% street expectation, Q4 revenue guide $12.14-12.29B vs $12.34B consensus, Q4 non-GAAP EPS guide $3.39-3.41 vs $3.55 consensus (management cited FX headwinds). Shares fell ~10-11% in after-hours trading to ~$172-173 (CNBC, ChartExchange, Yahoo Finance all converge) — today's regular-session close $192.25 used for this session's mark does **not** reflect this move, per project convention (mark to regular close, not AH). This will materialize in the next regular-session close and **fire Re-Analysis Trigger #1 (earnings-driven)** at the next Portfolio Review — Emma lightweight FV re-verify will be required before any trim/sell interpretation. No trade this session (Max Consultation Rule not triggered — no action taken).
+
+### 🛑 Stop Loss Check
+🔴 **NOW** still below $93.00 stop at $89.99, stopDist -3.24% (deepened slightly from -2.60% on the -0.65% day) — held per the **ACT-0014 pre-committed decision** (CIO-ordered 2026-11-24/25/27) through the next scheduled review on 2026-12-31 without re-triggering Max Consultation each session. Residual position tiny (1sh, 0.88% weight) — minimal capital risk. All other positions comfortable (20.44% to 107.18%).
+
+### 🔍 Re-Analysis Trigger Check (all 5 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| ADBE | No new earnings (next 2026-12-09) | FV 83d (<90d), MOS +39.62% (positive) | N/A | small | Street PT $260-268 vs FV $369 = -27 to -29%, carried | 1/5 carried |
+| NOW | No new earnings | FV 33d (<90d), MOS +18.34% (positive — separate Stop Loss issue, covered by ACT-0014) | N/A | small vs reference | Street avg ~$155.82 vs FV $110.20 = +41.4%, carried | 1/5 carried |
+| CRM | **Q3 FY27 earnings reported today AFTER close — regular-session mark doesn't reflect it yet** | FV 83d (<90d), MOS +44.41% (positive, pre-earnings-reaction) | N/A | small | Street median ~$287 vs FV = -17.0%, under threshold | 0/5 this session — **will fire #1 next session once AH move materializes** |
+| REGN | No new earnings | FV 32d (<90d), MOS -0.44% (negative but FV fresh, <90d) | N/A | small | Street median ~$982 vs FV $994.20 = -1.2% | 0/5 — watch item, not a formal trigger yet |
+| ADSK | No new earnings | FV 2d (fresh, VS2 2026-12-01 re-verify) | N/A | small (just re-verified) | n/a (fresh FV) | 0/5 — freshly re-verified |
+
+**0/5 formal triggers fire this session.** CRM's AH earnings reaction is flagged to fire Trigger #1 next session; REGN's negative MOS flagged as a watch item (FV not yet stale).
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-11-26 re-call) is now **7 days old** — not overdue. No action needed this session.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-01 07:00, all 5 OPEN tickers + Big 10 watchlist)
+**2 NEW HIGH-IMPACT items** written to `dashboard/news.js`:
+- **CRM** — Q3 FY27 earnings beat on revenue/EPS but light Q4 guidance (CRPO growth ~9-10% vs ~11% street) — shares fell ~10% after hours. Directly relevant to the CRM Re-Analysis Trigger flagged above.
+- **NVDA** — Jensen Huang admitted under oath some Nvidia chips were diverted to China during closed-door Congress testimony (Dec 1-2), contradicting prior denials. Big 10 watchlist, no OPEN position.
+
+Assessed ROUTINE/already-logged (not written to news.js): GOOGL $17B Georgia data-center investment (routine capex announcement, no idiosyncratic >4% move), AMZN-Anthropic partnership expansion + AWS re:Invent product launches (product announcements, not earnings/M&A/management/8-K), TSLA-Intel foundry manufacturing talks (unconfirmed "reportedly," no official confirmation), broad Magnificent-7 cash-flow-valuation commentary (market-wide analysis, not idiosyncratic to any single ticker).
+
+### Max's Take
+วันนี้ตลาดเกือบ flat (S&P -0.04%) — Nvidia กดดัชนีเล็กน้อยจาก Jensen Huang ยังให้การต่อ Congress วันที่ 2 ติดกัน (ยอมรับใต้คำสาบานว่ามีชิปบางส่วนหลุดไปจีนจริง ขัดกับคำปฏิเสธก่อนหน้า — Big10 ไม่มี OPEN position) พอร์ตวันนี้ผสมกัน: REGN +2.13% แต่ MOS พลิกลบเป็นครั้งแรกตั้งแต่ re-verify 31 ต.ค. (-0.44%, watch item ใหม่), ADBE -0.15%, NOW -0.65% (ยังหลุด stop แต่ถือตาม ACT-0014), CRM -1.15% ปิดตลาดปกติ (รายงาน Q3 FY27 **หลัง** ปิดตลาดวันนี้ — beat ทั้ง EPS/Revenue แต่ guide Q4 ต่ำกว่า street ทำให้ร่วง ~10% after-hours ซึ่งยังไม่ reflect ในราคาที่ใช้ mark วันนี้ จะ fire Trigger #1 รอบหน้า), ADSK -0.32%. Step 0: ไม่มี item ของ Max/Atlas เลยกำหนด แต่พบว่า ADSK TRIM เมื่อวานขาดการบันทึก 1.7 Blind Re-derivation — เปิด ACT-0028 ติดตาม (ยังไม่ dispatch รอบนี้เพราะ budget). ข่าว HIGH-IMPACT 2 รายการ (CRM earnings, NVDA testimony) ไม่มี trade วันนี้.
+
+---
+
 ## 📊 Portfolio Review — 2026-12-02 (Mode 3 — Full Re-Mark to Dec 1 2026 Close) — 🔪 ADSK TRIMMED 50% (ACT-0025 Max Consultation Resolved); AI/Chip Rebound Extends 3rd Session; 🔴 NOW Stop-Loss Breach Continues (Held per ACT-0014)
 
 > First new US trading day since Nov 30. S&P 500 rose **+0.81%** to **7,404.20** (+59.47 pts; Yahoo Finance/Fool.com + straitstimes + ad-hoc-news.de, 3-source exact match) as the AI/chip rebound extended a 3rd straight session (Nasdaq +1.31%, Dow +0.22%). Regime = 🟡 **TRANSITIONAL-CAUTIOUS** (Atlas re-call 2026-11-26, now 6 days old, not overdue).

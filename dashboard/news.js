@@ -3,9 +3,25 @@
 // Category "AI" — เพิ่มมือได้ ไม่ต้องรอ script (Claude/Anthropic updates)
 // ห้ามแก้ category อื่น — ใช้ atlas-news-scan script เท่านั้น
 
-const NEWS_LAST_UPDATED = "2026-12-01 07:00";
+const NEWS_LAST_UPDATED = "2026-12-03 07:00";
 
 const NEWS = [
+
+  // ── 2026-12-03 (Atlas scan 2026-12-01→12-03, Portfolio Review Mode 3 cron cycle) ──
+  {
+    date: "2026-12-02", category: "EARNINGS",
+    headline: "🔴 Salesforce Q3 FY27 beats on revenue/EPS but Q4 guidance comes in light — shares sink ~10% after hours",
+    summary: "Salesforce (CRM, OPEN position) reported Q3 FY2027 results after market close Dec 2: non-GAAP EPS $4.14 vs $3.44 consensus (+20% surprise), revenue $11.63B vs $11.47B consensus (+13% YoY). The company raised the midpoint of full-year FY27 revenue guidance by $75M nominal / $175M constant-currency to $46.25-46.40B, and raised full-year non-GAAP EPS guidance to $17.31-17.33 (from $16.67-16.71). Despite the beat-and-raise, Q4 FY27 guidance disappointed: revenue guide $12.14-12.29B (growth 8-10% Y/Y) vs $12.34B street consensus, non-GAAP EPS guide $3.39-3.41 vs $3.55 street consensus, and Q4 current remaining performance obligation (cRPO) growth guided at ~9-10% in constant currency vs ~11% street expectation — management cited a ~$50M-$300M negative FX headwind. During the quarter Salesforce agreed to acquire Braze for ~$5.66B and introduced \"ChatGPTforce,\" a plugin letting OpenAI's ChatGPT leverage Salesforce sales/marketing data. Shares fell as much as ~10-11% in after-hours trading to roughly $172-173 (CNBC, ChartExchange, Yahoo Finance/Investing.com transcript all converge) as investors focused on the light outlook over the quarterly beat — the steepest single-session move logged for this OPEN position this year. Today's regular-session close ($192.25, used for this session's mark per project convention of marking to regular close not after-hours) does not yet reflect this move; it will be reflected in tomorrow's regular-session close and will fire Re-Analysis Trigger #1 (earnings-driven) at the next Portfolio Review. นัยพอร์ต: CRM เป็น OPEN position (3sh, MOS +44.41% ก่อนข่าว) — ต้องรอ Emma lightweight FV re-verify ก่อนตัดสินใจใดๆ ไม่มี trade วันนี้ (Review Mode 3 ไม่ trade).",
+    impact: "NEGATIVE", tickers: ["CRM"],
+    url: "https://cnbc.com/2026/12/02/salesforce-crm-q3-earnings-report-2027.html",
+  },
+  {
+    date: "2026-12-02", category: "REGULATORY",
+    headline: "🔴 Nvidia CEO Jensen Huang admits under oath some chips were diverted to China during 2nd day of closed-door Congress testimony",
+    summary: "Nvidia (NVDA, Big 10 watchlist, no OPEN position) CEO Jensen Huang testified for a marathon ~11-12 hour closed-door session before the House Foreign Affairs Committee and House Select Committee on China on Dec 1, continuing into a 2nd day Dec 2 with Nvidia General Counsel Tim Teter also being interviewed. Huang's prepared opening statement denied knowingly diverting chips to China or sharing sensitive information with Alice Huang (the former Megaspeed executive central to the Nov 12 resignation scandal) — but by the end of the day Rep. Gregory Meeks (top Democrat, Foreign Affairs Committee) said \"Mr. Huang admitted under oath that he now agrees that some NVIDIA chips had been diverted to China, which was not the case when he made prior statements denying diversion.\" Committee chairman Brian Mast (R-FL) accused Huang of \"willful blindness,” saying the most frequent phrase heard was \"I do not recall\" or \"I don't know.\" Separately, Senate Banking Chairman Tim Scott sent Commerce Secretary Howard Lutnick a letter ordering preservation of all BIS 'is informed' letters issued since Jan 2025 related to Nvidia/Megaspeed/Supermicro. This is a material new admission contradicting Nvidia's prior public denials, escalating the ongoing export-control/national-security scrutiny that already triggered Huang's Nov 12 resignation and Nov 23 reinstatement. นัยพอร์ต: NVDA เป็น Big 10 watchlist เท่านั้น ไม่มี OPEN position — ไม่มี trade action โดยตรง แต่เป็นการยกระดับความเสี่ยง regulatory/legal ของ saga ที่ติดตามมาตลอด.",
+    impact: "NEGATIVE", tickers: ["NVDA"],
+    url: "https://fortune.com/2026/12/02/government-warn-nvidia-jensen-huang-hearings-testimony-congress",
+  },
 
   // ── 2026-12-01 (Atlas scan 2026-11-30→12-01, Portfolio Review Mode 3 cron cycle) ──
   {
