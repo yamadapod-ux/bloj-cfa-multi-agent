@@ -415,7 +415,8 @@ CIO เจตนาชัดเจน (2026-08-23): **ห้ามใช้ป�
 - `session_logs/lessons_YYYY-MM.md` — Leo monthly lessons + pattern extraction (Leo ดูแล)
 - `dashboard/index.html` — Investment Dashboard (เปิดด้วย file://) | **Sector Views tab: built** — แสดง team qualitative view ต่อ sector พร้อม staleness indicator | **Macro Dashboard tab: built (2026-09-27, commit `7cad7ed`)** — 4 regime indicators (VIX/Yield Curve/HY Spread/Fed Stance) + regime-call history timeline จาก `agent_notes/atlas/*_regime.md`, 30-day staleness banner — data ใน `dashboard/macroRegime.js` (คนละเรื่องกับ Sector Views — อันนี้คือ quantitative regime data ไม่ใช่ per-sector thesis)
 - `dashboard/sectorViews.js` — ทีม view ระดับ sector (ไม่ใช่ ticker) — Energy, Software/AI, Healthcare ฯลฯ (Atlas ดูแล, **ad-hoc — ไม่ใช่ daily job เหมือน news.js**)
-- `dashboard/data.js` — Auto-managed by Leo (อย่าแก้มือ)
+- `dashboard/data.js` — Auto-managed by Leo (อย่าแก้มือ) · **ห้ามอ่านทั้งไฟล์** (ขนาดใหญ่ — `fullContent` ถูกย้ายออกไป `dashboard/reports/<TICKER>.js` แล้วตาม WP-T2) — ถ้าต้องการข้อมูลของ ticker ใดให้รัน `node scripts/get_report.js TICKER` (เพิ่ม `--news` เพื่อดึงข่าวที่พูดถึง ticker นั้นด้วย) แทนการอ่านไฟล์ตรงๆ
+- `dashboard/news.js` — **ห้ามอ่านทั้งไฟล์** เช่นกัน (เก็บแค่ 30 วันล่าสุด ที่เก่ากว่าอยู่ใน `dashboard/news_archive/YYYY-MM.js`) — ใช้ `node scripts/get_report.js TICKER --news` เพื่อดึงข่าวของ ticker นั้นจากทั้ง `news.js` และ archive
 - `.claude/agents/` — agent system prompts
 - `reports/` — Research reports (Charlie สร้าง)
 - `agent_notes/atlas/` — Atlas Macro Brief + Regime records ทุก session (Atlas ดูแล)
