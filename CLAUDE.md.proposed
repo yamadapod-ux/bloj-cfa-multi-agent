@@ -17,7 +17,7 @@
 
 ## Investment Philosophy
 - **Strategy**: Aggressive Growth
-- **Time horizon**: 5+ ปี (แก้ไข 2026-10-06 — CIO override หลัง Funnel Diagnostic ยืนยัน horizon mismatch ระหว่าง CLAUDE.md เดิม (3-5 ปี) กับความต้องการจริงของ CIO, ดู `agent_notes/charlie/2026-10-06_funnel_diagnostic.md` commit `c6d95c1`. ผลกระทบ: Emma ควรสร้าง explicit FCF projection แบบ 7-10yr+ เป็นค่าเริ่มต้นแทนที่จะจำกัดแค่ 5 ปี เมื่อ business case รองรับ — WACC/TGR methodology แยกคุยต่อในหัวข้อ Terminal Growth Rate ด้านล่าง)
+- **Time horizon**: 5+ ปี (ที่มา/เหตุผล: `docs/rule_history.md` § Investment Philosophy — Time Horizon)
 - **ตลาด**: US stocks (NYSE / NASDAQ)
 - **Benchmark**: S&P 500
 - **Framework**: CFA-driven (ไม่จำกัด Level)
@@ -96,9 +96,8 @@
    **Unresolved Binary Catalyst Guard (บังคับ — สำคัญสุด):** ห้ามเปิด position ใดๆ (รวม Starter tier) ถ้า Bear ระบุ unresolved binary catalyst/earnings event ที่ยังไม่เกิดขึ้นในรายงาน — ต้องรอผลยืนยันก่อน ถ้าผลยืนยันแล้วว่าผ่าน pass criteria ที่ Bear ตั้งไว้ จึงเปิด position ตาม tier ได้
 
    **Regime gate × tier (✅ RESOLVED 2026-11-24 — CIO เลือก Option B · ขยาย 2026-12-02 ด้วย D5):** TRANSITIONAL-CAUTIOUS / RISK-OFF ยังบล็อก **Full/Half tier** (ห้าม open new positions ขนาดเต็ม tier) ตาม Macro Regime Gate ด้านล่าง — **แต่ Starter tier (1%) ได้รับการยกเว้น เปิดได้แม้ regime = TC หรือ RISK-OFF** (ต้องผ่าน MOS gate + Binary Catalyst Guard + conviction tier เหมือนเดิม)
-   > *เหตุผล: ขนาด 1% เล็กมากพอที่จะไม่ขัดเจตนา capital-preservation ของ regime gate แต่ให้ข้อมูลจริงมาทดสอบกฎ tiered sizing ใหม่ได้เร็วขึ้น*
    > **Monitoring (บังคับ):** Starter position ที่เปิดระหว่าง TC/RISK-OFF ต้อง flag เป็น **`regime-exception position`** ใน `portfolio/positions.md` / `dashboard/portfolio.js` (field `regimeException: true`) / `portfolio/deployment_log.md` (tag `REGIME-EXCEPTION-STARTER`) เพื่อให้ Vera backtest แยกกลุ่มนี้ได้ | Cash floor ของ regime ยังมีผล (ห้ามเปิดถ้าทำให้ cash ต่ำกว่า floor) | การเพิ่ม Starter → Half/Full ยังถูก regime gate บล็อกจนกว่า regime = RISK-ON
-   > *ที่มา: research 2026-11-24 (SSGA CQ framework, Ensemble Capital, Tema ETFs) + backtest SLM/DECK — สถาบันจริงใช้ conviction เป็นตัวกำหนดขนาด position (Kelly modifier + tier cap) ไม่ใช่ binary gate · DECK (conv 6.67, MOS+34%) +3.8% ใน 2 เดือนที่ระบบเดิมได้ 0% · SLM (conv 6.17, MOS+18.9%) -25.5% หลัง Q3 miss ที่ Bear ตั้ง trigger ไว้ล่วงหน้า → จึงเพิ่ม Binary Catalyst Guard*
+   > เหตุผล + ที่มา: `docs/rule_history.md` § Deployment Rules — Regime gate × tier (Option B)
 
    **D5 — Full/Half tier ที่ผ่าน gate แต่ถูก regime ห้ามเปิด (✅ RESOLVED 2026-12-02 — CIO เลือก (ข)):** ช่วง TC/RISK-OFF หุ้น conviction tier **Full หรือ Half** ที่ผ่าน MOS gate ของ bucket (หรือของ lane) + Binary Catalyst Guard **เปิดได้ 1% คงที่แบบเดียวกับ Starter** — ไม่ใช่ขนาดเต็มของ tier ตัวเอง · ตัวอย่าง: ALLY MOS +20.2% conviction 6.00 (Half tier) วันที่ 21 พ.ย. 2026 เปิดได้ 1% ได้เลยภายใต้กฎนี้ (ก่อนหน้านี้ถูกห้ามเปิดทั้งหมดเพราะไม่เข้า D1 และไม่ใช่ Starter)
       > **Flag เหมือน Starter:** `regime-exception position` (`regimeException: true`) + tag **`REGIME-EXCEPTION-STARTER`** ใน deployment_log (ใช้ tag เดียวกับ Starter เพราะขนาดเท่ากันและเหตุผลเดียวกัน — แยกจาก D1 ที่ใช้ `REGIME-EXCEPTION-T1`)
@@ -145,7 +144,7 @@ Atlas ต้องบันทึก Regime call ใน `agent_notes/atlas/YYYY-
 
 ### Macro Scenario Stress Test (เพิ่ม 2026-09-24 — CIO อนุมัติ, Atlas ดูแล)
 
-**ที่มา:** CIO ถามว่าถ้าเกิดเหตุการณ์ X แล้ว S&P 500/หุ้นจะเหลือเท่าไหร่ ระบบเดิมมีแค่ Quinn's Sensitivity Matrix (per-ticker) กับ Bear Flip Triggers (qualitative) แต่ไม่มีใครทำ macro-level scenario ว่า "ถ้าเกิดเหตุการณ์ X, yield/S&P จะขยับไปทางไหน" — ช่องว่างนี้กระทบ WACC/DCF ของทุกหุ้นเพราะ risk-free rate เป็น input หลัก
+ที่มา: `docs/rule_history.md` § Macro Scenario Stress Test — ที่มา
 
 **กลไก:** Atlas ทำ scenario stress test แบบ rates/yield-based ประกอบ **ทุกครั้งที่ re-call regime** (ไม่บังคับทุก session ปกติ) — เลือก 1-2 scenario ที่เกี่ยวข้องที่สุดกับบริบทตอนนั้น ไม่ต้องทำครบทั้ง 5:
 1. **Fed hike เพิ่ม** — yield 10Y ขยับ +Xbps → กระทบ WACC/FV ของหุ้นในพอร์ต/watchlist ยังไง
@@ -158,13 +157,13 @@ Atlas ต้องบันทึก Regime call ใน `agent_notes/atlas/YYYY-
 
 ### Cash Yield Rule (เพิ่ม 2026-09-24 — CIO อนุมัติ)
 
-**ที่มา:** เดิม cash ที่ไม่ deploy นับเป็น 0% return เฉยๆ ทั้งที่ brokerage account จริงมี sweep เข้า money-market ได้ดอกเบี้ย — จำลองย้อนหลังพบว่าตั้งแต่ inception (2026-05-09) cash เฉลี่ย 60-73% ของพอร์ตไม่เคยได้ผลตอบแทนเลย เสีย opportunity cost ที่คำนวณได้จริง
+ที่มา: `docs/rule_history.md` § Cash Yield Rule — ที่มา
 
 **กลไก:**
 - Cash ที่ถืออยู่ (ไม่รวม invested value) คิดผลตอบแทนแบบ **money-market/T-bill proxy** = Effective Fed Funds Rate (WebSearch ตาม Training Knowledge Ban) ลบ spread เล็กน้อย (~0-20bps)
 - Max คำนวณสะสมทุกครั้งที่ทำ Portfolio Review (Mode 3): ใช้ cash balance เฉลี่ยระหว่าง 2 รอบ review × (yield/365) × จำนวนวันที่ผ่านมา แล้วบวกเข้า `summary.currentCash`
 - **Retroactive baseline (ทำครั้งเดียว 2026-09-24):** คำนวณย้อนหลังจาก inception ถึงวันนี้ ได้ดอกเบี้ยสะสม **$89.87** (rate assumption 3.6% ตลอดช่วง พ.ค.-15 ก.ย., ขยับเป็น 3.8% หลัง FOMC hike 16 ก.ย. — อิง Fed funds 3.50-3.75%→3.75-4.00%) — บวกเข้า `currentCash`/`totalValue` ครั้งเดียวเป็น one-time catch-up
-- **ไม่ใช่การถือ bond** — เป็นแค่การจำลองผลตอบแทนของ cash ให้สมจริงขึ้น ไม่นับเป็น asset class ใหม่ ไม่ต้องมี fixed-income specialist role (ดู discussion 2026-09-24: CIO ปฏิเสธถือ bond จริงเพราะทุนน้อย ต้องการ concentrate risk)
+- **ไม่ใช่การถือ bond** — เป็นแค่การจำลองผลตอบแทนของ cash ให้สมจริงขึ้น ไม่นับเป็น asset class ใหม่ ไม่ต้องมี fixed-income specialist role (ที่มา: `docs/rule_history.md` § Cash Yield Rule — หมายเหตุประกอบ "ไม่ใช่การถือ bond")
 - บันทึกทุกครั้งที่คำนวณใน `dataIntegrityLog[]` พร้อม rate assumption + source ที่ใช้
 
 ### Sector Views Protocol (Atlas ดูแล — ad-hoc, ไม่ใช่ scheduled job)
@@ -227,7 +226,7 @@ CIO ต้องการเห็น "ทีมคิดยังไงกั�
 2. ไม่มี Bear Flip Trigger หรือ Thesis Invalidation ยิงแม้แต่ข้อเดียว (0/5, 0/3)
 3. ไม่มี action จริงเกิดขึ้น (ยังคง HOLD position เดิม ไม่ deploy/sell/trim)
 
-ในกรณีนี้ให้ **flag เป็น watch item สำหรับ re-check รอบถัดไปแทน** — เหตุผล: การ full re-analysis pipeline ที่นำไปสู่การค้นพบนี้ (Atlas→Emma/Quinn/Bear→Morgan) ก็คือ "ทีมปรึกษากันจนได้ข้อสรุป" อยู่แล้วโดย spirit เข้มกว่า consultation เดี่ยวๆ ของ Max×Charlie — ไม่จำเป็นต้องทำซ้ำ **ข้อควรระวัง:** ถ้า MOS ยังติดลบต่อในการ re-check รอบถัดไป (ไม่ใช่แค่ one-time correction artifact แล้ว แต่เป็น trend จริง) → **ต้อง treat เป็น STRONG SELL จริงจัง เข้า Max Consultation Rule ทันที** ไม่ได้รับข้อยกเว้นซ้ำอีก (ตัวอย่างเคสแรก: NOW TGR correction 2026-08-24 — ดู [[project_reanalysis_trigger_rule]])
+ในกรณีนี้ให้ **flag เป็น watch item สำหรับ re-check รอบถัดไปแทน** **ข้อควรระวัง:** ถ้า MOS ยังติดลบต่อในการ re-check รอบถัดไป (ไม่ใช่แค่ one-time correction artifact แล้ว แต่เป็น trend จริง) → **ต้อง treat เป็น STRONG SELL จริงจัง เข้า Max Consultation Rule ทันที** ไม่ได้รับข้อยกเว้นซ้ำอีก รายละเอียด precedent/ที่มา: `docs/rule_history.md` § Max Consultation Rule — Precedent
 
 ## Pipeline
 
@@ -289,7 +288,7 @@ CIO → "Vera ออก performance report"
 
 ### Re-Analysis Trigger Rule (บังคับ — ทุก OPEN position, เพิ่ม 2026-08-23)
 
-**ที่มา:** NOW consultation (2026-08-23) เจอว่า Blended FV $121.45 ไม่เคย re-verify มา ~3 เดือน (คำนวณจาก data 2026-05-20) ระหว่างที่ MOS แกว่งบวก/ลบ 3 รอบใน 3 เดือน — ไม่มีใครรู้แน่ชัดว่า MOS ติดลบเพราะราคาแพงจริงหรือเพราะ FV ล้าสมัย เพราะไม่มีกฎบังคับว่า "เมื่อไหร่ต้อง re-verify FV" กฎนี้ปิดช่องว่างนั้น
+ที่มา: `docs/rule_history.md` § Re-Analysis Trigger Rule — ที่มา
 
 CIO เจตนาชัดเจน (2026-08-23): **ห้ามใช้ปฏิทิน/เวลาเปล่าๆ เป็น trigger หลัก** — ต้องผูกกับสัญญาณที่สังเกตได้จริง (event-driven) เหตุผล: เช็คกับ real-world practice แล้ว (Morningstar Equity Research Methodology) ยืนยันว่า fair-value update ในอุตสาหกรรมจริงเป็น **event-driven ไม่ใช่ time-driven** — อัปเดตเมื่อ earnings/guidance เปลี่ยน ไม่มีรอบเวลาตายตัว ([source](https://www.morningstar.com/content/dam/marketing/shared/research/methodology/705988Morningstar_Equity_Research_Methodology.pdf))
 
@@ -308,7 +307,7 @@ CIO เจตนาชัดเจน (2026-08-23): **ห้ามใช้ป�
 - `dashboard/portfolio.js` field **`fvVerifiedDate`** (ต่อ position) + price ปัจจุบัน → ใช้เช็คข้อ 2, 3, 4
 - `dashboard/news.js` (ผลจาก Atlas news-scan) — earnings/analyst PT ที่ประกาศใหม่ → ใช้เช็คข้อ 1, 3, 5
 
-**⚠️ Field Integrity (บังคับ — ป้องกันกฎนี้ตาบอดซ้ำแบบเดียวกับปัญหาเดิม):** `fvVerifiedDate` **ต้องแยกขาดจาก** `priceUpdated` เด็ดขาด — `priceUpdated` อัปเดตทุกครั้งที่เช็คราคา (routine review) แต่ `fvVerifiedDate` **อัปเดตเฉพาะตอน Emma/ทีม re-run DCF จริงเท่านั้น** ห้าม Max แตะ field นี้ตอนแค่ WebSearch ราคาใหม่ — ถ้าปนกันสองอันนี้ trigger #2/#3/#4 จะอ่านค่า "สด" ตลอดแม้ FV จะเก่าจริงก็ตาม (นี่คือสาเหตุที่ NOW's FV $121.45 เก่าไป 3 เดือนโดยไม่มีใครรู้ตัว ก่อนจะเพิ่ม field นี้แยกออกมาวันนี้ 2026-08-24 — พบว่า NOW ผ่าน trigger #2 อยู่แล้วตอนนี้ทันทีที่เพิ่ม field: `fvVerifiedDate` 2026-05-20 = อายุ 96 วัน + MOS -5.79% ≤ 0%)
+**⚠️ Field Integrity (บังคับ — ป้องกันกฎนี้ตาบอดซ้ำแบบเดียวกับปัญหาเดิม):** `fvVerifiedDate` **ต้องแยกขาดจาก** `priceUpdated` เด็ดขาด — `priceUpdated` อัปเดตทุกครั้งที่เช็คราคา (routine review) แต่ `fvVerifiedDate` **อัปเดตเฉพาะตอน Emma/ทีม re-run DCF จริงเท่านั้น** ห้าม Max แตะ field นี้ตอนแค่ WebSearch ราคาใหม่ — ถ้าปนกันสองอันนี้ trigger #2/#3/#4 จะอ่านค่า "สด" ตลอดแม้ FV จะเก่าจริงก็ตาม (ตัวอย่างที่มา NOW: `docs/rule_history.md` § Re-Analysis Trigger Rule — Field Integrity ตัวอย่างที่มา (NOW))
 
 ถ้า position เข้าเงื่อนไข trigger ข้อใดข้อหนึ่ง → Max ต้อง flag ใน summary ให้ CIO เห็นชัดเจน ก่อนเสนอ sell/trim ใดๆ บน FV ที่อาจ stale
 
@@ -316,7 +315,7 @@ CIO เจตนาชัดเจน (2026-08-23): **ห้ามใช้ป�
 
 ### Session Interruption / Resume Protocol (บังคับ — ทุก agent ที่ resume งานค้าง)
 
-**ที่มา:** VEEV re-analysis (2026-08-20/21) ถูกตัดกลางคันเพราะ session limit — resume สำเร็จเพราะ CIO สั่ง manual ให้ Charlie เช็คไฟล์เดิมก่อนเริ่มต่อ แต่นั่นไม่ใช่กฎบังคับ ถ้าไม่มีใครสั่งแบบนี้ทุกครั้งเสี่ยงเสีย token ซ้ำ (เริ่มใหม่ทั้ง pipeline) หรือแย่กว่านั้นคือสร้าง entry ซ้อนใน dashboard/decisions/deployment_log — กฎนี้ทำให้ resume ปลอดภัยโดยไม่ต้องพึ่งว่า CIO/Charlie จะจำสั่งเองทุกครั้ง
+ที่มา: `docs/rule_history.md` § Session Interruption / Resume Protocol — ที่มา
 
 **กฎ:**
 1. **Step 0 ก่อน resume งานใดๆ ที่อาจทำค้างไว้** (session limit, interruption, หรือถูกสั่งกลับมาทำต่อ) — เช็คไฟล์ dated ที่มีอยู่แล้วสำหรับ ticker/session นั้นก่อนเสมอ: `agent_notes/{atlas,emma,quinn,bear,leo,morgan}/YYYY-MM-DD_TICKER*.md`, `reports/TICKER_*.md`, `session_logs/` — ห้ามเริ่มใหม่ทั้งหมดโดยไม่เช็คก่อน
