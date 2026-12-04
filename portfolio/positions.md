@@ -1,5 +1,58 @@
 # Simulated Portfolio — บลจ. CFA
 
+## 📊 Portfolio Review — 2026-12-04 (Mode 3 — Full Re-Mark to Dec 3 2026 Close) — 🔴 CRM Re-Analysis Trigger #1 FIRES (Earnings Materialized, -4.93%); 🔴 NOW Stop-Loss Breach Deepens to -5.65% (Held per ACT-0014); 🟠 REGN MOS Deepens Further Negative to -0.72%
+
+> First new US trading day since Dec 2. S&P 500 rose **+0.06%** to **7,405.98** (+4.72 pts; AP News/Yahoo Finance + portfolio-terminal.com + ad-hoc-news.de, 3-source exact match) as Nvidia's first PUBLIC Senate testimony weighed on sentiment while chipmakers/cybersecurity names supported the index. Regime = 🟡 **TRANSITIONAL-CAUTIOUS** (Atlas re-call 2026-11-26, now 8 days old, not overdue). The book diverged sharply from the index this session (-0.61%) — CRM's earnings reaction finally hit the regular-session close.
+
+### Step 0 — Action Ledger (WP1)
+`node scripts/actions.js escalate` + `check` run first this session — 17 OPEN items total before this run, escalated 8 (ACT-0010/0011/0012/0013 L1→L2, ACT-0016/0017/0018/0019 L0→L1). 9 overdue: ACT-0001 (Charlie, ADBE escalation), ACT-0010-0013 (Hermes, WP5-WP8 remediation), ACT-0016-0019 (Opus, checkpoints B/D/E/C). **No item owned by Max or Atlas is overdue this session** — nothing to resolve under Step 0's primary scope (all 9 belong to Charlie/Hermes/Opus). 4 due today: ACT-0005/0006 (Charlie — NVDA/MSFT pipelines), ACT-0007 (Morgan — thesisWatch staleness), ACT-0026 (Opus — D5-D6 diff review); none owned by Max/Atlas. Separately checked (per this run's instructions): OPEN positions past Morgan QA with no logged 1.7 Blind Re-derivation — ACT-0028 (ADSK, opened last session, due 2026-12-05) remains open, not yet overdue, not re-dispatched this run (still within session budget priority for Task 1/2). Found one NEW gap this session: **CRM's Q3 FY27 earnings AH reaction materialized into today's regular close (-4.93%), firing Re-Analysis Trigger #1** — this is not an ACT-0028-style gate-gap but a standard Re-Analysis Trigger Rule event, logged as **ACT-0030** (type fv_stale, owner Max, due 2026-12-08) requiring Emma lightweight FV re-verify before any trim/sell interpretation. Not dispatched this run (single-stage dispatch budget reserved; queued for next pipeline-capable session).
+
+### Prices (2-source cross-checked)
+| Ticker | Price (Dec 3 2026 close) | Sources | Day Move |
+|---|---|---|---|
+| ADBE | $217.32 | avg keenable.ai $217.81 + GuruFocus $216.83, 0.45% diff | -2.47% |
+| NOW  | $87.75 | keenable.ai (Xignite/S&P Global); marketbeat.com intraday $87.6-87.9 corroborates; jkn.co.kr $85.66 discarded as outlier (>2% diff) | -2.49% |
+| CRM  | $182.88 | stockanalysis.com + keenable.ai, exact match | -4.93% |
+| REGN | $1,001.37 | marketbeat.com + keenable.ai, exact match | +0.28% |
+| ADSK | $237.10 | marketbeat.com + keenable.ai, exact match | -3.96% |
+| S&P 500 | 7,405.98 | AP News/Yahoo Finance + portfolio-terminal.com + ad-hoc-news.de, 3-source exact match | +0.06% |
+
+Broad software-sector selloff (CRM/NOW/ADSK all down 2.5-5%) following CRM's post-earnings reaction, while REGN gained modestly on no idiosyncratic catalyst and the broader index (chipmakers/cybersecurity) held up despite Nvidia's hostile Senate hearing.
+
+### 🔴 CRM — Re-Analysis Trigger #1 FIRES (earnings-driven)
+The Q3 FY27 beat-but-light-guide after-hours reaction (Dec 2 AH, ~$171-173, -10.6 to -11.5%) has **finally materialized into today's regular-session close** $182.88 (-4.93% day) — this is the exact move flagged as pending in the 2026-12-03 review. Blended FV $345.77 is still unchanged (fvVerifiedDate 2026-09-11, 84 days old, pre-earnings). MOS = (345.77-182.88)/345.77 = **+47.10%** — still comfortably positive on the stale FV, so no gate fires mechanically, but the FV itself is now the open question given the earnings/guidance shift (non-GAAP EPS $4.14 beat, revenue $11.63B beat, but Q4 CRPO growth guided ~9-10% vs ~11% street, Q4 revenue guide below consensus). **Logged ACT-0030** (owner Max, due 2026-12-08) — per the Re-Analysis Trigger Rule, Emma lightweight FV re-verify is required before any trim/sell interpretation of this position. No trade this session (Max Consultation Rule not triggered — no action taken).
+
+### 🔴 Stop Loss Check — NOW BREACH DEEPENS
+**NOW** closed $87.75, falling further below the $93.00 stop as part of the broad software-sector selloff — stopDist deepens to **-5.65%** (from -3.24% on 12-03), the deepest reading since 2026-11-21's -5.80%. Per the **ACT-0014 pre-committed decision** (CIO-ordered 2026-11-24/25/27) this is held through the next scheduled review on 2026-12-31 without re-triggering Max Consultation each session. Residual position tiny (1sh, 0.87% weight) — minimal capital risk. All other positions comfortable (17.47% to 107.75%).
+
+### 🟠 REGN — MOS Deepens Further Negative
+MOS deepens to **-0.72%** (from -0.44% 12-03) on a modest +0.28% price gain to $1,001.37 with no REGN-specific catalyst — purely mechanical/price-driven. Blended FV $994.20 unchanged (fvVerifiedDate 2026-10-31, 33 days old, <90d threshold) — still no formal Re-Analysis Trigger (needs FV≥90d AND MOS≤0 together), but this remains the top watch item in the book, continuing a multi-session razor-thin pattern. Emma lightweight re-verify still outstanding (recommended since 2026-11-01).
+
+### 🔍 Re-Analysis Trigger Check (all 5 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| ADBE | No new earnings (next 2026-12-09) | FV 84d (<90d), MOS +41.11% (positive) | N/A | small | Street PT $260-268 vs FV $369 = -27 to -29%, carried | 1/5 carried |
+| NOW | No new earnings | FV 34d (<90d), MOS +20.37% (positive — separate Stop Loss issue, covered by ACT-0014) | N/A | small vs reference | Street avg ~$155.82 vs FV $110.20 = +41.4%, carried | 1/5 carried |
+| CRM | **Earnings-driven move materializes today (-4.93%) — Trigger #1 FIRES** | FV 84d (<90d), MOS +47.10% (positive, post-earnings-reaction) | N/A | small | Street median ~$287 vs FV = -17.0%, under threshold | **1/5 — #1 FIRES this session (new)** |
+| REGN | No new earnings | FV 33d (<90d), MOS -0.72% (negative but FV fresh, <90d) | N/A | small | Street median ~$982 vs FV $994.20 = -1.2% | 0/5 — watch item, not a formal trigger yet |
+| ADSK | No new earnings | FV 3d (fresh, VS2 2026-12-01 re-verify) | N/A | small (just re-verified) | n/a (fresh FV) | 0/5 — freshly re-verified |
+
+**1/5 formal triggers fire this session** — CRM Trigger #1 (ACT-0030 logged). REGN's negative MOS remains a watch item, not a formal trigger (FV not yet stale).
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-11-26 re-call) is now **8 days old** — not overdue. No action needed this session.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-03 07:00, all 5 OPEN tickers + Big 10 watchlist)
+**1 NEW HIGH-IMPACT item** written to `dashboard/news.js`:
+- **NVDA** — Jensen Huang's first PUBLIC Senate testimony (Dec 3) turned hostile — bipartisan criticism from both parties, Sen. Warren weighing a criminal referral to DOJ, admission that Nvidia chips reached China via the supply chain, and a committee vote to authorize a subpoena of Commerce Secretary Lutnick. Materially escalates beyond the prior day's closed-door testimony (already logged). Big 10 watchlist, no OPEN position.
+
+Assessed ROUTINE/already-logged (not written to news.js): Adobe CEO Chakravarthy's first-day executive-team announcement + Cyber Monday record $15.6B sales (routine product/marketing news, no idiosyncratic >4% move independent of the broad selloff), ServiceNow-AWS Bedrock AgentCore governance integration announced Dec 1 (product preview announcement, not earnings/M&A/management/8-K), general enterprise-software sector commentary (market-wide, not idiosyncratic to a single ticker).
+
+### Max's Take
+วันนี้ S&P ขึ้นเล็กน้อย (+0.06%) แต่พอร์ตลงสวนทาง -0.61% จากแรงขายกลุ่ม software ทั้งกลุ่ม (CRM/NOW/ADSK) — เหตุผลหลักคือ **CRM's Q3 FY27 earnings reaction ในที่สุดก็ materialize เข้าสู่ราคาปิดตลาดปกติวันนี้** (-4.93%) หลังจากติดอยู่ใน after-hours มา 1 session — ทำให้ **Re-Analysis Trigger #1 fire** ต้องรอ Emma lightweight FV re-verify ก่อนตัดสินใจใดๆ (เปิด ACT-0030, due 8 ธ.ค.) MOS ยังบวกมาก (+47.10%) บน FV เก่าก่อน earnings แต่ตัวเลขนี้เองคือคำถามที่ต้องตรวจสอบ NOW ยังหลุด stop ต่อเนื่องและลึกขึ้นเป็น -5.65% (ถือตาม ACT-0014 ไม่ consult ซ้ำ) REGN MOS ลบลึกขึ้นอีกเป็น -0.72% (ยัง watch item ไม่ trigger เพราะ FV ใหม่) ADSK -3.96% ตามแรงขายกลุ่มเดียวกัน (MOS -9.42% บน FV สดใหม่) ADBE -2.47% ข่าว HIGH-IMPACT วันนี้มี 1 รายการ (NVDA Senate hearing เปิดเผยมากขึ้น — Warren ขู่ criminal referral) ไม่มี OPEN position ไม่มี trade วันนี้ Step 0: ไม่มี item ของ Max/Atlas ที่เลยกำหนด แต่เปิด ACT-0030 ติดตาม CRM Trigger #1
+
+---
+
 ## 📊 Portfolio Review — 2026-12-03 (Mode 3 — Full Re-Mark to Dec 2 2026 Close) — 🟠 REGN MOS Flips Negative (New Watch Item); 🔴 CRM Earnings Beat but Light Guide, -10% AH (Not Yet Marked); 🔴 NOW Stop-Loss Breach Continues (Held per ACT-0014)
 
 > First new US trading day since Dec 1. S&P 500 fell **-0.04%** to **7,401.26** (-2.94 pts; AP News + portfolio-terminal.com + ad-hoc-news.de, 3-source exact match) — nearly flat as Nvidia weighed on the index amid Jensen Huang's ongoing Congress testimony (Dow +0.63%, Nasdaq -0.45%). Regime = 🟡 **TRANSITIONAL-CAUTIOUS** (Atlas re-call 2026-11-26, now 7 days old, not overdue).

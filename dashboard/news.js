@@ -6,11 +6,22 @@
 // dashboard/news_archive/YYYY-MM.js (โหลดแบบ dynamic script ตอนกด "ดูข่าวเก่ากว่านี้")
 // รัน scripts/split_news.js เป็นระยะเพื่อย้ายข่าวเก่าออกจากไฟล์นี้ต่อไป
 
-const NEWS_LAST_UPDATED = "2026-12-03 07:00";
+const NEWS_LAST_UPDATED = "2026-12-04 07:00";
 
 const NEWS_ARCHIVED_MONTHS = ["2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"];
 
 const NEWS = [
+  {
+    "date": "2026-12-03",
+    "category": "REGULATORY",
+    "headline": "🔴🔴 Jensen Huang's first public Senate testimony turns hostile — bipartisan criticism, Warren weighs criminal referral, admits chips reached China",
+    "summary": "Nvidia CEO Jensen Huang testified publicly for the first time before the Senate Banking Committee on Dec 3, a ~3.5-hour hearing that both Reuters and POLITICO described as a bipartisan rebuke — even Republican senators (Ricketts, Banks, Kennedy) openly criticized his credibility and leadership. Huang acknowledged under questioning that Nvidia AI chips have been smuggled into China via a complex supply chain (though he denied knowing of direct violations), and disclosed extramarital affairs with both an Nvidia employee and Alice Huang (the Singapore-based Megaspeed executive US officials suspect of ties to Chinese intelligence) that he never reported to Nvidia's board. Sen. Elizabeth Warren (set to chair the committee in January) said she will seek support to pursue a criminal referral to the DOJ, accusing Huang of having 'demonstrably lied to Congress.' The committee also voted to authorize a subpoena compelling Commerce Secretary Howard Lutnick to testify Dec 17 if he fails to appear voluntarily. NVDA shares fell as much as -3% pre-hearing, recovered to near-breakeven during the testimony, and closed down ~1% — down >9% cumulatively since Huang's Nov 23 reinstatement. This escalates materially beyond the prior day's closed-door testimony (already logged): first PUBLIC hearing, first explicit criminal-referral threat from a sitting senator, and a bipartisan (not just Democratic) credibility attack. Big 10 watchlist only, no OPEN position — no portfolio action.",
+    "impact": "NEGATIVE",
+    "tickers": [
+      "NVDA"
+    ],
+    "url": "https://apnews.com/article/jensen-huang-nvidia-congress-e590c3898a1126c8bdd5f3ecacbaf9df"
+  },
   {
     "date": "2026-12-02",
     "category": "EARNINGS",

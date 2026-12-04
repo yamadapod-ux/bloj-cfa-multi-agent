@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 30,
+  "next_seq": 31,
   "items": [
     {
       "id": "ACT-0001",
@@ -282,7 +282,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 132-135",
       "history": [
@@ -297,6 +297,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 3d"
         }
       ]
     },
@@ -309,7 +315,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 137-140",
       "history": [
@@ -324,6 +330,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 3d"
         }
       ]
     },
@@ -336,7 +348,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 142-145",
       "history": [
@@ -351,6 +363,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 3d"
         }
       ]
     },
@@ -363,7 +381,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 147-149",
       "history": [
@@ -378,6 +396,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 3d"
         }
       ]
     },
@@ -451,7 +475,7 @@
       "created": "2026-11-26",
       "due": null,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": "ห้ามเริ่ม WP-T1 จนกว่า Opus จะตรวจผ่าน",
       "evidence": "ยังไม่ถึงคิว รอ WP3 เสร็จก่อน (คุยกับ hermes - แผนปรับปรุง.md บรรทัด 38)",
       "history": [
@@ -472,6 +496,12 @@
           "action": "reopened",
           "by": "Hermes",
           "detail": "แก้ผิดพลาดของ Hermes -- ตั้งใจจะปิด ACT-0021/0022 แต่พิมพ์ id ผิดเป็น ACT-0016/0017 ซึ่งเป็น Checkpoint B tracking item ไม่ใช่งานที่เสร็จจริง เปิดกลับคืนสถานะเดิม (was: done)"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },
@@ -484,7 +514,7 @@
       "created": "2026-11-26",
       "due": null,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": "ห้ามเริ่ม WP-E E4-E7 จนกว่า Opus จะตรวจผ่าน (ดู screenshot)",
       "evidence": "ยังไม่ถึงคิว รอ WP-T1/WP-T2/WP4/WP-DB2 เสร็จก่อน (บรรทัด 39)",
       "history": [
@@ -505,6 +535,12 @@
           "action": "reopened",
           "by": "Hermes",
           "detail": "แก้ผิดพลาดของ Hermes -- ตั้งใจจะปิด ACT-0021/0022 แต่พิมพ์ id ผิดเป็น ACT-0016/0017 ซึ่งเป็น Checkpoint D tracking item ไม่ใช่งานที่เสร็จจริง เปิดกลับคืนสถานะเดิม (was: done)"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },
@@ -517,7 +553,7 @@
       "created": "2026-11-26",
       "due": null,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": "ห้ามเริ่ม WP8 จนกว่า Opus จะตรวจผ่าน",
       "evidence": "ยังไม่ถึงคิว รอ WP5/WP6/WP7/WP-T3 เสร็จก่อน (บรรทัด 40)",
       "history": [
@@ -526,6 +562,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "Checkpoint E — หลัง WP7 และ WP-T3 ก่อน WP8"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },
@@ -538,7 +580,7 @@
       "created": "2026-11-26",
       "due": null,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": "ห้าม commit WP9 จนกว่า Opus จะตรวจผ่าน",
       "evidence": "ยังไม่ถึงคิว รอ WP8 เสร็จก่อน (บรรทัด 41)",
       "history": [
@@ -547,6 +589,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "Checkpoint C — ก่อน commit WP9"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },
@@ -817,6 +865,27 @@
           "action": "created",
           "by": "Hermes",
           "detail": "Checkpoint T1 -- WP-T1 ยอ CLAUDE.md"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0030",
+      "type": "fv_stale",
+      "ticker": "CRM",
+      "title": "CRM Trigger #1 (earnings-driven) fires 2026-12-04 close — Q3 FY27 AH reaction materialized into regular-session close 82.88 (-4.93%, Dec 3), after beat-but-light-guide earnings reported Dec 2 AH. Requires Emma lightweight FV re-verify before any trim/sell interpretation (MOS currently +47.10% stale, pre-earnings FV 45.77, fvVerifiedDate 83d+1 old).",
+      "owner": "Max",
+      "created": "2026-12-04",
+      "due": "2026-12-08",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-04",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "CRM Trigger #1 (earnings-driven) fires 2026-12-04 close — Q3 FY27 AH reaction materialized into regular-session close 82.88 (-4.93%, Dec 3), after beat-but-light-guide earnings reported Dec 2 AH. Requires Emma lightweight FV re-verify before any trim/sell interpretation (MOS currently +47.10% stale, pre-earnings FV 45.77, fvVerifiedDate 83d+1 old)."
         }
       ]
     }

@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-03T19:04:16.273Z",
+  "generatedAt": "2026-12-04T00:10:53.432Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -144,7 +144,7 @@ const ACTIONS_DATA = {
       "due": "2026-12-01",
       "daysUntilDue": -3,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 132-135"
     },
@@ -158,7 +158,7 @@ const ACTIONS_DATA = {
       "due": "2026-12-01",
       "daysUntilDue": -3,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 137-140"
     },
@@ -172,7 +172,7 @@ const ACTIONS_DATA = {
       "due": "2026-12-01",
       "daysUntilDue": -3,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 142-145"
     },
@@ -186,7 +186,7 @@ const ACTIONS_DATA = {
       "due": "2026-12-01",
       "daysUntilDue": -3,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 147-149"
     },
@@ -228,7 +228,7 @@ const ACTIONS_DATA = {
       "due": "2026-12-03",
       "daysUntilDue": -1,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": "ห้ามเริ่ม WP-T1 จนกว่า Opus จะตรวจผ่าน",
       "evidence": "ยังไม่ถึงคิว รอ WP3 เสร็จก่อน (คุยกับ hermes - แผนปรับปรุง.md บรรทัด 38)"
     },
@@ -242,7 +242,7 @@ const ACTIONS_DATA = {
       "due": "2026-12-03",
       "daysUntilDue": -1,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": "ห้ามเริ่ม WP-E E4-E7 จนกว่า Opus จะตรวจผ่าน (ดู screenshot)",
       "evidence": "ยังไม่ถึงคิว รอ WP-T1/WP-T2/WP4/WP-DB2 เสร็จก่อน (บรรทัด 39)"
     },
@@ -256,7 +256,7 @@ const ACTIONS_DATA = {
       "due": "2026-12-03",
       "daysUntilDue": -1,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": "ห้ามเริ่ม WP8 จนกว่า Opus จะตรวจผ่าน",
       "evidence": "ยังไม่ถึงคิว รอ WP5/WP6/WP7/WP-T3 เสร็จก่อน (บรรทัด 40)"
     },
@@ -270,7 +270,7 @@ const ACTIONS_DATA = {
       "due": "2026-12-03",
       "daysUntilDue": -1,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": "ห้าม commit WP9 จนกว่า Opus จะตรวจผ่าน",
       "evidence": "ยังไม่ถึงคิว รอ WP8 เสร็จก่อน (บรรทัด 41)"
     },
@@ -409,6 +409,20 @@ const ACTIONS_DATA = {
       "created": "2026-12-03",
       "due": "2026-12-05",
       "daysUntilDue": 1,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null
+    },
+    {
+      "id": "ACT-0030",
+      "type": "fv_stale",
+      "ticker": "CRM",
+      "title": "CRM Trigger #1 (earnings-driven) fires 2026-12-04 close — Q3 FY27 AH reaction materialized into regular-session close 82.88 (-4.93%, Dec 3), after beat-but-light-guide earnings reported Dec 2 AH. Requires Emma lightweight FV re-verify before any trim/sell interpretation (MOS currently +47.10% stale, pre-earnings FV 45.77, fvVerifiedDate 83d+1 old).",
+      "owner": "Max",
+      "created": "2026-12-04",
+      "due": "2026-12-08",
+      "daysUntilDue": 4,
       "status": "open",
       "escalation_level": 0,
       "default_on_timeout": null,
