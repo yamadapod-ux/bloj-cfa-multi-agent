@@ -71,9 +71,44 @@
 
 **ตีความอย่างระมัดระวัง (ยังไม่สรุป H4 เป็นทางการ):** gap แคบลงจาก pilot แรก (+25.06pp @ n=5/5) เป็น +19.53pp หลัง screen-only เต็ม n=12 — ทิศทางยังสนับสนุน H4 (pipeline เพิ่มมูลค่าเทียบ screen-only แบบไม่เลือก) แต่ไม่ชัดเท่า pilot แรก เพราะ 4/7 ตัวที่เพิ่มมา (MPWR/ISRG/PEP/KMB) เป็นบวกทั้งหมด ดึง screen-only basket ขึ้น ขณะที่ WDC ตัวเดียวลบหนัก -29.59% ถ่วงกลับลง — **ยังไม่ประกาศชัยชนะ:** sample ทั้งสองฝั่งยังเล็ก (n=5 vs n=12), ไม่มี S&P 500 benchmark ช่วงเดียวกันมาเทียบว่า "ชนะตลาดด้วยไหม" หรือแค่ "ชนะตะกร้าที่แย่กว่า", pipeline-approved basket มี REGN ตัวเดียวดึง equal-weight ขึ้นสูงมาก (+66.35%, ตัดออกเฉลี่ยเหลือ -1.86%), ถ้ารวม realized trim gains เข้า pipeline-approved basket gap จะกว้างกว่านี้อีก
 
-## ⏳ ค้างรอบถัดไป
-1. S&P 500 return เป็น third benchmark — ต้องคำนวณแบบ entry-date-matched เหมือนกัน (ไม่ใช่แค่ช่วงเดียว เพราะแต่ละ ticker เข้าคนละวัน) ทั้ง 2 ตะกร้า (17 entry date ทั้งหมดรวมกัน)
-2. เมื่อครบทั้ง 3 ขา (screen-only 12/12 ✅, pipeline-approved 5/5 ✅, S&P 500 matched ⏳) ค่อยเขียนสรุป H4 เป็นทางการให้ Vera ใช้ใน E7 scorecard
+## ✅ S&P 500 Entry-Date-Matched Benchmark (2026-12-05) — ขาที่ 3 เสร็จครบ
+
+ราคาปิด S&P 500 ของทุก entry date ยืนยัน ≥2 แหล่งอิสระทุกจุด (FRED/Yahoo Finance/portfolio-terminal/AP News/historyofmarket.com/statmuse/exa.ai — ไม่มีจุดไหนใช้แหล่งเดียว) เทียบกับราคาปิดวันนี้ **2026-12-03: 7,405.98** (5 แหล่งตรงกันเป๊ะ: davemanuel.com + portfolio-terminal + Yahoo Finance + CNBC + ceoeconomy.com)
+
+| Date (entry/scout) | S&P 500 close | Source (≥2) | หมายเหตุวันหยุด |
+|---|---|---|---|
+| 2026-05-09 (ADBE) | 7,398.93 | historyofmarket.com + statmuse (May 8 close, ใช้เป็น ref ของ May 9 ตาม CLAUDE.md inception value) | 05-09=Sat, ใช้ปิดวันศุกร์ก่อนหน้า |
+| 2026-05-11 (NOW) | 7,412.84 | portfolio-terminal.com + CNBC + statmuse (3 แหล่งตรงกัน) | — |
+| 2026-05-29 (CRM) | 7,580.06 | historyofmarket.com + statmuse (Yahoo-sourced) — **ต่างจาก agent_notes/atlas/2026-05-30_regime.md ที่บันทึก 7,591.42 ไว้เดิม (+0.15%)** ไม่ได้แก้ atlas note เดิม แต่ใช้ค่าที่ยืนยันใหม่นี้สำหรับ benchmark นี้ | flag ความคลาดเคลื่อนไว้ตรงๆ |
+| 2026-06-03 (REGN) | 7,553.68 | FRED (SP500 series) ตรงกับ agent_notes/atlas/2026-06-05_ACN.md เดิม | — |
+| 2026-06-14 (ADSK) | 7,431.46 | Yahoo Finance + FRED (June 12 close) | 06-14=Sun, ใช้ปิดวันศุกร์ 06-12 |
+| 2026-09-07 (LKQ) | 7,718.60 | AP News + Yahoo Finance (Sept 4 close) | 09-07=Labor Day, ใช้ปิดวันศุกร์ 09-04 |
+| 2026-09-23 (NVR/BSX) | 7,706.03 | FRED + Yahoo Finance + AP News (3 แหล่งตรงกัน) | — |
+| 2026-09-27 (AVGO/WDC/MPWR) | 7,743.41 | Yahoo Finance + AP News + FRED (Sept 25 close) | 09-27=Sun, ใช้ปิดวันศุกร์ 09-25 |
+| 2026-09-28 (ISRG) | 7,683.69 | exa.ai + AP News + WSJ + FRED | — |
+| 2026-09-29 (BKNG/PEP/KMB) | 7,670.84 | portfolio-terminal.com + FRED + edgeconsultancykw.com | — |
+| 2026-09-30 (PYPL) | 7,651.54 | Yahoo Finance + FRED + AP News | — |
+| 2026-10-01 (ALNY) | 7,666.45 | portfolio-terminal.com + FRED | — |
+
+**S&P 500 return matched ต่อ ticker (equal-weight average ภายในแต่ละตะกร้า):**
+
+**Screen-only (n=12):** LKQ -4.05% · NVR -3.89% · BSX -3.89% · PYPL -3.21% · ALNY -3.40% · AVGO -4.36% · WDC -4.36% · MPWR -4.36% · ISRG -3.61% · BKNG -3.45% · PEP -3.45% · KMB -3.45% → **เฉลี่ย -3.79%**
+
+**Pipeline-approved (n=5):** ADBE +0.10% · NOW -0.09% · CRM -2.30% · REGN -1.96% · ADSK -0.34% → **เฉลี่ย -0.92%**
+
+## 📊 สรุป 3 ขาเทียบกัน (H4 — เป็นทางการ)
+
+| ตะกร้า | Stock return (equal-weight) | S&P 500 matched benchmark | Alpha vs S&P 500 |
+|---|---|---|---|
+| **Pipeline-approved** (n=5) | **+14.59%** (conservative floor, ไม่รวม realized trim gains) | -0.92% | **+15.51pp** |
+| **Screen-only** (n=12) | **-4.94%** | -3.79% | **-1.15pp** |
+| **Gap ระหว่าง 2 ตะกร้า (stock return)** | — | — | **+19.53pp** |
+
+**สรุป H4 (เป็นทางการ, n เล็กทั้งคู่ ต้องอ่านอย่างระมัดระวัง):**
+- **สนับสนุน H4 ชัดเจนกว่าที่คิดไว้ก่อนมี benchmark:** pipeline-approved basket ไม่ได้แค่ "ชนะตะกร้า screen-only" (+19.53pp) แต่ยัง **ชนะตลาดเองด้วยส่วนต่างมาก** (+15.51pp เทียบ S&P 500 ช่วงเดียวกัน) — ไม่ใช่แค่ "ชนะตะกร้าที่แย่กว่า" ตามที่ตั้งข้อสังเกตไว้ก่อนมี benchmark
+- **Screen-only basket เกือบ track ตลาดเฉยๆ** (-4.94% vs benchmark -3.79% = -1.15pp, ใกล้ 0 มากกว่าที่คิด) — ตีความได้ว่า scout filter A-C (ที่ยังไม่ fast-track) คัดหุ้นที่ "ไม่ดีไม่แย่กว่าตลาดทั่วไปมาก" ไม่ใช่หุ้นแย่สุดๆ — ความแตกต่างจริงอยู่ที่ว่า full pipeline (fast-track + deploy) เพิ่มมูลค่าเกินตลาดได้มาก ไม่ใช่แค่กรองหุ้นแย่ออก
+- **ข้อจำกัดที่ต้องจดตรงๆ:** n=5 กับ n=12 ยังเล็กทั้งคู่ · pipeline-approved return เป็น conservative floor (ไม่รวม realized trim gains ที่จะทำให้ alpha สูงกว่านี้อีก) · REGN ตัวเดียวดึง pipeline basket ขึ้นสูงมาก (ตัดออกเฉลี่ยเหลือ -1.86% แต่ก็ยังชนะ screen-only -4.94% แม้ตัด REGN) · ไม่ได้ควบคุม sector/time-period เต็มรูป (แค่ entry-date-matched เท่านั้น ไม่ได้สุ่ม)
+- CRM entry S&P 500 ใช้ 7,580.06 ที่ยืนยันใหม่ (ต่างจาก atlas note เดิม 7,591.42 +0.15%) — ความต่างเล็กมาก ไม่กระทบทิศทางสรุป
 
 ## หมายเหตุสำคัญ (ตรงไปตรงมา)
 - ค่าเฉลี่ย -4.94% ของ screen-only basket (n=12 เต็ม) ยังเป็นลบ แต่ไม่ลบรุนแรงเท่า pilot แรก (n=5, -10.47%) — เป็น survivorship-biased mix (ธุรกิจ cyclical/structural-risk ที่ Filter D/E จงใจกรอง ไม่ใช่ random sample ของตลาด) — ไม่ควรตีความว่า "scout filter ห่วย" จากตัวเลขนี้อย่างเดียว ต้องรอเทียบกับ S&P 500 ช่วงเดียวกันก่อนด้วย

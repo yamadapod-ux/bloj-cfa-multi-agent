@@ -51,5 +51,5 @@
 ## หมายเหตุ
 
 - **E4 เสร็จครบ 20/20 ticker 2026-12-04** — ดู `performance/forecast_scorecard.md`
-- **E5 เริ่มแล้ว 2026-12-04** — ดู `performance/screen_only_basket.md` (pilot 5/12 screen-only ticker, ยืนยัน 2 แหล่งทุกตัว, equal-weight avg return -10.47%; backlog 7 ticker + pipeline-approved basket 5 ticker ยังไม่ทำ) · E6–E7 ยังไม่เริ่ม
+- **E5 เสร็จครบ 2026-12-05** — ดู `performance/screen_only_basket.md`: screen-only (n=12, avg -4.94%) vs pipeline-approved (n=5, avg +14.59%) vs S&P 500 entry-date-matched benchmark (screen-only -3.79%, pipeline -0.92%) → H4 สนับสนุนชัดเจน: pipeline-approved ชนะทั้ง screen-only basket (+19.53pp) และชนะตลาดเอง (+15.51pp) ขณะที่ screen-only basket เกือบ track ตลาดเฉยๆ (-1.15pp) · E6–E7 ยังไม่เริ่ม
 - เอกสารนี้คือ E0 + E3 ที่ล็อกค่าไว้ก่อนเริ่มเก็บข้อมูล ตามกติกา "ล็อกก่อนเห็นผล" เดียวกับ VS2 §1.5
