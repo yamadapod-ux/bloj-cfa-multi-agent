@@ -25,10 +25,24 @@
 
 ทุก ticker นี้ไม่ได้ deploy จริง (LKQ escalate ไป full pipeline แล้วจบที่ HOLD/WATCH ไม่ BUY; NVR/BSX/PYPL/ALNY อยู่ learning-queue ไม่ escalate) — ใช้เป็น counterfactual ว่าถ้า Max ซื้อทุกตัวที่ผ่าน A-C แบบไม่เลือก จะได้ผลตอบแทนเท่าไหร่
 
-## ⏳ Backlog (7 ตัวที่เหลือในคิว screen-only, ต้องหา scout-date price จาก `portfolio/watchlist.md` รายรอบ)
-AVGO (Round 38, 2026-09-27) · WDC (Round 38) · MPWR (Round 38) · ISRG (Round 41, 2026-09-28) · BKNG (Round 44b, 2026-09-29) · PEP (Round 48, 2026-09-29) · KMB (Round 48, 2026-09-29)
+## ✅ รอบ 2 (2026-12-05) — Backlog 7 ตัวสุดท้าย เสร็จครบ (12/12)
+ดึงราคา scout-date จาก `portfolio/watchlist.md` § Round 38/41/44b/48 โดยตรง (ไม่ประเมินย้อนกลับจาก % off high) — ใช้จุดกึ่งกลางของช่วง 2-source ที่บันทึกไว้ตอน scout เป็น scout price
 
-เหตุผลที่ยังไม่ทำรอบนี้: `learning_queue_2026-09.md`/`-10.md` ไม่ได้ระบุราคา ณ วัน scout ตรงๆ สำหรับ 7 ตัวนี้ (ระบุแค่ % off 52W high หรือ gap เทียบ Street PT) — ต้องย้อนไปอ่าน `portfolio/watchlist.md` § Scout Report Round 38/41/44b/48 แบบละเอียดเพื่อดึงราคาจริง ไม่ใช่ประเมินจาก % ย้อนกลับ (คลาดเคลื่อนได้)
+| Ticker | Scout date (round) | Scout price (midpoint ของช่วง 2-source เดิม) | ราคาวันนี้ (2026-12-03 close) | Return | Source วันนี้ (2 แหล่ง) |
+|---|---|---|---|---|---|
+| AVGO | 2026-09-27 (R38) | $355.21 (ช่วง $352.81–357.61, CNBC/WSJ/public.com) | $344.08 | **-3.13%** | Yahoo Finance + stockanalysis.com (exact match) |
+| WDC | 2026-09-27 (R38) | $468.38 (ช่วง $463.06–473.69, Robinhood/CNN) | $329.78 | **-29.59%** | financialcontent.com + ycharts.com (exact match) |
+| MPWR | 2026-09-27 (R38) | $1,305.63 (ช่วง $1,275.70–1,335.55, public.com/StockTitan) | $1,458.09 | **+11.68%** | marketbeat.com + stockanalysis.com + Yahoo Finance (exact match) |
+| ISRG | 2026-09-28 (R41) | $405.18 (stockanalysis.com close, cross-check Robinhood $406.39) | $419.00 | **+3.41%** | fool.com + marketbeat.com (~exact, $419.00/$419.02) |
+| BKNG | 2026-09-29 (R44b) | $163.95 (4-source exact match: Yahoo/stockanalysis/TradingView/Macrotrends) | $147.92 | **-9.78%** | fool.com + marketbeat.com (exact match) |
+| PEP | 2026-09-29 (R48) | $128.57 (ช่วง $128.50–128.63, CNBC/Morningstar) | $139.51 | **+8.51%** | stockanalysis.com + chartexchange.com (exact match) |
+| KMB | 2026-09-29 (R48) | $97.83 (ช่วง $97.22–98.43, Morningstar/Trading212 — conservative primary) | $109.56 | **+12.00%** | macrotrends.net + coincodex.com (exact match) |
+
+**Equal-weight average return (n=7 รอบนี้): -0.99%**
+
+**Screen-only basket เต็ม 12/12 — Equal-weight average return: -4.94%** (รวม 5 ตัวรอบ Pilot 1 + 7 ตัวรอบนี้ — sum ของ return ทั้ง 12 ตัว / 12)
+
+สังเกต: WDC เป็น outlier ลบหนักสุด (-29.59%) หลังราคาร่วงจาก AI-storage hype เดือน ก.ย. กลับมาระดับที่สมเหตุสมผลกว่า (ยังอยู่เหนือราคา scout เดิมมากเพราะ scout เองเกิดช่วงราคาพุ่งขึ้นหนักจาก AI-storage supercycle ไม่ใช่ beaten-down แท้ — Filter E/disagreement-safeguard เคย flag เคสนี้ไว้แล้วตอน scout) ส่วน MPWR/PEP/KMB/ISRG ทั้งหมดเป็นบวก สนับสนุนว่า screen-only basket ไม่ได้ "แย่ทุกตัว" เพียงแค่ mix ถ่วงลบจาก outlier ไม่กี่ตัว (LKQ/ALNY/WDC)
 
 ## ✅ Pipeline-approved basket (2026-12-04) — 5/5 OPEN positions
 ดึงจาก `dashboard/portfolio.js` § `positions[]` ตรงๆ (มี entryDate/entryPrice/currentPrice/returnPct อยู่แล้วทุกฟิลด์ ไม่ต้องย้อนอ่าน `portfolio/positions.md` 3,665 บรรทัดตามที่คาดไว้รอบก่อน) — ราคาปัจจุบันคือ 2026-12-03 close ที่ Max บันทึกไว้แล้ว (2-source cross-check ตาม Single Source of Truth Rule, อ้างใน `priceSource` ของแต่ละ position)
@@ -48,22 +62,22 @@ AVGO (Round 38, 2026-09-27) · WDC (Round 38) · MPWR (Round 38) · ISRG (Round 
 - Equal-weight ไม่ได้ถ่วงตาม position size จริง (ADBE weight 8.57% ของพอร์ตจริง vs NOW 0.87% — equal-weight ให้ทั้งคู่น้ำหนักเท่ากัน) ตามที่ methodology ข้อ 3 กำหนดไว้ล่วงหน้าแล้ว (เพื่อเทียบ apples-to-apples กับ screen-only basket ที่ก็ equal-weight เหมือนกัน)
 - n=5 ยังเล็ก (เท่ากับ screen-only basket n=5 ที่ทำแล้ว) — เพียงพอสำหรับ pilot comparison รอบนี้ ยังไม่พอสรุป H4 อย่างเป็นทางการ (รอ backlog screen-only 7 ตัว + S&P 500 benchmark ก่อน)
 
-## 📊 เทียบ Pilot 1: Pipeline-approved vs Screen-only (n=5 ทั้งคู่)
+## 📊 เทียบรอบเต็ม: Pipeline-approved (n=5) vs Screen-only (n=12)
 | ตะกร้า | Equal-weight return | n |
 |---|---|---|
 | **Pipeline-approved** (deployed จริงผ่าน full pipeline) | **+14.59%** (conservative floor, ไม่รวม realized trim gains) | 5 |
-| **Screen-only** (ผ่าน Filter A-C แต่ไม่ fast-track) | **-10.47%** | 5 |
-| **Gap** | **+25.06pp** สนับสนุนทิศทาง H4 (pipeline ชนะ screen-only) | — |
+| **Screen-only** (ผ่าน Filter A-C แต่ไม่ fast-track) | **-4.94%** | 12 |
+| **Gap** | **+19.53pp** สนับสนุนทิศทาง H4 (pipeline ชนะ screen-only) | — |
 
-**ตีความอย่างระมัดระวัง (ยังไม่สรุป H4 เป็นทางการ):** ทิศทางของ gap สนับสนุน H4 (full pipeline เพิ่มมูลค่าเทียบกับ screen-only แบบไม่เลือก) และถ้ารวม realized trim gains เข้าไปด้วย gap จะกว้างกว่านี้อีก — แต่ sample เล็ก (n=5 ต่อฝั่ง), ไม่มี S&P 500 benchmark ช่วงเดียวกันมาเทียบว่า "ชนะตลาดด้วยไหม" หรือแค่ "ชนะตะกร้าที่แย่กว่า", และ pipeline-approved basket มี REGN ตัวเดียวที่ดึง equal-weight ขึ้นสูงมาก (+66.35%, ถ้าตัดออกเฉลี่ยจะเหลือ -1.86%) — ไม่ควรประกาศชัยชนะจนกว่าจะมี backlog ครบ + S&P benchmark + sample ใหญ่กว่านี้
+**ตีความอย่างระมัดระวัง (ยังไม่สรุป H4 เป็นทางการ):** gap แคบลงจาก pilot แรก (+25.06pp @ n=5/5) เป็น +19.53pp หลัง screen-only เต็ม n=12 — ทิศทางยังสนับสนุน H4 (pipeline เพิ่มมูลค่าเทียบ screen-only แบบไม่เลือก) แต่ไม่ชัดเท่า pilot แรก เพราะ 4/7 ตัวที่เพิ่มมา (MPWR/ISRG/PEP/KMB) เป็นบวกทั้งหมด ดึง screen-only basket ขึ้น ขณะที่ WDC ตัวเดียวลบหนัก -29.59% ถ่วงกลับลง — **ยังไม่ประกาศชัยชนะ:** sample ทั้งสองฝั่งยังเล็ก (n=5 vs n=12), ไม่มี S&P 500 benchmark ช่วงเดียวกันมาเทียบว่า "ชนะตลาดด้วยไหม" หรือแค่ "ชนะตะกร้าที่แย่กว่า", pipeline-approved basket มี REGN ตัวเดียวดึง equal-weight ขึ้นสูงมาก (+66.35%, ตัดออกเฉลี่ยเหลือ -1.86%), ถ้ารวม realized trim gains เข้า pipeline-approved basket gap จะกว้างกว่านี้อีก
 
 ## ⏳ ค้างรอบถัดไป
-1. Backlog screen-only 7 ตัวที่เหลือ (AVGO/WDC/MPWR/ISRG/BKNG/PEP/KMB — ต้องย้อนอ่าน `portfolio/watchlist.md` หา scout-date price จริง)
-2. S&P 500 return เป็น third benchmark — ต้องคำนวณแบบ entry-date-matched เหมือนกัน (ไม่ใช่แค่ช่วงเดียว เพราะแต่ละ ticker เข้าคนละวัน) ทั้ง 2 ตะกร้า
-3. เมื่อครบทั้ง 3 ขา (screen-only 12/12, pipeline-approved 5/5, S&P 500 matched) ค่อยเขียนสรุป H4 เป็นทางการให้ Vera ใช้ใน E7 scorecard
+1. S&P 500 return เป็น third benchmark — ต้องคำนวณแบบ entry-date-matched เหมือนกัน (ไม่ใช่แค่ช่วงเดียว เพราะแต่ละ ticker เข้าคนละวัน) ทั้ง 2 ตะกร้า (17 entry date ทั้งหมดรวมกัน)
+2. เมื่อครบทั้ง 3 ขา (screen-only 12/12 ✅, pipeline-approved 5/5 ✅, S&P 500 matched ⏳) ค่อยเขียนสรุป H4 เป็นทางการให้ Vera ใช้ใน E7 scorecard
 
 ## หมายเหตุสำคัญ (ตรงไปตรงมา)
-- ค่าเฉลี่ย -10.47% ของ screen-only basket นี้ "แย่" ก็จริง แต่เป็น survivorship-biased mix (ธุรกิจ cyclical/structural-risk ที่ Filter D/E จงใจกรอง ไม่ใช่ random sample ของตลาด) — ไม่ควรตีความว่า "scout filter ห่วย" จากตัวเลขนี้อย่างเดียว ต้องรอเทียบกับ S&P 500 ช่วงเดียวกันก่อนด้วย
+- ค่าเฉลี่ย -4.94% ของ screen-only basket (n=12 เต็ม) ยังเป็นลบ แต่ไม่ลบรุนแรงเท่า pilot แรก (n=5, -10.47%) — เป็น survivorship-biased mix (ธุรกิจ cyclical/structural-risk ที่ Filter D/E จงใจกรอง ไม่ใช่ random sample ของตลาด) — ไม่ควรตีความว่า "scout filter ห่วย" จากตัวเลขนี้อย่างเดียว ต้องรอเทียบกับ S&P 500 ช่วงเดียวกันก่อนด้วย
+- WDC (-29.59%) เป็นเคสที่ scout เองเจอตอนราคาอยู่กลางคลื่น AI-storage hype (ไม่ใช่ beaten-down แท้จริง) — ตรงกับที่ Round 38 flag ไว้แล้วว่า B-V1 methods disagree sharply (valuation-multiple methods พูด "แพง" ขณะ Street-PT-gap พูด "ถูก") → outcome จริงยืนยันว่า disagreement safeguard (routing ไป learning-queue ไม่ fast-track) ทำงานถูกทาง สำหรับเคสนี้
 
 ---
-*Hermes — 2026-12-04 (ต่อ) | WP-E E5: pipeline-approved basket 5/5 เสร็จ + pilot comparison vs screen-only — ค้าง backlog screen-only 7 ตัว + S&P 500 benchmark ก่อนสรุป H4 เป็นทางการ*
+*Hermes — 2026-12-05 (Autopilot) | WP-E E5: backlog screen-only 7 ตัวสุดท้ายเสร็จครบ (12/12) — screen-only avg -4.94% (n=12), gap vs pipeline-approved แคบลงเป็น +19.53pp — เหลือ S&P 500 entry-date-matched benchmark ก่อนสรุป H4 เป็นทางการ*
