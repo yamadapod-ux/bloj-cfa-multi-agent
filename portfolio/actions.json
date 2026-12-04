@@ -792,7 +792,7 @@
       "owner": "Opus",
       "created": "2026-12-02",
       "due": "2026-12-04",
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null,
@@ -802,6 +802,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "ตรวจ diff D5-D6 draft rule: CLAUDE.md.proposed + max/charlie/qa.md.proposed"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "Opus checked D5-D6 draft meaning (.proposed up to a1d4275): matches CIO decision (b) fully. D5 Full/Half passing MOS and BCG open 1pct fixed, flag REGIME-EXCEPTION-STARTER, scale to tier only in RISK-ON, exempt from 3pct minimum. D6 top-3 counts only Morgan PASS, MOS pass, Full/Half. 1pct plus D1 uses 3pct not additive. No change to conviction, MOS, T1 3pct, Force Deploy. Real files untouched. 2 wording nits noted in plan."
         }
       ]
     },
