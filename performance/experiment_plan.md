@@ -48,8 +48,17 @@
 - **ข้อควรระวัง:** William Danoff (manager หลักตั้งแต่ 1990) ประกาศเกษียณมีผล ~31 ธ.ค. 2026 — ถ้าการเปลี่ยนผู้จัดการกระทบ style/performance อย่างมีนัยสำคัญ ให้ Vera ตั้ง flag ใน quarterly report ไม่ต้องเปลี่ยน benchmark (เป็น real-world event ที่ fund จริงต้องเจอเหมือนกัน)
 - **เริ่มเทียบจาก 2026-05-09** (วันเริ่มกองทุนจำลอง) — NAV ของ FCNTX วันที่ใกล้เคียงที่สุด (เช่น นัดซื้อขายวันที่ NYSE เปิดใกล้ 5/9 ที่สุด) ให้ Vera ดึงตอนทำ E7 scorecard ฉบับแรก (ยังไม่ดึงในรอบนี้ เพื่อประหยัด token — ล็อกแค่ตัวกองทุนก่อน)
 
+## E6 — ต้นทุน (token)
+
+- **สถานะ 2026-12-05: ทำเท่าที่ข้อมูลที่มีอยู่ตอนนี้รองรับได้ — ไม่สามารถสรุป "5 งานที่กิน token มากที่สุด" ตามที่ WP-T2 ตั้งใจไว้** เพราะ `performance/token_log.csv` มีแค่ 3 แถว (ทั้งหมดเป็น Opus checkpoint review ที่ Hermes dispatch ผ่าน `claude -p --output-format json`: Checkpoint D รอบ 1/2, ACT-0026 D5-D6 diff review — รวม input 146 output 37,928 tokens, cost รวม $6.10)
+- **ข้อจำกัดเชิงโครงสร้าง (ไม่ใช่แค่ยังไม่เก็บ):** งาน pipeline การลงทุนจริง (Charlie/Atlas/Emma/Quinn/Bear/Morgan/Leo/Vera/Max) รันอยู่ภายใน session เดียวกับที่ Hermes ทำงาน (subagent ภายใน Claude Code) ไม่ใช่ dispatch แบบ `claude -p` แยกโปรเซสแบบที่ WP-E E6 ตั้งใจวัด — จึงไม่มี token count ต่อ dispatch ให้บันทึกลง token_log.csv สำหรับงานเหล่านี้เลย (ตรงกับที่ Opus ตั้งข้อสังเกตไว้แล้ว 2026-12-01: "งานของ Hermes เองไม่อยู่ใน transcript ชุดนี้ ต้องวัดจากฝั่ง Hermes")
+- **ทางแก้ที่ยังไม่ทำ (รอ WP7):** WP7 จะเปลี่ยนให้ full pipeline dispatch ทีละ stage ผ่าน `claude -p` แยกโปรเซส (กันชน usage limit กลางทาง) — ถ้าทำแบบนั้นจริง จะได้ token count ต่อ stage โดยอัตโนมัติผ่าน `--output-format json` เหมือนที่ Opus checkpoint ทำอยู่แล้ว ไม่ต้องสร้างกลไกวัดใหม่
+- **สิ่งที่ทำได้ตอนนี้แทน:** ต้นทุนรวมของ Opus checkpoint review 3 ครั้งที่ผ่านมา (เฉลี่ย ~$2.03/ครั้ง, ~12.6K output token/ครั้ง) — ใช้เป็น baseline อ้างอิงได้สำหรับต้นทุนขั้น "ตรวจงาน" (QA layer ระดับ checkpoint) เท่านั้น ไม่ครอบคลุมขั้น scout/วิเคราะห์/ตัดสินใจ/ลงมือ/เรียนรู้ ซึ่งยังวัดไม่ได้จนกว่า WP7 จะเสร็จ
+- **สรุป E6: ปิดเท่าที่ทำได้ ณ ตอนนี้ — ไม่ใช่ตัวเลข "5 อันดับ" ตามที่ตั้งใจไว้แต่แรก เพราะข้อมูลที่มีไม่พอ ทำเพิ่มได้หลัง WP7** — ย้ายไปทำ WP5 ต่อตามลำดับ (E7 เป็น Vera cron แยกที่ตั้งไว้แล้ว ไม่ต้องรอ Hermes)
+
 ## หมายเหตุ
 
 - **E4 เสร็จครบ 20/20 ticker 2026-12-04** — ดู `performance/forecast_scorecard.md`
-- **E5 เสร็จครบ 2026-12-05** — ดู `performance/screen_only_basket.md`: screen-only (n=12, avg -4.94%) vs pipeline-approved (n=5, avg +14.59%) vs S&P 500 entry-date-matched benchmark (screen-only -3.79%, pipeline -0.92%) → H4 สนับสนุนชัดเจน: pipeline-approved ชนะทั้ง screen-only basket (+19.53pp) และชนะตลาดเอง (+15.51pp) ขณะที่ screen-only basket เกือบ track ตลาดเฉยๆ (-1.15pp) · E6–E7 ยังไม่เริ่ม
+- **E5 เสร็จครบ 2026-12-05** — ดู `performance/screen_only_basket.md`: screen-only (n=12, avg -4.94%) vs pipeline-approved (n=5, avg +14.59%) vs S&P 500 entry-date-matched benchmark (screen-only -3.79%, pipeline -0.92%) → H4 สนับสนุนชัดเจน: pipeline-approved ชนะทั้ง screen-only basket (+19.53pp) และชนะตลาดเอง (+15.51pp) ขณะที่ screen-only basket เกือบ track ตลาดเฉยๆ (-1.15pp)
+- **E6 ปิดเท่าที่ข้อมูลรองรับ 2026-12-05** (ดูรายละเอียดด้านบน) — ข้อจำกัดเชิงโครงสร้าง ไม่ใช่งานค้าง รอ WP7 ให้ข้อมูลที่ละเอียดกว่า · **E7 เป็น Vera cron รายเดือนแยก** (ตั้งไว้แล้ว 2026-11-27, job `3c1b67d081fd`) ไม่ใช่ของ Hermes Autopilot ทำตรง
 - เอกสารนี้คือ E0 + E3 ที่ล็อกค่าไว้ก่อนเริ่มเก็บข้อมูล ตามกติกา "ล็อกก่อนเห็นผล" เดียวกับ VS2 §1.5
