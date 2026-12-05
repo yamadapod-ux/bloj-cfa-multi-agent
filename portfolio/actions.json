@@ -377,7 +377,7 @@
       "owner": "Hermes",
       "created": "2026-11-24",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 142-145",
@@ -399,6 +399,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 2, overdue 3d"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "WP7 เสร็จ — scripts/pipeline_status.js (commit f301a65)"
         }
       ]
     },

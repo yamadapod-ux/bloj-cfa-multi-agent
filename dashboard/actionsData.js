@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-05T07:06:46.077Z",
+  "generatedAt": "2026-12-05T10:06:00.142Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -171,7 +171,7 @@ const ACTIONS_DATA = {
       "created": "2026-11-24",
       "due": "2026-12-01",
       "daysUntilDue": -4,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 142-145"
