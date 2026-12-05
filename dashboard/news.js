@@ -6,11 +6,33 @@
 // dashboard/news_archive/YYYY-MM.js (โหลดแบบ dynamic script ตอนกด "ดูข่าวเก่ากว่านี้")
 // รัน scripts/split_news.js เป็นระยะเพื่อย้ายข่าวเก่าออกจากไฟล์นี้ต่อไป
 
-const NEWS_LAST_UPDATED = "2026-12-04 07:00";
+const NEWS_LAST_UPDATED = "2026-12-05 07:00";
 
 const NEWS_ARCHIVED_MONTHS = ["2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"];
 
 const NEWS = [
+  {
+    "date": "2026-12-04",
+    "category": "REGULATORY",
+    "headline": "🔴🔴 Nvidia delays Q3 FY27 10-Q past SEC deadline, discloses material weaknesses in internal controls tied to Huang conduct + export-control review",
+    "summary": "Nvidia failed to file its Form 10-Q for the quarter ended Oct 25, 2026 by the Dec 4 SEC deadline, filing a Form 12b-25 notification of late filing instead (confirmed via SEC EDGAR, Semafor, Reuters, CNBC). The company disclosed material weaknesses in its internal control over financial reporting (ICFR): 'NVIDIA did not design and maintain an effective control environment as senior management failed to set an appropriate tone at the top,' and senior management failed to report required relationships under its Code of Conduct. As a result, NVIDIA withdrew reliance on its prior ICFR effectiveness conclusions for FY2026 (10-K) and the two FY27 quarters already filed (Apr 26 and Jul 26, 2026), and on PwC's related ICFR opinion. The filing also disclosed the company is re-evaluating certain controlled-product shipments in Taiwan for export-control compliance, and that the investigation into CEO Jensen Huang (ongoing since Nov 8) is reviewing whether export control rules were violated, plus a previously-ignored whistleblower report re: former EVP Ajay Puri and a Super Micro executive relationship. CFO Colette Kress had told a UBS conference just days earlier that the 10-Q was 'almost completed.' Shares fell -7.81% to -8% intraday (to ~$138.81), the stock's 3rd-worst session of 2026, dragging the broader AI/chip complex and the Nasdaq (-2.37%) with it — part of why the S&P 500 fell -1.47% to 7,297.07 this session. Nvidia said it intends to file within the 5-day extension period. Big 10 watchlist only, no OPEN position — no portfolio action, but a material escalation of the governance/accounting risk already being tracked on this name.",
+    "impact": "NEGATIVE",
+    "tickers": [
+      "NVDA"
+    ],
+    "url": "https://www.semafor.com/article/12/04/2026/nvidia-likely-to-delay-quarterly-filing-in-midst-of-ceo-jensen-huangs-dc-testimony"
+  },
+  {
+    "date": "2026-12-04",
+    "category": "ANALYST",
+    "headline": "🔴 ServiceNow (OPEN position) downgraded further by KeyBanc, PT cut $110→$80 (-27.3%), as stop-loss breach deepens",
+    "summary": "KeyBanc analyst Jackson Ader lowered his price target on ServiceNow (NOW, OPEN position) to $80.00 from $110.00 (-27.27%, clears the >15% HIGH-IMPACT threshold) on Dec 4, maintaining an Underweight rating. The move came as the stock traded at $87.75 intraday, placing the new target ~8.8% below the then-current price — one of the more bearish Street targets on the name (consensus mean target per other trackers is ~$152-155, Moderate Buy). Shares fell -3.75% to a regular-session close of $84.46 (3-source exact match: stockanalysis.com, keenable.ai, marketbeat.com), part of a broader software-sector pullback. This deepens the OPEN position's stop-loss breach to stopDist -9.18% (from -5.65% the prior session) — held without re-triggering Max Consultation per the CIO's pre-committed ACT-0014 decision (hold through the 2026-12-31 scheduled review). Residual position remains tiny (1sh, <1% weight), so capital risk is minimal, but this is now one of the most bearish individual analyst calls logged against an OPEN position this book has held.",
+    "impact": "NEGATIVE",
+    "tickers": [
+      "NOW"
+    ],
+    "url": "https://gurufocus.com/news/9240135/now-downgraded-by-keybanc-price-target-cut-to-80"
+  },
   {
     "date": "2026-12-03",
     "category": "REGULATORY",

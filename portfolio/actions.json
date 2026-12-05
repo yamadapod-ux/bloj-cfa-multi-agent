@@ -153,7 +153,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "ไม่มี reports/NVDA_2026-11* (ล่าสุด reports/NVDA_2026-05-16.md)",
       "history": [
@@ -162,6 +162,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "NVDA full pipeline ไม่เคยทำหลัง Jensen reinstated"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },
@@ -174,7 +180,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "ไม่มี reports/MSFT_*.md เลย",
       "history": [
@@ -183,6 +189,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "MSFT blended FV ไม่เคยสร้าง"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },
@@ -195,7 +207,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "dashboard/thesisWatch.js lines 28/48/67/87/108 — ADBE มี re-verify จริง 2026-09-11 (decisions.md:148) แต่ field ไม่ sync",
       "history": [
@@ -204,6 +216,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "thesisWatch 5 ตัว (REGN/NOW/CRM/ADBE/ADSK) lastReviewDate ค้าง 2026-08-09"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },

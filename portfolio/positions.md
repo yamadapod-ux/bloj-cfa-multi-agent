@@ -1,6 +1,58 @@
 # Simulated Portfolio — บลจ. CFA
 
-## 📊 Portfolio Review — 2026-12-04 (Mode 3 — Full Re-Mark to Dec 3 2026 Close) — 🔴 CRM Re-Analysis Trigger #1 FIRES (Earnings Materialized, -4.93%); 🔴 NOW Stop-Loss Breach Deepens to -5.65% (Held per ACT-0014); 🟠 REGN MOS Deepens Further Negative to -0.72%
+## 📊 Portfolio Review — 2026-12-05 (Mode 3 — Full Re-Mark to Dec 4 2026 Close) — 🔴 NVDA SEC 10-Q Delay Triggers Broad AI/Chip Selloff (Big 10, No Position); 🔴 NOW Stop-Loss Breach Deepens Further to -9.18% (KeyBanc PT Cut -27.3%); 🟠 REGN MOS Deepens 3rd Session to -2.50%
+
+> First new US trading day since Dec 3. S&P 500 fell **-1.47%** to **7,297.07** (-108.91 pts; AP News + portfolio-terminal.com + swingfolio.com + ad-hoc-news.de, 4-source exact match) as Nvidia delayed its Q3 FY27 10-Q filing past the SEC deadline, disclosing material weaknesses in internal controls tied to CEO Jensen Huang's conduct and an export-control review — NVDA fell -7.81% to -8%, dragging the broader AI/chip complex and Nasdaq (-2.37%) down with it. Regime = 🟡 **TRANSITIONAL-CAUTIOUS** (Atlas re-call 2026-11-26, now 9 days old, not overdue). The book rose modestly +0.08% to $10,145.10 — the ~78% cash cushion and non-AI-hardware tilt insulated it almost entirely from the index-level selloff, even as NOW fell hard on its own idiosyncratic analyst downgrade.
+
+### Step 0 — Action Ledger (WP1)
+`node scripts/actions.js escalate` + `check` run first this session — escalated 3 items L0→L1 (ACT-0005, ACT-0006, ACT-0007, all owner Charlie/Morgan — none owner Max/Atlas). 17 OPEN items total: 12 overdue (ACT-0001 Charlie, ACT-0010-0013 Hermes, ACT-0016-0019 Opus, ACT-0005/0006 Charlie, ACT-0007 Morgan) — **none owned by Max or Atlas**, so nothing actionable under Step 0's primary scope this session (consistent with every prior session). 3 due today: ACT-0024 (Charlie, ADSK escalation), ACT-0028 (Max — 1.7 Blind Re-derivation missing for the 2026-12-02 ADSK TRIM), ACT-0029 (Opus, Checkpoint T1). **ACT-0028 reaches its due date today but is not dispatched this run** — a full blind re-derivation (separate `claude -p` process in an isolated temp dir, raw-data prompt assembly, Quinn arithmetic check) exceeds this session's budget alongside Task 1/2 price updates + news scan; it remains open, now due, and should be prioritized as the top Max-owned item for the next pipeline-capable session. Separately checked (per this run's instructions): no other OPEN position past Morgan QA is missing a 1.7 Blind Re-derivation result beyond the already-tracked ACT-0028. No new ledger item opened this session.
+
+### Prices (2-source cross-checked, ADBE best-effort single-source)
+| Ticker | Price (Dec 4 2026 close) | Sources | Day Move |
+|---|---|---|---|
+| ADBE | $218.60 | keenable.ai (Xignite/S&P Global), detailed intraday ticks — best-effort single detailed source, internally consistent with the confirmed Dec 3 $217.81 baseline (3-source: stockanalysis.com/Yahoo Finance/marketbeat.com) | +0.36% |
+| NOW  | $84.46 | stockanalysis.com + keenable.ai + marketbeat.com, exact match | -3.75% |
+| CRM  | $180.23 | stockanalysis.com + keenable.ai + fool.com, exact match | -1.45% |
+| REGN | $1,019.08 | avg fiscal.ai/wallstreetnumbers $1,018.84 + businessinsider $1,019.32, 0.05% diff | +1.77% |
+| ADSK | $241.93 | avg Yahoo Finance $241.85 + marketscreener $241.93 + businessinsider $242.01, <0.1% diff | +2.08% |
+| S&P 500 | 7,297.07 | AP News + portfolio-terminal.com + swingfolio.com + ad-hoc-news.de, 4-source exact match | -1.47% |
+
+ADBE's day-move came from a single detailed source (jkn.co.kr's conflicting $224.85/+3.23% figure was discarded — same unreliable-reporting pattern independently caught on its CRM figure, which claimed CRM closed +3.21% at $188.76 when 3 independent sources confirm CRM closed -1.45% at $180.23).
+
+### 🔴 NOW — Stop Loss Breach Deepens Further (KeyBanc PT Cut)
+**NOW** fell -3.75% to $84.46 after KeyBanc's Jackson Ader cut his price target to $80 from $110 (-27.27%, maintains Underweight) — stopDist deepens sharply to **-9.18%** (from -5.65% 12-04), the deepest reading in this position's history. Per the **ACT-0014 pre-committed decision** (CIO-ordered 2026-11-24/25/27) this is held through the next scheduled review on 2026-12-31 without re-triggering Max Consultation each session. Residual position tiny (1sh, 0.83% weight) — minimal capital risk.
+
+### 🟠 REGN — MOS Deepens Further Negative, 3rd Consecutive Session
+MOS deepens to **-2.50%** (from -0.72% 12-04) on a +1.77% price gain to $1,019.08 with no REGN-specific catalyst — purely mechanical/price-driven, part of the broader market's healthcare/defensive rotation on the day's AI-complex selloff. Blended FV $994.20 unchanged (fvVerifiedDate 2026-10-31, 34 days old, <90d threshold) — still no formal Re-Analysis Trigger (needs FV≥90d AND MOS≤0 together), but this is now the 3rd consecutive session with deepening negative MOS, continuing as the top watch item in the book. Emma lightweight re-verify still outstanding (recommended since 2026-11-01).
+
+### 🔴 Atlas News Scan — NVDA SEC 10-Q Delay (Big 10, no OPEN position)
+Nvidia delayed its Q3 FY27 10-Q past the Dec 4 SEC deadline, filing a Form 12b-25 and disclosing material weaknesses in internal control over financial reporting tied to CEO Jensen Huang's conduct, undisclosed relationships, and an ongoing export-control review (confirmed via SEC EDGAR + Semafor + Reuters + CNBC). NVDA fell -7.81% to -8%, triggering the broad AI/chip selloff that drove today's S&P 500 decline. No OPEN position — informational for Big 10 context, written to news.js.
+
+### 🔍 Re-Analysis Trigger Check (all 5 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| ADBE | No new earnings (next 2026-12-09) | FV 85d (<90d), MOS +40.76% (positive) | N/A | small | Street PT $260-268 vs FV $369 = -27 to -29%, carried | 1/5 carried |
+| NOW | No new earnings | FV 35d (<90d), MOS +23.36% (positive — separate Stop Loss issue, covered by ACT-0014) | N/A | small vs reference | Street mean ~$154.88 vs FV $110.20 = +40.5%, carried | 1/5 carried |
+| CRM | No new earnings (Trigger #1 fired 12-04, ACT-0030 open) | FV 85d (<90d), MOS +47.88% (positive) | N/A | small | Street median ~$287 vs FV = -17.0%, under threshold | 0/5 new — ACT-0030 action item remains open |
+| REGN | No new earnings | FV 34d (<90d), MOS -2.50% (negative but FV fresh, <90d) | N/A | small | Street median ~$968-1000 vs FV $994.20, roughly in line | 0/5 — watch item deepening, not a formal trigger yet |
+| ADSK | No new earnings | FV 4d (fresh, VS2 2026-12-01 re-verify) | N/A | small (just re-verified) | n/a (fresh FV) | 0/5 — freshly re-verified |
+
+**0/5 new formal triggers fire this session.** CRM's ACT-0030 (Emma re-verify, due 12-08) remains the top open action item. REGN's negative MOS continues deepening as a watch item, not yet a formal trigger (FV not yet stale).
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-11-26 re-call) is now **9 days old** — not overdue. No action needed this session.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-04 07:00, all 5 OPEN tickers + Big 10 watchlist)
+**2 NEW HIGH-IMPACT items** written to `dashboard/news.js`:
+- **NVDA** — SEC 10-Q filing delay past the Dec 4 deadline, material weaknesses in ICFR disclosed (Huang conduct + export-control review), shares -7.81% to -8%. Big 10 watchlist, no OPEN position.
+- **NOW** — KeyBanc PT cut $110→$80 (-27.27%, Underweight), OPEN position, deepens the existing stop-loss breach.
+
+Assessed ROUTINE/unconfirmed (not written to news.js): Amazon reportedly developing an in-house inference chip to compete with Google's TPU (The Information, single-source, unconfirmed); Alphabet/YouTube reportedly in talks to open ad sales to outside firms including Yahoo (single-source, unconfirmed talks); Meta reportedly nearing a deal to lease Google TPU capacity from Crux (Bloomberg, unconfirmed); Waymo discussing a ~$140B employee tender offer (speculative, not a completed transaction); Tesla re-elected 3 directors, confirmed no SpaceX merger deal yet (routine/no new information); general OpenAI revenue-run-rate commentary (not a Big 10/OPEN-position ticker).
+
+### Max's Take
+วันนี้ S&P ร่วง -1.47% สู่ 7,297.07 จากข่าว **NVDA เลื่อนยื่น 10-Q ไตรมาส 3 เกินกำหนด SEC** พร้อมเปิดเผย material weakness ใน internal control ที่เกี่ยวพันกับพฤติกรรมของ Jensen Huang และการสอบสวน export control — หุ้นร่วง -7.81% ถึง -8% ลากกลุ่ม AI/ชิปทั้งกระดาน (Big 10 ไม่มี position) แต่พอร์ตเรากลับขึ้นเล็กน้อย +0.08% เป็น $10,145.10 เพราะ cash cushion ~78% และไม่มี AI-hardware exposure โดยตรง — ADBE +0.36%, CRM -1.45% (ACT-0030 ยังรอ Emma re-verify), ADSK +2.08%, REGN +1.77% (แต่ MOS ลบลึกขึ้นต่อเนื่องเป็นรอบที่ 3 เหลือ -2.50%) **NOW หลุด stop ลึกขึ้นมากเป็น -9.18%** จาก KeyBanc หั่น PT -27.3% (ถือตาม ACT-0014 ไม่ consult ซ้ำ) Alpha กว้างขึ้นมากเป็น **+2.83%** (จาก +1.27%) จากการที่พอร์ตทนทานกว่าดัชนีมากในวันที่ตลาดขายหุ้น AI/ชิปหนัก ข่าว HIGH-IMPACT วันนี้มี 2 รายการ (NVDA 10-Q delay, NOW KeyBanc downgrade) ไม่มี trade วันนี้ Step 0: ไม่มี item ของ Max/Atlas ที่เลยกำหนด — ACT-0028 (1.7 Blind Re-derivation สำหรับ ADSK TRIM) ครบกำหนดวันนี้แต่ยังไม่ dispatch รอบนี้เพราะ budget จำกัด ต้องให้ความสำคัญสูงสุดในรอบถัดไป
+
+---
 
 > First new US trading day since Dec 2. S&P 500 rose **+0.06%** to **7,405.98** (+4.72 pts; AP News/Yahoo Finance + portfolio-terminal.com + ad-hoc-news.de, 3-source exact match) as Nvidia's first PUBLIC Senate testimony weighed on sentiment while chipmakers/cybersecurity names supported the index. Regime = 🟡 **TRANSITIONAL-CAUTIOUS** (Atlas re-call 2026-11-26, now 8 days old, not overdue). The book diverged sharply from the index this session (-0.61%) — CRM's earnings reaction finally hit the regular-session close.
 
