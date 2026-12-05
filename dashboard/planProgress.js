@@ -111,8 +111,8 @@ const PLAN_PROGRESS = [
   {
     "id": "WP7",
     "label": "WP7 — Pipeline แบบมี checkpoint",
-    "status": "in_progress",
-    "note": "ACT-0012 (open)"
+    "status": "done",
+    "note": "ACT-0012 (done)"
   },
   {
     "id": "WP-T3",
