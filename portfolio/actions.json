@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 31,
+  "next_seq": 34,
   "items": [
     {
       "id": "ACT-0001",
@@ -910,6 +910,69 @@
           "action": "created",
           "by": "Hermes",
           "detail": "CRM Trigger #1 (earnings-driven) fires 2026-12-04 close — Q3 FY27 AH reaction materialized into regular-session close 82.88 (-4.93%, Dec 3), after beat-but-light-guide earnings reported Dec 2 AH. Requires Emma lightweight FV re-verify before any trim/sell interpretation (MOS currently +47.10% stale, pre-earnings FV 45.77, fvVerifiedDate 83d+1 old)."
+        }
+      ]
+    },
+    {
+      "id": "ACT-0031",
+      "type": "other",
+      "ticker": null,
+      "title": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้",
+      "owner": "Leo",
+      "created": "2026-12-05",
+      "due": null,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0032",
+      "type": "other",
+      "ticker": null,
+      "title": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้",
+      "owner": "Leo",
+      "created": "2026-12-05",
+      "due": null,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0033",
+      "type": "other",
+      "ticker": null,
+      "title": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้",
+      "owner": "Leo",
+      "created": "2026-12-05",
+      "due": null,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้"
         }
       ]
     }

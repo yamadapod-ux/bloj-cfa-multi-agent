@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-05T00:11:36.509Z",
+  "generatedAt": "2026-12-05T04:05:20.002Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -427,6 +427,48 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null
+    },
+    {
+      "id": "ACT-0031",
+      "type": "other",
+      "ticker": null,
+      "title": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้",
+      "owner": "Leo",
+      "created": "2026-12-05",
+      "due": "2026-12-12",
+      "daysUntilDue": 7,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01"
+    },
+    {
+      "id": "ACT-0032",
+      "type": "other",
+      "ticker": null,
+      "title": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้",
+      "owner": "Leo",
+      "created": "2026-12-05",
+      "due": "2026-12-12",
+      "daysUntilDue": 7,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01"
+    },
+    {
+      "id": "ACT-0033",
+      "type": "other",
+      "ticker": null,
+      "title": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้",
+      "owner": "Leo",
+      "created": "2026-12-05",
+      "due": "2026-12-12",
+      "daysUntilDue": 7,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01"
     }
   ]
 };
