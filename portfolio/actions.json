@@ -756,7 +756,7 @@
       "owner": "Charlie",
       "created": "2026-11-30",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "portfolio/decisions.md 2026-11-30 ADSK row (lightweight re-verify); superseded ACT-0002. Trigger #1+#2 (earnings-driven + MOS flip). ต้อง Atlas->Emma||Quinn->Bear->Morgan ก่อนตัดสิน sell/trim ใดๆ",
@@ -790,6 +790,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "Stage 4/4 (Morgan QA) เสร็จแล้ว: PASS (Data Quality 8.2/10, 1 MEDIUM VS2 1.4 FV5Y missing + 1 LOW TGR bull-scenario). ไม่มี Bear Flip Trigger/Thesis Invalidation ยิง. Morgan เสนอ recommendation = TRIM (ไม่ SELL เต็ม ไม่ HOLD เฉยๆ) เพราะ MOS -13.97% ยืนยันตรงกัน 3 analysts แต่ ROIC ยังแข็งแกร่ง >>WACC. ไฟล์: agent_notes/morgan/2026-12-01_ADSK_qa.md. Full pipeline Stage 1-4 ครบแล้ว — รอ Max Consultation Rule ก่อนตัดสินใจ trim จริง (สร้าง ledger แยกสำหรับ consultation)"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "Full pipeline (Stage1-4: Atlas/Emma/Quinn/Bear/Morgan) เสร็จสมบูรณ์แล้วตั้งแต่ 2026-12-01 (be2fb47) นำไปสู่ ACT-0025 (Max Consultation) ซึ่ง done แล้ว 2026-12-02 (TRIM 50% executed). ปิด ACT-0024 เป็น bookkeeping — ไม่ได้ตัดสินใจลงทุนใหม่ใดๆ ในการปิดนี้."
         }
       ]
     },

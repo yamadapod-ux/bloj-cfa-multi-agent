@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-05T13:06:47.528Z",
+  "generatedAt": "2026-12-05T13:07:36.356Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -339,7 +339,7 @@ const ACTIONS_DATA = {
       "created": "2026-11-30",
       "due": "2026-12-05",
       "daysUntilDue": 0,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "portfolio/decisions.md 2026-11-30 ADSK row (lightweight re-verify); superseded ACT-0002. Trigger #1+#2 (earnings-driven + MOS flip). ต้อง Atlas->Emma||Quinn->Bear->Morgan ก่อนตัดสิน sell/trim ใดๆ"
