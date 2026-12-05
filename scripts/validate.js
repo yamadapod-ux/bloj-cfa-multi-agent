@@ -134,7 +134,10 @@ function main() {
   const reportDates = REPORTS.map(r => r.date).filter(Boolean).sort();
   const latestReportDate = reportDates.length ? reportDates[reportDates.length - 1] : null;
   if (latestReportDate && LAST_UPDATED < latestReportDate) {
-    if (alreadyOpen('other', null, 'LAST_UPDATED เก่ากว่า')) {
+    // บั๊กเดิม: เช็ค substring 'LAST_UPDATED เก่ากว่า' แต่ title จริงมีวันที่แทรกอยู่กลาง
+    // ('LAST_UPDATED (2026-11-25) เก่ากว่า...') ทำให้ไม่ match ไม่เคย dedupe ได้ — สร้างซ้ำทุกรอบที่รัน
+    // (พบ 2026-12-05: ACT-0032..0035 ซ้ำกัน 4 รายการ) แก้โดยใช้ substring ที่ไม่มีค่าตัวแปรปนอยู่
+    if (alreadyOpen('other', null, 'เก่ากว่าวันที่ล่าสุดของ REPORTS')) {
       console.log(`[skip] data.js LAST_UPDATED เก่ากว่า REPORTS ล่าสุด — ledger item เปิดอยู่แล้ว`);
     } else {
       const title = `dashboard/data.js LAST_UPDATED (${LAST_UPDATED}) เก่ากว่าวันที่ล่าสุดของ REPORTS (${latestReportDate}) — Leo ต้องแก้`;

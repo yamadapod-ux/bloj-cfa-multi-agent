@@ -2,8 +2,10 @@
 // DO NOT edit manually — managed by Leo agent
 // WP-T2 (2026-12-03): fullContent ของแต่ละรายงานถูกย้ายไป dashboard/reports/<TICKER>.js แล้ว
 // โหลดแบบ dynamic <script> ตอนกดเปิดรายงาน (ดู loadFullReport() ใน index.html) — ห้ามเพิ่ม fullContent กลับเข้าไฟล์นี้
+// WP6 (2026-12-05): ห้ามพิมพ์ LAST_UPDATED มือแล้ว — รัน `node scripts/sync_last_updated.js`
+// (คำนวณจาก max(REPORTS[].date) อัตโนมัติ) หลังเพิ่ม/แก้ REPORTS แทน
 
-const LAST_UPDATED = "2026-11-25";
+const LAST_UPDATED = "2026-12-01";
 
 const REPORTS = [
   {

@@ -99,8 +99,8 @@ const PLAN_PROGRESS = [
   {
     "id": "WP5",
     "label": "WP5 — Validation script",
-    "status": "in_progress",
-    "note": "ACT-0010 (open)"
+    "status": "done",
+    "note": "ACT-0010 (done)"
   },
   {
     "id": "WP6",

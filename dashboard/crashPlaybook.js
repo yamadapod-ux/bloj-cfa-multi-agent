@@ -164,7 +164,7 @@ const CRASH_PLAYBOOK = {
       id: "D1",
       date: "2026-11-24",
       question: "Tier 3 แปลว่า 'ซื้อตอนฟื้น' เพราะ TC/RISK-OFF ห้าม open ใหม่ — (ก) คงเดิม หรือ (ข) เปิด T1 ได้เฉพาะ priority top-3 ที่ Morgan PASS แล้ว",
-      decision: "(ข) — เปิด T1 (3%) ได้เฉพาะหุ้น priority top-3 ที่ Morgan PASS แล้ว ขนาด 3% คงที่ทั้งช่วง TC และ RISK-OFF (ตัวคูณ regime ให้ 2% ต่ำกว่าขั้นต่ำ จึงปัดขึ้นเป็น 3%) ไม่ต่ำกว่า cash floor ของ regime ขั้นตอนอื่นของ BUY ไม่เปลี่ยน (Atlas regime record ใหม่ → VS2 pipeline → Morgan PASS → 1.7 blind → Max execute รวม MOS gate + Binary Catalyst Guard)",
+      decision: "(ข) — เปิด T1 (3%) ได้เฉพาะหุ้น priority top-3 ที่ Morgan PASS แล้ว และอยู่ conviction tier Full/Half เท่านั้น (Starter tier ยังคง 1% ตาม Option B ไม่ใช้ช่องนี้) ขนาด 3% คงที่ทั้งช่วง TC และ RISK-OFF (ตัวคูณ regime ให้ 2% ต่ำกว่าขั้นต่ำ จึงปัดขึ้นเป็น 3%) ไม่ต่ำกว่า cash floor ของ regime ขั้นตอนอื่นของ BUY ไม่เปลี่ยนและยังต้องผ่าน VS2 1.7 Blind Re-derivation ก่อน Max execute เสมอ ไม่ข้ามขั้นตอนนี้ (Atlas regime record ใหม่ → VS2 pipeline → Morgan PASS → 1.7 blind → Max execute รวม MOS gate + Binary Catalyst Guard)",
       monitoringTag: "REGIME-EXCEPTION-T1",
       note: "แยกจาก Starter tier exception (Option B, REGIME-EXCEPTION-STARTER) โดยสิ้นเชิง ไม่รวม/ไม่ทับกัน — ใช้ได้เฉพาะ conviction tier Full/Half เท่านั้น (Starter ยังคง 1% ตาม Option B) ยังต้องผ่าน 1.7 Blind Re-derivation ก่อน Max execute เสมอ ไม่ข้ามขั้นตอนนี้ — flag `regime-exception position` ใน positions.md/portfolio.js เหมือน Option B ด้วย ดู CLAUDE.md § Deployment Rules ข้อ 1",
     },

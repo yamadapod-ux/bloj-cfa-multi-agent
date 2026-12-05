@@ -5,6 +5,8 @@
 // กฎการเขียน: ห้ามแก้/ลบ entry เดิม — push entry ใหม่เข้า array เท่านั้น (append-only)
 // เหตุผล: entry เก่าคือ audit trail ว่า Atlas เคย call regime อะไรไว้ ณ วันไหน
 // Source ทุก entry: agent_notes/atlas/YYYY-MM-DD_regime.md (ตัวจริงในโค้ดฐาน)
+// WP6 (2026-12-05): ห้ามพิมพ์ MACRO_LAST_UPDATED มือแล้ว — รัน `node scripts/sync_last_updated.js`
+// (คำนวณจาก max(MACRO_REGIME_HISTORY[].date) อัตโนมัติ) หลัง Atlas เพิ่ม regime record ใหม่แทน
 
 const MACRO_LAST_UPDATED = "2026-11-30";
 

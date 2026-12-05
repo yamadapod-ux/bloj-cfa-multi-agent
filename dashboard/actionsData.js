@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-05T04:06:28.014Z",
+  "generatedAt": "2026-12-05T07:06:14.580Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -465,7 +465,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-05",
       "due": "2026-12-12",
       "daysUntilDue": 7,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01"
@@ -479,7 +479,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-05",
       "due": "2026-12-12",
       "daysUntilDue": 7,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01"
@@ -493,7 +493,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-05",
       "due": "2026-12-12",
       "daysUntilDue": 7,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01"

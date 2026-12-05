@@ -969,7 +969,7 @@
       "owner": "Leo",
       "created": "2026-12-05",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01",
@@ -979,6 +979,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "ซ้ำกับ ACT-0032 (validate.js dedup bug — alreadyOpen() substring ไม่ match เพราะ title มีวันที่แทรกกลาง แก้แล้วใน WP6)"
         }
       ]
     },
@@ -990,7 +996,7 @@
       "owner": "Leo",
       "created": "2026-12-05",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01",
@@ -1000,6 +1006,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "ซ้ำกับ ACT-0032 (validate.js dedup bug — แก้แล้วใน WP6)"
         }
       ]
     },
@@ -1011,7 +1023,7 @@
       "owner": "Leo",
       "created": "2026-12-05",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01",
@@ -1021,6 +1033,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "ซ้ำกับ ACT-0032 (validate.js dedup bug — แก้แล้วใน WP6)"
         }
       ]
     }
