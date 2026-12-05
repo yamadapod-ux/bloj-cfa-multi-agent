@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 34,
+  "next_seq": 36,
   "items": [
     {
       "id": "ACT-0001",
@@ -299,7 +299,7 @@
       "owner": "Hermes",
       "created": "2026-11-24",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 132-135",
@@ -321,6 +321,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 2, overdue 3d"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "WP5 เสร็จ — scripts/validate.js commit 078cc1d, fixture test ACN ผ่าน, พบ real finding ACT-0032"
         }
       ]
     },
@@ -957,6 +963,48 @@
     },
     {
       "id": "ACT-0033",
+      "type": "other",
+      "ticker": null,
+      "title": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้",
+      "owner": "Leo",
+      "created": "2026-12-05",
+      "due": null,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0034",
+      "type": "other",
+      "ticker": null,
+      "title": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้",
+      "owner": "Leo",
+      "created": "2026-12-05",
+      "due": null,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0035",
       "type": "other",
       "ticker": null,
       "title": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้",

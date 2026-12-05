@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-05T04:05:20.002Z",
+  "generatedAt": "2026-12-05T04:06:28.014Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -143,7 +143,7 @@ const ACTIONS_DATA = {
       "created": "2026-11-24",
       "due": "2026-12-01",
       "daysUntilDue": -4,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 132-135"
@@ -458,6 +458,34 @@ const ACTIONS_DATA = {
     },
     {
       "id": "ACT-0033",
+      "type": "other",
+      "ticker": null,
+      "title": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้",
+      "owner": "Leo",
+      "created": "2026-12-05",
+      "due": "2026-12-12",
+      "daysUntilDue": 7,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01"
+    },
+    {
+      "id": "ACT-0034",
+      "type": "other",
+      "ticker": null,
+      "title": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้",
+      "owner": "Leo",
+      "created": "2026-12-05",
+      "due": "2026-12-12",
+      "daysUntilDue": 7,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01"
+    },
+    {
+      "id": "ACT-0035",
       "type": "other",
       "ticker": null,
       "title": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้",
