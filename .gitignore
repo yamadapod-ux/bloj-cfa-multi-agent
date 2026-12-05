@@ -15,3 +15,8 @@ Thumbs.db
 # scratch files
 _t.cjs
 *.tmp
+
+# WP7: pipeline/<TICKER>/status.json เป็น derived cache คำนวณใหม่ได้เสมอจาก agent_notes/*
+# (scripts/pipeline_status.js) ไม่ commit เพื่อไม่ให้ snapshot ของ ticker เก่าๆ ที่ยังไม่เคย
+# รันผ่าน script นี้ดูเหมือนเป็นปัญหาค้างอยู่ในรายงานตลอดไป
+pipeline/
