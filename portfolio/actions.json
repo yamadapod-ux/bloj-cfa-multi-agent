@@ -338,7 +338,7 @@
       "owner": "Hermes",
       "created": "2026-11-24",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 137-140",
@@ -360,6 +360,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 2, overdue 3d"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "เสร็จ — scripts/sync_last_updated.js (คำนวณ LAST_UPDATED/MACRO_LAST_UPDATED จากข้อมูลจริง) + fix validate.js dedup bug + crashPlaybook D1 decision field, commit c9d8645"
         }
       ]
     },

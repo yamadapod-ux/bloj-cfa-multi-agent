@@ -105,8 +105,8 @@ const PLAN_PROGRESS = [
   {
     "id": "WP6",
     "label": "WP6 — LAST_UPDATED คำนวณเอง",
-    "status": "in_progress",
-    "note": "ACT-0011 (open)"
+    "status": "done",
+    "note": "ACT-0011 (done)"
   },
   {
     "id": "WP7",
