@@ -876,7 +876,7 @@
       "owner": "Max",
       "created": "2026-12-03",
       "due": "2026-12-05",
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null,
@@ -886,6 +886,18 @@
           "action": "created",
           "by": "Hermes",
           "detail": "1.7 Blind Re-derivation missing for ADSK TRIM (ACT-0025 executed 2026-12-02 without blind re-derivation check per CLAUDE.md VS2 1.7 trigger ข — MOS flipped sign on re-verify)"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "Retroactive VS2 1.7 Blind Re-derivation รันแล้วสำหรับ ADSK (trigger ข: MOS พลิกลบ, existing holding) — prompt+result: agent_notes/charlie/2026-12-05_ADSK_retroactive_blind_{prompt,result}.md. Blind FV (independent FCFF DCF, claude -p นอก repo ไม่เห็น CLAUDE.md/WACC/peer-list/report เดิม) = $205.60/share. เทียบ Emma DCF base (pre-multiples) $215.72 → Delta = -4.69% (<=10% threshold) -> PASS. สรุป: การตัดสินใจ TRIM 50% (ACT-0025, executed 2026-12-02 @ $247.66) ยังสมเหตุสมผลย้อนหลัง แม้ไม่ได้รันเช็คนี้ก่อน execute จริง — ไม่พบ root-cause bias ที่มีนัยสำคัญใน Data Package/Emma DCF เดิม: blind WACC 9.88% ใกล้เคียง locked 9.87% มาก, blind เลือก industry beta เดียวกัน (Software Sys&App 1.25), TGR เดียวกัน (3.0%). Lesson สำหรับ Vera/Leo: ต้องรัน 1.7 ก่อน execute เสมอเมื่อ trigger ข เข้า (Morgan QA เคยตัดสินผิดว่าไม่ required เพราะดูแค่ trigger ก BUY-only) — ครั้งนี้รันทีหลังได้ผล PASS แต่เป็น process risk ที่ไม่ควรรับซ้ำ"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "CLOSED: Retroactive 1.7 Blind Re-derivation PASS (Blind FV $205.60 vs Emma DCF base $215.72, Delta -4.69%, <=10%). ACT-0025 TRIM 50% decision confirmed reasonable in hindsight. ไม่มี sell/trim เพิ่ม/reverse — compliance check เท่านั้น ตาม scope งานนี้"
         }
       ]
     },
