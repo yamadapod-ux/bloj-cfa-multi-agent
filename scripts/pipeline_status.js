@@ -148,19 +148,26 @@ function reportHasCharlieEntrySince(reportPath, cycleDate) {
 // (ข) บรรทัดที่มี "Round N" ใกล้เครื่องหมายเดียวกัน "ภายใน 30 ตัวอักษรหลังคำว่า Round N" เท่านั้น
 //     (กันไม่ให้ bullet อื่นที่บังเอิญพูดถึง "Round 2" แต่ไม่ใช่ตัวตัดสิน ปนเข้ามา เช่น
 //     "- ✅ Round 2: Emma/Quinn/Bear recomputed..." ของ WGO ที่ไม่มี PASS/FAIL ตามหลัง Round 2 จริง)
-// (ค) แถวตาราง (ขึ้นต้นด้วย "|") ที่มีเครื่องหมายเหล่านี้ — ใช้กับตาราง Round แบบ SLM ที่ไม่มีคำว่า
-//     "Round" ในตัวแถวข้อมูลเอง (อยู่แค่หัวตาราง) แต่มีเลขรอบ + ผลอยู่ในแถว
+// (ค) แถวตาราง Round โดยเฉพาะ (ขึ้นต้นด้วย "|" แล้วตามด้วยเลขหรือคำว่า "round" ทันทีในเซลล์แรก) —
+//     ใช้กับตาราง Round แบบ SLM ที่ไม่มีคำว่า "Round" ในตัวแถวข้อมูลเอง (อยู่แค่หัวตาราง) แต่มีเลขรอบ
+//     อยู่ในเซลล์แรกของแถว ("| 3 (re-review v2) | ✅ **PASS** | ...") — ตั้งใจ "ไม่" รับแถวตาราง
+//     breakdown/checklist ทั่วไปที่เซลล์แรกเป็นข้อความบรรยาย (เช่น WGO "| Blended $59.26...|PASS|")
+//     เพราะแถวพวกนี้เป็นรายละเอียดย่อยของแต่ละ sub-check ไม่ใช่ตัวตัดสินรวม — ถ้ารับหมดจะทำให้
+//     ตาราง checklist ที่อยู่ "หลัง" บรรทัด Decision FAIL (เช่น WGO มี breakdown ตาราง PASS ทุกแถว
+//     ต่อจาก Decision: FAIL) ไปทับผลตัดสินจริงเป็น PASS อย่างผิดๆ (เจอจาก Opus Checkpoint E รอบ 6)
 // ยึด "บรรทัดล่าสุด" ที่ตรงเงื่อนไขใดเงื่อนไขหนึ่ง (สแกนบนลงล่าง อันท้ายสุดชนะ) — คืน 'PASS' | 'FAIL' | null
 function lastVerdictLine(text) {
   const lines = text.split(/\r?\n/);
   let last = null;
   const roundNearMark = /round\s*\d+[^\n]{0,30}(✅|❌|\bPASS\b|\bFAIL\b)/i;
+  const roundTableRow = /^\|\s*(\d+|round\b)/i;
   for (const line of lines) {
     const hasMark = /✅|❌|\bPASS\b|\bFAIL\b/i.test(line);
     if (!hasMark) continue;
     const isDecisionLine = /decision/i.test(line);
     const isRoundLine = roundNearMark.test(line);
-    const isTableRow = line.trim().startsWith('|') && !/^\|\s*-+\s*\|/.test(line.trim());
+    const trimmed = line.trim();
+    const isTableRow = roundTableRow.test(trimmed) && !/^\|\s*-+\s*\|/.test(trimmed);
     if (!isDecisionLine && !isRoundLine && !isTableRow) continue;
     const isFail = (/❌/.test(line) || /\bFAIL\b/i.test(line)) && !/CONDITIONAL\s+PASS/i.test(line);
     const isPass = /✅/.test(line) || /\bPASS\b/i.test(line) || /CONDITIONAL\s+PASS/i.test(line);
