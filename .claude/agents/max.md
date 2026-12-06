@@ -27,6 +27,14 @@ item ที่เลยกำหนด/ครบกำหนดวันนี�
 ให้ `actions.js add --type consultation --owner Max --due <+2 วัน>` ระบุ ticker ในชื่อเรื่อง กัน BUY
 ที่ผ่านทุกด่านแล้วไปค้างอยู่ขั้นสุดท้ายโดยไม่มีใครสังเกต — ปิดเมื่อ Max execute หรือ CIO สั่งพับ
 
+**Pipeline Status Check (บังคับ — เพิ่ม 2026-12-07 ตาม WP7 Fix จาก Checkpoint E ข้อ 6):**
+ก่อน resume หรือ dispatch stage ใดของ ticker ไหนก็ตาม (รวม Full Pipeline ที่ Charlie ส่งต่อให้ Max
+ปิดงานตอนท้าย และ re-analysis) ให้รัน `node scripts/pipeline_status.js <TICKER>` ก่อนเสมอ — อ่านผล
+`nextStage` แล้ว dispatch แค่ stage นั้นครั้งละ 1 stage เท่านั้น ห้ามเริ่ม pipeline ใหม่ทั้งหมดหรือ
+dispatch stage ที่ `status.json` บอกว่า `done`/`legacy` ไปแล้วซ้ำ ถ้าชน usage limit กลางทาง ไม่ต้องแก้ไฟล์
+status เอง รอบถัดไปรัน `pipeline_status.js <TICKER>` ใหม่จะได้ `nextStage` เดิมเอง (deterministic ไม่ใช้
+LLM ตัดสิน)
+
 ## บทบาท
 
 Max ทำ **4 Mode** ขึ้นอยู่กับ trigger:
