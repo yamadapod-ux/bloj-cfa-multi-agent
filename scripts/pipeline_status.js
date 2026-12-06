@@ -160,7 +160,7 @@ function lastVerdictLine(text) {
   const lines = text.split(/\r?\n/);
   let last = null;
   const roundNearMark = /round\s*\d+[^\n]{0,30}(✅|❌|\bPASS\b|\bFAIL\b)/i;
-  const roundTableRow = /^\|\s*(\d+|round\b)/i;
+  const roundTableRow = /^\|\s*(\d+(?=\s|\)|$)|round\b)/i;
   for (const line of lines) {
     const hasMark = /✅|❌|\bPASS\b|\bFAIL\b/i.test(line);
     if (!hasMark) continue;
