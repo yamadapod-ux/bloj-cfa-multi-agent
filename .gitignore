@@ -18,8 +18,9 @@ _t.cjs
 
 # WP7: pipeline/<TICKER>/status.json เป็น derived cache คำนวณใหม่ได้เสมอจาก agent_notes/*
 # (scripts/pipeline_status.js) ไม่ commit เพื่อไม่ให้ snapshot ของ ticker เก่าๆ ที่ยังไม่เคย
-# รันผ่าน script นี้ดูเหมือนเป็นปัญหาค้างอยู่ในรายงานตลอดไป
-pipeline/
+# รันผ่าน script นี้ดูเหมือนเป็นปัญหาค้างอยู่ในรายงานตลอดไป — ไม่ครอบ pipeline/overrides.json
+# (Fix จาก Checkpoint E รอบ 4) เพราะเป็น config จริงที่ Charlie/Max เขียนมือ ไม่ใช่ derived cache
+pipeline/*/
 
 # WP-T3: ไฟล์ดิบ (HTML/PDF/raw scrape ของงบการเงิน-หน้าเว็บที่ scout/analysis ดึงมา)
 # ย้ายมาจาก scripts/scout/ — agent ห้ามอ่านไฟล์ใน raw/ โดยตรง ยกเว้นขั้นดึงข้อมูลครั้งแรก

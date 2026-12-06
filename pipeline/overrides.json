@@ -1,0 +1,8 @@
+{
+  "DECK": {
+    "cycle": "2026-09-25",
+    "status": "COMPLETE",
+    "reason": "รายงานทดลองเปรียบเทียบ v1/v2 rigor (Round 1-3 QA แบบ prose ไม่มี section มาตรฐาน 'Morgan QA Verification') — จบงานจริงแล้วเป็น HOLD/WAIT, heuristic อ่านรูปแบบนี้ไม่ได้ (ไม่แก้ heuristic เพราะเสี่ยง false positive กับเคสอื่น)",
+    "evidence": "reports/DECK_2026-09-25_v2_full_pipeline.md:193"
+  }
+}

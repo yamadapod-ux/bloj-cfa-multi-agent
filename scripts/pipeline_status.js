@@ -25,6 +25,17 @@
 //      (งานปลายทางจบแล้ว ต้นทางย่อมจบ) · และยอมรับลายเซ็นที่ไม่มี "| TICKER" ต่อท้าย ถ้าไฟล์นั้นอยู่ใน
 //      โฟลเดอร์ของ ticker นั้นอยู่แล้ว (การันตีจาก listDatedFiles ที่ filter ด้วยชื่อไฟล์)
 //
+// แก้ตาม "Fix จาก Checkpoint E รอบ 4" (Opus 2026-12-07, รอบ 4 ยังไม่ผ่าน):
+//   1. Morgan Decision อยู่ได้หลายรูปแบบ (heading "## Decision: ❌ FAIL" ไม่มี ** ล้อม, prose
+//      "Morgan QA Round 2 ✅ PASS", ตาราง "| 3 (re-review v2) | ✅ PASS |") — เขียน lastVerdictLine()
+//      สแกนทีละบรรทัด หาบรรทัดที่มีคำว่า "decision" หรือ "round N" ใกล้ ✅/❌/PASS/FAIL หรือเป็น
+//      table row ที่มีเครื่องหมายเหล่านี้ แล้วยึดบรรทัด "ล่าสุด" ที่เจอ (ไม่ใช่บรรทัดแรก)
+//   2. รวมผลจาก agent_notes/morgan กับ report section ด้วย resolveMorganVerdict() — ใช้อันที่
+//      วันที่ใหม่กว่า ถ้าเท่ากัน/ไม่มีวันที่ ให้ report ชนะ (รายงานถูกแก้หลัง QA notes เดิม)
+//   3. เพิ่ม pipeline/overrides.json ให้ Charlie/Max ระบุ override ได้เมื่อ ticker เป็นรายงานรูปแบบ
+//      ไม่มาตรฐานที่ heuristic วิเคราะห์ไม่ได้จริงๆ (เช่น DECK) — มีผลเฉพาะเมื่อ cycle ตรงกับที่ระบุ
+//      ไว้ใน override เท่านั้น แสดงผลเป็น "COMPLETE(override)" ไม่ปนกับ COMPLETE ปกติ
+//
 // ปัญหา: full pipeline (Atlas -> Emma/Quinn -> Bear -> Charlie compile -> Morgan QA) ไม่มีไฟล์
 // สถานะกลาง ถ้าชน usage limit กลางทาง คนต่อ (หรือ dispatcher อัตโนมัติ) ต้องไล่อ่านไฟล์เองทุกครั้ง
 // ว่า stage ไหนเสร็จแล้ว (ตาม Session Interruption / Resume Protocol ใน CLAUDE.md ที่ให้เช็ก
@@ -132,59 +143,95 @@ function reportHasCharlieEntrySince(reportPath, cycleDate) {
   return dates.some(d => d >= cycleDate);
 }
 
-function morganSectionVerdict(content, ticker, cycleDate, reportDate) {
-  // Fix #1 (รอบ 1): Morgan ถือว่าเสร็จได้ 2 ทาง — (a) ไฟล์ agent_notes/morgan มีลายเซ็น (เช็กที่เดิม)
-  // (b) รายงานมี "## Morgan QA Verification" section ที่มี "Decision" เป็น PASS/CONDITIONAL PASS
-  //     (ไม่ใช่ FAIL) — ถ้ามีลายเซ็น "Morgan — YYYY-MM-DD" แยกต่อหาก (เช่น MTZ รอบ 3) ใช้วันที่นั้น
-  //     เช็กกับ cycleDate; ถ้าไม่มีลายเซ็นแยก (เช่น HUBB/NVT/MYRG รอบ 2 ที่ embed อยู่ใน report
-  //     เดียวกับที่ Charlie compile ไปเลย) ใช้วันที่ของตัวรายงานเอง (reportDate) แทน
+// Fix รอบ 4 ข้อ 1: สแกนทีละบรรทัดหา "บรรทัดตัดสิน" ของ Morgan ไม่ว่าจะอยู่ในรูปแบบไหน —
+// (ก) บรรทัดที่มีคำว่า "decision" (ไม่สน heading level/ตัวหนา) ใกล้เครื่องหมาย ✅/❌/PASS/FAIL
+// (ข) บรรทัดที่มี "Round N" ใกล้เครื่องหมายเดียวกัน "ภายใน 30 ตัวอักษรหลังคำว่า Round N" เท่านั้น
+//     (กันไม่ให้ bullet อื่นที่บังเอิญพูดถึง "Round 2" แต่ไม่ใช่ตัวตัดสิน ปนเข้ามา เช่น
+//     "- ✅ Round 2: Emma/Quinn/Bear recomputed..." ของ WGO ที่ไม่มี PASS/FAIL ตามหลัง Round 2 จริง)
+// (ค) แถวตาราง (ขึ้นต้นด้วย "|") ที่มีเครื่องหมายเหล่านี้ — ใช้กับตาราง Round แบบ SLM ที่ไม่มีคำว่า
+//     "Round" ในตัวแถวข้อมูลเอง (อยู่แค่หัวตาราง) แต่มีเลขรอบ + ผลอยู่ในแถว
+// ยึด "บรรทัดล่าสุด" ที่ตรงเงื่อนไขใดเงื่อนไขหนึ่ง (สแกนบนลงล่าง อันท้ายสุดชนะ) — คืน 'PASS' | 'FAIL' | null
+function lastVerdictLine(text) {
+  const lines = text.split(/\r?\n/);
+  let last = null;
+  const roundNearMark = /round\s*\d+[^\n]{0,30}(✅|❌|\bPASS\b|\bFAIL\b)/i;
+  for (const line of lines) {
+    const hasMark = /✅|❌|\bPASS\b|\bFAIL\b/i.test(line);
+    if (!hasMark) continue;
+    const isDecisionLine = /decision/i.test(line);
+    const isRoundLine = roundNearMark.test(line);
+    const isTableRow = line.trim().startsWith('|') && !/^\|\s*-+\s*\|/.test(line.trim());
+    if (!isDecisionLine && !isRoundLine && !isTableRow) continue;
+    const isFail = (/❌/.test(line) || /\bFAIL\b/i.test(line)) && !/CONDITIONAL\s+PASS/i.test(line);
+    const isPass = /✅/.test(line) || /\bPASS\b/i.test(line) || /CONDITIONAL\s+PASS/i.test(line);
+    if (isFail && !isPass) last = 'FAIL';
+    else if (isPass) last = 'PASS';
+  }
+  return last;
+}
+
+function morganQASectionFromReport(content) {
+  // ตัดส่วน "## ... Morgan QA Verification ..." ออกจากรายงาน คืน null ถ้าไม่มี
   const idx = content.indexOf('Morgan QA Verification');
-  if (idx === -1) return false;
+  if (idx === -1) return null;
   const rest = content.slice(idx);
   // ตัดที่ heading ระดับ 2 (## ) ถัดไปเท่านั้น — ไม่ตัดที่ sub-heading ระดับ 3+ (### ...) ที่อยู่ภายใน
   // section เดียวกัน (เช่น "### Morgan QA — Full Pipeline Re-Analysis ... [ROUND 1]" ใน GOOGL)
   const nextHeadingIdx = rest.slice(1).search(/\n## (?!#)/);
-  const section = nextHeadingIdx === -1 ? rest : rest.slice(0, nextHeadingIdx + 1);
-  const tailOfFile = content.split(/\r?\n/).map(l => l.trim()).filter(Boolean).slice(-6).join(' ');
-  const dateMatch = (section.match(/\*\s*Morgan\s*[—-]\s*(\d{4}-\d{2}-\d{2})/i) || tailOfFile.match(/\*\s*Morgan\s*[—-]\s*(\d{4}-\d{2}-\d{2})/i));
-  const sigDate = dateMatch ? dateMatch[1] : null;
-  // Fix รอบ 3 (เสริมของข้อ 3): ถ้าไม่มีลายเซ็น "Morgan —" แยกต่างหาก (เช่น section ลงท้ายด้วย
-  // ลายเซ็นของ Charlie ที่ปิดงานรอบนั้นแทน อย่างที่ AMZN v3.5 ทำ: "*Charlie — ... / 2026-11-25
-  // (final close-out, ... Morgan QA PASS)*") ให้ใช้วันที่ล่าสุดที่เจอใน section เป็น fallback
-  // ก่อนจะ fallback ไปที่วันที่ไฟล์รายงานเอง (ซึ่งมักเป็นวันที่ตั้งต้นของ cycle ไม่ใช่วันปิดงานจริง)
-  const sectionDates = extractDatedEntries(section);
-  const latestSectionDate = sectionDates.length ? sectionDates.sort().slice(-1)[0] : null;
-  // เอาวันที่ "ล่าสุด" ของทุกตัวที่หาได้ (ไม่ใช่ลำดับความสำคัญแบบ sigDate ก่อนแล้วค่อย fallback) —
-  // sigDate/reportDate/latestSectionDate บางอันอาจเป็นวันที่เก่ากว่าของจริง (เช่น NFLX ที่ reportDate
-  // ตรงกับ cycleDate แต่ section มีวันที่ regime re-call เก่ากว่าปนอยู่ด้วย — ใช้ max กัน false negative)
-  const candidates = [sigDate, reportDate, latestSectionDate].filter(Boolean);
-  const effectiveDate = candidates.length ? candidates.sort().slice(-1)[0] : null;
-  if (effectiveDate && effectiveDate < cycleDate) return false;
-  // Guard เพิ่ม: บางรายงานเขียน checklist ของ Charlie เองไว้ล่วงหน้าเป็น self-check รอ Morgan จริง
-  // (เช่น ACN "**Status: PASS (pending Morgan review)**") — มีคำว่า "PASS" แต่ไม่ใช่ Morgan ตัดสินจริง
-  // ต้องตรวจก่อน Decision/PASS matching อื่นๆ เพราะคำว่า "pending" ชัดเจนว่ายังไม่เสร็จ
-  if (/pending\s+(morgan\s+)?review/i.test(section)) return false;
-  // Decision line ตามรูปแบบ "**Decision (รอบ N): CONDITIONAL PASS**" หรือ "**Decision: PASS**" ฯลฯ
-  const decisionLine = (section.match(/\*\*Decision[^*]*\*\*/i) || [''])[0];
-  const scope = decisionLine || section;
-  const failMatch = /\bFAIL\b/.test(scope) && !/CONDITIONAL\s+PASS/i.test(scope);
-  const passMatch = /\bPASS\b/.test(scope);
-  if (failMatch && !passMatch) return false;
-  return passMatch;
+  return nextHeadingIdx === -1 ? rest : rest.slice(0, nextHeadingIdx + 1);
 }
 
-// Fix รอบ 3 ข้อ 1: อ่าน agent_notes/morgan verdict จากไฟล์เอง — ถ้ามี "**Decision...**" หลายจุด
-// (กรณี append รอบใหม่ทับรอบเก่า เช่น FAIL แล้วแก้ใหม่เป็น PASS ภายหลัง) ให้ยึด "บรรทัดสุดท้าย" ในไฟล์
-// ถ้าไม่มี Decision line ให้ fallback ว่าเสร็จ (เดิมมีแค่เช็กลายเซ็น ไม่เช็กผล — คง backward compatible
-// กับไฟล์เก่าที่ไม่ได้เขียน Decision line แบบนี้ไว้)
-function morganNotesVerdict(content) {
-  const decisionMatches = [...content.matchAll(/\*\*Decision[^*]*\*\*/gi)];
-  if (!decisionMatches.length) return true; // ไม่มี Decision line ระบุไว้ — ถือว่าผ่าน (backward compat)
-  const lastDecision = decisionMatches[decisionMatches.length - 1][0];
-  const failMatch = /\bFAIL\b/i.test(lastDecision) && !/CONDITIONAL\s+PASS/i.test(lastDecision);
-  const passMatch = /\bPASS\b/i.test(lastDecision);
-  if (failMatch && !passMatch) return false;
-  return passMatch || !failMatch; // ไม่มีคำชัดเจนทั้งคู่ -> ไม่ตัดสิทธิ์ (backward compat)
+// Fix รอบ 4 ข้อ 2: รวมผลจาก agent_notes/morgan (notes) กับ report-embedded section (report)
+// โดยใช้อันที่วันที่ใหม่กว่า ถ้าวันที่เท่ากันหรือหาไม่ได้ฝั่งใดฝั่งหนึ่ง ให้ report ชนะเสมอ
+// (รายงานถูกแก้ไขหลัง QA notes เดิมเขียน จึงเป็นสถานะล่าสุดกว่า) — คืน boolean (true = ผ่าน)
+function resolveMorganVerdict(repoRoot, ticker, cycleDate, reportPath, reportInfo) {
+  const morganDir = path.join(repoRoot, 'agent_notes', AGENT_DIR.morgan);
+  const morganFiles = listDatedFiles(morganDir, ticker).filter(f => f.date >= cycleDate);
+  let notesResult = null; // { pass, date }
+  for (const f of morganFiles) {
+    const content = fs.readFileSync(path.join(morganDir, f.file), 'utf8');
+    if (!hasClosingSignature(content, SIGNATURE_NAME.morgan, ticker)) continue;
+    const verdict = lastVerdictLine(content);
+    // ไม่มี Decision/Round/table line ที่ชัดเจนเลย -> ถือว่าผ่าน (backward compat ไฟล์เก่า)
+    notesResult = { pass: verdict === null ? true : verdict === 'PASS', date: f.date };
+  }
+
+  let reportResult = null;
+  if (reportPath && fs.existsSync(reportPath)) {
+    const reportContent = fs.readFileSync(reportPath, 'utf8');
+    const section = morganQASectionFromReport(reportContent);
+    if (section && !/pending\s+(morgan\s+)?review/i.test(section)) {
+      const sigDateMatch = section.match(/\*\s*Morgan\s*[—-]\s*(\d{4}-\d{2}-\d{2})/i);
+      const sigDate = sigDateMatch ? sigDateMatch[1] : null;
+      const sectionDates = extractDatedEntries(section);
+      const latestSectionDate = sectionDates.length ? sectionDates.sort().slice(-1)[0] : null;
+      const candidates = [sigDate, reportInfo ? reportInfo.date : null, latestSectionDate].filter(Boolean);
+      const effectiveDate = candidates.length ? candidates.sort().slice(-1)[0] : null;
+      if (!(effectiveDate && effectiveDate < cycleDate)) {
+        const verdict = lastVerdictLine(section);
+        reportResult = { pass: verdict === null ? true : verdict === 'PASS', date: effectiveDate };
+      }
+    }
+  }
+
+  if (notesResult && reportResult) {
+    if (notesResult.date && reportResult.date && notesResult.date !== reportResult.date) {
+      return notesResult.date > reportResult.date ? notesResult.pass : reportResult.pass;
+    }
+    return reportResult.pass; // เท่ากัน/ไม่มีวันที่ -> report ชนะ
+  }
+  if (reportResult) return reportResult.pass;
+  if (notesResult) return notesResult.pass;
+  return false; // ไม่มีหลักฐานอะไรเลย -> ยังไม่เสร็จ
+}
+
+// Fix รอบ 4 ข้อ 3: โหลด pipeline/overrides.json (ถ้ามี) — ใช้เมื่อ heuristic วิเคราะห์รายงานรูปแบบ
+// ไม่มาตรฐานไม่ได้จริงๆ (เช่น DECK ที่เป็นรายงานทดลองเปรียบเทียบ ไม่มี section มาตรฐาน) — มีผลเฉพาะ
+// เมื่อ cycle ที่ระบุไว้ตรงกับ cycleDate ที่คำนวณได้จริงเท่านั้น (ถ้ามี cycle ใหม่กว่า override จะไม่มีผล)
+function loadOverrides(repoRoot) {
+  const file = path.join(repoRoot, 'pipeline', 'overrides.json');
+  if (!fs.existsSync(file)) return {};
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return {}; }
 }
 
 function computeStatus(repoRoot, ticker) {
@@ -242,23 +289,13 @@ function computeStatus(repoRoot, ticker) {
   const reportLogOk = reportPath ? reportHasCharlieEntrySince(reportPath, cycleDate) : false;
   const reportExistsSinceCycle = reportOwnDateOk || reportLogOk;
 
-  // Fix รอบ 3 ข้อ 1+4: ตรวจ Morgan verdict "ล่วงหน้า" (ไม่รอ priorToReportDone) เพื่อใช้ตัดสิน
-  // done-inferred ของ stage ก่อนหน้า ถ้าปลายทาง (Morgan) ผ่านแล้วจริง ไม่ว่า atlas/emma/quinn/bear
-  // จะมีลายเซ็นของ cycle นี้แยกต่างหากหรือไม่ (append-only rule ทำให้บางไฟล์ไม่มีลายเซ็นใหม่)
+  // Fix รอบ 3 ข้อ 1+4 / รอบ 4 ข้อ 1-2: ตรวจ Morgan verdict "ล่วงหน้า" (ไม่รอ priorToReportDone)
+  // เพื่อใช้ตัดสิน done-inferred ของ stage ก่อนหน้า ถ้าปลายทาง (Morgan) ผ่านแล้วจริง ไม่ว่า
+  // atlas/emma/quinn/bear จะมีลายเซ็นของ cycle นี้แยกต่างหากหรือไม่ (append-only rule ทำให้บางไฟล์
+  // ไม่มีลายเซ็นใหม่) — ใช้ resolveMorganVerdict() รวมผลจากทั้ง 2 แหล่งตาม Fix รอบ 4 ข้อ 2
   let morganVerdictEarly = false;
   if (reportExistsSinceCycle) {
-    const morganDir = path.join(repoRoot, 'agent_notes', AGENT_DIR.morgan);
-    const morganFilesEarly = listDatedFiles(morganDir, ticker).filter(f => f.date >= cycleDate);
-    for (const f of morganFilesEarly) {
-      const content = fs.readFileSync(path.join(morganDir, f.file), 'utf8');
-      if (hasClosingSignature(content, SIGNATURE_NAME.morgan, ticker) && morganNotesVerdict(content)) {
-        morganVerdictEarly = true; break;
-      }
-    }
-    if (!morganVerdictEarly && reportPath) {
-      const reportContent = fs.readFileSync(reportPath, 'utf8');
-      morganVerdictEarly = morganSectionVerdict(reportContent, ticker, cycleDate, reportInfo ? reportInfo.date : null);
-    }
+    morganVerdictEarly = resolveMorganVerdict(repoRoot, ticker, cycleDate, reportPath, reportInfo);
   }
 
   // ถ้า Morgan ผ่านแล้วจริง (early check) แต่ atlas/emma/quinn/bear ยังเป็น incomplete/missing
@@ -295,8 +332,19 @@ function computeStatus(repoRoot, ticker) {
   };
   if (priorToMorganDone && stages.morgan.status === 'missing' && !nextStage) nextStage = 'morgan';
 
-  const allDoneOrLegacy = STAGE_ORDER.every(s => stages[s] && ['done', 'legacy', 'done-inferred'].includes(stages[s].status));
+  let allDoneOrLegacy = STAGE_ORDER.every(s => stages[s] && ['done', 'legacy', 'done-inferred'].includes(stages[s].status));
   if (allDoneOrLegacy) nextStage = null;
+
+  // Fix รอบ 4 ข้อ 3: override — มีผลเฉพาะเมื่อ cycle ตรงกับที่ override ระบุไว้เท่านั้น
+  let overridden = false;
+  const overrides = loadOverrides(repoRoot);
+  if (overrides[ticker] && overrides[ticker].cycle === cycleDate) {
+    overridden = true;
+    if (overrides[ticker].status === 'COMPLETE') {
+      allDoneOrLegacy = true;
+      nextStage = null;
+    }
+  }
 
   return {
     ticker,
@@ -306,6 +354,7 @@ function computeStatus(repoRoot, ticker) {
     stages,
     nextStage,
     complete: allDoneOrLegacy,
+    overridden,
   };
 }
 
@@ -366,7 +415,10 @@ function main() {
     const w = writeStatus(repoRoot, result, args.dryRun);
     if (!args.quiet) {
       const stageLines = STAGE_ORDER.map(s => `${s}=${result.stages[s].status}`).join(' ');
-      const verdict = result.complete ? (result.legacy ? 'COMPLETE(legacy)' : 'COMPLETE') : `next=${result.nextStage}`;
+      let verdict;
+      if (result.complete && result.overridden) verdict = 'COMPLETE(override)';
+      else if (result.complete) verdict = result.legacy ? 'COMPLETE(legacy)' : 'COMPLETE';
+      else verdict = `next=${result.nextStage}`;
       const wrote = args.dryRun ? '[dry-run, not written]' : (w.unchanged ? '[unchanged]' : '[written]');
       console.log(`${ticker} cycle=${result.cycleDate} ${stageLines} -> ${verdict} ${wrote} (${w.file})`);
     }
@@ -376,4 +428,7 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { computeStatus, writeStatus, listDatedFiles, hasClosingSignature, STAGE_ORDER, morganNotesVerdict, extractDatedEntries, findReportFile };
+module.exports = {
+  computeStatus, writeStatus, listDatedFiles, hasClosingSignature, STAGE_ORDER,
+  lastVerdictLine, resolveMorganVerdict, extractDatedEntries, findReportFile, loadOverrides,
+};
