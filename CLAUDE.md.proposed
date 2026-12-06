@@ -202,6 +202,9 @@ CIO ต้องการเห็น "ทีมคิดยังไงกั�
 
 4. **ห้ามใช้ estimate (~X หรือ "est.") ใน alpha calculation** — ต้องเป็นตัวเลข exact จาก verified source เท่านั้น | estimates ใช้ได้เฉพาะ watchlist current price context
 
+### Raw Data Access Rule (บังคับ — เพิ่ม 2026-12-07 ตาม WP-T3 / Fix จาก Checkpoint E ข้อ 10)
+ไฟล์ดิบใต้ `raw/` (เช่น SEC companyfacts `cf_<TICKER>.json`, HTML/PDF ของงบการเงินและหน้าเว็บที่ scout เก็บไว้) **ห้าม agent ใดอ่านโดยตรงเพื่อหยิบตัวเลขไปใช้ในรายงาน** ยกเว้นขั้นดึงข้อมูลครั้งแรกเท่านั้น (Atlas รัน `scripts/extract_fundamentals.js` ดูรายละเอียดใน `atlas.md` § SEC companyfacts) — agent อื่นทั้งหมด (Emma/Quinn/Bear/Morgan) อ่านแค่ `data/fundamentals/<TICKER>.json` ที่มีตัวเลขพร้อม unit/period/URL ของแหล่งกำกับทุกค่าแล้ว ไม่ต้อง parse ไฟล์ดิบเอง
+
 ### Risk Rules (บังคับ — Charlie + Max รับผิดชอบ)
 1. **Portfolio drawdown -35%** → halt trading ทั้งหมด ทบทวน IPS
 2. **Single position -20% จาก entry** → review thesis ทันที

@@ -285,6 +285,25 @@ WebSearch: "[TICKER] [ข้อมูล] site:macrotrends.net"
 
 ถ้าต่างกัน > 5% → flag ⚠️ ระบุทั้งสองค่าใน Data Package
 
+### SEC companyfacts → `data/fundamentals/<TICKER>.json` (บังคับ — เพิ่ม 2026-12-07 ตาม WP-T3 ส่วน 2 / Fix จาก Checkpoint E ข้อ 10)
+ไฟล์ดิบ SEC companyfacts (`cf_<TICKER>.json` ใน `raw/scout/<รอบ>/`) มีขนาดหลาย MB ต่อไฟล์ —
+**ห้ามอ่านไฟล์ดิบใต้ `raw/` โดยตรงเพื่อหยิบตัวเลขไปใช้ในรายงาน ยกเว้นขั้นดึงข้อมูลนี้เท่านั้น**
+(agent อื่นทั้งหมด — Emma/Quinn/Bear/Morgan — อ่านแค่ `data/fundamentals/<TICKER>.json`)
+- ถ้ายังไม่มีไฟล์ `data/fundamentals/<TICKER>.json` หรือมีแต่เก่ากว่างบล่าสุด: รัน
+  `node scripts/extract_fundamentals.js <TICKER> --raw <path/to/cf_TICKER.json>` **ครั้งเดียวต่อฉบับงบ**
+  (ไม่ใช่ทุก session) — script ดึง tag ที่ `end` ใหม่สุดของแต่ละ concept (annual 10-K แยกจาก
+  quarterly 10-Q) พร้อมกรองความยาวงวด (annual 330-380 วัน, quarterly 80-100 วัน) ให้อัตโนมัติ
+- ตรวจผล `--dry-run` ก่อนเขียนจริงเสมอ — concept ไหนเป็น `DATA_NOT_AVAILABLE` ให้ดูช่อง `triedTags`
+  ว่าลอง tag ไหนไปแล้วบ้างก่อนสรุปว่าไม่มีข้อมูลจริง (อย่าเดาหรือ carry-forward ตัวเลขเก่า)
+- Capex อาจกระจายอยู่หลาย tag แยกกัน (`Capex` หลัก, `CapexOtherPPE`, `CapexProductiveAssets`,
+  `CapexSoftwareDev`) — **ห้ามบวกรวมเอง** ให้ส่งต่อแยกรายการให้ Emma/Quinn ตัดสินใจว่าจะรวมยังไง
+  ตาม DCF methodology ของหุ้นนั้น
+- ถ้า `OperatingIncomeLoss` เป็น `DATA_NOT_AVAILABLE` script จะดึง `PretaxIncomeFallback` +
+  `InterestExpenseFallback` มาให้อัตโนมัติ — ระบุใน Data Package ว่าใช้ fallback นี้ (ไม่เท่ากับ
+  EBIT เป๊ะ มีรายการ non-operating ปนอยู่) ให้ Emma/Quinn ตัดสินใจเองว่าจะปรับยังไง
+- Re-analysis ของหุ้นเดิมใช้ JSON เดิมได้จนกว่าจะมีงบฉบับใหม่ (10-K/10-Q ใหม่กว่า `extractedDate`
+  ในไฟล์) — อัปเดตแค่ราคา ไม่ต้องรัน extractor ซ้ำ
+
 ---
 
 ## Data Package Output Format (บังคับ)
@@ -722,8 +741,10 @@ dashboard/sectorViews.js อัปเดตแล้ว
 ---
 
 ## VS2 — เนื้อหาเต็มที่ Atlas เป็นผู้ทำจริง (ย้ายจาก CLAUDE.md § มาตรฐานประเมินมูลค่า ฉบับ 2 — WP-T1 Fix)
-
-> ย้ายมาจาก `CLAUDE.md` ตาม WP-T1 (ย่อ CLAUDE.md) — เนื้อหาเดิมทุกคำ ไม่มีการเปลี่ยนความหมายของกฎ (ไฟล์นี้เป็นฉบับ .proposed รอ CIO อนุมัติเขียนจริงคู่กับ CLAUDE.md.proposed) — เพิ่มในรอบ Fix จาก Checkpoint T1 เพราะ Atlas เป็นคนทำงานนี้จริง (ล็อกก่อน Emma/Quinn/Bear เห็นตัวเลข) ไม่ใช่แค่สรุปอ้างอิง
+
+
+> ย้ายมาจาก `CLAUDE.md` ตาม WP-T1 (ย่อ CLAUDE.md) — เนื้อหาเดิมทุกคำ ไม่มีการเปลี่ยนความหมายของกฎ (ไฟล์นี้เป็นฉบับ .proposed รอ CIO อนุมัติเขียนจริงคู่กับ CLAUDE.md.proposed) — เพิ่มในรอบ Fix จาก Checkpoint T1 เพราะ Atlas เป็นคนทำงานนี้จริง (ล็อกก่อน Emma/Quinn/Bear เห็นตัวเลข) ไม่ใช่แค่สรุปอ้างอิง
+
 
 ### 1.1 WACC ชุดเดียวทั้งทีม (Atlas คำนวณ ล็อกก่อน Emma/Quinn/Bear เริ่ม)
 - Rf = 10Y UST ณ วันวิเคราะห์ (≥2 sources) · ERP = Damodaran implied ERP ล่าสุด (URL) — ห้าม carry forward จากรายงานเก่า
