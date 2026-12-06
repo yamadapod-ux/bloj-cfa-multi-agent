@@ -20,3 +20,9 @@ _t.cjs
 # (scripts/pipeline_status.js) ไม่ commit เพื่อไม่ให้ snapshot ของ ticker เก่าๆ ที่ยังไม่เคย
 # รันผ่าน script นี้ดูเหมือนเป็นปัญหาค้างอยู่ในรายงานตลอดไป
 pipeline/
+
+# WP-T3: ไฟล์ดิบ (HTML/PDF/raw scrape ของงบการเงิน-หน้าเว็บที่ scout/analysis ดึงมา)
+# ย้ายมาจาก scripts/scout/ — agent ห้ามอ่านไฟล์ใน raw/ โดยตรง ยกเว้นขั้นดึงข้อมูลครั้งแรก
+# ตัวเลขที่ต้องใช้ซ้ำให้ดึงลง data/fundamentals/<TICKER>.json แทน (ไม่ track ใน git เพราะใหญ่
+# และเป็นข้อมูลระหว่างทาง ไม่ใช่ source of truth — source of truth คือ data/fundamentals/)
+raw/
