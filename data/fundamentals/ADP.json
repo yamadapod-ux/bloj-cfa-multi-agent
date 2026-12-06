@@ -1,0 +1,207 @@
+{
+  "ticker": "ADP",
+  "cik": 8670,
+  "entityName": "AUTOMATIC DATA PROCESSING, INC.",
+  "extractedDate": "2026-12-06",
+  "sourceRawFile": "raw/scout/2026-10-31_quality_compounders/cf_ADP.json",
+  "sourceNote": "SEC EDGAR companyfacts API (data.sec.gov/api/xbrl/companyfacts) — ดึงครั้งเดียวต่อฉบับงบ ตาม WP-T3 ส่วน 2",
+  "concepts": {
+    "Revenues": {
+      "label": "Revenues",
+      "unit": "USD",
+      "tagUsed": "Revenues",
+      "annual": {
+        "value": 21947400000,
+        "periodEnd": "2026-06-30",
+        "periodStart": "2025-07-01",
+        "fiscalYear": 2026,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-08-05",
+        "accn": "0000008670-26-000030",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/"
+      },
+      "quarterly": {
+        "value": 3470700000,
+        "periodEnd": "2020-09-30",
+        "periodStart": "2020-07-01",
+        "fiscalYear": 2021,
+        "fiscalPeriod": "Q1",
+        "form": "10-Q",
+        "filed": "2020-10-30",
+        "accn": "0000008670-20-000038",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867020000038/"
+      }
+    },
+    "OperatingIncomeLoss": {
+      "label": "Operating Income (EBIT)",
+      "status": "DATA_NOT_AVAILABLE"
+    },
+    "NetIncomeLoss": {
+      "label": "Net Income (Loss) Attributable to Parent",
+      "unit": "USD",
+      "tagUsed": "NetIncomeLoss",
+      "annual": {
+        "value": 4413500000,
+        "periodEnd": "2026-06-30",
+        "periodStart": "2025-07-01",
+        "fiscalYear": 2026,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-08-05",
+        "accn": "0000008670-26-000030",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/"
+      },
+      "quarterly": {
+        "value": 1125200000,
+        "periodEnd": "2026-09-30",
+        "periodStart": "2026-07-01",
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q1",
+        "form": "10-Q",
+        "filed": "2026-10-30",
+        "accn": "0000008670-26-000044",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/"
+      }
+    },
+    "PaymentsToAcquirePropertyPlantAndEquipment": {
+      "label": "Capex",
+      "status": "DATA_NOT_AVAILABLE"
+    },
+    "DepreciationDepletionAndAmortization": {
+      "label": "Depreciation, Depletion and Amortization",
+      "unit": "USD",
+      "tagUsed": "DepreciationDepletionAndAmortization",
+      "annual": {
+        "value": 585900000,
+        "periodEnd": "2026-06-30",
+        "periodStart": "2025-07-01",
+        "fiscalYear": 2026,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-08-05",
+        "accn": "0000008670-26-000030",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/"
+      },
+      "quarterly": {
+        "value": 155000000,
+        "periodEnd": "2026-09-30",
+        "periodStart": "2026-07-01",
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q1",
+        "form": "10-Q",
+        "filed": "2026-10-30",
+        "accn": "0000008670-26-000044",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/"
+      }
+    },
+    "CashAndCashEquivalentsAtCarryingValue": {
+      "label": "Cash and Cash Equivalents, at Carrying Value",
+      "unit": "USD",
+      "tagUsed": "CashAndCashEquivalentsAtCarryingValue",
+      "annual": {
+        "value": 4230100000,
+        "periodEnd": "2026-06-30",
+        "periodStart": null,
+        "fiscalYear": 2026,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-08-05",
+        "accn": "0000008670-26-000030",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/"
+      },
+      "quarterly": {
+        "value": 3277000000,
+        "periodEnd": "2026-09-30",
+        "periodStart": null,
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q1",
+        "form": "10-Q",
+        "filed": "2026-10-30",
+        "accn": "0000008670-26-000044",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/"
+      }
+    },
+    "LongTermDebtNoncurrent": {
+      "label": "Long-term Debt, Excluding Current Maturities",
+      "unit": "USD",
+      "tagUsed": "LongTermDebtNoncurrent",
+      "annual": {
+        "value": 4964100000,
+        "periodEnd": "2026-06-30",
+        "periodStart": null,
+        "fiscalYear": 2026,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-08-05",
+        "accn": "0000008670-26-000030",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/"
+      },
+      "quarterly": {
+        "value": 4965300000,
+        "periodEnd": "2026-09-30",
+        "periodStart": null,
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q1",
+        "form": "10-Q",
+        "filed": "2026-10-30",
+        "accn": "0000008670-26-000044",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/"
+      }
+    },
+    "StockholdersEquity": {
+      "label": "Stockholders' Equity Attributable to Parent",
+      "unit": "USD",
+      "tagUsed": "StockholdersEquity",
+      "annual": {
+        "value": 6031200000,
+        "periodEnd": "2026-06-30",
+        "periodStart": null,
+        "fiscalYear": 2026,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-08-05",
+        "accn": "0000008670-26-000030",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/"
+      },
+      "quarterly": {
+        "value": 5092100000,
+        "periodEnd": "2026-09-30",
+        "periodStart": null,
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q1",
+        "form": "10-Q",
+        "filed": "2026-10-30",
+        "accn": "0000008670-26-000044",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/"
+      }
+    },
+    "CommonStockSharesOutstanding": {
+      "label": "Entity Common Stock, Shares Outstanding",
+      "unit": "shares",
+      "tagUsed": "EntityCommonStockSharesOutstanding",
+      "annual": {
+        "value": 397262737,
+        "periodEnd": "2026-07-31",
+        "periodStart": null,
+        "fiscalYear": 2026,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-08-05",
+        "accn": "0000008670-26-000030",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/"
+      },
+      "quarterly": {
+        "value": 394759432,
+        "periodEnd": "2026-10-27",
+        "periodStart": null,
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q1",
+        "form": "10-Q",
+        "filed": "2026-10-30",
+        "accn": "0000008670-26-000044",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/"
+      }
+    }
+  }
+}
