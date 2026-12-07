@@ -23,6 +23,7 @@
   <script src="actionsData.js"></script>
   <script src="planProgress.js"></script>
   <script src="watchPrices.js"></script>
+  <script src="readyToBuy.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* WP-DB2 สเปกหน้าตา: โทนเข้ม + ส้มแบรนด์เดิม ย้ายมาเป็นตัวแปร :root
@@ -1603,7 +1604,7 @@ function toggleTrunc(uid, btn) {
 function buildDetailHeader(r) {
   return `
     <div style="margin-bottom:1rem;">
-      <span class="badge badge-${shortRec(r.recommendation)}" style="margin-right:.5rem;">${escapeHTML(stripInternalCodes(r.recommendation))}</span>
+      <span class="badge badge-${shortRec(r.recommendation, r.ticker)}" style="margin-right:.5rem;">${escapeHTML(stripInternalCodes(r.recommendation))}</span>
       <span style="font-size:.8rem;color:#B8A88A;">${escapeHTML(r.sector)}</span>
     </div>`;
 }
@@ -1614,7 +1615,7 @@ function buildDetailHeader(r) {
 function buildStockHeader(r) {
   const dp = rlDisplayPrice(r);
   const mos = stockMos(dp.price, r.blendedFV);
-  const rec = shortRec(r.recommendation);
+  const rec = shortRec(r.recommendation, r.ticker);
   const mosBadge = mos == null ? '' : (mos >= 0
     ? `<span class="badge badge-BUY">ถูกกว่า FV ${Math.round(mos)}%</span>`
     : `<span class="badge badge-AVOID">แพงกว่า FV ${Math.round(-mos)}%</span>`);
@@ -2299,7 +2300,7 @@ function buildOverviewTable() {
   }
   const ratingF = document.getElementById('ov-filter-rating')?.value || '';
   const sectorF = document.getElementById('ov-filter-sector')?.value || '';
-  const rows = REPORTS.filter(r => (!ratingF || shortRec(r.recommendation) === ratingF) && (!sectorF || r.sector.split('/')[0].trim() === sectorF));
+  const rows = REPORTS.filter(r => (!ratingF || shortRec(r.recommendation, r.ticker) === ratingF) && (!sectorF || r.sector.split('/')[0].trim() === sectorF));
   tbl.innerHTML = `<thead><tr>
     <th>Ticker</th><th>Company</th><th>Sector</th><th>Price</th>
     <th>Blended FV</th><th>Gap</th><th>Rating</th><th>Conviction</th><th>Moat</th><th>ESG</th>
@@ -2307,7 +2308,7 @@ function buildOverviewTable() {
   rows.map(r => {
     const gap = parseFloat(pct(r.price, r.blendedFV));
     const stale = STALE_AUDIT[r.ticker];
-    const rec = shortRec(r.recommendation);
+    const rec = shortRec(r.recommendation, r.ticker);
     return `<tr style="cursor:pointer;" onclick="openDetail('${r.ticker}')">
       <td style="font-weight:700;color:#E0824E;font-family:'Oswald',sans-serif;">${r.ticker}${stale ? ' <span class="tag-pill warn">STALE</span>' : ''}</td>
       <td style="color:#C7B99C;font-size:.8rem;">${r.company}</td>
@@ -2547,7 +2548,7 @@ function buildOverviewTiles() {
 // WP-DB2: tab labels show live counts like the mockup ("Holdings 5 · Watchlist 3 · Analyzed 61").
 function stockCounts() {
   const holding = (typeof PORTFOLIO !== 'undefined' && Array.isArray(PORTFOLIO.positions)) ? PORTFOLIO.positions.length : 0;
-  const buylist = (typeof REPORTS !== 'undefined') ? REPORTS.filter(r => shortRec(r.recommendation) === 'BUY').length : 0;
+  const buylist = (typeof REPORTS !== 'undefined') ? REPORTS.filter(r => shortRec(r.recommendation, r.ticker) === 'BUY').length : 0;
   const all = (typeof REPORTS !== 'undefined') ? REPORTS.length : 0;
   return { holding, buylist, all };
 }
@@ -2586,28 +2587,75 @@ function buildTeamActivity() {
   el.innerHTML = items.map(i => `<li><span class="ov-when">${escapeHTML(i.when)}</span><div>${escapeHTML(stripInternalCodes(i.text))}</div></li>`).join('');
 }
 
-// WP-DB2: "Closest to Buy Zone" — same BUY-rated REPORTS + entry-zone distance calc the
-// Watchlist tab of the stock table already uses, just re-sorted by proximity and capped to 5.
+// WP-DB2: "Closest to Buy Zone" card.
+//
+// งานด่วน (Opus 2026-12-07 · CIO สั่ง): เดิมอ่านแค่ REPORTS rating=BUY ซึ่งไม่มีตัวไหนซื้อได้จริง
+// (REGN นับผิดเป็น BUY จาก multi-status text — แก้แล้วใน shortRec() — ส่วน MRVL/RKLB/INTU ราคา
+// เกินโซนไปไกลและ/หรือติด re-verify) และไม่เคยรวมรายชื่อ "พร้อมซื้อทันที" ของ buy_list.md (WP-CR
+// CR-3) ที่ผ่าน full gate (Morgan PASS + MOS gate + 1.7 Blind) แต่ rec text ยังไม่ใช่คำว่า "BUY"
+// เพราะ conviction อยู่ tier Half ไม่ใช่ Full (ALLY) — การ์ดนี้จึงต้องรวม 2 แหล่ง: (1) READY_TO_BUY
+// (dashboard/readyToBuy.js, สรุปจาก buy_list.md § พร้อมซื้อทันที) (2) REPORTS ที่ effectiveRating
+// เป็น BUY จริงและยังไม่ถึง 90 วัน — แสดงราคาล่าสุด + ระยะห่างจากโซน + ขนาดที่เปิดได้ตาม regime
+// ปัจจุบัน + สถานะ gate (Morgan/MOS/Binary Catalyst) การ์ดมีไว้แสดงผลอย่างเดียว ไม่ได้ตัดสินซื้อแทน Max
+function readyToBuyPriorityScore(ticker) {
+  if (typeof CRASH_PLAYBOOK === 'undefined' || !Array.isArray(CRASH_PLAYBOOK.priority)) return 0;
+  const p = CRASH_PLAYBOOK.priority.find(x => x.ticker === ticker);
+  if (!p) return 0;
+  return (p.R || 0) + (p.M || 0) + (p.G || 0) + (p.T || 0) + (p.D || 0);
+}
+function currentRegimeLabel() {
+  if (typeof MACRO_REGIME_HISTORY === 'undefined' || !MACRO_REGIME_HISTORY.length) return 'TRANSITIONAL-CAUTIOUS';
+  return MACRO_REGIME_HISTORY.slice().sort((a, b) => b.date.localeCompare(a.date))[0].regime;
+}
+// ขนาดตาม Deployment Rules ข้อ 1 (D5=1%, D1/D6=3% สำหรับ priority top-3, ขนาดเต็มของ tier เมื่อ RISK-ON)
+// เป็นกลไกแสดงผลตามกฎที่เขียนไว้เท่านั้น — ไม่ใช่การตัดสินใจเทรดจริงแทน Max (ยังต้องปรึกษา Charlie/CIO)
+function regimeSizeNote(item) {
+  const regime = currentRegimeLabel();
+  if (regime === 'RISK-ON') return `ขนาดเต็มของ tier (${item.convictionTier}) — regime RISK-ON`;
+  const ranked = (typeof READY_TO_BUY !== 'undefined' ? READY_TO_BUY : []).slice()
+    .sort((a, b) => readyToBuyPriorityScore(b.ticker) - readyToBuyPriorityScore(a.ticker));
+  const rank = ranked.findIndex(x => x.ticker === item.ticker);
+  if (rank > -1 && rank < 3) return `3% (D1/D6 — priority top-3, Morgan PASS) — regime ${regime}`;
+  return `1% (D5 — ผ่าน MOS gate แต่ไม่ติด top-3) — regime ${regime}`;
+}
 function closestToBuyRows() {
-  if (typeof REPORTS === 'undefined') return [];
-  return REPORTS.filter(r => shortRec(r.recommendation) === 'BUY' && !needsReverify(r.date)).map(r => {
-    const w = getWatchPrice(r.ticker);
-    if (!w) return null; // ไม่มีราคาล่าสุด -> ไม่เอาไปจัดอันดับ
-    const z = parseEntryZone(r.entryZone);
-    const price = w.close;
-    const distToEntry = z ? (price > z.high ? ((price - z.high) / z.high * 100) : (price < z.low ? ((price - z.low) / z.low * 100) : 0)) : null;
-    return { ticker: r.ticker, company: r.company || '', price, priceDate: w.date, distToEntry };
-  }).filter(r => r && r.distToEntry != null).sort((a, b) => Math.abs(a.distToEntry) - Math.abs(b.distToEntry)).slice(0, 5);
+  const readyRows = (typeof READY_TO_BUY !== 'undefined' ? READY_TO_BUY : []).map(item => {
+    const w = getWatchPrice(item.ticker);
+    const price = w ? w.close : null;
+    const distToEntry = (price != null) ? ((price - item.entryPriceMax) / item.entryPriceMax * 100) : null;
+    return {
+      ticker: item.ticker, company: '', price, priceDate: w ? w.date : null, distToEntry,
+      ready: true, sizeNote: regimeSizeNote(item), morganStatus: item.morganStatus,
+      blindStatus: item.blindStatus, binaryCatalyst: item.binaryCatalyst, entryPriceMax: item.entryPriceMax,
+    };
+  });
+  const reportRows = (typeof REPORTS === 'undefined') ? [] : REPORTS
+    .filter(r => shortRec(r.recommendation, r.ticker) === 'BUY' && !needsReverify(r.date) && !readyRows.some(rr => rr.ticker === r.ticker))
+    .map(r => {
+      const w = getWatchPrice(r.ticker);
+      if (!w) return null; // ไม่มีราคาล่าสุด -> ไม่เอาไปจัดอันดับ
+      const z = parseEntryZone(r.entryZone);
+      const price = w.close;
+      const distToEntry = z ? (price > z.high ? ((price - z.high) / z.high * 100) : (price < z.low ? ((price - z.low) / z.low * 100) : 0)) : null;
+      return { ticker: r.ticker, company: r.company || '', price, priceDate: w.date, distToEntry, ready: false };
+    }).filter(r => r && r.distToEntry != null);
+  return readyRows.concat(reportRows).sort((a, b) => Math.abs(a.distToEntry || 0) - Math.abs(b.distToEntry || 0)).slice(0, 5);
 }
 function buildClosestToBuy() {
   const el = document.getElementById('ov-closest-buy');
   const rows = closestToBuyRows();
-  if (!rows.length) { el.innerHTML = '<div class="muted-empty">ไม่มีหุ้นในรายการรอซื้อ</div>'; return; }
+  if (!rows.length) {
+    el.innerHTML = '<div class="muted-empty">ตอนนี้ไม่มีตัวที่พร้อมซื้อ — ราคาเกินโซนซื้อทุกตัว หรือยังไม่ผ่านกระบวนการ QA ครบ (Morgan · MOS · 1.7 Blind)</div>';
+    return;
+  }
   el.innerHTML = rows.map(r => `<div class="ov-buyzone-row">
-    <div><span class="st-ticker">${r.ticker}</span><span class="st-company" style="display:block;">${escapeHTML(r.company)}</span></div>
+    <div><span class="st-ticker">${r.ticker}</span><span class="st-company" style="display:block;">${escapeHTML(r.company)}</span>
+      ${r.ready ? `<div style="font-size:.68rem;color:var(--pos);margin-top:2px;">พร้อมซื้อ (buy_list.md) · ขนาด: ${escapeHTML(r.sizeNote)}</div>
+        <div style="font-size:.66rem;color:var(--text-3);">Morgan: ${escapeHTML(r.morganStatus || '—')} · 1.7 Blind: ${escapeHTML((r.blindStatus || '—').split('—')[0].trim())}</div>` : ''}
+    </div>
     <div style="text-align:right;">
-      <div style="font-family:'JetBrains Mono',monospace;">$${(r.price || 0).toFixed(2)}</div>
-      <div style="color:var(--text-3);font-size:.72rem;">${r.distToEntry <= 0 ? 'ถึงโซนแล้ว' : 'ต้องลงอีก ' + r.distToEntry.toFixed(1) + '%'} · ราคา ${r.priceDate}</div>
+      <div style="font-family:'JetBrains Mono',monospace;">${r.price != null ? '$' + r.price.toFixed(2) : 'ไม่มีราคาล่าสุด'}</div>
+      <div style="color:var(--text-3);font-size:.72rem;">${r.distToEntry == null ? '' : (r.distToEntry <= 0 ? 'ถึงโซนแล้ว' : 'ต้องลงอีก ' + r.distToEntry.toFixed(1) + '%')}${r.priceDate ? ' · ราคา ' + r.priceDate : ''}</div>
     </div>
   </div>`).join('');
 }
@@ -2796,10 +2844,36 @@ function setStockTab(tab, btn) {
 // แฝงอยู่กลางประโยคอธิบาย (เช่น ADSK recommendation "...recommended TRIM over SELL/HOLD...")
 // ผิดเป็นป้าย HOLD ทั้งที่ label จริงคือ TRIM — แก้ให้ดูจากคำแรกของ field recommendation ตรงๆ
 // แทน (ไม่ hardcode ค่าอื่น) ป้ายสั้นจึงมาจาก field เดียวกับที่หน้ารายละเอียดหุ้นแสดงเต็มๆ เสมอ
-function shortRec(rec) {
+//
+// งานด่วน (Opus 2026-12-07 · CIO สั่ง): REGN recommendation = "BUY — HOLD (TRIMMED 30%) —
+// STRONG SELL artifact resolved 2026-09-11" ขึ้นต้นด้วย BUY แต่เป็น "ไทม์ไลน์" ของหลายสถานะ
+// คนละช่วงเวลา ไม่ใช่สถานะเดียว — ถ้าข้อความมี rating มากกว่า 1 ตัว (แยกเป็นช่วงด้วย em-dash "—")
+// ห้ามนับเป็น BUY: หา known-status แรกของแต่ละช่วงที่คั่นด้วย — แล้วเทียบ ถ้าเจอมากกว่า 1 ชนิด
+// ถือว่า "ไม่ชัด" → ถ้า ticker เป็น OPEN position ใน portfolio.js ให้ใช้สถานะจาก portfolio.js
+// (ตัวนั้นมีสถานะเดียว ไม่ใช่ไทม์ไลน์) แทน ถ้ายังไม่ชัดอีก (หรือไม่มี OPEN position) ให้ถือเป็น HOLD
+// หมายเหตุ: ประโยคบรรยายธรรมดาแบบ ADSK ("TRIM (Morgan PASS) — รอ Max Consultation ...") ไม่โดนกฎนี้
+// เพราะช่วงที่ 2 ไม่มี known-status word เลย (statusesFound ยังมีแค่ 1 ชนิดคือ TRIM)
+function shortRec(rec, ticker) {
+  const known = { AVOID: 'AVOID', BUY: 'BUY', WAIT: 'WAIT', HOLD: 'HOLD', TRIM: 'TRIM', TRIMMED: 'TRIM', SELL: 'SELL' };
+  const text = rec || '';
+  const segments = text.split(/\s+[—–]\s+/).filter(Boolean);
+  const statusesFound = new Set();
+  segments.forEach(seg => {
+    const words = seg.trim().split(/\s+/);
+    for (const w of words) {
+      const clean = w.toUpperCase().replace(/[^A-Z]/g, '');
+      if (known[clean]) { statusesFound.add(known[clean]); break; }
+    }
+  });
+  if (statusesFound.size > 1) {
+    if (ticker && typeof PORTFOLIO !== 'undefined' && Array.isArray(PORTFOLIO.positions)) {
+      const pos = PORTFOLIO.positions.find(p => p.ticker === ticker);
+      if (pos && pos.recommendation && pos.recommendation !== rec) return shortRec(pos.recommendation, null);
+    }
+    return 'HOLD'; // สถานะไม่ชัด (ข้อความมีหลาย rating ปนกัน) -> ถือเป็น HOLD ตามกฎ
+  }
   const first = (rec || '').trim().split(/\s+/)[0] || '';
   const r = first.toUpperCase().replace(/[^A-Z]/g, '');
-  const known = { AVOID: 'AVOID', BUY: 'BUY', WAIT: 'WAIT', HOLD: 'HOLD', TRIM: 'TRIM', TRIMMED: 'TRIM', SELL: 'SELL' };
   if (known[r]) return known[r];
   return r.slice(0, 8) || (rec || '—').slice(0, 8) || '—';
 }
@@ -2820,13 +2894,13 @@ function buildStockRows() {
     return PORTFOLIO.positions.map(p => ({
       ticker: p.ticker, company: p.company || '', price: p.currentPrice, fv: p.blendedFV,
       mos: p.mosPct != null ? p.mosPct : stockMos(p.currentPrice, p.blendedFV),
-      rec: shortRec(p.recommendation), conviction: p.conviction, date: p.fvVerifiedDate || p.priceUpdated || '—',
+      rec: shortRec(p.recommendation, p.ticker), conviction: p.conviction, date: p.fvVerifiedDate || p.priceUpdated || '—',
       returnPct: p.returnPct, stopDistancePct: p.stopDistancePct,
     }));
   }
   if (stockTab === 'buylist') {
     if (typeof REPORTS === 'undefined') return [];
-    return REPORTS.filter(r => shortRec(r.recommendation) === 'BUY').map(r => {
+    return REPORTS.filter(r => shortRec(r.recommendation, r.ticker) === 'BUY').map(r => {
       const w = getWatchPrice(r.ticker);
       const price = w ? w.close : null;
       const z = parseEntryZone(r.entryZone);
@@ -2842,7 +2916,7 @@ function buildStockRows() {
   if (typeof REPORTS === 'undefined') return [];
   return REPORTS.map(r => ({
     ticker: r.ticker, company: r.company || '', price: r.price, fv: r.blendedFV,
-    mos: stockMos(r.price, r.blendedFV), rec: shortRec(r.recommendation), conviction: r.convictionAvg, date: r.date,
+    mos: stockMos(r.price, r.blendedFV), rec: shortRec(r.recommendation, r.ticker), conviction: r.convictionAvg, date: r.date,
   }));
 }
 
@@ -2917,7 +2991,7 @@ function rlDisplayPrice(r) {
 function buildResearchLibrary() {
   const all = rlLatestReports();
   // WAIT นับเป็น Hold (ไม่มีปุ่มกรอง WAIT แยก) กล่อง Hold กับปุ่มกรอง Hold จะได้ตัวเลขตรงกัน
-  const rlRec = r => { const k = shortRec(r.recommendation); return k === 'WAIT' ? 'HOLD' : k; };
+  const rlRec = r => { const k = shortRec(r.recommendation, r.ticker); return k === 'WAIT' ? 'HOLD' : k; };
   const cnt = k => all.filter(r => k === 'all' || rlRec(r) === k).length;
   const avgConv = all.length ? (all.reduce((s, r) => s + (r.convictionAvg || 0), 0) / all.length).toFixed(1) : '—';
   document.getElementById('rl-stats').innerHTML = [
@@ -2947,7 +3021,7 @@ function buildResearchLibrary() {
     </tr></thead><tbody>${list.map(r => {
       const dp = rlDisplayPrice(r);
       const mos = stockMos(dp.price, r.blendedFV);
-      const rec = shortRec(r.recommendation);
+      const rec = shortRec(r.recommendation, r.ticker);
       return `<tr style="cursor:pointer;" onclick="openDetail('${r.ticker}')">
         <td><span class="st-ticker">${r.ticker}</span><span class="st-company">${escapeHTML(r.company || '')}</span></td>
         <td style="font-family:'JetBrains Mono',monospace;">$${(dp.price || 0).toFixed(2)}<div style="color:var(--text-3);font-size:.68rem;font-family:inherit;">${dp.isLive ? 'updated ' + dp.date : 'at analysis'}</div></td>
@@ -2965,7 +3039,7 @@ function buildResearchLibrary() {
   el.innerHTML = `<div class="rl-grid">${list.map(r => {
     const dp = rlDisplayPrice(r);
     const mos = stockMos(dp.price, r.blendedFV);
-    const rec = shortRec(r.recommendation);
+    const rec = shortRec(r.recommendation, r.ticker);
     const mosLabel = mos == null ? '' : (mos >= 0 ? `<span class="badge badge-BUY">ถูกกว่า ${Math.round(mos)}%</span>` : `<span class="badge badge-AVOID">แพงกว่า ${Math.round(-mos)}%</span>`);
     return `<div class="rl-card" onclick="openDetail('${r.ticker}')">
       <div class="rl-head"><div><span class="st-ticker">${r.ticker}</span><div class="st-company" style="margin-top:2px;">${escapeHTML(r.company || '')}</div></div><span class="badge badge-${rec}">${rec}</span></div>
