@@ -1,0 +1,561 @@
+{
+  "generatedAt": "2026-12-07T01:03:40.915Z",
+  "sourceFile": "portfolio/deployment_log.md",
+  "totalBlockedRows": 51,
+  "byCategory": {
+    "other_unclassified": 11,
+    "entry_zone_miss": 3,
+    "regime_gate": 1,
+    "conviction_gate": 31,
+    "mos_gate": 17,
+    "dual_gate_fail": 12,
+    "data_qa_pending": 1
+  },
+  "byMonth": {
+    "2026-05": {
+      "count": 8,
+      "categories": {
+        "other_unclassified": 4,
+        "entry_zone_miss": 2,
+        "regime_gate": 1,
+        "conviction_gate": 1,
+        "mos_gate": 1,
+        "dual_gate_fail": 1
+      }
+    },
+    "2026-06": {
+      "count": 4,
+      "categories": {
+        "conviction_gate": 3,
+        "mos_gate": 1,
+        "dual_gate_fail": 1,
+        "data_qa_pending": 1,
+        "entry_zone_miss": 1
+      }
+    },
+    "2026-07": {
+      "count": 7,
+      "categories": {
+        "other_unclassified": 3,
+        "conviction_gate": 4
+      }
+    },
+    "2026-08": {
+      "count": 16,
+      "categories": {
+        "conviction_gate": 12,
+        "other_unclassified": 3,
+        "mos_gate": 1
+      }
+    },
+    "2026-09": {
+      "count": 9,
+      "categories": {
+        "mos_gate": 8,
+        "conviction_gate": 4,
+        "dual_gate_fail": 4,
+        "other_unclassified": 1
+      }
+    },
+    "2026-10": {
+      "count": 1,
+      "categories": {
+        "conviction_gate": 1
+      }
+    },
+    "2026-11": {
+      "count": 6,
+      "categories": {
+        "conviction_gate": 6,
+        "mos_gate": 6,
+        "dual_gate_fail": 6
+      }
+    }
+  },
+  "rows": [
+    {
+      "date": "2026-05-15",
+      "ticker": "AVGO",
+      "action": "SKIPPED (ADD)",
+      "gateStatusRaw": "Conv 6.8 ✗ (<7.0 Value gate), Forward Sharpe NEGATIVE",
+      "categories": [
+        "other_unclassified"
+      ]
+    },
+    {
+      "date": "2026-05-18",
+      "ticker": "AVGO",
+      "action": "SKIPPED (ADD)",
+      "gateStatusRaw": "Forward Sharpe −0.09 NEGATIVE, Regime TC",
+      "categories": [
+        "other_unclassified"
+      ]
+    },
+    {
+      "date": "2026-05-18",
+      "ticker": "V",
+      "action": "WAITED",
+      "gateStatusRaw": "Conv 7.0 ✓ แต่ราคา $321 เกิน zone 7% > 5% limit",
+      "categories": [
+        "entry_zone_miss"
+      ]
+    },
+    {
+      "date": "2026-05-18",
+      "ticker": "FICO",
+      "action": "WAITED",
+      "gateStatusRaw": "Conv 7.0 ✓ แต่ราคา $1,088 เกิน zone 6.7% > 5% limit",
+      "categories": [
+        "entry_zone_miss"
+      ]
+    },
+    {
+      "date": "2026-05-20",
+      "ticker": "INTU T2",
+      "action": "WAITED (Pre-AH)",
+      "gateStatusRaw": "Conv 7.2 ✓, ราคา $399.71 อยู่ใน miss zone แต่ earnings ยังไม่ออก",
+      "categories": [
+        "other_unclassified"
+      ]
+    },
+    {
+      "date": "2026-05-20",
+      "ticker": "NVDA",
+      "action": "NO DEPLOY",
+      "gateStatusRaw": "Price Audit Fail, Blended FV $149 < ราคา $220.61 = MOS -32.5%",
+      "categories": [
+        "other_unclassified"
+      ]
+    },
+    {
+      "date": "2026-05-21 (v3)",
+      "ticker": "GOOGL",
+      "action": "WAITED",
+      "gateStatusRaw": "**Conv 6.67 ✅ (≥6.5 Growth gate PASSED); Regime TC ❌**",
+      "categories": [
+        "regime_gate"
+      ]
+    },
+    {
+      "date": "2026-05-22",
+      "ticker": "CLFD",
+      "action": "NO DEPLOY",
+      "gateStatusRaw": "**Conv 6.0 ✅ but MOS -43.4% ❌ (Value gate ≥+15% required)**",
+      "categories": [
+        "conviction_gate",
+        "mos_gate",
+        "dual_gate_fail"
+      ]
+    },
+    {
+      "date": "2026-06-14",
+      "ticker": "MCO",
+      "action": "WAITED",
+      "gateStatusRaw": "**Conv 7.0 ✅ (≥7.0 Value gate) แต่ MOS -4.4% ❌ (<15% Value gate) @ verified $447.85",
+      "categories": [
+        "conviction_gate",
+        "mos_gate",
+        "dual_gate_fail"
+      ]
+    },
+    {
+      "date": "2026-06-14",
+      "ticker": "PGR",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**Scout candidate (June 13) — ยังไม่ผ่าน Charlie research pipeline / Morgan QA. ไม่มี official Blended FV / Conviction / Entry zone**",
+      "categories": [
+        "data_qa_pending",
+        "entry_zone_miss"
+      ]
+    },
+    {
+      "date": "2026-06-14",
+      "ticker": "ACGL",
+      "action": "WAITED",
+      "gateStatusRaw": "**Conv 6.3 ❌ (<7.0 Value gate FAIL)",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-06-17",
+      "ticker": "TOST",
+      "action": "WAITED",
+      "gateStatusRaw": "**Conv 6.33 ❌ (<6.5 Growth gate FAIL)",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "ticker": "ADSK T2",
+      "action": "WAITED",
+      "gateStatusRaw": "**Conv 7.0 ✅",
+      "categories": [
+        "other_unclassified"
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "ticker": "GOOGL T2",
+      "action": "WAITED",
+      "gateStatusRaw": "**Conv 7.2 ✅",
+      "categories": [
+        "other_unclassified"
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "ticker": "(Force Deploy assessment)",
+      "action": "HOLD CASH",
+      "gateStatusRaw": "**Regime RISK-ON 3/4 (VIX 16.59, curve +0.4%, HY 263bps, Fed ambiguous) → Force Deploy ACTIVE. Cash 63.57% >30% >2wk ✅. แต่ candidate ทั้งหมดไม่ผ่าน FULL entry gate**",
+      "categories": [
+        "other_unclassified"
+      ]
+    },
+    {
+      "date": "2026-07-06",
+      "ticker": "CRDO",
+      "action": "SKIPPED (WAITED)",
+      "gateStatusRaw": "**Conv 6.3 ❌ (<6.5 Growth gate FAIL)",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-07-13",
+      "ticker": "WPM",
+      "action": "WAITED",
+      "gateStatusRaw": "**Conv 6.3 ❌ (<7.0 Value gate FAIL)",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-07-22",
+      "ticker": "PGR",
+      "action": "WAITED (full analysis complete)",
+      "gateStatusRaw": "**Conv 6.67 ❌ (<7.0 Value gate FAIL)",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-07-29",
+      "ticker": "DXCM",
+      "action": "SKIPPED (NO DEPLOY)",
+      "gateStatusRaw": "**Conv 6.17 FAIL (<7.0 Value gate, Emma 6.0/Quinn 5.5/Bear 7.0)",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-08-02",
+      "ticker": "ABBV",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**Conv 6.77 FAIL (<7.0 Value gate, Emma 6.5/Quinn 6.8/Bear 7.0)",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-08-05",
+      "ticker": "ETN",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**Conv 6.23 FAIL (<7.0 Value gate, Emma 7.2/Quinn 4.5/Bear 7.0)",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-08-05",
+      "ticker": "VRT",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**Conv 6.00 FAIL (<6.5 Growth gate, Emma 6.0/Quinn 6.5/Bear 5.5)",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-08-10",
+      "ticker": "ICE",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**Conv 6.17 FAIL (<7.0 Value gate, Emma 7.0/Quinn 5.5/Bear 6.0)",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-08-11",
+      "ticker": "NET",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**Conv 5.33 FAIL (<6.5 Growth gate, Emma 5.5/Quinn 3.5/Bear 7.0)",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-08-18",
+      "ticker": "ACGL",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**Conv 5.5 FAIL (<6.0 BUY-gate ขั้นต่ำ, Emma 5.5/Quinn 4.5/Bear 6.5)",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-08-19",
+      "ticker": "TDG",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**Conv 6.33 FAIL (<7.0 Value gate, Emma 6.5/Quinn 6.5/Bear 6.0)",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-08-20",
+      "ticker": "VEEV",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**Conv 6.5 PASS (>=6.0 Value gate, Emma 7.0/Quinn 5.5/Bear 7.0)",
+      "categories": [
+        "other_unclassified"
+      ]
+    },
+    {
+      "date": "2026-08-21",
+      "ticker": "SHOP",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**Conv 6.0 FAIL (<6.5 Growth gate, Emma 7.0/Quinn 4.5/Bear 6.5, gap Emma-Quinn 2.5 -- ไม่ trigger formal Anti-Convergence flag แต่ Bear ระบุว่าเป็น genuine model uncertainty ไม่ใช่แค่ระมัดระวังกว่า)",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-08-22",
+      "ticker": "TLS",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**Conv 5.83 FAIL (<6.5 Growth gate, Emma 5.5/Quinn 5.5/Bear 6.5)",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-08-27",
+      "ticker": "MU",
+      "action": "SKIPPED",
+      "gateStatusRaw": "Conv 6.0 FAIL (<6.5 Growth gate, Emma 7/Quinn 4/Bear 7, gap 3pt) \\",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-08-28",
+      "ticker": "CRCL",
+      "action": "SKIPPED",
+      "gateStatusRaw": "Conv 5.67 FAIL (<6.5 Growth gate, Emma 7/Quinn 4/Bear 6, gap 3pt) \\",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-08-29",
+      "ticker": "ADI",
+      "action": "SKIPPED",
+      "gateStatusRaw": "Bucket VALUE — Value dual-gate FAIL ทั้ง 2 เงื่อน (MOS −36.7% raw / −39.7% ESG-adj << +15% required · Conviction 5.83 < 7.0 — Emma 6.5 / Quinn 5.0 / Bear 6.0) \\",
+      "categories": [
+        "other_unclassified"
+      ]
+    },
+    {
+      "date": "2026-08-29",
+      "ticker": "MELI",
+      "action": "SKIPPED",
+      "gateStatusRaw": "Bucket GROWTH — single-gate FAIL: **Conviction 5.33 < 6.5 Growth gate** (Emma 5 / Quinn 5 / Bear 6) \\",
+      "categories": [
+        "other_unclassified"
+      ]
+    },
+    {
+      "date": "2026-08-30",
+      "ticker": "GCT",
+      "action": "SKIPPED",
+      "gateStatusRaw": "Bucket **GROWTH** (TTM rev +22.86% > 20% borderline; FY2025 จริง +11.1%) — **Growth MOS Gate PASS 2/2** (Reverse DCF robust ต่อ tenor ทุก WACC combo + Multiple Percentile bottom-third ของ 3Y range ทุก metric — cleanest ในรอบหลายเดือน เทียบ MU 0/2, CRDO 0/2, ADI 1/2, SHOP 1/2, NET 0/2) แต่ **Conviction 6.17 < 6.5 Growth deployment gate FAIL** (Emma 6.0 / Quinn 6.5 / Bear 6.0 — max gap 0.5 << 3.0, no disagreement flag) \\",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-08-31",
+      "ticker": "CHYM",
+      "action": "SKIPPED",
+      "gateStatusRaw": "Bucket **GROWTH** — **triple fail**: (1) Conviction **4.83 < 6.5** Growth gate (Emma 4.0 / Quinn 4.5 / Bear 6.0 — max gap 2.0 < 3.0, no disagreement flag; directional-unanimity AVOID) (2) **Growth MOS Gate FAIL 0/2** — Reverse DCF implied growth 1.24–1.42× consensus > 1.2× ceiling; EV/Rev + Fwd P/E ~90th percentile (peer-relative + IPO-to-date, ~14mo history) > 70th ceiling (3) Blended MOS **−32.8% raw / −36.5% ESG-adj** (Blended FV $22.30 raw / $21.07 ESG-adj vs price $33.20). Revenue Growth +26.4% TTM PASS (>20%) — เป็น gate เดียวที่ผ่าน \\",
+      "categories": [
+        "mos_gate"
+      ]
+    },
+    {
+      "date": "2026-09-01",
+      "ticker": "ZETA",
+      "action": "SKIPPED",
+      "gateStatusRaw": "Bucket **GROWTH** — **NO DEPLOY บังคับจาก Regime + triple-gate fail**: (0) **Regime TRANSITIONAL-CAUTIOUS** (Atlas judgment override, `agent_notes/atlas/2026-09-01_regime.md`) → **Force Deploy SUSPENDED + ห้าม open new positions ทั้งหมด** — ข้อนี้ข้อเดียวก็ NO DEPLOY แล้วไม่ว่า conviction/MOS. (1) Conviction **5.5 < 6.5** Growth gate (Emma 4.5 / Quinn 5.0 / Bear 7.0 — max gap 2.5 < 3.0, no flag; directional-unanimity AVOID). (2) **Growth MOS Gate FAIL** — Method 1 Reverse DCF implied 10-yr CAGR 17.6–19.5% ≈ 1.3–1.5× consensus > 1.2× ceiling; Method 2 EV/Rev percentile split-fail (Emma ~85th post-Culper / Quinn 55–65th). (3) Blended MOS **−38.0% raw / −43.2% ESG-adj** (Blended FV $19.16 raw / $17.53 ESG-adj vs price $30.88). Revenue Growth +35% total / +25% organic PASS = gate เดียวที่ผ่าน. Kelly **0% ทุก fraction** (พลิกบวกที่ ~$19–20); Forward Sharpe −0.32. \\",
+      "categories": [
+        "mos_gate"
+      ]
+    },
+    {
+      "date": "2026-09-01",
+      "ticker": "OSCR",
+      "action": "SKIPPED",
+      "gateStatusRaw": "Bucket **GROWTH** — **NO DEPLOY บังคับจาก Regime + triple-gate fail**: (0) **Regime TRANSITIONAL-CAUTIOUS** (Atlas judgment override, `agent_notes/atlas/2026-09-01_regime.md`) → **Force Deploy SUSPENDED + ห้าม open new positions ทั้งหมด** — ข้อนี้ข้อเดียว NO DEPLOY. (1) Conviction **4.83 < 6.5** Growth gate (Emma 5.0 / Quinn 4.5 / Bear 5.0 — max gap 0.5; avg < 5.0 → \"ข้อมูลไม่พอ\" flag). (2) **Growth MOS Gate FAIL 0/2** (Bear-reconciled per NET 2026-08-10 precedent — Emma PASS 2/2 = methodology artifact: generous WACC + non-informative EV/Revenue metric สำหรับ premium-pass-through insurer; Atlas mandate = P/B + normalized P/E เป็น primary lens: P/B 4.5x ~90th pctile + fwd P/E 19.2x top of managed-care range). (3) Blended MOS **−29.6% raw / −35.9% ESG-adj** (Blended FV $21.10 raw / $19.20 ESG-adj vs price $29.96). Revenue Growth +42.8% TTM PASS = gate เดียวที่ผ่าน. Kelly **0% ทุก fraction** (f* −4.42/−2.21/−1.11); Forward Sharpe 0.20 (CAPM) / −0.26 (fundamental). \\",
+      "categories": [
+        "mos_gate"
+      ]
+    },
+    {
+      "date": "2026-09-03",
+      "ticker": "FSLR",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**MOS FAIL (-23.35% vs ≥15% required, Value bucket)",
+      "categories": [
+        "mos_gate"
+      ]
+    },
+    {
+      "date": "2026-09-04",
+      "ticker": "CNC",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**MOS FAIL (-38.8% ESG-adj / -34.5% raw vs ≥15% required, Value bucket) — Conviction PASS marginal (6.0 ≥6.0 gate — Emma 7.0/Quinn 4.0/Bear 7.0, gap 3.0 flag) — Regime = TRANSITIONAL-CAUTIOUS (Force Deploy suspended, ห้าม open new positions)**",
+      "categories": [
+        "mos_gate"
+      ]
+    },
+    {
+      "date": "2026-09-05",
+      "ticker": "QCOM",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**Conviction PASS (6.33 ≥ 6.0, Value gate) — MOS FAIL (-33.9% vs ≥15% required, Value bucket) — Regime = RISK-ON (Atlas 2026-09-05, 3/4 indicators — ไม่ช่วยเพราะ MOS gate fail อิสระจาก regime)**",
+      "categories": [
+        "conviction_gate",
+        "mos_gate",
+        "dual_gate_fail"
+      ]
+    },
+    {
+      "date": "2026-09-06",
+      "ticker": "APTV",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**Value dual-gate FAIL: MOS FAIL (-6.0% raw / -9.7% ESG-adj vs ≥15% required, Value bucket) + Conviction FAIL (5.5 avg < 7.0 Value gate — Emma 5.0 / Quinn 4.5 / Bear 7.0) — Regime = RISK-ON (Atlas 2026-09-05, ยืนยัน 09-06, Force Deploy ACTIVE 1.0x) แต่ไม่ช่วยเพราะ conviction+MOS gate fail อิสระจาก regime**",
+      "categories": [
+        "conviction_gate",
+        "mos_gate",
+        "dual_gate_fail"
+      ]
+    },
+    {
+      "date": "2026-09-08",
+      "ticker": "LKQ",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**Value single-gate FAIL: MOS +20.5% PASS (≥15% Value bucket) แต่ Conviction FAIL (6.33 avg < 7.0 Value gate — Emma 6.5 / Quinn 5.5 / Bear 7.0) — Regime RISK-ON (Atlas 09-05), Force Deploy ACTIVE, 1.0x, cash 65.58% — แต่ conviction gate อิสระจาก regime**",
+      "categories": [
+        "conviction_gate",
+        "mos_gate",
+        "dual_gate_fail"
+      ]
+    },
+    {
+      "date": "2026-09-20",
+      "ticker": "LVS",
+      "action": "WAITED (ไม่ deploy — ไม่ใช่ full reject, เก็บเข้า buy_list รอ trigger)",
+      "gateStatusRaw": "MOS +16.0% headline PASS (≥15% Value gate) แต่ fragile — no-rerate scenario ~1.75% FAIL ถ้าตัด multiple re-rating assumption ออก",
+      "categories": [
+        "other_unclassified"
+      ]
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "DECK",
+      "action": "SKIPPED",
+      "gateStatusRaw": "**Value dual-gate: MOS +25.0% PASS (≥15%) but Conviction FAIL (6.67 avg < 7.0 Value gate — Emma 6/Quinn 7/Bear 7)",
+      "categories": [
+        "conviction_gate",
+        "mos_gate",
+        "dual_gate_fail"
+      ]
+    },
+    {
+      "date": "2026-10-16",
+      "ticker": "SLM",
+      "action": "WAITED — NO BUY (proposal to CIO)",
+      "gateStatusRaw": "Value bucket (CLAUDE.md Deployment Rule 1): **Conv 6.17 < 7.0 ❌** · **MOS +18.9% ≥ 15% ✅** · Regime RISK-ON 3/4 (mult 1.0×) ✅",
+      "categories": [
+        "conviction_gate"
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "ticker": "ALLY",
+      "action": "WAITED",
+      "gateStatusRaw": "MOS +20.2% ✅ (≥15% Value gate PASS) but Conviction 6.00 ❌ (<7.0 Value gate; Emma 6/Quinn 6/Bear 6) — single-gate fail on conviction only",
+      "categories": [
+        "conviction_gate",
+        "mos_gate",
+        "dual_gate_fail"
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "ticker": "MTZ",
+      "action": "SKIPPED",
+      "gateStatusRaw": "MOS −59.1% ❌ (Blended FV $59.19 earn-out-adj vs price $144.71, raw MOS −57.5%) + Conviction 5.00 ❌ (<7.0 Value gate; Emma 4/Quinn 5/Bear 6) — dual-gate fail, both independently fail",
+      "categories": [
+        "conviction_gate",
+        "mos_gate",
+        "dual_gate_fail"
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "ticker": "CMRE",
+      "action": "SKIPPED",
+      "gateStatusRaw": "MOS −6.1% ❌ (<15% Value gate) + Conviction 4.83 ❌ (<7.0 Value gate; Emma 4.5/Quinn 4/Bear 6) — dual-gate fail",
+      "categories": [
+        "conviction_gate",
+        "mos_gate",
+        "dual_gate_fail"
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "ticker": "HUBB",
+      "action": "WAITED",
+      "gateStatusRaw": "MOS −18.7% ❌ (<15% Value gate, Blended FV $328.37 vs price $403.66) + Conviction 5.67 ❌ (<7.0 Value gate; Emma 6/Quinn 5/Bear 6) — dual-gate fail",
+      "categories": [
+        "conviction_gate",
+        "mos_gate",
+        "dual_gate_fail"
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "ticker": "MYRG",
+      "action": "SKIPPED",
+      "gateStatusRaw": "MOS −49.1% ❌ (Growth MOS gate FAILS both methods: Reverse DCF 1.60x > 1.2x cap; EV/Revenue 100th percentile) + Conviction 5.67 ❌ (<6.5 Growth gate; Emma 4.5/Quinn 6/Bear 6.5) — dual-gate fail",
+      "categories": [
+        "conviction_gate",
+        "mos_gate",
+        "dual_gate_fail"
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "ticker": "NVT",
+      "action": "WAITED",
+      "gateStatusRaw": "MOS −5.7% ❌ (<15% Value / Growth MOS thin, Blended FV $96.03 vs price $101.84) + Conviction 5.50 ❌ (<6.5 Growth gate; Emma 5.5/Quinn 5/Bear 6) — dual-gate fail",
+      "categories": [
+        "conviction_gate",
+        "mos_gate",
+        "dual_gate_fail"
+      ]
+    }
+  ]
+}

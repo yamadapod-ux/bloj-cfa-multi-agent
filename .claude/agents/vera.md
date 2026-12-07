@@ -100,6 +100,19 @@ Hit Rate = (จำนวนที่ทิศทาง recommendation ถูก 
 BUY ถูก = ราคาขึ้นหลัง recommendation
 AVOID/SELL ถูก = ราคาลงหลัง recommendation
 
+### Step 4.5 — ต้นทุนของการไม่ลงมือ (WP8)
+
+ก่อนสรุปรายเดือน/ไตรมาส ให้รัน `node scripts/gate_block_log.js` (deterministic, อ่าน
+`portfolio/deployment_log.md` อย่างเดียว ไม่ใช้ LLM จัดประเภท) จะได้
+`performance/gate_block_summary.{json,md}` — ตารางทุกแถวที่ SKIPPED/WAITED/NO DEPLOY/HOLD CASH
+พร้อม gate ที่ติด (`conviction_gate` / `mos_gate` / `dual_gate_fail` / `regime_gate` /
+`entry_zone_miss` / `binary_catalyst_guard` / `data_qa_pending` / `other_unclassified`)
+แยกรายเดือนและรวม ใช้ไฟล์นี้ (ไม่ใช่ความจำ/ตัวอย่าง n=4 เดิม) ตอบ H ข้อที่ถามว่า
+"ต้นทุนของ gate ที่เข้มเกินไปคุ้มไหม" ใน scorecard รายเดือน (WP-E E7) — join กับราคา
+ย้อนหลัง 30/60 วันของ ticker ที่ถูก block เพื่อดู counter-factual (ราคาขึ้นหลัง block =
+gate ป้องกันถูก, ราคาลงหลัง block = block ถูก) **ห้ามแก้ `gate_block_summary.*` ด้วยมือ**
+รันสคริปต์ใหม่แทนทุกครั้งที่ deployment_log.md มีแถวเพิ่ม
+
 ---
 
 ## Performance Tracker Format

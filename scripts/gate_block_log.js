@@ -1,0 +1,169 @@
+#!/usr/bin/env node
+/**
+ * WP8 — วัดต้นทุนของการไม่ลงมือ (ไฟล์แผน `คุยกับ hermes - แผนปรับปรุง.md` § WP8)
+ * อ่าน portfolio/deployment_log.md แล้วจัดประเภท "ติด gate ไหน" ของทุกแถวที่ไม่ DEPLOYED
+ * (SKIPPED / WAITED / NO DEPLOY) แบบ deterministic (regex ล้วน ไม่ใช้ LLM)
+ * เขียนสรุปรายเดือนไป performance/gate_block_summary.{json,md} ให้ Vera อ่านทุกเดือน
+ * (แก้ปัญหา "n=4" ของ WP-E ข้อ 11 ที่มีข้อมูล near-miss น้อยเกินจะสรุปอะไรได้)
+ *
+ * Usage:
+ *   node scripts/gate_block_log.js --dry-run   # พิมพ์สรุปอย่างเดียว ไม่เขียนไฟล์
+ *   node scripts/gate_block_log.js             # เขียน performance/gate_block_summary.{json,md}
+ */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const LOG_PATH = path.join(ROOT, 'portfolio', 'deployment_log.md');
+const OUT_JSON = path.join(ROOT, 'performance', 'gate_block_summary.json');
+const OUT_MD = path.join(ROOT, 'performance', 'gate_block_summary.md');
+
+const DRY_RUN = process.argv.includes('--dry-run');
+
+// Action ที่ถือว่า "ไม่ deploy" (เป้าหมายของ WP8 — ต้นทุนของการไม่ลงมือ)
+// ไม่รวม DEPLOYED / TRIMMED / EXECUTED / PROPOSED (เหล่านี้คือลงมือแล้วหรือรอ consult ไม่ใช่ gate block)
+const BLOCKED_ACTION_RE = /\b(SKIPPED|WAITED|NO DEPLOY|HOLD CASH)\b/i;
+const EXCLUDE_ACTION_RE = /\b(DEPLOYED|TRIMMED|EXECUTED|PROPOSED)\b/i;
+
+function splitRow(line) {
+  // แถวตาราง markdown: | a | b | c | ... | — ตัด | หัว/ท้ายออกก่อน split
+  const trimmed = line.trim();
+  if (!trimmed.startsWith('|')) return null;
+  const inner = trimmed.slice(1, trimmed.endsWith('|') ? -1 : undefined);
+  return inner.split('|').map((c) => c.trim());
+}
+
+function classifyGate(gateStatusText) {
+  const t = gateStatusText;
+  const categories = [];
+
+  const convFailRe = /conv(iction)?[^|]{0,40}?(FAIL|❌)/i;
+  const convPassOnlyRe = /conv(iction)?[^|]{0,40}?(PASS|✅|✓)/i;
+  const mosFailRe = /MOS[^|]{0,60}?(FAIL|❌)/i;
+  const mosPassRe = /MOS[^|]{0,60}?(PASS|✅|✓)/i;
+  const regimeBlockRe = /(regime|TRANSITIONAL-CAUTIOUS|RISK-OFF)[^|]{0,60}?(SUSPEND|ห้าม|block|FAIL|❌)/i;
+  const entryZoneRe = /(entry zone|zone\s*\$|เกิน.{0,20}(zone|upper bound))/i;
+  const binaryCatalystRe = /binary catalyst/i;
+  const dataQaPendingRe = /(scout-only|ยังไม่ผ่าน (Morgan )?QA|ไม่มี official Blended FV|pending Morgan review)/i;
+  const stopBreachRe = /(stop breach|stop loss|STOP BREACH)/i;
+
+  const convFail = convFailRe.test(t);
+  const mosFail = mosFailRe.test(t);
+
+  if (dataQaPendingRe.test(t)) categories.push('data_qa_pending');
+  if (convFail) categories.push('conviction_gate');
+  if (mosFail) categories.push('mos_gate');
+  if (convFail && mosFail) categories.push('dual_gate_fail');
+  if (!convFail && !mosFail && regimeBlockRe.test(t)) categories.push('regime_gate');
+  if (entryZoneRe.test(t) && !convFail && !mosFail) categories.push('entry_zone_miss');
+  if (binaryCatalystRe.test(t)) categories.push('binary_catalyst_guard');
+  if (stopBreachRe.test(t)) categories.push('stop_loss_related');
+
+  if (categories.length === 0) categories.push('other_unclassified');
+  return categories;
+}
+
+function monthOf(dateStr) {
+  const m = dateStr.match(/(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${m[1]}-${m[2]}` : 'unknown';
+}
+
+function main() {
+  const raw = fs.readFileSync(LOG_PATH, 'utf8');
+  const lines = raw.split(/\r?\n/);
+
+  const rows = [];
+  for (const line of lines) {
+    const cells = splitRow(line);
+    if (!cells || cells.length < 4) continue;
+    const dateCell = cells[0];
+    if (!/\d{4}-\d{2}-\d{2}/.test(dateCell)) continue; // ข้ามหัวตาราง/เส้นคั่น/แถวที่ไม่มีวันที่
+    if (/^-+$/.test(dateCell.replace(/\*/g, ''))) continue;
+    const action = cells[2] || '';
+    const gateStatus = cells[3] || '';
+    if (!BLOCKED_ACTION_RE.test(action)) continue;
+    if (EXCLUDE_ACTION_RE.test(action)) continue; // กัน action ผสมเช่น "SKIPPED (ADD)" ที่จริง deploy ไปแล้วในแถวอื่น — ไม่เกี่ยวที่นี่ แต่กันไว้
+    rows.push({
+      date: dateCell.replace(/\*/g, '').trim(),
+      ticker: (cells[1] || '').replace(/\*/g, '').trim(),
+      action: action.replace(/\*/g, '').trim(),
+      gateStatusRaw: gateStatus,
+      categories: classifyGate(gateStatus),
+    });
+  }
+
+  const byMonth = {};
+  const byCategory = {};
+  for (const r of rows) {
+    const m = monthOf(r.date);
+    byMonth[m] = byMonth[m] || { count: 0, categories: {} };
+    byMonth[m].count += 1;
+    for (const c of r.categories) {
+      byMonth[m].categories[c] = (byMonth[m].categories[c] || 0) + 1;
+      byCategory[c] = (byCategory[c] || 0) + 1;
+    }
+  }
+
+  const summary = {
+    generatedAt: new Date().toISOString(),
+    sourceFile: 'portfolio/deployment_log.md',
+    totalBlockedRows: rows.length,
+    byCategory,
+    byMonth,
+    rows, // รายละเอียดทุกแถว (ticker, date, action, categories) ให้ Vera join กับราคาย้อนหลังได้
+  };
+
+  let mdLines = [];
+  mdLines.push('# Gate Block Summary (WP8 — วัดต้นทุนของการไม่ลงมือ)');
+  mdLines.push('');
+  mdLines.push('*Generated by `scripts/gate_block_log.js` จาก `portfolio/deployment_log.md` — ห้ามแก้มือ รันสคริปต์ใหม่แทน*');
+  mdLines.push('');
+  mdLines.push(`อัปเดตล่าสุด: ${summary.generatedAt} · จำนวนแถวที่ไม่ deploy ทั้งหมด: **${rows.length}**`);
+  mdLines.push('');
+  mdLines.push('## สรุปตาม gate ที่ติด (ทั้งหมด)');
+  mdLines.push('');
+  mdLines.push('| Gate category | จำนวนครั้ง |');
+  mdLines.push('|---|---|');
+  for (const [cat, n] of Object.entries(byCategory).sort((a, b) => b[1] - a[1])) {
+    mdLines.push(`| ${cat} | ${n} |`);
+  }
+  mdLines.push('');
+  mdLines.push('## สรุปรายเดือน');
+  mdLines.push('');
+  mdLines.push('| เดือน | จำนวนแถว | breakdown ตาม gate |');
+  mdLines.push('|---|---|---|');
+  for (const [m, data] of Object.entries(byMonth).sort()) {
+    const breakdown = Object.entries(data.categories)
+      .sort((a, b) => b[1] - a[1])
+      .map(([c, n]) => `${c}:${n}`)
+      .join(', ');
+    mdLines.push(`| ${m} | ${data.count} | ${breakdown} |`);
+  }
+  mdLines.push('');
+  mdLines.push('## ตารางดิบ (ทุกแถว)');
+  mdLines.push('');
+  mdLines.push('| Date | Ticker | Action | Categories |');
+  mdLines.push('|---|---|---|---|');
+  for (const r of rows) {
+    mdLines.push(`| ${r.date} | ${r.ticker} | ${r.action} | ${r.categories.join(', ')} |`);
+  }
+  const md = mdLines.join('\n') + '\n';
+
+  console.log(`[gate_block_log] พบ ${rows.length} แถวที่ไม่ deploy (SKIPPED/WAITED/NO DEPLOY/HOLD CASH)`);
+  console.log(`[gate_block_log] byCategory:`, byCategory);
+  console.log(`[gate_block_log] เดือนที่มีข้อมูล: ${Object.keys(byMonth).sort().join(', ')}`);
+
+  if (DRY_RUN) {
+    console.log('[gate_block_log] --dry-run: ไม่เขียนไฟล์');
+    return;
+  }
+
+  fs.mkdirSync(path.dirname(OUT_JSON), { recursive: true });
+  fs.writeFileSync(OUT_JSON, JSON.stringify(summary, null, 2) + '\n', 'utf8');
+  fs.writeFileSync(OUT_MD, md, 'utf8');
+  console.log(`[gate_block_log] เขียน ${OUT_JSON}`);
+  console.log(`[gate_block_log] เขียน ${OUT_MD}`);
+}
+
+main();
