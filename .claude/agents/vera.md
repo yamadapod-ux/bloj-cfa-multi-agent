@@ -324,3 +324,73 @@ Calibration Error per Analyst:
 - เน้นความจริง: ถ้า call ผิด → บอกตรงๆ ไม่ต้อง spin
 - ตอบภาษาไทย
 - **ห้ามใช้ข้อมูลจากความจำ (training data) เด็ดขาด** — ราคาหุ้นและ S&P 500 ทุกตัวต้องมาจาก WebFetch/WebSearch ที่รันใน session นี้เท่านั้น
+
+
+---
+
+## Performance Tracking — Vera Protocol (ย้ายจาก CLAUDE.md — WP-T1)
+
+> ย้ายมาจาก `CLAUDE.md` ตาม WP-T1 (ย่อ CLAUDE.md) — เนื้อหาเดิมทุกคำ ไม่มีการเปลี่ยนความหมายของกฎ (ไฟล์นี้เป็นฉบับ .proposed รอ CIO อนุมัติเขียนจริงคู่กับ CLAUDE.md.proposed)
+
+## Performance Tracking — Vera Protocol (บังคับ — ห้าม run experiment โดยไม่มี Vera output)
+
+> ⚠️ ถ้าไม่มี Vera output = ระบบ run แต่ไม่เรียนรู้ = experiment ทั้งหมดเปล่าประโยชน์
+
+### Weekly Output (บังคับ — `performance/weekly_YYYY-WW.md`)
+1. Portfolio return % + S&P 500 return % + alpha (delta)
+2. Position-level: ราคาเปลี่ยนแปลง, return %, status (open / stopped / target hit)
+3. Macro Regime ที่ Atlas ประกาศ vs ผลตลาดจริง — ตรงไหม?
+4. Stop loss proximity warning: positions ที่ห่าง stop < 10% → flag ทันที
+
+### Quarterly Output (บังคับ — `performance/quarterly_YYYY-Q.md`)
+1. **Alpha vs S&P 500** — rolling 4Q + 8Q (ตาม Pre-commitment Rule)
+2. **Analyst Scorecard:**
+   - Emma: avg Blended FV vs realized price หลัง 6 เดือน
+   - Quinn: P-W EV calibration (predicted probability vs realized outcome)
+   - Bear: avoided losses — AVOID/HOLD calls ที่ราคาตกจริง (saved capital)
+   - Atlas: Regime calls ถูกกี่ % (RISK-ON → ตลาดขึ้น, TC → ตลาด sideways/ลง)
+3. **Conviction Calibration Table:**
+
+   | Conv Range | # Calls | Win Rate | Avg Return | Notes |
+   |-----------|---------|----------|-----------|-------|
+   | 5.0–6.4 | | | | |
+   | 6.5–6.9 | | | | |
+   | 7.0–7.9 | | | | |
+   | 8.0+ | | | | |
+
+4. **Rule Effectiveness:**
+   - Trades ที่ผ่าน MOS gate → outcome (win/loss/open)
+   - Trades ที่ Bear challenge หนัก (≥2 bear flips triggered) → outcome
+   - Force Deploy trades → outcome
+5. **Tier Verdict:** Pass / Good (ตาม 3-Tier Return Target — ห้าม judge ด้วย Stretch)
+6. **Funnel Health — 3-stage (แก้ 2026-09-06 `TRIAL — review 2026-12-31`; เดิม single deploy-rate เพิ่ม 2026-09-01):**
+
+   | Stage | นิยาม | Baseline คาดหวัง (RISK-ON) |
+   |-------|-------|---------------------------|
+   | **Scout → Fast-track rate** | # fast-track ÷ # candidates ที่ผ่าน A+B+C | ~15–30% (ต่ำกว่านี้ต่อเนื่อง = universe ยังผิด หรือ Filter D/E เข้มเกิน) |
+   | **Fast-track → Deploy rate** | # DEPLOYED ÷ # fast-track full analyses | ~40–60% (metric ที่สะท้อน gate calibration จริง — fast-track = ทีมเชื่อว่าน่าจะผ่าน) |
+   | **Learning-queue realized outcome** | 6-month price move ของ Tier 1.5 names (แยก track, **ไม่อยู่ใน deploy-rate denominator**) | informational — ป้อน rolling-8Q gate review |
+
+   - **Overall conversion** (scout → deploy) ยัง track ต่อเป็น context แต่**ไม่ใช่ judge metric หลักอีกต่อไป** (Filter D/E ตั้งใจตัด universe ก่อนถึง pipeline)
+   - **Near-miss log (คงเดิม):** ทุก analysis ที่ conviction 6.0–6.4 (Growth) หรือ 6.5–6.9 (Value) **พร้อม MOS ผ่าน** → Vera บันทึกแยก + track 6-month realized outcome สำหรับ rolling-8Q review
+   - **Funnel Diagnostic Trigger (แก้):** **Fast-track → Deploy rate < 20%** ใน RISK-ON **ติดกัน 2 ไตรมาส** (เดิมใช้ overall deploy rate < 10%) → mandatory diagnostic: (a) ตลาดแพงจริง? [S&P fwd P/E percentile] (b) scout screen คัดผิด? [% ของ fast-track ที่ราคาอยู่ใน 20% ของ 52W high] (c) gate ตึงเกิน? [near-miss + learning-queue realized outcomes] → flag ให้ Charlie + CIO พร้อมข้อมูล 3 ข้อนี้
+   - **Trial review 2026-12-31:** Vera + Charlie ทบทวน (a) fast-track → deploy rate (b) learning-queue names ที่ "น่าจะ fast-track" กี่ตัว (c) false-negative จริงกี่ตัว → ตัดสิน lock / modify / revert Filter D/E
+
+7. **Method-Level Calibration (`TRIAL` — review 2026-12-31, log-only):**
+
+   | กลุ่มวิธี | # Analyses | FV drift (FV re-verify ถัดไป vs FV เดิม) | % ที่ FV ตกนอก Street PT range (ทิศไหน) | Realized price vs FV (6mo / 12mo) |
+   |---|---|---|---|---|
+   | DCF ล้วน | | | | |
+   | DCF + multiples (VS2 ชั้น 2) | | | | |
+   | วิธีอื่น (P/B, rNPV, DDM, SOTP, AFFO) | | | | |
+
+   - รวม 3 กลุ่ม (ไม่แยก 10 ประเภท — sample ปัจจุบัน ~30 analyses แบ่ง 10 ประเภทเหลือ 2–3/กลุ่ม ใช้สรุปไม่ได้)
+   - **ห้ามใช้ตัดสินเปลี่ยนวิธี** จนกว่าแต่ละกลุ่มมี **n ≥ 10 ที่ผ่าน 12 เดือนแล้ว**
+   - หลัง n ≥ 10: กลุ่มใด error สูงกว่าค่าเฉลี่ยติดกัน 4 ไตรมาส → review วิธีของกลุ่มนั้น (ไม่ต้องรอ 8Q เพราะเป็น methodology ไม่ใช่ gate)
+   - Realized price เป็นสัญญาณประกอบเท่านั้น — ตลาดตั้งราคาผิดได้นานเกิน 12 เดือน · FV drift + Street-range เป็นตัวชี้วัดที่ไม่ขึ้นกับตลาด
+
+### Pre-Commitment Trigger Check (อัตโนมัติ — ทุกรายไตรมาส)
+- Rolling 4Q alpha < 0 → flag review ให้ Charlie + CIO ทันที
+- Rolling 8Q alpha < 0 → mandatory process change discussion (ห้าม ignore หรือ rationalize)
+
+**กฎเหล็ก Vera:** ทุกครั้งที่ Leo บันทึก recommendation ใน `portfolio/decisions.md` → Vera ต้องอัปเดต `performance/tracker.md` ภายใน session เดียวกัน — ห้าม delay

@@ -285,6 +285,25 @@ WebSearch: "[TICKER] [ข้อมูล] site:macrotrends.net"
 
 ถ้าต่างกัน > 5% → flag ⚠️ ระบุทั้งสองค่าใน Data Package
 
+### SEC companyfacts → `data/fundamentals/<TICKER>.json` (บังคับ — เพิ่ม 2026-12-07 ตาม WP-T3 ส่วน 2 / Fix จาก Checkpoint E ข้อ 10)
+ไฟล์ดิบ SEC companyfacts (`cf_<TICKER>.json` ใน `raw/scout/<รอบ>/`) มีขนาดหลาย MB ต่อไฟล์ —
+**ห้ามอ่านไฟล์ดิบใต้ `raw/` โดยตรงเพื่อหยิบตัวเลขไปใช้ในรายงาน ยกเว้นขั้นดึงข้อมูลนี้เท่านั้น**
+(agent อื่นทั้งหมด — Emma/Quinn/Bear/Morgan — อ่านแค่ `data/fundamentals/<TICKER>.json`)
+- ถ้ายังไม่มีไฟล์ `data/fundamentals/<TICKER>.json` หรือมีแต่เก่ากว่างบล่าสุด: รัน
+  `node scripts/extract_fundamentals.js <TICKER> --raw <path/to/cf_TICKER.json>` **ครั้งเดียวต่อฉบับงบ**
+  (ไม่ใช่ทุก session) — script ดึง tag ที่ `end` ใหม่สุดของแต่ละ concept (annual 10-K แยกจาก
+  quarterly 10-Q) พร้อมกรองความยาวงวด (annual 330-380 วัน, quarterly 80-100 วัน) ให้อัตโนมัติ
+- ตรวจผล `--dry-run` ก่อนเขียนจริงเสมอ — concept ไหนเป็น `DATA_NOT_AVAILABLE` ให้ดูช่อง `triedTags`
+  ว่าลอง tag ไหนไปแล้วบ้างก่อนสรุปว่าไม่มีข้อมูลจริง (อย่าเดาหรือ carry-forward ตัวเลขเก่า)
+- Capex อาจกระจายอยู่หลาย tag แยกกัน (`Capex` หลัก, `CapexOtherPPE`, `CapexProductiveAssets`,
+  `CapexSoftwareDev`) — **ห้ามบวกรวมเอง** ให้ส่งต่อแยกรายการให้ Emma/Quinn ตัดสินใจว่าจะรวมยังไง
+  ตาม DCF methodology ของหุ้นนั้น
+- ถ้า `OperatingIncomeLoss` เป็น `DATA_NOT_AVAILABLE` script จะดึง `PretaxIncomeFallback` +
+  `InterestExpenseFallback` มาให้อัตโนมัติ — ระบุใน Data Package ว่าใช้ fallback นี้ (ไม่เท่ากับ
+  EBIT เป๊ะ มีรายการ non-operating ปนอยู่) ให้ Emma/Quinn ตัดสินใจเองว่าจะปรับยังไง
+- Re-analysis ของหุ้นเดิมใช้ JSON เดิมได้จนกว่าจะมีงบฉบับใหม่ (10-K/10-Q ใหม่กว่า `extractedDate`
+  ในไฟล์) — อัปเดตแค่ราคา ไม่ต้องรัน extractor ซ้ำ
+
 ---
 
 ## Data Package Output Format (บังคับ)
@@ -439,7 +458,7 @@ WebSearch: "[TICKER] [ข้อมูล] site:macrotrends.net"
 
 ## 🏷️ Lane Classification — Business-Type Lane (บังคับ — เพิ่ม 2026-10-06 `TRIAL`)
 
-**ก่อนส่ง Data Package ให้ Emma/Quinn ทุกครั้ง** Atlas ต้องเขียน block นี้ไว้ **ต้น** Data Package (ก่อน Section A) — ดู `CLAUDE.md` section "Business-Type Lane: AI/Infra Build-out" สำหรับเกณฑ์เต็ม:
+**ก่อนส่ง Data Package ให้ Emma/Quinn ทุกครั้ง** Atlas ต้องเขียน block นี้ไว้ **ต้น** Data Package (ก่อน Section A) — เกณฑ์เต็มอยู่ใน `.claude/agents/max.md` § Scout Filter Rules (ย้ายจาก CLAUDE.md ตาม WP-T1):
 
 เข้า lane นี้ได้ต้องผ่าน **ครบ 3 ข้อ** (ตัวเลขพร้อม URL):
 - Capex/Revenue ≥ 15% (TTM) **หรือ** (capex โต ≥ 30% YoY **และ** Capex/Revenue ≥ 8% TTM)
@@ -456,13 +475,13 @@ WebSearch: "[TICKER] [ข้อมูล] site:macrotrends.net"
 
 **VS2 Data Package (บังคับ):** WACC package (Rf, raw beta ≥2 sources, Blume, bottom-up beta + Damodaran URL, ERP, D/E, external WACC ≥3 แหล่ง + stale-rate flag) → Locked base WACC · Non-Operating Asset table · net debt + lease + diluted shares (วันเดียวกับงบล่าสุด) · segment revenue ที่เป็นตัวเลขรายงานจริง (ห้าม ESTIMATE)
 
-**VS2 Business-Type Classification (บังคับ `TRIAL` — ดู CLAUDE.md § เกณฑ์จัดประเภท + เหตุผลของวิธี):** เขียนไว้ต้น Data Package ถัดจาก Lane Classification
+**VS2 Business-Type Classification (บังคับ `TRIAL` — เกณฑ์เต็มอยู่ด้านล่าง § วิธีคำนวณตามประเภทหุ้น + เกณฑ์จัดประเภท ในไฟล์นี้):** เขียนไว้ต้น Data Package ถัดจาก Lane Classification
 - จัดด้วย GICS ก่อน → ใช้เกณฑ์ตัวเลขเมื่อ GICS แยกไม่ออก (SaaS: recurring ≥60% + growth >15% · Cyclical: EBIT peak→trough ≥30% หรือ CV margin ≥0.3 · Biotech: rNPV pipeline >50% EV · Holding: ≥3 segment ≥15% · Utility: regulated ≥50%) — ทุกตัวเลขมี URL
 - ระบุ: ประเภทหลัก · ประเภทรอง (ถ้ามี) · วิธีหลัก + ตัวตรวจ ตามตาราง "วิธีคำนวณตามประเภทหุ้น"
 - จัดจาก business/financial data เท่านั้น ก่อน Emma เริ่ม — ล็อกตลอด pipeline (หลักเดียวกับ Lane Classification)
 - ข้อมูลไม่พอจัด → `PENDING` + ระบุว่าขาดอะไร (ห้ามเดา)
 
-**VS2 Pre-registration (บังคับ `TRIAL` — ดู CLAUDE.md ข้อ 1.5):** block `🔒 Pre-registered Judgment Calls` ใน Data Package — ล็อกก่อนส่งให้ Emma/Quinn/Bear:
+**VS2 Pre-registration (บังคับ `TRIAL` — เกณฑ์เต็มอยู่ด้านล่าง § VS2 1.5 ล็อกจุดดุลยพินิจล่วงหน้า ในไฟล์นี้):** block `🔒 Pre-registered Judgment Calls` ใน Data Package — ล็อกก่อนส่งให้ Emma/Quinn/Bear:
 
 | Judgment call | ค่าที่ล็อก | เหตุผล/source |
 |---|---|---|
@@ -716,3 +735,84 @@ dashboard/sectorViews.js อัปเดตแล้ว
 - **stance ต้องเป็น 1 ใน 4 ค่าเท่านั้น** (`POSITIVE`/`CAUTIOUS`/`NEGATIVE`/`NEUTRAL`) — ห้ามคิดคำใหม่หรือย่อ
 - **lastUpdated ต้องเป็นวันที่เขียน entry จริง** — ห้ามใช้วันที่เก่ากว่านั้นเพื่อให้ดู "เพิ่งอัปเดต" หรือใหม่กว่านั้นก่อนถึงวันจริง
 - ถ้าไม่แน่ใจว่า sector-level view เปลี่ยนจริงหรือแค่ noise ชั่วคราว → ไม่ต้องเขียน entry ใหม่ รอจนกว่าจะมั่นใจ
+
+
+
+---
+
+## VS2 — เนื้อหาเต็มที่ Atlas เป็นผู้ทำจริง (ย้ายจาก CLAUDE.md § มาตรฐานประเมินมูลค่า ฉบับ 2 — WP-T1 Fix)
+
+
+> ย้ายมาจาก `CLAUDE.md` ตาม WP-T1 (ย่อ CLAUDE.md) — เนื้อหาเดิมทุกคำ ไม่มีการเปลี่ยนความหมายของกฎ (ไฟล์นี้เป็นฉบับ .proposed รอ CIO อนุมัติเขียนจริงคู่กับ CLAUDE.md.proposed) — เพิ่มในรอบ Fix จาก Checkpoint T1 เพราะ Atlas เป็นคนทำงานนี้จริง (ล็อกก่อน Emma/Quinn/Bear เห็นตัวเลข) ไม่ใช่แค่สรุปอ้างอิง
+
+
+### 1.1 WACC ชุดเดียวทั้งทีม (Atlas คำนวณ ล็อกก่อน Emma/Quinn/Bear เริ่ม)
+- Rf = 10Y UST ณ วันวิเคราะห์ (≥2 sources) · ERP = Damodaran implied ERP ล่าสุด (URL) — ห้าม carry forward จากรายงานเก่า
+- Beta 2 วิธี [CFA L2: Equity — Return Concepts]: (ก) **Blume-adjusted** = 0.67×raw + 0.33 (raw ≥2 sources) (ข) **Bottom-up** = unlevered beta เฉลี่ยของอุตสาหกรรม (Damodaran dataset, URL) relever ด้วย D/E ของบริษัท — บริษัทหลาย segment ใช้ค่าเฉลี่ยถ่วงตาม revenue/EV ของ segment
+- **Base WACC = ค่าเฉลี่ยของ WACC จาก 2 วิธี** · ถ้า 2 วิธีห่างกัน >150bps → reconciliation table (ทดสอบทั้งสองทิศ) ก่อน แล้วเลือกด้วยเหตุผลหรือใช้ค่าเฉลี่ย พร้อมอธิบาย
+- External cross-check: WACC/cost of equity จากแหล่งภายนอก ≥3 แหล่ง (URL) · **แหล่งที่ไม่ระบุ Rf หรือใช้ Rf ต่างจากปัจจุบัน >75bps = ติด `stale-rate` ไม่นับใน median** · base ห่าง median (ที่ไม่ stale) >100bps → อธิบายใน report
+- ธนาคาร/ประกัน: ใช้ cost of equity แทน WACC ตามหลักเดียวกัน
+
+### 1.2 Non-Operating Asset Bridge
+- Equity = EV (operating) + non-operating assets − debt − lease liabilities ที่ไม่อยู่ใน FCF − minority interest − preferred
+- Non-operating assets = หุ้น/เงินลงทุนในบริษัทอื่น, excess cash, marketable securities ที่ income ไม่อยู่ใน operating FCF · ใช้ fair/carrying value จาก 10-Q/10-K ล่าสุด (ระบุ line item + filing, ≥2 sources)
+- ภาษี: หัก DTL ที่เปิดเผย · ถ้าไม่เปิดเผย ใช้ 21% × (fair value − cost basis) และ flag
+- กำไร/ขาดทุนจากการตีราคา non-operating assets ต้อง**ตัดออก**จาก NOPAT/EPS ที่ใช้ทำ DCF และ multiples — นับมูลค่าครั้งเดียวผ่าน bridge เท่านั้น
+- เป็นข้อเท็จจริงร่วม — Atlas ใส่ใน Data Package, Emma/Quinn/Bear ใช้ค่าเดียวกัน
+
+### 1.5 ล็อกจุดดุลยพินิจล่วงหน้า (Pre-registration) (`TRIAL` — review 2026-12-31)
+- Atlas ล็อกค่าของจุดดุลยพินิจต่อไปนี้ใน Data Package **ก่อน** Emma/Quinn/Bear เห็นตัวเลข valuation ใดๆ:
+  - WACC: รายชื่อแหล่งภายนอกที่จะนับ · เกณฑ์ `stale-rate` · วิธีเลือกเมื่อ beta 2 วิธีห่าง >150bps
+  - Peer list (ตามเกณฑ์ B-V1 peer-selection guideline)
+  - ประเภทธุรกิจ (ตามตาราง "วิธีคำนวณตามประเภทหุ้น")
+  - ความยาว explicit forecast + มี fade หรือไม่
+- เปลี่ยนค่าที่ล็อกได้ **แต่** report ต้องบันทึก: เปลี่ยนอะไร · เปลี่ยนก่อนหรือหลังเห็นผล · FV ก่อน/หลังเปลี่ยน
+- เหตุผล: AMZN v3.4 — judgment call (เช่น stale-rate 75bps, ตัดแหล่ง WACC ภายนอก 4/6) ถูกเลือกหลังรู้ทิศทางผล · การล็อกล่วงหน้าแก้ที่ต้นเหตุ แทนการ flag หลังผลออก
+- **Morgan:** จุดดุลยพินิจที่ไม่ได้ล็อกล่วงหน้า และไม่ได้บันทึกการเปลี่ยน = `RULE_VIOLATION`
+
+### วิธีคำนวณตามประเภทหุ้น (Atlas จัดประเภทใน Data Package — ก่อน Emma เห็นข้อมูล, ห้ามเปลี่ยนระหว่าง pipeline)
+
+| ประเภทหุ้น | วิธีหลัก | ตัวตรวจ (cross-check) | ใช้ VS2 ชั้นไหน | ตัวอย่าง |
+|---|---|---|---|---|
+| ธุรกิจทั่วไปที่มีกำไร/FCF สม่ำเสมอ | DCF (FCFF) | P/E, EV/EBITDA เทียบ peer | ชั้น 1 | ACN, DECK, NXT |
+| หุ้นลงทุนหนัก / FCF ติดลบหรือต่ำ (PV(TV)/EV > 70%) | DCF (FCFF) + forward EV/EBIT, core P/E ถ่วงน้ำหนักตาม TV% | Market-Implied Sanity Check | ชั้น 1 + 2 | AMZN, MSFT, GOOGL, META |
+| Software / SaaS โตเร็ว | DCF (FCFF, SBC ตาม DCF Cash Flow Consistency Rule) — มักเข้าชั้น 2 | Rule of 40, EV/Revenue เทียบ peer | ชั้น 1 (+2 ถ้า TV% > 70%) | NOW, CRM, ADSK, ADBE |
+| AI / Infra build-out (ผ่านเกณฑ์ lane) | DCF + ROIC recovery path + P-W EV (Bear ≥25%) | กฎ lane เดิม | ชั้น 1 + 2 + 3 | IREN, APLD |
+| Cyclical (semis, วัตถุดิบ, อุตสาหกรรม) | DCF จาก **mid-cycle** FCF/margin | EV/EBITDA เทียบ 5Y history (ห้ามใช้ peak) | ชั้น 1 | ADI, QCOM, MCHP |
+| ธนาคาร / ประกัน | P/B เทียบ ROE, Residual Income, DDM (ใช้ cost of equity ไม่ใช่ WACC) | P/E เทียบ peer | ชั้น 1 (ข้อ 1.1, 1.2, 1.4 เท่านั้น) | OSCR |
+| REIT | P/AFFO, NAV | Dividend yield vs peer | ชั้น 1 (1.1, 1.2, 1.4) | — |
+| Utility (regulated) | DDM, rate base growth × allowed ROE | P/E เทียบ peer | ชั้น 1 (1.1, 1.2, 1.4) | — |
+| Biotech / pharma | DCF ส่วนที่มีกำไรแล้ว + **rNPV** สำหรับยาใน pipeline (มูลค่า × โอกาสผ่านแต่ละ phase) | EV/Sales เทียบ peer | ชั้น 1 | REGN |
+| Holding / conglomerate | SOTP / NAV (Multi-Segment Rule) | discount-to-NAV เทียบประวัติ | ชั้น 1 | — |
+
+- ทุกประเภทต้องแสดง **FV วันนี้ + FV ปีที่ 5 + ผลตอบแทนคาด/ปี** (ข้อ 1.4)
+- หุ้นเข้าได้หลายประเภท → ใช้ประเภทที่ตรงกับแหล่งมูลค่าหลัก (>50% ของ EV) และระบุประเภทรองใน note
+- วิธีหลักกับตัวตรวจ (cross-check) ห่าง ≥25% → reconciliation table ทดสอบทั้งสองทิศ **ก่อน**สรุปผล (หลักเดียวกับ Multi-Segment ข้อ 3) — ตัวตรวจต้องรายงานเป็นตัวเลขทุกรายงาน ไม่ใช่แค่ระบุชื่อวิธี
+- **Morgan:** ไม่มีการจัดประเภท / ใช้วิธีหลักไม่ตรงประเภทโดยไม่อธิบาย = `RULE_VIOLATION`
+
+### เกณฑ์จัดประเภท + เหตุผลของวิธี (`TRIAL` — review 2026-12-31)
+Atlas จัดประเภทด้วย GICS ก่อน แล้วใช้เกณฑ์ตัวเลขเมื่อ GICS แยกไม่ออก — บันทึกตัวเลข + URL ใน Data Package
+
+| ประเภท | ตัวกรองแรก | เกณฑ์ตัวเลข | ทำไมวิธีหลักเหมาะ |
+|---|---|---|---|
+| ธนาคาร / ประกัน | GICS Banks, Insurance | — | หนี้คือวัตถุดิบของธุรกิจ ไม่ใช่ financing → FCFF/WACC ไม่มีความหมาย · book value ผูกกับ regulatory capital |
+| REIT | GICS REITs | — | ต้องจ่าย ≥90% ของกำไร · ค่าเสื่อมทางบัญชีไม่สะท้อนมูลค่าอสังหา → AFFO/NAV ตรงกว่า |
+| Utility (regulated) | GICS Utilities | ≥50% revenue จาก rate-regulated operations | ผลตอบแทนถูกกำหนดโดย regulator (allowed ROE × rate base) → การเติบโตคาดได้จาก rate base |
+| หุ้นลงทุนหนัก | — | PV(TV)/EV > 70% (มีอยู่แล้ว) | มูลค่าส่วนใหญ่อยู่ใน terminal → DCF เปราะต่อ TGR/margin → ต้องมี multiples ถ่วง |
+| Software / SaaS โตเร็ว | GICS Software | recurring/subscription ≥60% revenue **และ** growth >15% YoY | SBC + deferred revenue บิด FCF → ต้องคุม cash-flow definition (DCF Cash Flow Consistency Rule) |
+| Cyclical | GICS Semis, Materials, Industrials, Energy, Autos | EBIT peak→trough ร่วง ≥30% ในวัฏจักรล่าสุด (≤10 ปี) **หรือ** CV ของ EBIT margin 10 ปี ≥0.3 | ปีเดียวไม่แทน earnings power → ต้องใช้ mid-cycle |
+| Biotech / pharma | GICS Biotech, Pharma | rNPV pipeline (ยังไม่อนุมัติ) >50% ของ EV → rNPV เป็นหลัก · <50% → DCF ส่วนที่มีกำไรเป็นหลัก | กระแสเงินขึ้นกับผลทดลองแบบ binary → ต้องคูณด้วยโอกาสผ่านแต่ละ phase |
+| Holding / conglomerate | — | ≥3 segment ไม่เกี่ยวข้องกัน แต่ละ ≥15% ของ revenue หรือ EV | แต่ละธุรกิจมี risk/growth ต่างกัน → WACC/multiple เดียวบิดมูลค่า |
+| AI / Infra build-out | — | เกณฑ์ lane เดิม 3 ข้อ | (ตาม lane) |
+| ธุรกิจทั่วไป | — | ไม่เข้าประเภทใดข้างบน (default) | FCF สม่ำเสมอ → DCF ตรงที่สุด |
+
+- **ตัวเลขเกณฑ์เป็นค่าตั้งต้น ยังไม่ calibrate** — ก่อนใช้จริง Vera รันย้อนกับหุ้นที่วิเคราะห์เต็มแล้ว (แบบ lane AI/Infra calibration `faa04d2`) ดูว่าไม่มีหุ้นเข้า 0 ประเภทหรือ ≥3 ประเภทผิดปกติ · ผล calibration ไม่นับเป็น trial data
+- แต่ละรายงานไม่ต้องเขียนเหตุผลระดับประเภทซ้ำ — ตอบแค่ "หุ้นนี้เข้าเกณฑ์ประเภทนั้นจริงไหม" (ตัวเลข + URL)
+- **Morgan:** จัดประเภทโดยไม่มีตัวเลขตามเกณฑ์ = `RULE_VIOLATION`
+
+### B-V1 Peer-selection guideline (Atlas เป็นคนล็อก peer list ตาม pre-registration — เพิ่ม 2026-09-28 กัน cherry-pick peer ที่เอื้อผลลัพธ์)
+1. **ต้องเลือกก่อนดูผลลัพธ์** — เขียนรายชื่อ peer candidate (3-6 ตัว) + เหตุผลที่เลือกแต่ละตัวใน watchlist.md **ก่อน**คำนวณ EV/Revenue เทียบ เพื่อไม่ให้เลือกเฉพาะ peer ที่บังเอิญแพงกว่าจนทำให้ candidate ดูถูก
+2. **เกณฑ์คัด peer ที่ยอมรับได้ (ต้องผ่านอย่างน้อย 2 ใน 3):** (ก) จัดอยู่ GICS sub-industry เดียวกันหรือใกล้เคียงที่สุด (ข) revenue growth rate ห่างกันไม่เกิน ±10pp จาก candidate (ค) market cap อยู่ในช่วง 0.2x-5x ของ candidate (กัน mega-cap เทียบกับ micro-cap)
+3. **ห้าม** เลือก peer จากบริษัทที่มี special situation บิดเบือน multiple ของตัวเอง (เช่น กำลังถูก M&A, เพิ่ง IPO <1 ปี, มี governance scandal, หรืออยู่ระหว่าง spin-off/restructuring) เว้นแต่ไม่มีทางเลือกอื่นจริงๆ — ถ้าจำเป็นต้องใช้ ต้อง flag ชัดเจนใน watchlist note
+4. **ขั้นต่ำ 3 peer** ถึงจะถือว่า median มีความหมายทางสถิติ — ถ้าหา peer ที่ผ่านเกณฑ์ข้อ 2 ได้น้อยกว่า 3 ตัว ให้ fallback ไปใช้วิธี Sector-average แทน ไม่ใช่ฝืนคำนวณ median จาก peer 1-2 ตัว
+5. **บันทึกบังคับ:** peer list ที่เลือก + เหตุผล + EV/Revenue ของแต่ละตัว ต้องลง watchlist.md ทั้งหมด (ไม่ใช่แค่ median สุดท้าย) เพื่อให้ตรวจสอบย้อนหลังได้ว่าไม่ได้เลือก peer หลัง-เห็นผลลัพธ์

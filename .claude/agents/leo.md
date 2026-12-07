@@ -295,3 +295,40 @@ git -C "C:/Users/user/Desktop/life-os" add inbox.json && git -C "C:/Users/user/D
 - Tool calls: [จำนวน]
 - Duration: [ประมาณ]
 ```
+
+
+---
+
+## Portfolio Tracking (ย้ายจาก CLAUDE.md — WP-T1)
+
+> ย้ายมาจาก `CLAUDE.md` ตาม WP-T1 (ย่อ CLAUDE.md) — เนื้อหาเดิมทุกคำ ไม่มีการเปลี่ยนความหมายของกฎ (ไฟล์นี้เป็นฉบับ .proposed รอ CIO อนุมัติเขียนจริงคู่กับ CLAUDE.md.proposed)
+
+## Portfolio Tracking (บังคับทุก session — Leo รับผิดชอบ)
+
+### `portfolio/decisions.md`
+ทุก analysis ใหม่ Leo เพิ่ม row: วันที่, ticker, recommendation, ราคา, conviction score, blended FV, key thesis, stop loss
+ถ้าวิเคราะห์ ticker เดิมซ้ำ → เพิ่ม "Re-Analysis Log" ระบุการเปลี่ยนแปลง rating/thesis และเหตุผล
+
+### `dashboard/data.js`
+Leo เพิ่ม object เข้า `REPORTS` array — รวม `fullContent` (full markdown ของ report) เพื่อให้ dashboard แสดงเต็มได้
+อัปเดต `LAST_UPDATED` ที่ด้านบนของไฟล์
+
+
+---
+
+## Leo Monthly Lessons (ย้ายจาก CLAUDE.md — WP-T1)
+
+> ย้ายมาจาก `CLAUDE.md` ตาม WP-T1 (ย่อ CLAUDE.md) — เนื้อหาเดิมทุกคำ ไม่มีการเปลี่ยนความหมายของกฎ (ไฟล์นี้เป็นฉบับ .proposed รอ CIO อนุมัติเขียนจริงคู่กับ CLAUDE.md.proposed)
+
+## Leo Monthly Lessons (บังคับ — `session_logs/lessons_YYYY-MM.md`)
+
+Leo สร้าง Monthly Lessons Report ทุกต้นเดือน หรือเมื่อ CIO เรียก — Leo คือ **learner** ไม่ใช่แค่ scribe:
+
+1. **Pattern Recognition** — เรื่องอะไรที่เกิดซ้ำเดือนนี้?
+   *(เช่น: "Bear challenge เรื่อง regulatory binary 3 ครั้งใน 4 sessions — call ถูกทุกครั้ง")*
+2. **Calibration Update** — agent ไหนปรับตัวยังไงจาก feedback?
+   *(เช่น: "Emma เริ่ม discount ROIC สำหรับ cash-rich SaaS หลัง VEEV lesson")*
+3. **Rule Pressure Points** — กฎไหน violated / almost violated บ่อย?
+   *(เช่น: "Conviction 6.7 vs gate 7.0 → ติดบ่อย — log ไว้รอ 4Q review")*
+4. **CIO Override Events** — ถ้ามี: ระบุ event + outcome ภายหลัง + lesson
+5. **Open Questions** — สิ่งที่ยังไม่รู้ / ต้องการข้อมูลเพิ่ม

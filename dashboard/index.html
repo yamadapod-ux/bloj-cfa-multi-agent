@@ -2630,8 +2630,8 @@ function buildMarketMini() {
   if (actionsEl) {
     actionsEl.innerHTML =
       kvRow('ซื้อหุ้นใหม่ขนาดเต็ม/ครึ่ง (Full/Half)', rules.fullHalf ? 'Yes' : 'No', rules.fullHalf ? 'g' : 'r') +
-      kvRow('ซื้อไม้เล็ก 1% (Starter)', 'Yes', 'g') +
-      kvRow('ซื้อไม้แรก 3% (top-3 Crash Playbook, Morgan PASS)', 'Yes', 'g') +
+      kvRow('ซื้อไม้เล็ก 1% (Starter · หรือ Full/Half ที่ผ่าน MOS gate แต่ไม่ติด top-3 — D5)', 'Yes', 'g') +
+      kvRow('ซื้อไม้แรก 3% (priority top-3 ตามนิยาม D6, Morgan PASS)', 'Yes', 'g') +
       kvRow('Force Deploy (cash เกิน 30% นาน + RISK-ON)', rules.forceDeploy ? 'Active' : 'Suspended', rules.forceDeploy ? 'g' : 'm') +
       `<div style="display:flex;justify-content:space-between;align-items:center;padding:.5rem 0 0;font-size:.85rem;"><span>เงินสดขั้นต่ำ · ตัวคูณขนาดซื้อ</span><span class="mini-kpi-value" style="font-size:.9rem;">${rules.cashFloor} · ${rules.multiplier}</span></div>`;
   }
@@ -2641,7 +2641,7 @@ function buildMarketMini() {
     { range: 'VIX < 20', name: 'Normal', desc: 'ทำงานตามปกติ', min: -Infinity, max: 20 },
     { range: 'VIX 20–25', name: 'Watch', desc: 'เตรียมรายชื่อหุ้นที่อยากซื้อ', min: 20, max: 25 },
     { range: 'VIX 25–30', name: 'Selloff', desc: 'วิเคราะห์ priority ให้พร้อมซื้อ', min: 25, max: 30 },
-    { range: 'VIX > 30', name: 'Crisis', desc: 'ซื้อไม้แรก 3% เฉพาะ top-3 ที่ผ่าน QA', min: 30, max: Infinity },
+    { range: 'VIX > 30', name: 'Crisis', desc: 'ซื้อไม้แรก 3% เฉพาะ priority top-3 ตามนิยาม D6 ที่ Morgan PASS', min: 30, max: Infinity },
   ];
   const ladderEl = document.getElementById('market-ladder');
   if (ladderEl) {

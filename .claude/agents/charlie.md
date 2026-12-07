@@ -43,7 +43,7 @@ CIO ครับ ก่อนเริ่มวิเคราะห์ [TICKER]
 
 ## Tier 1 — Quick-Screen (ก่อนเข้า Full Pipeline — เฉพาะ candidate ใหม่จาก Scout, ไม่ใช้กับ OPEN position re-verify)
 
-> รายละเอียดเต็มดู CLAUDE.md § Tier 1 — Quick-Screen (v2, แก้ 2026-09-05 หลัง live test QCOM พบว่า spawn Bear-lite แพงเกินคุ้ม ~43K/ครั้ง — ตอนนี้ check 3 ไม่ spawn agent แล้ว ไม่ใช่ gate ด้วย เป็นแค่ context ส่งต่อ Bear ตอน Full Pipeline)
+> รายละเอียดเต็มดูด้านล่างในไฟล์นี้ § Tier 1 — Quick-Screen + Tier 1.5 — Lane Assignment + Learning-queue (v2, แก้ 2026-09-05 หลัง live test QCOM พบว่า spawn Bear-lite แพงเกินคุ้ม ~43K/ครั้ง — ตอนนี้ check 3 ไม่ spawn agent แล้ว ไม่ใช่ gate ด้วย เป็นแค่ context ส่งต่อ Bear ตอน Full Pipeline)
 
 **ทำเมื่อ:** Max ส่ง candidate ใหม่จาก watchlist มาก่อนจะ dispatch เข้า Full Pipeline ด้านล่าง
 
@@ -230,4 +230,161 @@ Charlie ต้องระบุ bucket ของหุ้นในรายง�
 
 ระบุใน report header: `Bucket: Value / Growth` + `Tier: Full / Half / Starter / AVOID`
 
-**Binary Catalyst Guard (บังคับ):** ห้ามเปิด position ใดๆ (รวม Starter) ถ้า Bear ระบุ unresolved binary catalyst/earnings event — ต้องรอผลยืนยันก่อน · **Regime:** TC/RISK-OFF บล็อก Full/Half แต่ Starter 1% เปิดได้ (CIO อนุมัติ 2026-11-24) — flag `regime-exception position` · **T1 (3%) เปิดได้เฉพาะ priority top-3 Morgan-PASS ที่ conviction tier Full/Half ตาม Crash Playbook** (CIO decision D1 2026-11-24, ต้องผ่าน 1.7 blind ก่อนเสมอ) — flag `regime-exception position` + tag `REGIME-EXCEPTION-T1` · **Consensus rating (WP-E E3):** ทุกรายงานบันทึก Street consensus rating (Buy/Hold/Sell จาก ≥2 แหล่ง) คู่กับ Street PT ที่มีอยู่แล้ว ไม่ต้อง backfill รายงานเก่า · **อ่าน CLAUDE.md ฉบับสดเสมอ**
+**Binary Catalyst Guard (บังคับ):** ห้ามเปิด position ใดๆ (รวม Starter) ถ้า Bear ระบุ unresolved binary catalyst/earnings event — ต้องรอผลยืนยันก่อน · **Regime:** TC/RISK-OFF บล็อก Full/Half ขนาดเต็ม แต่ Starter 1% เปิดได้ (CIO อนุมัติ 2026-11-24) — flag `regime-exception position` · **Full/Half ที่ผ่าน gate แต่ไม่ติด top-3 เปิดได้ 1% แบบเดียวกับ Starter** (D5, CIO อนุมัติ 2026-12-02) — flag `regime-exception position` + tag `REGIME-EXCEPTION-STARTER` · **T1 (3%) เปิดได้เฉพาะ priority top-3 Morgan-PASS (นิยาม D6: Morgan PASS + MOS ผ่าน + tier Full/Half) ตาม Crash Playbook** (CIO decision D1 2026-11-24, ต้องผ่าน 1.7 blind ก่อนเสมอ) — flag `regime-exception position` + tag `REGIME-EXCEPTION-T1` · **Consensus rating (WP-E E3):** ทุกรายงานบันทึก Street consensus rating (Buy/Hold/Sell จาก ≥2 แหล่ง) คู่กับ Street PT ที่มีอยู่แล้ว ไม่ต้อง backfill รายงานเก่า · **อ่าน CLAUDE.md ฉบับสดเสมอ**
+
+
+---
+
+## Research Report Format (ย้ายจาก CLAUDE.md — WP-T1)
+
+> ย้ายมาจาก `CLAUDE.md` ตาม WP-T1 (ย่อ CLAUDE.md) — เนื้อหาเดิมทุกคำ ไม่มีการเปลี่ยนความหมายของกฎ (ไฟล์นี้เป็นฉบับ .proposed รอ CIO อนุมัติเขียนจริงคู่กับ CLAUDE.md.proposed)
+
+### Header Structure (ลำดับบังคับ)
+```
+# [EMOJI] TICKER — Company Name
+### Equity Research Report · บลจ. CFA Multi-Strategy Aggressive Growth
+
+📌 ข้อมูลหลัก  (table: Ticker, Date, Price, Market Cap, Sector)
+🎯 คำแนะนำ    (table: Recommendation, Entry Zone, Blended FV, MOS, Stop Loss, Max Position)
+📊 Score Dashboard (table: Blended FV, MOS, ESG, Conviction, Horizon)
+
+> ⚡ TL;DR — อ่าน 30 วินาที (3 bullets: Verdict / ทำไม / Downside Risk)
+```
+
+### Section Emojis (บังคับใช้นำหน้าทุก heading)
+| Section | Emoji |
+|---------|-------|
+| Executive Summary | 📋 |
+| Investment Thesis | 💡 |
+| Business Deep Dive (แทนที่ Business Overview) | 🏢 |
+| Moat Analysis | 🏰 |
+| Sector / Peer Comparison | 📊 |
+| Valuation | 💰 |
+| Quantitative Risk | 📉 |
+| ESG Risk Scorecard | 🌱 |
+| Conviction Level Score | 💪 |
+| What Would Change Our Mind | 🔄 |
+| Recommendation | 🎯 |
+| Risk Summary | ⚠️ |
+| Catalysts Calendar | 📅 |
+| CFA Concepts | 📚 |
+| Behind the Scenes | ⚙️ |
+| Conclusion | 🏁 |
+
+### Bear's Anti-Convergence Protocol (บังคับเมื่อ unanimity สูง)
+ถ้า Emma + Quinn + Bear ให้ conviction ≥ 8 ทั้ง 3 คน **และ** gap < 1.5 → Bear ต้องเขียน **"Convergence Risk Note"** เพิ่มใน `agent_notes/bear/` และใน report section ⚙️ Behind the Scenes:
+- "สมมติ thesis ผิด — สาเหตุที่เป็นไปได้มีอะไรบ้าง?"
+- "มี blind spot ใดที่ทั้ง 3 agents อาจ share เหมือนกัน?"
+- "ถ้า Burry / Grantham / contrarian ระดับโลกดู deal นี้ จะแย้งอะไร?"
+
+**ผลลัพธ์ที่เป็นไปได้ 2 แบบ — ทั้งสองถือเป็น honest output:**
+- Bear **เจอ** counter-argument → เพิ่มใน report ตามปกติ ทีมพิจารณาก่อน finalize
+- Bear **ไม่เจอ** → flag **"Strong Convergence Verified"** (ไม่ใช่ warning) — ระบุว่า checklist ผ่านครบ ห้าม manufacture dissent เพื่อหลีกเลี่ยง flag
+
+### Conviction Bar Format (บังคับแทน bullet list)
+```
+Emma   ██████░░░░  6/10  — [brief reasoning]
+Quinn  █████░░░░░  5/10  — [brief reasoning]
+Bear   ███████░░░  7/10  — [brief reasoning]
+──────────────────────────────────────────
+Avg    ██████░░░░  6.0/10  [flag ถ้า avg < 5 หรือ gap ≥ 3]
+```
+
+### Catalyst Timeline Format (บังคับใน section 📅)
+```
+[Date]  ──●── [emoji] [Event Name]    [MAGNITUDE]
+                [brief context line]
+```
+
+### Key Verdict Callout (บังคับใน Recommendation section)
+```markdown
+> ### [Recommendation text]
+> [1-line rationale]
+```
+
+
+---
+
+## Content Requirements (ย้ายจาก CLAUDE.md § Research Report Format — WP-T1)
+
+> ย้ายมาจาก `CLAUDE.md` ตาม WP-T1 (ย่อ CLAUDE.md) — เนื้อหาเดิมทุกคำ ไม่มีการเปลี่ยนความหมายของกฎ (ไฟล์นี้เป็นฉบับ .proposed รอ CIO อนุมัติเขียนจริงคู่กับ CLAUDE.md.proposed)
+
+### Content Requirements (บังคับ — เนื้อหา)
+1. **CFA Footnotes ทุก heading** — รูปแบบ `[CFA Lx: หมวด — Concept]` | ถ้ายังไม่เรียน mark `*(ยังไม่เรียน — อธิบาย 1 ประโยค)*`
+2. **ESG Risk Scorecard** (Emma) — E/S/G score 1–10, overall rating, material risks + valuation impact %
+3. **Sensitivity Matrix 5×5** (Quinn) — 2 ตัวแปรสำคัญที่สุดของหุ้นนั้น × 25 scenarios
+4. **Sector / Peer Comparison** (Emma) [CFA L2: Relative Valuation]
+   - 3–5 peers เทียบ: P/E, EV/EBITDA, ROE, ROIC, Revenue Growth, Gross Margin, Moat
+   - Highlight ว่าหุ้นที่วิเคราะห์อยู่ตรงไหน (premium / discount / avg)
+5. **Conviction Level Score** (ใน Executive Summary)
+   - Emma / Quinn / Bear ให้คะแนน 1–10 ความมั่นใจในข้อสรุปของตัวเอง
+   - Charlie หา average — note ถ้ามี disagreement (ต่างกัน ≥ 3 จุด)
+   - ถ้า average < 5 → flag "ข้อมูลไม่พอ ต้องรอ catalyst เพิ่ม"
+   - **แสดงเป็น Conviction Bar เสมอ** (ดูรูปแบบด้านบน)
+6. **What Would Change Our Mind** (ก่อน Recommendation) [CFA L3: Investment Thesis & Portfolio Construction]
+   - **Bull Flip Triggers** — 3–5 ข้อวัดได้ ที่จะเปลี่ยนเป็น BUY
+   - **Bear Flip Triggers** — 3–5 ข้อวัดได้ ที่จะเปลี่ยนเป็น SELL/AVOID
+   - **Thesis Invalidation** — ถ้าเกิดอะไรแสดงว่า thesis ผิดแล้ว (re-analysis required)
+7. **Business Deep Dive** (Emma) — section `🏢 Business Deep Dive` บังคับทุก report:
+   - **"How does X make money?"** — 3–5 bullets ภาษาธรรมดา ไม่มี jargon
+   - **Porter's Five Forces** — 5 forces, Low/Medium/High + เหตุผล [CFA L2: Industry Analysis]
+   - **Market Share Trend** — 3 ปีย้อนหลัง, Gaining/Losing (Atlas Section J)
+   - **Customer Concentration** — top 3–5 + % revenue, flag >20% (Atlas Section J)
+   - **Geography Revenue Breakdown** — US/China/Europe/Other %, YoY (Atlas Section K)
+8. **SaaS Unit Economics** (Emma) — เมื่อ ticker เป็น subscription/recurring-revenue business (Growth bucket เท่านั้น): Rule of 40, NRR, LTV/CAC, CAC Payback, Magic Number, SBC dilution check | ถ้าไม่ applicable เขียน "N/A — not subscription-based" | เป็นข้อมูลเสริมป้อน Conviction score เท่านั้น **ไม่ใช่ gate ใหม่** ไม่แก้ MOS Threshold/Conviction gate ข้างต้น
+
+
+---
+
+## Tier 1 — Quick-Screen + Tier 1.5 — Lane Assignment + Learning-queue (ย้ายจาก CLAUDE.md § Pipeline — WP-T1 Fix)
+
+
+> ย้ายมาจาก `CLAUDE.md` ตาม WP-T1 (ย่อ CLAUDE.md) — เนื้อหาเดิมทุกคำ ไม่มีการเปลี่ยนความหมายของกฎ (ไฟล์นี้เป็นฉบับ .proposed รอ CIO อนุมัติเขียนจริงคู่กับ CLAUDE.md.proposed) — เพิ่มในรอบ Fix จาก Checkpoint T1 เพราะ Charlie เป็นคนทำ check 1-2 เอง ไม่ spawn agent ไม่ใช่แค่ max.md
+
+
+### Tier 1 — Quick-Screen (บังคับ — คั่นระหว่าง Scout กับ Full Pipeline, เพิ่ม 2026-09-04)
+
+> **ที่มา:** CNC (2026-09-04) เสีย token ไป ~255K เพื่อพิสูจน์สิ่งที่ดูออกได้จากตัวเลข scout เบื้องต้นแล้ว (ROIC ต่ำกว่า WACC ชัดเจน) — ก่อนหน้านี้ระบบมีแค่ 2 ระดับ (Scout ถูก → Full Pipeline แพงมาก ~200-260K token) ไม่มีอะไรคั่นกลาง Tier 1 นี้**ไม่ใช่ Return-side locked rule** — เป็น resource-triage layer เท่านั้น ไม่แตะ MOS threshold/conviction gate/40-30-30 weight ที่ยังล็อกเหมือนเดิม
+
+**ใครทำ (v2 — แก้ 2026-09-05 หลัง live test QCOM เจอว่า check 3 แบบเดิมกินคุ้มไม่คุ้ม):**
+- Check 1-2 (เลขคณิตล้วนๆ จากตัวเลขที่ scout มีอยู่แล้ว) → **Charlie ทำเอง ไม่ spawn agent** เป็น routing decision ไม่ใช่ investment judgment (ไม่ขัดกับ "ไม่วิเคราะห์เองเด็ดขาด") **นี่คือตัวกรองจริงตัวเดียวที่ SKIP ได้** — ติดข้อไหนข้อหนึ่ง = SKIP ทันที ต้นทุนเกือบ 0
+- Check 3 (red-flag search) → **Charlie ทำเอง ไม่ spawn Bear-lite แล้ว** (เดิม spawn subagent ใช้ ~43K token/ครั้งจาก agent framework overhead — พบจาก live test QCOM 2026-09-05 ว่าแพงเกินคุ้ม เพราะเคสส่วนใหญ่ไม่ติด check 1-2 อยู่แล้วต้องเข้า check 3 ทุกที ทำให้เสีย 43K ทุกตัวโดยไม่ได้กรองอะไรออกเพิ่ม) **check 3 ไม่ใช่ gate อีกต่อไป — เป็นแค่ context flag ส่งต่อให้ Bear ใน Full Pipeline** ไม่ตัดสิน SKIP เอง (เหตุผลเสริม: red flag แบบ GCT — insider selling/governance — ควรได้ Bear ประเมินเต็มรูปแบบ ไม่ใช่ Charlie ตัดสินเองว่าน่าเชื่อถือพอจะ SKIP หรือไม่ ตรงกับ CIO's learning-goal ที่อยากได้ analysis เต็มสำหรับเคสก้ำกึ่ง)
+
+**เกณฑ์ SKIP (รันตามลำดับ — ติดข้อไหนข้อหนึ่ง = REJECT/SKIP ทันที [`QUICK-SCREEN SKIP`], ไม่ติดสักข้อ = ไป Tier 1.5 Lane Assignment ด้านล่าง [ไม่ใช่ Full Pipeline ตรงๆ อีกต่อไป]):**
+
+| # | เช็ค | ข้อมูลจาก | เกณฑ์ SKIP | ถ้าไม่ถึงเกณฑ์ |
+|---|---|---|---|---|
+| 1 | ROIC แย่แค่ไหน | Scout Filter C | ROIC < 0.5× WACC **และ** แย่ลงต่อเนื่อง 2 ปี+ | → เช็ค 2a |
+| 2a | ราคาแพงเวอร์แค่ไหน | Scout Filter B/D → naive FV (FCF÷WACC no-growth perpetuity, normalized FCF) | ราคาปัจจุบัน **> 1.5× naive FV** | → เช็ค 2b |
+| 2b | ราคาไม่มีที่ว่างให้ MOS เลยไหม (bidirectional — เพิ่ม 2026-09-06 `TRIAL`) | Scout Filter D naive FV | ราคาปัจจุบัน **อยู่ภายใน ±10% ของ naive FV** (Value bucket: ไม่มีทาง clear MOS ≥15% หลัง DCF เต็ม) **หรือ** ราคา > 0.95× naive FV สำหรับ Growth bucket | → ไม่ติดข้อไหนเลย → **Tier 1.5 Lane Assignment** |
+
+**Check 2 bidirectional (เพิ่ม 2026-09-06 `TRIAL`):** เดิม SKIP เฉพาะขาแพงเวอร์ (>1.5×). เพิ่มขา SKIP กลาง — ราคาที่ "ไม่แพงจนเวอร์ แต่ก็ไม่มีที่ว่างให้ MOS clear" (±10% ของ naive FV). Charlie ทำเองเป็น arithmetic routing ไม่ spawn agent. Calibration: PGR ($205.90 vs naive FV ~$200 = +2.9%) / DXCM (+0.4%) / ABBV (+0.06%) / APTV (−6%) / ICE (+8.4%) ติดขา 2b ทุกตัว — SKIP ฟรี แทนที่จะเสีย ~200K/ตัว
+
+**Check 3 (enrichment เท่านั้น ไม่ gate):** Charlie WebSearch เอง 1-2 ครั้ง "[TICKER] short seller report" / "insider selling 2026" — ถ้าเจออะไร ใส่เป็น note แนบไปกับ dispatch ให้ Bear (fast-track full pipeline) หรือ Bear-lite (learning-queue) **ไม่ว่าจะเจอหรือไม่เจอ ก็ยังส่งเข้า Tier 1.5 Lane Assignment เหมือนกัน** — check 3 ไม่ทำให้ SKIP และไม่ตัดสิน lane (lane มาจาก Filter D+E) แต่ red flag แบบ governance/insider-selling อาจดึง candidate ที่ก้ำกึ่งลง learning-queue แทน fast-track
+
+**Token cost (v2, calibrated จาก live test QCOM 2026-09-05):** check 1-2 ≈ 0 · check 3 ≈ 1-3K (Charlie WebSearch ตรงๆ ไม่ spawn agent, ถูกกว่า Bear-lite เดิม ~15-40 เท่า) → SKIP ที่ check 1-2 ใช้ ~0-3K รวม, ผ่านไป Full Pipeline เสียแค่ ~1-3K เพิ่มจากเดิม (ไม่ใช่ 43K แบบ v1)
+
+**Calibration:** MU (2026-08-27, ราคา $918 vs naive FV ~$292 = 3.1×) ติดเช็ค 2 ชัดเจน — ตรงกับผล full pipeline จริง (MOS -68.2%) → SKIP ฟรี | GCT (2026-08-30, ROIC 23%>>WACC, MOS+7.7%) ไม่ติดเช็ค 1-2 → ไป Full Pipeline พร้อม flag จาก check 3 (ถ้าเจอ insider-selling signal ตอนนั้น) ให้ Bear ประเมินเต็มรูปแบบ ไม่ใช่ Charlie ตัดสินเอง | QCOM (2026-09-05) ไม่ติดเช็ค 1-2 → ไป Full Pipeline โดยเสีย check 3 แค่ ~1-3K แทน 43K แบบเดิม
+
+**คาดหวังตามจริง:** ประหยัดเฉพาะเคสแพงเวอร์ชัดเจนที่ติด check 1-2 เท่านั้น (~20-22% ของ candidate ในอดีต, ~200K/เคส) — เคสที่เหลือเสีย overhead แค่ ~1-3K ไม่ใช่ 43K แล้ว ทำให้ไม่มีต้นทุนแฝงที่กัดกินกำไรสุทธิเหมือน v1
+
+**Logging:** บันทึกใน `portfolio/deployment_log.md` เป็น tag แยก **`QUICK-SCREEN SKIP`** ไม่ปนกับ `SKIPPED` ปกติ (ที่มาจาก full pipeline fail gate) เพื่อไม่ให้ Vera's Funnel Health tracking สับสนระหว่าง "กรองถูกตั้งแต่ต้น" กับ "ผ่าน full pipeline แล้ว fail gate"
+
+### Tier 1.5 — Lane Assignment (เพิ่ม 2026-09-06 `TRIAL — review 2026-12-31` — respect CIO learning objective)
+
+หลัง candidate ผ่าน Tier 1 (ไม่ SKIP) Charlie จัด lane จาก Scout Filter D + E:
+
+| Lane | เงื่อนไข | Pipeline | Token budget |
+|------|---------|----------|--------------|
+| **Fast-track** | ผ่าน Filter D ชัด (ราคา ≤ 0.80× naive FV) **และ** Filter E ครบ 3/3 | Full pipeline ปกติ (Atlas → Emma∥Quinn → Bear → Charlie → Morgan QA → Leo → Vera → Max) | ~200–255K |
+| **Learning-queue** | ก้ำกึ่ง — ผ่าน A+B+C แต่ Filter D อยู่ 0.80–0.90× **หรือ** Filter E ผ่านแค่ 2/3 **หรือ** beaten-down reason จัดกลุ่มไม่ชัด | **Tier 1.5 lightweight เท่านั้น:** Emma standalone FV (DCF + moat + 1 peer table) + Bear-lite challenge (5 risks + 3 bear-flip) — **ไม่มี Atlas Data Package เต็ม / ไม่มี Quinn / ไม่มี Morgan QA / ไม่ update dashboard REPORTS** | ~30–50K |
+| **Reject** | ไม่ผ่าน A/B/C **หรือ** Filter D > 0.90× **หรือ** Filter E 0–1/3 **หรือ** beaten-down reason = permanent impairment | บันทึก `QUICK-SCREEN SKIP` ใน deployment_log.md | ~0–3K |
+
+**Learning-queue output:** journal เข้า `agent_notes/charlie/learning_queue_YYYY-MM.md` (ไฟล์เดียวต่อเดือน, append) — ระบุ ticker / lightweight FV / conviction estimate / ทำไมไม่ fast-track / 6-month price checkpoint date. **ไม่เข้า `portfolio/decisions.md` เป็น formal recommendation** เว้นแต่ CIO สั่งยกระดับ
+
+**CIO override (บังคับมีทางออก):** CIO สั่ง fast-track candidate ใดก็ได้ตรงๆ — bypass lane assignment ทั้งหมด (precedent FSLR 2026-09-03)
+
+**ยกระดับ learning-queue → fast-track เมื่อ:** (a) Emma lightweight FV พบ MOS ≥ 25% (Filter D miscalibrated ทางอนุรักษ์เกิน) **หรือ** (b) overhang ที่กด Filter E resolve จริง (litigation dismissed, legislation passed, China stabilizes) **หรือ** (c) ราคา pull back ≥ 15% เพิ่มจากตอน scout
+
+### Pipeline Status Check (บังคับ — เพิ่ม 2026-12-07 ตาม WP7 Fix จาก Checkpoint E ข้อ 6)
+ก่อน resume หรือ dispatch stage ใดของ ticker ไหนก็ตาม (รวมถึง Full Pipeline ด้านบนและ re-analysis) ให้รัน `node scripts/pipeline_status.js <TICKER>` ก่อนเสมอ — อ่านผล `nextStage` แล้ว dispatch แค่ stage นั้นครั้งละ 1 stage เท่านั้น ห้ามเริ่ม pipeline ใหม่ทั้งหมดหรือ dispatch stage ที่ `status.json` บอกว่า `done`/`legacy` ไปแล้วซ้ำ ถ้าชน usage limit กลางทาง ไม่ต้องแก้ไฟล์ status เอง รอบถัดไปรัน `pipeline_status.js <TICKER>` ใหม่จะได้ `nextStage` เดิมเอง (deterministic, ไม่ใช้ LLM ตัดสิน)

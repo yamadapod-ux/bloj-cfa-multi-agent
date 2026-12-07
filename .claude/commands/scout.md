@@ -23,7 +23,7 @@ Read portfolio/watchlist.md   ← อ่านทั้ง 3 live tables: Re-Ana
 Read dashboard/portfolio.js   ← เช็คว่า ticker ไหนกลายเป็น position (open/closed) แล้วบ้าง
 ```
 
-สำหรับทุก ticker ใน live tables เช็คตาม **De-list Rules** (CLAUDE.md § Scout Pipeline):
+สำหรับทุก ticker ใน live tables เช็คตาม **De-list Rules** (เนื้อหาเต็มอยู่ใน `.claude/agents/max.md` § De-list Rules — ย้ายจาก CLAUDE.md ตาม WP-T1):
 
 | # | เงื่อนไข | Threshold |
 |---|---------|-----------|
@@ -58,7 +58,7 @@ Read portfolio/positions.md                 ← sector ไหน over-weight แ
 
 ### Step 2 — เลือก Hunting Ground (VALUE-FIRST — แก้ 2026-09-01)
 
-**หลักการ:** ล่าในที่ที่ตลาด**เกลียด/ทิ้ง**แล้ว — ที่ที่ MOS มีได้จริง ไม่ใช่ที่ที่ momentum อยู่ (ดู CLAUDE.md § Scout Filter Rules — VALUE-FIRST)
+**หลักการ:** ล่าในที่ที่ตลาด**เกลียด/ทิ้ง**แล้ว — ที่ที่ MOS มีได้จริง ไม่ใช่ที่ที่ momentum อยู่ (เนื้อหาเต็มอยู่ใน `.claude/agents/max.md` § Scout Filter Rules — VALUE-FIRST — ย้ายจาก CLAUDE.md ตาม WP-T1)
 
 1. **หมุน sector mandate ทุก round** — ดู `## Scout History` ว่า 3–4 round ล่าสุด scan sector ไหนไปแล้ว → round นี้เลือก sector ที่ยังไม่ได้ทำ / ที่เพิ่ง de-rate
    - Sector ที่มักมี de-rated value ปี 2026: managed care / health insurance, beaten-down pharma-medtech, energy E&P + midstream, regional banks, homebuilders, materials/chemicals, industrials ที่ cyclical, consumer discretionary ที่โดน tariff
@@ -82,10 +82,12 @@ WebSearch: "[sector] stocks trading below book value / historical multiple 2026 
 
 ---
 
-### Step 4 — Filter ตาม Scout Filter Rules VALUE-FIRST (CLAUDE.md — ใช้เกณฑ์นี้เท่านั้น)
+### Step 4 — Filter ตาม Scout Filter Rules VALUE-FIRST
 
-**Primary — candidate ต้องผ่านทั้ง A + B + C + D + E** (D/E `TRIAL — review 2026-12-31`, ดู CLAUDE.md § Scout Filter Rules สำหรับ exact text):
-- **A. Beaten-down ด้วยเหตุผลที่ถูกต้อง (บังคับ):** ราคาลง **≥ 20% จาก 52W high** (แก้ 2026-09-13 จากเดิม ≥30% — ดู CLAUDE.md § Scout Filter Rules) (WebSearch ≥2 sources) **+ ระบุ "beaten-down reason"**: ✅ cyclical/sentiment/temporary → ผ่าน · ❌ permanent earnings-power impairment (structural demand loss ที่ mgmt ยืนยัน / secular decline / regulatory regime change default-bearish / moat erosion วัดได้) → deprioritize/reject · ไม่ชัด → 2 มุม + default learning-queue
+> ⚠️ **สำคัญ (เพิ่ม WP-T1 Fix 2026-12-03):** `/scout` รันใน session หลัก ซึ่ง**ไม่โหลด** `.claude/agents/max.md` โดยอัตโนมัติ (ต่างจาก subagent ที่โหลดไฟล์ของตัวเองเสมอ) — **ก่อนทำ Step 4 ต้อง `Read .claude/agents/max.md` ส่วน "Scout Filter Rules" ก่อนเสมอ** เพื่อให้เห็นเกณฑ์ A–E ฉบับเต็ม (exact text, calibration, threshold) ไม่ใช่แค่สรุปย่อด้านล่างนี้
+
+**Primary — candidate ต้องผ่านทั้ง A + B + C + D + E** (D/E `TRIAL — review 2026-12-31`, ดู `.claude/agents/max.md` § Scout Filter Rules ที่ Read มาแล้วข้างบน สำหรับ exact text):
+- **A. Beaten-down ด้วยเหตุผลที่ถูกต้อง (บังคับ):** ราคาลง **≥ 20% จาก 52W high** (แก้ 2026-09-13 จากเดิม ≥30% — ดู `.claude/agents/max.md` § Scout Filter Rules) (WebSearch ≥2 sources) **+ ระบุ "beaten-down reason"**: ✅ cyclical/sentiment/temporary → ผ่าน · ❌ permanent earnings-power impairment (structural demand loss ที่ mgmt ยืนยัน / secular decline / regulatory regime change default-bearish / moat erosion วัดได้) → deprioritize/reject · ไม่ชัด → 2 มุม + default learning-queue
 - **B. Cheap:** FCF yield > 6% **หรือ** EV/EBITDA bottom-third ของ 5Y history **หรือ** P/B < 5Y median (financials)
 - **C. Real business:** ROIC > WACC + ไม่ใช่ secular structural decline industry
 - **D. Credible valuation gap:** naive FV = **normalized/mid-cycle FCF ÷ WACC** (no-growth perpetuity). Street PT cross-check ≥2 แหล่ง. **fast-track:** ราคา ≤ 0.80× naive FV · **learning-queue:** 0.80–0.90× · **ตกรอบ:** > 0.90× หรือ ±10% ของ naive FV
@@ -97,7 +99,7 @@ WebSearch: "[sector] stocks trading below book value / historical multiple 2026 
 - ห้ามซ้ำกับที่ถืออยู่ (`dashboard/portfolio.js`), เคยวิเคราะห์ไปแล้ว, หรืออยู่ใน watchlist ปัจจุบัน (live table + Archive)
 - Sector ซ้ำได้ แต่ **ต้องหมุน mandate** (ห้ามกระจุก sector เดียวหลาย round ติด)
 
-**ทุก candidate ที่ผ่าน → ต้องกำหนด entry zone (price range) + stop ตั้งแต่ scout** (Scout → Analysis SLA — CLAUDE.md) **+ lane ที่แนะนำ** (fast-track / learning-queue จาก Filter D+E — Charlie จัด lane สุดท้ายที่ Tier 1)
+**ทุก candidate ที่ผ่าน → ต้องกำหนด entry zone (price range) + stop ตั้งแต่ scout** (Scout → Analysis SLA — ดู `.claude/agents/max.md`) **+ lane ที่แนะนำ** (fast-track / learning-queue จาก Filter D+E — Charlie จัด lane สุดท้ายที่ Tier 1 ตาม `.claude/agents/charlie.md` § Tier 1.5 — Lane Assignment)
 
 เลือก 3–6 ตัวที่ผ่าน A+B+C+D+E ชัดเจน — ถ้าหาไม่ครบ 3 ตัว **ให้รายงานว่า "sector นี้ยังไม่มี value ที่ชัดเจน" ดีกว่าฝืนใส่ตัวที่ไม่ผ่าน A/D**
 

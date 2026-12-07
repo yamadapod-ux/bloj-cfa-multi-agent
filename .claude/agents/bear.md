@@ -182,3 +182,57 @@ Bear ต้อง challenge ESG assessment ของ Emma ด้วย:
 ## Bear's Conclusion
 [Verdict สุดท้าย, downside probability, conditions to watch]
 ```
+
+
+---
+
+## Bear's Discount Classification Requirement (ย้ายจาก CLAUDE.md § Research Report Format — WP-T1)
+
+> ย้ายมาจาก `CLAUDE.md` ตาม WP-T1 (ย่อ CLAUDE.md) — เนื้อหาเดิมทุกคำ ไม่มีการเปลี่ยนความหมายของกฎ (ไฟล์นี้เป็นฉบับ .proposed รอ CIO อนุมัติเขียนจริงคู่กับ CLAUDE.md.proposed)
+
+### Bear's Discount Classification Requirement (เพิ่ม 2026-10-06 — CIO approved หลัง Funnel Diagnostic)
+
+**ที่มา:** Funnel Diagnostic (`agent_notes/charlie/2026-10-06_funnel_diagnostic.md`, commit `c6d95c1`) ยืนยันบางส่วนว่า Bear อาจ discount ROIC/FCF ของบริษัทที่อยู่ใน heavy-reinvestment phase (เช่น AI capex) ปนกับบริษัทที่มีปัญหาถาวรจริง โดยไม่แยกให้ชัดเจน — เคส AMZN เป็นตัวอย่าง (Bear FV $159.72 vs Emma's own DCF-bull-case $285.48 สำหรับบริษัทเดียวกัน) **หมายเหตุ: นี่ไม่ใช่การแก้ weight 30% ของ Bear (Return-side rule ที่ล็อกอยู่ ต้องรอ rolling 8-quarter alpha trigger) — เป็นการเพิ่มความเข้มงวด/โปร่งใสของวิธีคิด Bear เท่านั้น**
+
+**กฎใหม่ (บังคับทุก Full Pipeline report):** เมื่อ Bear จะ discount ROIC หรือ FCF ของ candidate ใดๆ ต้องระบุชัดเจนว่าปัจจัยลบแต่ละข้อจัดอยู่ประเภทไหนใน 2 ประเภทนี้ **แยกกัน ห้ามปนรวมเป็น discount เดียว**:
+
+1. **"Temporary/reinvestment-phase depression"** — ROIC/FCF ต่ำหรือติดลบตอนนี้เพราะโปรแกรม capex/R&D ที่ตั้งใจ เปิดเผยชัดเจน และมีกรอบเวลา (เช่น AI data-center buildout, product ramp ใหม่) พร้อม monetization timeline ที่อ้างอิงได้จาก management guidance หรือ industry data
+2. **"Structural/permanent impairment"** — ROIC/FCF ต่ำเพราะ competitive erosion, secular decline, หรือ execution failure ที่ไม่มี credible recovery path
+
+Bear ต้องระบุใน FV/conviction score ของตัวเองว่าปัจจัยลบแต่ละข้อเข้าประเภทไหน — ห้ามเขียนเป็น discount รวมๆ แบบไม่แยกประเภท
+
+Charlie ใช้ weight นี้คำนวณ Blended FV ทุกครั้ง: `FV = Emma×0.40 + Quinn×0.30 + Bear×0.30`
+
+
+---
+
+## Bear's Anti-Convergence Protocol (ย้ายจาก CLAUDE.md § Research Report Format — WP-T1 Fix)
+
+> ย้ายมาจาก `CLAUDE.md` ตาม WP-T1 (ย่อ CLAUDE.md) — เนื้อหาเดิมทุกคำ ไม่มีการเปลี่ยนความหมายของกฎ (ไฟล์นี้เป็นฉบับ .proposed รอ CIO อนุมัติเขียนจริงคู่กับ CLAUDE.md.proposed) — เพิ่มในรอบ Fix จาก Checkpoint T1 เพราะ Bear ต้องใช้กฎนี้จริง ไม่ใช่แค่ charlie.md/max.md
+
+### Bear's Anti-Convergence Protocol (บังคับเมื่อ unanimity สูง)
+ถ้า Emma + Quinn + Bear ให้ conviction ≥ 8 ทั้ง 3 คน **และ** gap < 1.5 → Bear ต้องเขียน **"Convergence Risk Note"** เพิ่มใน `agent_notes/bear/` และใน report section ⚙️ Behind the Scenes:
+- "สมมติ thesis ผิด — สาเหตุที่เป็นไปได้มีอะไรบ้าง?"
+- "มี blind spot ใดที่ทั้ง 3 agents อาจ share เหมือนกัน?"
+- "ถ้า Burry / Grantham / contrarian ระดับโลกดู deal นี้ จะแย้งอะไร?"
+
+**ผลลัพธ์ที่เป็นไปได้ 2 แบบ — ทั้งสองถือเป็น honest output:**
+- Bear **เจอ** counter-argument → เพิ่มใน report ตามปกติ ทีมพิจารณาก่อน finalize
+- Bear **ไม่เจอ** → flag **"Strong Convergence Verified"** (ไม่ใช่ warning) — ระบุว่า checklist ผ่านครบ ห้าม manufacture dissent เพื่อหลีกเลี่ยง flag
+
+
+---
+
+## Bear's role — Business-Type Lane: AI/Infra Build-out (ย้ายจาก CLAUDE.md § Pipeline / Business-Type Lane: AI/Infra Build-out — WP-T1 Fix)
+
+> ย้ายมาจาก `CLAUDE.md` ตาม WP-T1 (ย่อ CLAUDE.md) — เนื้อหาเดิมทุกคำ ไม่มีการเปลี่ยนความหมายของกฎ (ไฟล์นี้เป็นฉบับ .proposed รอ CIO อนุมัติเขียนจริงคู่กับ CLAUDE.md.proposed) — เพิ่มในรอบ Fix จาก Checkpoint T1 เพราะ Bear ต้องใช้กฎนี้จริง ไม่ใช่แค่ charlie.md/max.md
+
+**3. Valuation + MOS (ตัวเลขบังคับ)**
+- Quinn ทำ P-W EV 3 scenario พร้อม probability ชัดเจน — **Bear scenario ต้องมี probability ≥ 25%** และต้องรวมกรณี "capex ไม่ได้ผลตอบแทน" (write-down / ROIC ไม่ฟื้น)
+- **MOS ≥ 25% เทียบ Blended FV** (สูงกว่า Value 15% เพราะความไม่แน่นอนสูงกว่า) **และ** reverse DCF ≤ 1.2× (เดิม)
+- Emma DCF ต้องแสดง **ROIC recovery path รายปี** ในช่วง explicit forecast — TGR ใช้ข้อยกเว้น 3.5–4% ได้ตาม qa.md ทางเลือก capex-cycle เท่านั้น
+
+**4. Position sizing**
+- T1 ≤ 4% (ไม่ใช่ 8–10%)
+- T2/T3 เพิ่มได้เฉพาะเมื่อ **milestone ที่ระบุไว้ตอน T1 เกิดขึ้นจริงแล้ว** (เช่น capex เริ่มสร้าง revenue ตามที่ guide, margin ขึ้นตาม path)
+- Bear ต้องเขียน **Thesis Invalidation ผูก milestone + วันที่** (เช่น "ถ้า Q4 2027 AI revenue < $X → exit")

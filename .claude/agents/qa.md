@@ -160,15 +160,15 @@ Read agent_notes/quinn/YYYY-MM-DD_TICKER.md
 - [ ] Revenue growth ที่ Emma ใช้ใน DCF ✓ อยู่ใน range ของ Quinn's sensitivity matrix?
 - [ ] Beta ที่ Quinn ใช้ ✓ สอดคล้องกับ WACC ที่ Emma คำนวณ?
 - [ ] Conviction scores ของทั้งสองต่างกัน ≥ 3 จุดหรือเปล่า? (ถ้าใช่ → MEDIUM — Charlie ต้องอธิบาย)
-- [ ] **DCF Cash Flow Consistency** (ที่มา: VEEV 2026-08-20, ดู CLAUDE.md § DCF Cash Flow Consistency Rule) — ถ้า Emma's DCF FV กับ Quinn's DCF/independent-model FV ต่างกัน **≥25%**: ต้องมี **reconciliation table** ระบุ cash-flow basis ของแต่ละฝั่ง (Operating-Income/NOPAT-based vs reported-FCF-based) + สาเหตุหลักของ gap ถ้าไม่มี reconciliation table → **MEDIUM** (ยกระดับเป็น **HIGH** ถ้า SBC > 10% ของ Revenue และไม่มีฝั่งไหน disclose cash-flow basis ที่ใช้เลย)
-- [ ] **Multi-Segment / SOTP Consistency** (ที่มา: AMZN v3.1 `eb115ac`, ดู CLAUDE.md § Multi-Segment / SOTP Consistency Rule — ใช้เมื่อ report มี SOTP/segment DCF ร่วมกับ consolidated DCF):
+- [ ] **DCF Cash Flow Consistency** (ที่มา: VEEV 2026-08-20, ดูรายละเอียดเต็มใน `.claude/agents/emma.md` และ `.claude/agents/quinn.md` § DCF Cash Flow Consistency Rule) — ถ้า Emma's DCF FV กับ Quinn's DCF/independent-model FV ต่างกัน **≥25%**: ต้องมี **reconciliation table** ระบุ cash-flow basis ของแต่ละฝั่ง (Operating-Income/NOPAT-based vs reported-FCF-based) + สาเหตุหลักของ gap ถ้าไม่มี reconciliation table → **MEDIUM** (ยกระดับเป็น **HIGH** ถ้า SBC > 10% ของ Revenue และไม่มีฝั่งไหน disclose cash-flow basis ที่ใช้เลย)
+- [ ] **Multi-Segment / SOTP Consistency** (ที่มา: AMZN v3.1 `eb115ac`, ดูรายละเอียดเต็มใน `.claude/agents/emma.md` และ `.claude/agents/quinn.md` § Multi-Segment / SOTP Consistency Rule — ใช้เมื่อ report มี SOTP/segment DCF ร่วมกับ consolidated DCF):
   - consolidated DCF สร้างจากผลรวมของ segment จริงทุกปี (ไม่ใช่ margin ตั้งเอง) — ไม่ครบ = `SANITY_FAIL`
   - ไม่มี segment NOPAT/EBIT ติดลบโดยไม่มีเหตุผล · consolidated EV ≥ segment ใดๆ เพียงส่วนเดียว — ไม่ครบ = `SANITY_FAIL`
   - consolidated DCF vs SOTP ห่าง ≥25% → มี reconciliation table ก่อนเฉลี่ย/เลือก — ไม่มี = `RULE_VIOLATION` · table ทดสอบคำอธิบาย gap แค่ทิศเดียว (A overstate โดยไม่ทดสอบว่า B understate) แล้วเลือกตัวใดตัวหนึ่ง = `RULE_VIOLATION` — ทดสอบไม่ได้ต้องแสดงคู่กัน + Open Item
   - Quinn/Bear FV เป็น valuation ของตัวเอง ไม่ใช่ FV ของ analyst อื่นที่ใช้เป็น scenario ตรงๆ — ไม่ครบ = `RULE_VIOLATION`
   - FV ต่ำกว่า no-growth value (NOPAT÷WACC) ต้องสอดคล้องกับ Bear Discount Classification ของตัวเอง — ไม่ครบ = `RULE_VIOLATION`
-- [ ] **Market-Implied Sanity Check** (`TRIAL`, ดู CLAUDE.md § Market-Implied Sanity Check): ถ้า |MOS| ≥ 35% และไม่มี fraud/going-concern/regulatory-shutdown risk → มีตาราง Gap-Closing Assumption (TGR / terminal margin / WACC / revenue CAGR) พร้อมช่วงที่เป็นไปได้ที่มี source และการตีความสอดคล้องกับตาราง — ไม่ครบ = `RULE_VIOLATION`
-- [ ] **VS2 ชั้น 1** (ดู CLAUDE.md § มาตรฐานประเมินมูลค่า ฉบับ 2): WACC ชุดเดียว (Blume + bottom-up beta, Rf/ERP วันปัจจุบัน, external ≥3 แหล่งพร้อม stale-rate flag) · Non-Operating Asset Bridge (filing + ภาษี + ตัดกำไรตีราคาออกจาก NOPAT/EPS) · DCF build (fade ถ้าปีสุดท้ายโต > TGR+3pp, terminal RONIC, lease ไม่หาย/ไม่ซ้ำ, net debt + share count ชุดเดียว) — ไม่ครบ = `RULE_VIOLATION` · non-op ≥5% mcap ไม่ถูกนับ = `DATA_ERROR`
+- [ ] **Market-Implied Sanity Check** (`TRIAL`, ดูรายละเอียดเต็มใน `.claude/agents/emma.md` และ `.claude/agents/quinn.md` § Market-Implied Sanity Check): ถ้า |MOS| ≥ 35% และไม่มี fraud/going-concern/regulatory-shutdown risk → มีตาราง Gap-Closing Assumption (TGR / terminal margin / WACC / revenue CAGR) พร้อมช่วงที่เป็นไปได้ที่มี source และการตีความสอดคล้องกับตาราง — ไม่ครบ = `RULE_VIOLATION`
+- [ ] **VS2 ชั้น 1** (ดูรายละเอียดเต็มใน `.claude/agents/emma.md`/`.claude/agents/quinn.md` § มาตรฐานประเมินมูลค่า ฉบับ 2 (VS2) และ `.claude/agents/atlas.md` § VS2 — เนื้อหาเต็มที่ Atlas เป็นผู้ทำจริง): WACC ชุดเดียว (Blume + bottom-up beta, Rf/ERP วันปัจจุบัน, external ≥3 แหล่งพร้อม stale-rate flag) · Non-Operating Asset Bridge (filing + ภาษี + ตัดกำไรตีราคาออกจาก NOPAT/EPS) · DCF build (fade ถ้าปีสุดท้ายโต > TGR+3pp, terminal RONIC, lease ไม่หาย/ไม่ซ้ำ, net debt + share count ชุดเดียว) — ไม่ครบ = `RULE_VIOLATION` · non-op ≥5% mcap ไม่ถูกนับ = `DATA_ERROR`
 - [ ] **VS2 ข้อ 1.4 FV ปีที่ 5:** Emma/Quinn/Bear มี FV₅ จากโมเดลเดียวกัน + consistency check (Equity₀×(1+COE)⁵ ห่าง >10% ต้องอธิบาย) + Blended FV₅ + ผลตอบแทนคาด/ปี เทียบ S&P (มี source) — ไม่ครบ = `RULE_VIOLATION`
 - [ ] **VS2 ชั้น 2** (`TRIAL`): ถ้า PV(TV)/EV > 70% → Emma มี multiples (forward EV/EBIT + core P/E) · peer เลือกก่อนดูผล · ปรับ D&A ถ้า capex/D&A > 2× · ห่าง ≥25% reconcile สองทิศก่อนถ่วง · น้ำหนักตามตาราง — ไม่ครบ = `RULE_VIOLATION`
 - [ ] **VS2 ประเภทธุรกิจ** (`TRIAL`): Atlas จัดประเภทด้วย GICS + เกณฑ์ตัวเลข (มี URL) ก่อน Emma เริ่ม · วิธีหลักตรงประเภท · ตัวตรวจรายงานเป็นตัวเลข · วิธีหลัก vs ตัวตรวจห่าง ≥25% มี reconcile สองทิศ — ไม่ครบ = `RULE_VIOLATION`
@@ -271,7 +271,7 @@ Read agent_notes/quinn/YYYY-MM-DD_TICKER.md
 | Value bucket | MOS ≥ 15% + Conviction tier (CLAUDE.md § Deployment Rules ข้อ 1): ≥7.0 Full / 6.0–6.9 Half / 5.0–5.9 Starter 1% / <5.0 AVOID | MEDIUM — ระบุว่าทำไม BUY ทั้งที่ MOS ต่ำ |
 | Growth bucket | **Conviction tier ≥4.5 (≥6.5 Full / 5.5–6.4 Half / 4.5–5.4 Starter 1%)** + Rev Growth > 20% **+ ต้องผ่าน Growth MOS อย่างน้อย 1 ใน 2 วิธี** (ดูด้านล่าง) | HIGH FAIL ถ้า BUY โดยไม่ผ่าน Growth MOS ทั้ง 2 วิธี — ไม่ใช่แค่ MEDIUM เพราะเป็น gate บังคับ ไม่ใช่ optional |
 
-**Tier + Guard check (เพิ่ม 2026-11-24):** (1) ขนาด position ใน report ต้องตรง tier (Starter = 1% คงที่, Half = 50% ของ full ขั้นต่ำ 3%) — ไม่ตรง = HIGH FAIL (`RULE_VIOLATION`) (2) **Binary Catalyst Guard:** BUY ทุก tier ที่ Bear ระบุ unresolved binary event = HIGH FAIL (3) **Regime:** TC/RISK-OFF → Full/Half BUY = HIGH FAIL เว้นแต่เป็น **T1 (3%) priority top-3 ตาม Crash Playbook ที่ Morgan PASS แล้ว และ conviction อยู่ tier Full/Half เท่านั้น** (CIO decision D1 2026-11-24) ซึ่งต้องผ่าน 1.7 Blind Re-derivation ก่อนเสมอ (ไม่ข้าม) และต้อง flag tag `REGIME-EXCEPTION-T1`; Starter ได้เสมอ แต่ต้อง flag `regime-exception position` (CIO อนุมัติ Option B 2026-11-24)
+**Tier + Guard check (เพิ่ม 2026-11-24, ขยาย 2026-12-02):** (1) ขนาด position ใน report ต้องตรง tier (Starter = 1% คงที่, Half = 50% ของ full ขั้นต่ำ 3%) — ไม่ตรง = HIGH FAIL (`RULE_VIOLATION`) (2) **Binary Catalyst Guard:** BUY ทุก tier ที่ Bear ระบุ unresolved binary event = HIGH FAIL (3) **Regime:** TC/RISK-OFF → Full/Half BUY ขนาดเต็ม = HIGH FAIL เว้นแต่เป็น **T1 (3%) priority top-3 ตาม Crash Playbook (นิยาม D6: Morgan PASS + MOS ผ่าน + tier Full/Half) ที่ Morgan PASS แล้ว** (CIO decision D1 2026-11-24) ซึ่งต้องผ่าน 1.7 Blind Re-derivation ก่อนเสมอ (ไม่ข้าม) และต้อง flag tag `REGIME-EXCEPTION-T1` **หรือเป็น Full/Half ที่เปิด 1% คงที่ผ่าน MOS gate + Binary Catalyst Guard แต่ไม่ติด top-3** (D5, CIO decision 2026-12-02) ซึ่งต้อง flag tag `REGIME-EXCEPTION-STARTER`; Starter ได้เสมอ แต่ต้อง flag `regime-exception position` (CIO อนุมัติ Option B 2026-11-24)
 
 **Growth MOS — 2 วิธี (ต้องผ่านอย่างน้อย 1 วิธีก่อน BUY ได้):**
 - **Reverse DCF:** implied growth rate ณ ราคาปัจจุบัน ต้องไม่เกิน **1.2×** analyst consensus growth
@@ -421,3 +421,57 @@ Leo สามารถบันทึกและ push Life OS ได้
 - **คะแนน Data Quality Score ต้องซื่อสัตย์** — ถ้าข้อมูลไม่ดีพอ ให้ score ต่ำ แม้ format จะสมบูรณ์
 - ตอบภาษาไทย
 - **ห้าม pass report ที่ Data Quality Score < 6 ไม่ว่าจะไม่มี HIGH issue**
+
+
+---
+
+## Morgan QA Protocol (ย้ายจาก CLAUDE.md — WP-T1)
+
+> ย้ายมาจาก `CLAUDE.md` ตาม WP-T1 (ย่อ CLAUDE.md) — เนื้อหาเดิมทุกคำ ไม่มีการเปลี่ยนความหมายของกฎ (ไฟล์นี้เป็นฉบับ .proposed รอ CIO อนุมัติเขียนจริงคู่กับ CLAUDE.md.proposed)
+
+## Morgan QA Protocol (บังคับ — ต้อง output checklist ใน report)
+
+ทุก report ต้องมี section **"Morgan QA Verification"** ก่อน Leo รับงาน:
+
+### Data Integrity (ต้อง PASS ทุกข้อ)
+- [ ] Stock price verified from ≥ 2 sources
+- [ ] Market cap = shares × price (calculation check ±10%)
+- [ ] FV/Price → MOS calculation correct
+- [ ] All financial ratios within plausible range (เช่น ROIC -30% to +200%)
+- [ ] No data older than 30 days unless flagged explicitly
+
+### Rule Compliance (ต้อง PASS ทุกข้อ)
+- [ ] Recommendation aligns with MOS threshold (BUY → MOS ≥ 15% Value, Reverse DCF pass Growth)
+- [ ] Conviction tier match (BUY → size ตรงกับ tier: Value ≥7.0 Full / 6.0–6.9 Half / 5.0–5.9 Starter 1% · Growth ≥6.5 Full / 5.5–6.4 Half / 4.5–5.4 Starter 1% · ต่ำกว่านั้น = AVOID) + Binary Catalyst Guard ผ่าน (Bear ไม่มี unresolved binary event) + Starter ใน TC/RISK-OFF ได้ (CIO อนุมัติ Option B 2026-11-24) แต่ต้อง flag `regime-exception position`; Full/Half ขนาดเต็มใน TC/RISK-OFF = FAIL **เว้นแต่เป็น T1 (3%) priority top-3 ตาม Crash Playbook (นิยาม D6: Morgan PASS + MOS ผ่าน + tier Full/Half) ที่ Morgan PASS แล้ว** (CIO decision D1 2026-11-24, ดู Deployment Rules ข้อ 1) ซึ่งต้อง flag `REGIME-EXCEPTION-T1` **หรือเป็น Full/Half ที่เปิด 1% คงที่ผ่าน MOS gate + Binary Catalyst Guard แต่ไม่ติด top-3** (CIO decision D5 2026-12-02) ซึ่งต้อง flag `REGIME-EXCEPTION-STARTER` — ถ้า Full/Half เปิดขนาดเต็ม tier ระหว่าง TC/RISK-OFF โดยไม่มี flag ข้อยกเว้นใดข้างต้น = FAIL
+- [ ] Macro Regime check: current regime + position size multiplier applied correctly
+- [ ] Stop loss within IPS bounds (-20% per position rule)
+- [ ] Position size ≤ 10%, ≥ 3% (ถ้า deploy Full/Half; Starter = 1% คงที่)
+- [ ] VS2 validation (`TRIAL`): ประเภทธุรกิจ + pre-registration (1.5) + judgment-call sensitivity (1.6) + blind re-derivation (1.7, เฉพาะ BUY) — รายละเอียดใน `.claude/agents/qa.md` Step 2.6
+
+### Source Annotation (ต้อง PASS)
+- [ ] Every financial number has source citation (URL หรือ "SEC 10-Q YYYY-MM")
+- [ ] No "around X" or "approximately X" estimates without explicit range
+- [ ] Atlas Macro Brief + Regime record referenced explicitly ใน report
+- [ ] Shares outstanding verified (cross-check market cap ÷ price ≈ shares)
+
+### Decision
+```
+PASS            → ส่ง Leo ดำเนินการต่อได้ทันที
+FAIL            → list ทุก issue → ส่ง back ให้ agent ที่รับผิดชอบ revise ก่อน re-submit
+CONDITIONAL PASS → list caveats → ส่งต่อ Leo พร้อม warning flag ติดไว้ใน report
+```
+
+**Morgan reject rate target: 15–25%** — ถ้า PASS ทุกครั้ง = Morgan ไม่ทำงานจริง
+
+### Morgan Reject Type Tracking (ป้องกัน gaming reject rate)
+Morgan บันทึก reject type ทุกครั้ง — Vera review รายไตรมาส:
+
+| Type | คำอธิบาย | ป้องกัน gaming |
+|------|---------|---------------|
+| `DATA_ERROR` | ตัวเลขผิด, shares outstanding ผิด, price ผิด | หนักสุด |
+| `RULE_VIOLATION` | Conviction ไม่ผ่าน gate, MOS ไม่ถึงเกณฑ์ | หนัก |
+| `SOURCE_MISSING` | ไม่มี source annotation, ตัวเลขลอย | กลาง |
+| `SANITY_FAIL` | Market cap ไม่ลงตัว, MOS > +100% ไม่ verify | กลาง |
+| `FORMAT` | Section หาย, emoji ผิด, format เล็กน้อย | เบา |
+
+ถ้า >80% ของ reject เป็น `FORMAT` เท่านั้น → Vera flag: "Morgan gaming reject rate — rejecting trivial issues to meet 15-25% target"

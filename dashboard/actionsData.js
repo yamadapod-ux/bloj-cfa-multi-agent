@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-07T04:02:15.837Z",
+  "generatedAt": "2026-12-07T10:50:53.237Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -497,6 +497,20 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01"
+    },
+    {
+      "id": "ACT-0036",
+      "type": "intervention",
+      "ticker": null,
+      "title": "CIO อนุมัติ 2026-12-07: เขียนไฟล์กฎจริงจาก .proposed ทั้งชุด (CLAUDE.md + 9 agent + scout.md) รวม D5-D6/WP-T1/WP-T2/Checkpoint E — สั่งย้าย max.md Pipeline Status Check + vera.md Step 4.5 เข้า .proposed ก่อนเขียนจริง",
+      "owner": "CIO",
+      "created": "2026-12-07",
+      "due": "2026-12-07",
+      "daysUntilDue": 0,
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "t1_check.py max=5 vera=0 (ตรงเป้า) · check_rule_refs.js=0 · plan_smoke.js PASS ก่อนและหลังเขียนจริง"
     }
   ]
 };
