@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-07T00:04:41.837Z",
+  "generatedAt": "2026-12-07T01:04:28.500Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -255,7 +255,7 @@ const ACTIONS_DATA = {
       "created": "2026-11-26",
       "due": "2026-12-03",
       "daysUntilDue": -4,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": "ห้ามเริ่ม WP8 จนกว่า Opus จะตรวจผ่าน",
       "evidence": "ยังไม่ถึงคิว รอ WP5/WP6/WP7/WP-T3 เสร็จก่อน (บรรทัด 40)"
