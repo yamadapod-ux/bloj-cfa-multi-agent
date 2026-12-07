@@ -87,8 +87,8 @@ const PLAN_PROGRESS = [
   {
     "id": "CheckpointD",
     "label": "Checkpoint D (หลัง WP-DB2, ก่อน WP-E E4–E7)",
-    "status": "in_progress",
-    "note": "ACT-0017 (open)"
+    "status": "done",
+    "note": "ACT-0017 (done)"
   },
   {
     "id": "WP-E-E4-E7",
@@ -123,14 +123,14 @@ const PLAN_PROGRESS = [
   {
     "id": "CheckpointE",
     "label": "Checkpoint E (หลัง WP7 + WP-T3, ก่อน WP8)",
-    "status": "in_progress",
-    "note": "ACT-0018 (open)"
+    "status": "done",
+    "note": "ACT-0018 (done)"
   },
   {
     "id": "WP8",
     "label": "WP8 — วัดต้นทุนของการไม่ลงมือ",
-    "status": "in_progress",
-    "note": "ACT-0013 (open)"
+    "status": "done",
+    "note": "ACT-0013 (done)"
   },
   {
     "id": "CheckpointC",

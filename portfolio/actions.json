@@ -434,7 +434,7 @@
       "owner": "Hermes",
       "created": "2026-11-24",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 147-149",
@@ -456,6 +456,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 2, overdue 3d"
+        },
+        {
+          "date": "2026-12-07",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "WP8 เสร็จ v1: scripts/gate_block_log.js สร้าง gate_block_summary.json/.md (51 แถว, 7 เดือน พ.ค.-พ.ย. 2026, n=51>n=4) + wire vera.md Step 4.5 — commit 030eada (บลจ CFA). v2 (join ราคาย้อนหลัง counter-factual) เหลือเป็น optional ถ้า CIO ต้องการ ไม่บล็อก WP9"
         }
       ]
     },
@@ -573,7 +579,7 @@
       "owner": "Opus",
       "created": "2026-11-26",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": "ห้ามเริ่ม WP-E E4-E7 จนกว่า Opus จะตรวจผ่าน (ดู screenshot)",
       "evidence": "ยังไม่ถึงคิว รอ WP-T1/WP-T2/WP4/WP-DB2 เสร็จก่อน (บรรทัด 39)",
@@ -607,6 +613,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 2, overdue 4d"
+        },
+        {
+          "date": "2026-12-07",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "Checkpoint D ผ่านแล้ว 2026-12-02 (รอบ 2) — ดู improvement_log.md / opus_log.md ใน CFA-ops"
         }
       ]
     },
@@ -963,7 +975,7 @@
       "owner": "Opus",
       "created": "2026-12-03",
       "due": "2026-12-05",
-      "status": "open",
+      "status": "done",
       "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": null,
@@ -979,6 +991,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 2d"
+        },
+        {
+          "date": "2026-12-07",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "Checkpoint T1 ผ่านแล้ว 2026-12-03 (รอบ 2) — รอ CIO อนุมัติเขียน CLAUDE.md จริงต่างหาก (ไม่ใช่ของ checkpoint tracking item นี้)"
         }
       ]
     },

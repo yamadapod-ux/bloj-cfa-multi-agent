@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-07T01:04:28.500Z",
+  "generatedAt": "2026-12-07T04:02:15.837Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -185,7 +185,7 @@ const ACTIONS_DATA = {
       "created": "2026-11-24",
       "due": "2026-12-01",
       "daysUntilDue": -6,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "คุยกับ hermes - แผนปรับปรุง.md บรรทัด 147-149"
@@ -241,7 +241,7 @@ const ACTIONS_DATA = {
       "created": "2026-11-26",
       "due": "2026-12-03",
       "daysUntilDue": -4,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": "ห้ามเริ่ม WP-E E4-E7 จนกว่า Opus จะตรวจผ่าน (ดู screenshot)",
       "evidence": "ยังไม่ถึงคิว รอ WP-T1/WP-T2/WP4/WP-DB2 เสร็จก่อน (บรรทัด 39)"
@@ -409,7 +409,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-03",
       "due": "2026-12-05",
       "daysUntilDue": -2,
-      "status": "open",
+      "status": "done",
       "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": null
