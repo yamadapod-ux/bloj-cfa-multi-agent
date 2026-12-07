@@ -11819,3 +11819,48 @@ Sources: [OBDC release](https://www.sec.gov/Archives/edgar/data/1655888/00016558
 **Sources:** MetaCap, myMotherLode (UNP); stockanalysis.com, FinancialContent/Cboe (NSC); Google Finance, Keenable, CNBC (CSX); Google Finance, CNBC (CNI)
 
 *Max — 2026-12-03 | Scout Round 112 (Freight Railroads, shortened scope เนื่องจาก ACT-0001 [L2] เลยกำหนด 4 วันต่อเนื่อง — 4 screened; 0 fast-track / 0 learning-queue / 4 reject [ทั้งหมด Filter A]; prune 0 de-listed, live 11 คงเดิม)*
+
+## Scout Report § Round 113 (Casual Dining / QSR Restaurants — shortened scope) — 2026-12-07
+
+**Step 0 (WP3):** `node scripts/actions.js check` ก่อนเริ่ม — เปิดอยู่ **13 เรื่อง** (ลดจาก 17 ของรอบก่อน), เลยกำหนด **9 รายการ**: **ACT-0001 [L2] owner=Charlie "ADBE escalate to full pipeline" เลย 8 วัน (due 2026-11-29)** — แย่ลงต่อเนื่องจาก R111 (3วัน)→R112 (4วัน)→**8 วัน** (ข้ามช่วง Scout Round 114 ที่ข้ามไปทั้งรอบ) + ACT-0013 [L2] Hermes เลย 6 วัน + ACT-0016/17/19 [L2] Opus เลย 4 วัน + ACT-0005/0006/0007 [L2] Charlie/Morgan เลย 3 วัน + ACT-0029 [L1] Opus เลย 2 วัน. **ACT-0028 (Max เอง — blind re-derivation ADSK) ปิดแล้ว (`done`)** — ไม่ค้างอีกต่อไป. **ACT-0024 (ADSK escalate) ปิดแล้ว** เช่นกัน (`done`, bookkeeping). จำนวนงานค้างรวมลดลง (17→13 เรื่อง, overdue 12→9) เป็นสัญญาณบวกครั้งแรกใน 5 รอบ — ไม่ข้ามรอบ แต่ **ย่อ scope ลง** (7 ticker ไม่ใช่ full 10-15) ตามกฎ WP3 เพราะ ADBE ยังเป็น L2 ที่เลยกำหนดรุนแรงที่สุดเท่าที่เคยบันทึก (8 วัน)
+
+**Prune (Step 0):** ตรวจ `dashboard/portfolio.js` + Archive — ไม่มีตัวใด stale/thesis-dead ใหม่ที่ต้อง de-list รอบนี้ (คงค่าจาก R112: live 11, Archive ไม่เปลี่ยน)
+
+**Sector:** Casual Dining / QSR Restaurants — sector ใหม่ทั้งหมด (ไม่เคยมี dedicated round; ไม่ซ้ำกับ Grocery/Food Retail หรือ Payments ที่เคยสแกน). screened: **BLMN, DIN, CAKE, JACK, CBRL, RRGB, PZZA** (DENN excluded — went private/delisted 2026-01-16, ไม่ investable อีกต่อไป)
+
+**Hard-exclusion check:** ทั้ง 7 ชื่อไม่อยู่ใน exclusion list (PODD/ZTS/NKE/MMS/SLM/CRI/NBIX/BYD/WGO/OWL), ไม่อยู่ใน `dashboard/portfolio.js`, ไม่มี formal verdict row ใน `decisions.md`
+
+### Filter A + B-Zero + C (screen-level; stockanalysis.com + finviz cross-check close 2026-12-04)
+
+| Ticker | ราคา / 52W high | % off high | A | Equity/share | B-Zero | ROIC (TTM / 5Y trend) | C |
+|---|---|---|---|---|---|---|---|
+| BLMN | $10.55 / $12.63 ([stockanalysis](https://stockanalysis.com/stocks/blmn/)) | **−16.5%** | ❌ | n/a | — | — | — |
+| CAKE | $108.53 / N/A (analyst PT $65–107, ต่ำกว่าราคาปัจจุบันทุก broker ล่าสุด) ([finviz](https://finviz.com/stock?t=CAKE)) | ไม่ beaten-down (comps +15.2% Q3, ราคาขึ้นหลัง beat) | ❌ | +$11.52 | ✅ | 10.51% | n/a (ตก A) |
+| DIN | $29.52–29.85 / $39.68 ([finviz](https://finviz.com/stock?t=DIN)) | **−20.9%** (borderline) | ✅ | **−$22.35** | ⚠️ ต้องสอบสาเหตุ | **1.22%** | ❌ << WACC |
+| CBRL | ไม่ verify 52W (ROIC ตกชัดพอไม่ต้องหา A) | n/a | — | +$21.61 | ✅ | **4.67%** | ❌ << WACC (~9%) |
+| JACK | $14.35 / $23.86 ([finviz](https://finviz.com/stock?t=JACK) + [stockanalysis](https://stockanalysis.com/stocks/jack/)) | **−39.9%** | ✅ | **−$47.06** | ✅ (treasury stock −$3.2B จาก buyback ต่อเนื่อง 2020→ปัจจุบัน, equity -818→-938 นิ่ง ไม่ใช่ขาดทุนสะสมแย่ลง) | **6.26% TTM, ลดต่อเนื่อง 11.82%(21)→7.82%(22)→6.84%(23)→6.84%(24)→6.26%(25)** ([stockanalysis ratios](https://stockanalysis.com/stocks/jack/financials/ratios/)) | ❌ <80%×WACC~9% **และกำลังแย่ลง** ไม่ผ่านข้อยกเว้น trend-up |
+| RRGB | book/sh **−$6.67**, ขาดทุนต่อเนื่อง (-$33M TTM) ([finviz](https://finviz.com/stock?t=RRGB)) | n/a | — | −$6.67 | **❌ REJECT ทันที** (equity ติดลบจาก operating losses สะสม ไม่ใช่ leverage artifact) | n/a | — |
+| PZZA | book/sh **−$13.53**, revenue −8.26% YoY, EPS −33.4% YoY ([finviz](https://finviz.com/stock?t=PZZA)) | n/a | — | −$13.53 | ⚠️ (ไม่ชัดว่า buyback หรือ operating decline — revenue/EPS กำลังแย่ลงจริง ไม่ clean case แบบ BBWI) | **6.14%** | ❌ << WACC |
+
+### Final routing — Round 113
+
+| Ticker | ผล | ตกที่ | re-screen เมื่อ |
+|---|---|---|---|
+| BLMN | ❌ reject | Filter A (−16.5%, ไม่ถึง 20%) | ราคาลงแตะ ≤$10.10 |
+| CAKE | ❌ reject | Filter A (ไม่ beaten-down, กำลังขึ้นหลัง earnings beat) | หลัง sell-off ที่ชัดเจน ไม่ใช่แค่ sentiment ระยะสั้น |
+| DIN | ❌ reject | Filter C (ROIC 1.22% << WACC) + negative equity ยังไม่ resolve | ROIC ฟื้นต่อเนื่อง ≥2 ไตรมาส |
+| CBRL | ❌ reject | Filter C (ROIC 4.67% << WACC ~9%) | ROIC ฟื้นต่อเนื่อง ≥2 ไตรมาส (EPS ttm swing ผิดปกติจาก one-time item — ต้องสอบก่อน) |
+| JACK | ❌ reject | Filter C (ROIC 6.26% declining 5Y trend, <80%×WACC) | ROIC พลิกขึ้นต่อเนื่อง ≥2 ไตรมาส (ไม่ใช่แค่ one-time gain) |
+| RRGB | ❌ reject ทันที | B-Zero (negative equity จาก operating losses สะสม) | พลิกกำไรจริง + equity เริ่มฟื้น |
+| PZZA | ❌ reject | Filter C (ROIC 6.14% << WACC) + B-Zero ⚠️ ยังไม่ชัด | revenue/EPS กลับมาโตบวก + ROIC ฟื้น |
+
+**Funnel: 7 screened (+1 excluded: DENN delisted) · 0 fast-track · 0 learning-queue · 7 reject** (Filter A 2: BLMN/CAKE · Filter C 4: DIN/CBRL/JACK/PZZA · B-Zero immediate 1: RRGB) · ไม่เพิ่ม Pending Analysis · ไม่เพิ่ม `buy_list.md` · ไม่มี fast-track → ไม่สร้าง ledger item
+
+**ข้อสังเกตส่ง Charlie/CIO:**
+1. **ACT-0001 (ADBE) ค้าง 8 วันแล้ว — เลยกำหนด 4 รอบ scout ติดต่อกันโดยไม่ขยับเลย** ควรตัดสินใจตรงๆ ว่า escalate จริงหรือปิดทิ้ง ไม่ควรปล่อยค้างต่อ
+2. Casual-dining/QSR เป็น sector ที่มี **ROIC ต่ำเป็นโครงสร้าง** (franchise/leverage-heavy business model ทำให้ negative equity เป็นเรื่องปกติ) — ชื่อที่ดูถูกที่สุด (JACK −39.9%, RRGB/PZZA negative equity) ล้วนมี ROIC แย่ลงจริงหรือขาดทุนจริง ไม่ใช่แค่ sentiment — ไม่แนะนำ re-scout sector นี้ซ้ำเร็วๆนี้ เว้นแต่ JACK/CBRL แสดง ROIC พลิกฟื้นชัดเจนใน Q ถัดไป (JACK earnings 2026-12-09 — ใกล้)
+3. Backlog รวมลดลงเป็นครั้งแรกใน 5 รอบ (17→13 เปิด, 12→9 overdue) — แนวโน้มดีขึ้นแต่ยังสูง ควรติดตามต่อว่าลดลงต่อเนื่องจริงหรือเป็น noise ชั่วคราว
+
+**Sources:** stockanalysis.com (BLMN/JACK price+ratios), finviz.com (DIN/CBRL/RRGB/PZZA/CAKE/JACK financials)
+
+*Max — 2026-12-07 | Scout Round 113 (Casual Dining/QSR, shortened scope เนื่องจาก ACT-0001 [L2] เลยกำหนด 8 วันต่อเนื่อง — 7 screened + 1 excluded [DENN]; 0 fast-track / 0 learning-queue / 7 reject [Filter A 2, Filter C 4, B-Zero immediate 1]; prune 0 de-listed, live 11 คงเดิม)*
