@@ -1,5 +1,54 @@
 # Simulated Portfolio — บลจ. CFA
 
+## 📊 Portfolio Review — 2026-12-07 (Mode 3 — Pre-Market Bangkok Run, No New US Session Closed) — Cash-Accrual-Only Update
+
+> Monday pre-market Bangkok run (07:01). Dec 4 2026 close remains the latest print (Sat Dec 5/Sun Dec 6 non-trading, Monday Dec 7 NYSE session not yet open at this cron's run time — 07:01 Bangkok = ~19:01 ET Sunday). All 5 OPEN positions + S&P 500 re-verified UNCHANGED via fresh WebSearch (ADBE $218.60 — fiscal.ai/WSJ/finabase.io/stockanalysis.com, exact match; S&P 500 7,297.07 — S&P Dow Jones Indices/portfolio-terminal.com/barchart.com/AP-WTOP/CEO Economy, 5-source exact match). Regime = 🟡 **TRANSITIONAL-CAUTIOUS** (Atlas re-call 2026-11-26, now 11 days old, not overdue). Only cash accrual moves totals.
+
+### Step 0 — Action Ledger
+`node scripts/actions.js escalate` + `check` run first — escalated 8 items this run (ACT-0005/0006/0007 L1→L2, ACT-0016/0017/0018/0019 L1→L2, ACT-0029 L0→L1). 14 OPEN items, 10 overdue: ACT-0001 (Charlie, ADBE escalation), ACT-0013 (Hermes, WP8), ACT-0016/0017/0018/0019 (Opus, checkpoints B/D/E/C), ACT-0005/0006 (Charlie, NVDA/MSFT pipelines), ACT-0007 (Morgan, thesisWatch staleness), ACT-0029 (Opus, Checkpoint T1). **0 of the 10 overdue items are owned by Max or Atlas** — nothing actionable under Step 0's primary scope this session (consistent with every prior session). Separately checked (per this run's standing instruction): no OPEN position past Morgan QA is missing a logged 1.7 Blind Re-derivation beyond the already-tracked **ACT-0028** (ADSK TRIM, now past due since 2026-12-05 — still open, not re-dispatched this run; a full blind re-derivation exceeds this session's budget alongside Task 1/2). No new ledger item opened this session.
+
+### Prices — re-verified UNCHANGED (Dec 4 2026 close, no new session)
+| Ticker | Price | Day Move |
+|---|---|---|
+| ADBE | $218.60 | unchanged |
+| NOW | $84.46 | unchanged |
+| CRM | $180.23 | unchanged |
+| REGN | $1,019.08 | unchanged |
+| ADSK | $241.93 | unchanged |
+| S&P 500 | 7,297.07 | unchanged |
+
+### Totals (cash accrual only)
+**Totals:** Invested $2,217.88 (unchanged) · Cash $7,928.87 (78.14%, +$1.65 accrual over 2 days) · Total Value **$10,146.75** (+0.02% vs prior review) · Total Return **+1.47%** · S&P 500 Return **-1.38%** (unchanged) · **Alpha +2.85%** (from +2.83%, cash-accrual drift only — no new fundamental signal).
+
+Cash accrual (Cash Yield Rule, 3.8% Fed funds proxy): $7,927.22 × 3.8%/365 × 2 days = +$1.65 → $7,928.87.
+
+### 🛑 Stop Loss Check
+🔴 **NOW** unchanged at $84.46, still below $93.00 stop, stopDist **-9.18%** — held per the **ACT-0014 pre-committed decision** (CIO-ordered 2026-11-24/25/27) through the next scheduled review on 2026-12-31, not re-triggering Max Consultation this session. All other positions comfortable (18.16% to 111.43%), unchanged from 12-05.
+
+### 🔍 Re-Analysis Trigger Check (all 5 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| ADBE | No new earnings (next 2026-12-09) | FV 87d (<90d), MOS +40.76% (positive) | N/A | small | Street PT $260-268 vs FV $369 = -27 to -29%, carried | 1/5 carried |
+| NOW | No new earnings | FV 37d (<90d), MOS +23.36% (positive — separate Stop Loss issue, covered by ACT-0014) | N/A | small vs reference | Street mean ~$154.88 vs FV $110.20 = +40.5%, carried | 1/5 carried |
+| CRM | No new earnings (Trigger #1 fired 12-04, ACT-0030 open, due 12-08) | FV 87d (<90d), MOS +47.88% (positive) | N/A | small | Street median ~$287 vs FV = -17.0%, under threshold | 0/5 new — ACT-0030 action item remains open |
+| REGN | No new earnings | FV 36d (<90d), MOS -2.50% (negative but FV fresh, <90d) | N/A | small | Street median ~$968-1000 vs FV $994.20, roughly in line | 0/5 — watch item unchanged, not a formal trigger yet |
+| ADSK | No new earnings | FV 6d (fresh, VS2 2026-12-01 re-verify) | N/A | small | n/a (fresh FV) | 0/5 — freshly re-verified |
+
+**0/5 new formal triggers fire this session** (prices unchanged from 12-05, no new fundamental events). CRM's ACT-0030 (Emma re-verify, due 12-08) remains the top open action item. REGN's negative MOS continues as a watch item, not yet a formal trigger (FV not yet stale). ADBE's next earnings (2026-12-09) is 2 days away — flagged for next session.
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-11-26 re-call) is now **11 days old** — not overdue. No action needed this session.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-05 07:00, all 5 OPEN tickers + Big 10 watchlist)
+**0 NEW HIGH-IMPACT items.** No changes to `dashboard/news.js` this session.
+
+Assessed ROUTINE/unconfirmed (not written to news.js): NVDA (Big 10, no OPEN position) — AG Todd Blanche stated on CBS "Face the Nation" (Dec 6) there's no evidence Nvidia/Huang broke the law though DOJ export-control investigations continue (incremental continuation of the already-logged saga, no new magnitude/direction change); a single-source TechPowerUp/Nikkei Asia "reportedly" report that Nvidia halted all server shipments for export-compliance re-checks (unconfirmed, no independent corroboration, no price-move data); Nvidia's Kyber Galaxy space-AI-datacenter/SpaceX product announcement and GTC D.C. product launches (routine product news). ADBE/CRM/NOW — Wisevoter and Yahoo Finance recap pieces on the already-logged Dec 2-4 events (CRM Q3 guide miss, ADBE analyst PT cuts to ~$280 avg, NOW forward-P/E-compression commentary) — all recycled, no new facts or magnitude beyond what's already in news.js/positions.md. General market items: Nasdaq/NYSE Arca launching 23/5 overnight trading (Dec 6, market-structure news, not ticker-specific).
+
+### Max's Take
+วันนี้เป็น pre-market Bangkok Monday — ตลาด NYSE ยังไม่เปิดเซสชันใหม่ (ปิดล่าสุด Dec 4) ราคาทุกตัว re-verify แล้วไม่เปลี่ยน พอร์ตขึ้นเล็กน้อยจาก cash accrual +$1.65 (2 วัน) เป็น $10,146.75 Alpha ขยับเล็กน้อยเป็น +2.85% (จาก +2.83%, เป็น drift จาก cash ไม่ใช่สัญญาณใหม่) NOW ยังหลุด stop ที่ -9.18% (ถือตาม ACT-0014 ไม่ consult ซ้ำ) REGN MOS ยังลบอยู่ที่ -2.50% (watch item, ไม่ trigger) Step 0: ไม่มี item ของ Max/Atlas ที่เลยกำหนด — ACT-0028 (1.7 Blind Re-derivation ของ ADSK TRIM) ยังเลยกำหนดต่อเนื่อง ต้องให้ความสำคัญสูงสุดในรอบที่มี budget พอสำหรับ full pipeline dispatch ข่าววันนี้ 0 HIGH-IMPACT (NVDA DOJ comment + server-halt rumor ทั้งคู่เป็น unconfirmed/continuing saga ที่ log ไว้แล้ว ไม่ใช่ catalyst ใหม่) ไม่มี trade วันนี้
+
+---
+
 ## 📊 Portfolio Review — 2026-12-05 (Mode 3 — Full Re-Mark to Dec 4 2026 Close) — 🔴 NVDA SEC 10-Q Delay Triggers Broad AI/Chip Selloff (Big 10, No Position); 🔴 NOW Stop-Loss Breach Deepens Further to -9.18% (KeyBanc PT Cut -27.3%); 🟠 REGN MOS Deepens 3rd Session to -2.50%
 
 > First new US trading day since Dec 3. S&P 500 fell **-1.47%** to **7,297.07** (-108.91 pts; AP News + portfolio-terminal.com + swingfolio.com + ad-hoc-news.de, 4-source exact match) as Nvidia delayed its Q3 FY27 10-Q filing past the SEC deadline, disclosing material weaknesses in internal controls tied to CEO Jensen Huang's conduct and an export-control review — NVDA fell -7.81% to -8%, dragging the broader AI/chip complex and Nasdaq (-2.37%) down with it. Regime = 🟡 **TRANSITIONAL-CAUTIOUS** (Atlas re-call 2026-11-26, now 9 days old, not overdue). The book rose modestly +0.08% to $10,145.10 — the ~78% cash cushion and non-AI-hardware tilt insulated it almost entirely from the index-level selloff, even as NOW fell hard on its own idiosyncratic analyst downgrade.

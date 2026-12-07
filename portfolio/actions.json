@@ -153,7 +153,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "ไม่มี reports/NVDA_2026-11* (ล่าสุด reports/NVDA_2026-05-16.md)",
       "history": [
@@ -168,6 +168,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-07",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 3d"
         }
       ]
     },
@@ -180,7 +186,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "ไม่มี reports/MSFT_*.md เลย",
       "history": [
@@ -195,6 +201,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-07",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 3d"
         }
       ]
     },
@@ -207,7 +219,7 @@
       "created": "2026-11-24",
       "due": null,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "dashboard/thesisWatch.js lines 28/48/67/87/108 — ADBE มี re-verify จริง 2026-09-11 (decisions.md:148) แต่ field ไม่ sync",
       "history": [
@@ -222,6 +234,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-07",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 3d"
         }
       ]
     },
@@ -511,7 +529,7 @@
       "created": "2026-11-26",
       "due": null,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": "ห้ามเริ่ม WP-T1 จนกว่า Opus จะตรวจผ่าน",
       "evidence": "ยังไม่ถึงคิว รอ WP3 เสร็จก่อน (คุยกับ hermes - แผนปรับปรุง.md บรรทัด 38)",
       "history": [
@@ -538,6 +556,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-07",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 4d"
         }
       ]
     },
@@ -550,7 +574,7 @@
       "created": "2026-11-26",
       "due": null,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": "ห้ามเริ่ม WP-E E4-E7 จนกว่า Opus จะตรวจผ่าน (ดู screenshot)",
       "evidence": "ยังไม่ถึงคิว รอ WP-T1/WP-T2/WP4/WP-DB2 เสร็จก่อน (บรรทัด 39)",
       "history": [
@@ -577,6 +601,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-07",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 4d"
         }
       ]
     },
@@ -589,7 +619,7 @@
       "created": "2026-11-26",
       "due": null,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": "ห้ามเริ่ม WP8 จนกว่า Opus จะตรวจผ่าน",
       "evidence": "ยังไม่ถึงคิว รอ WP5/WP6/WP7/WP-T3 เสร็จก่อน (บรรทัด 40)",
       "history": [
@@ -604,6 +634,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-07",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 4d"
         }
       ]
     },
@@ -616,7 +652,7 @@
       "created": "2026-11-26",
       "due": null,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": "ห้าม commit WP9 จนกว่า Opus จะตรวจผ่าน",
       "evidence": "ยังไม่ถึงคิว รอ WP8 เสร็จก่อน (บรรทัด 41)",
       "history": [
@@ -631,6 +667,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-07",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 4d"
         }
       ]
     },
@@ -916,7 +958,7 @@
       "created": "2026-12-03",
       "due": "2026-12-05",
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": null,
       "history": [
@@ -925,6 +967,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "Checkpoint T1 -- WP-T1 ยอ CLAUDE.md"
+        },
+        {
+          "date": "2026-12-07",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 2d"
         }
       ]
     },

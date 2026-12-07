@@ -41,6 +41,7 @@ const _prevLastUpdated_20261027 = "2026-10-27 (Portfolio Review Mode 3 — full 
 const PORTFOLIO = {
 
   dataIntegrityLog: [
+    { date: "2026-12-07", ticker: "PORTFOLIO", issue: "Portfolio Review Mode 3 — Monday pre-market Bangkok run (07:01), no new US trading session has closed yet (Fri Dec 4 2026 close remains the latest print; Sat Dec 5/Sun Dec 6 non-trading). All 5 OPEN positions re-verified UNCHANGED at Dec 4 close via fresh WebSearch cross-check (ADBE $218.60 fiscal.ai/WSJ/stockanalysis.com exact match; S&P 500 7,297.07 S&P Dow Jones Indices/portfolio-terminal.com/barchart/AP/CEO Economy, 5-source exact match). Only cash accrual moves totals: +$1.65 (2 days) → cash $7,928.87, Total Value $10,145.10→$10,146.75 (+0.02%). Alpha 2.83%→2.85% (both ~flat, cash-accrual only). No stop breaches beyond the already-tracked NOW breach (ACT-0014, held per CIO decision); no new Re-Analysis trigger fires. Step 0: escalate+check run, 0 items owned by Max/Atlas overdue — all 10 overdue items belong to Charlie/Hermes/Opus/Morgan. News scan (Dec 5-7, 5 OPEN + Big 10): NVDA DOJ/AG Blanche 'no evidence of crime, investigation continues' (Dec 6, Face the Nation) + unconfirmed single-source TechPowerUp/Nikkei report of a full NVDA server-shipment halt for export-compliance re-checks — both assessed ROUTINE/unconfirmed (continuing saga already logged, no new multi-source confirmed catalyst); ADBE/CRM/NOW analyst-target commentary (Wisevoter, Yahoo Finance) all recycled coverage of already-logged Dec 2-4 events (CRM Q3 guide, ADBE PT cuts, NOW valuation-compression piece) — 0 HIGH-IMPACT items, no news.js changes this session.", action: "NO TRADE — cash-accrual-only update, no price changes to mark, no news.js writes." },
     { date: "2026-12-05", ticker: "PORTFOLIO", issue: "🔴 NOW — KeyBanc downgraded PT $110→$80 (-27.27%, maintains Underweight) 2026-12-04, stock fell -3.75% to $84.46 intraday-to-close (marketbeat.com, stockanalysis.com, keenable.ai 3-source exact match) — 🔴 STOP LOSS BREACH DEEPENS FURTHER to -9.18% (from -5.65%). Held per ACT-0014 pre-committed decision through 2026-12-31, not re-triggering Max Consultation.", action: "FLAGGED — no new trade, ACT-0014 governs. Written to news.js as HIGH-IMPACT.", severity: "🔴 STOP BREACH DEEPENS + >15% PT CUT" },
     { date: "2026-12-05", ticker: "PORTFOLIO", issue: "🔴 NVDA (Big 10, no OPEN position) — Nvidia delayed its Q3 FY27 10-Q filing past the Dec 4 SEC deadline (Form 12b-25 filed), disclosing material weaknesses in internal control over financial reporting related to CEO Jensen Huang's conduct, undisclosed relationships, and an ongoing export-control review (Semafor/Reuters/CNBC/SEC EDGAR). Shares fell -7.81% to -8% intraday, dragging the broader AI/chip complex and the S&P 500 (-1.47% to 7,297.07) — Nasdaq -2.37%.", action: "Written to news.js as HIGH-IMPACT (major regulatory/accounting disclosure). No OPEN position, informational for Big 10 watchlist context only.", severity: "🔴 MATERIAL WEAKNESS DISCLOSURE + >4% MOVE" },
     { date: "2026-12-04", ticker: "PORTFOLIO", issue: "Portfolio Review Mode 3 — full re-mark to Dec 3 2026 close (Thu), first new trading day since Dec 2. S&P 500 +0.06% to 7,405.98 (AP News/Yahoo Finance + portfolio-terminal.com + ad-hoc-news.de, 3-source exact match) as Nvidia's 2nd day of Congress testimony continued to weigh on the index while chipmakers/cybersecurity names supported the broader market. Book diverged -0.61% from the index: CRM -4.93% $182.88 (the Q3 FY27 beat-but-light-guide AH reaction finally materialized into today's regular close, FIRING Re-Analysis Trigger #1 — ACT-0030 logged, Emma lightweight re-verify required), NOW -2.49% $87.75 (stop breach deepens to -5.65%, held per ACT-0014), ADSK -3.96% $237.10 (sympathy with the software selloff), ADBE -2.47% $217.32, REGN +0.28% $1,001.37 (MOS deepens further negative to -0.72%, still a watch item, FV 33d<90d). Total $10,199.20→$10,137.16 (-0.61%), Alpha +1.96%→+1.27%. No trades this session.", action: "N/A — routine full re-mark + CRM Trigger #1 logged (ACT-0030, owner Max, due 2026-12-08) for next-session Emma lightweight re-verify. No Max Consultation triggered (no trim/sell action taken this session).", severity: "INFO — ROUTINE RE-MARK + 1 NEW RE-ANALYSIS TRIGGER (CRM #1)" },
@@ -246,19 +247,20 @@ const PORTFOLIO = {
 
   summary: {
     startingCapital:  10000.00,
-    currentCash:      7927.22,
+    currentCash:      7928.87,
     investedValue:    2217.88,
-    totalValue:       10145.10,
-    totalReturnPct:   1.45,
+    totalValue:       10146.75,
+    totalReturnPct:   1.47,
     sp500AtInception: 7398.93,
     sp500Current:     7297.07,
     sp500Return:      -1.38,
-    alpha:            2.83,
+    alpha:            2.85,
     positionCount:    5,
-    cashPct:          78.13,
+    cashPct:          78.14,
     benchmark:        "S&P 500",
-    lastUpdated:      "2026-12-05",
-    cashYieldNote:    "2026-12-05: Cash Yield Rule (CLAUDE.md) routine accrual, 1 day since last review (12-04->12-05) — cash $7,926.39 × 3.8%/365 × 1 day = +$0.83 → $7,927.22.",
+    lastUpdated:      "2026-12-07",
+    cashYieldNote:    "2026-12-07: Cash Yield Rule (CLAUDE.md) routine accrual, 2 days since last review (12-05->12-07, pre-market Bangkok Monday run, no new US trading session closed yet — Fri Dec 4 close remains latest print) — cash $7,927.22 × 3.8%/365 × 2 days = +$1.65 → $7,928.87.",
+    _prevCashYieldNote_20261205:    "2026-12-05: Cash Yield Rule (CLAUDE.md) routine accrual, 1 day since last review (12-04->12-05) — cash $7,926.39 × 3.8%/365 × 1 day = +$0.83 → $7,927.22.",
     _prevCashYieldNote_20261204:    "2026-12-04: Cash Yield Rule (CLAUDE.md) routine accrual, 1 day since last review (12-03->12-04) — cash $7,925.56 × 3.8%/365 × 1 day = +$0.83 → $7,926.39.",
     _prevCashYieldNote_20261203:    "2026-12-03: Cash Yield Rule (CLAUDE.md) routine accrual, 1 day since last review (12-02->12-03) — cash $7,924.73 × 3.8%/365 × 1 day = +$0.83 → $7,925.56.",
     _prevCashYieldNote_20261202:    "2026-12-02: Cash Yield Rule (CLAUDE.md) routine accrual, 1 day since last review (12-01->12-02) — cash $7,626.75 × 3.8%/365 × 1 day = +$0.79 → $7,627.54; then ADSK TRIM 50% proceeds +$297.19 → $7,924.73.",
