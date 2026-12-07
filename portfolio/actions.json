@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 37,
+  "next_seq": 38,
   "items": [
     {
       "id": "ACT-0001",
@@ -1168,6 +1168,33 @@
           "action": "done",
           "by": "Hermes",
           "detail": "เขียนจริงเสร็จในแชตปกติ (commit ถัดไป) — ย้าย max.md Pipeline Status Check + vera.md Step 4.5 เข้า .proposed ก่อน → t1_check.py max=5 vera=0 ตรงเป้า → check_rule_refs.js=0 → plan_smoke.js PASS → เขียนจริง CLAUDE.md+9 agent+scout.md+dashboard D5/D6 ในคอมมิตเดียว"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0037",
+      "type": "intervention",
+      "ticker": null,
+      "title": "CIO สั่ง 2026-12-07: ทำงานด่วน RKLB/watchlist stale-price bug ก่อน WP9 (Opus เจอเอง) + ส่ง screenshot ยืนยัน",
+      "owner": "CIO",
+      "created": "2026-12-07",
+      "due": "2026-12-07",
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "scripts/watch_prices.js ใหม่ + wire closestToBuyRows/Watchlist tab + cron STEP 0.5 — RKLB 5.93 (2026-12-04) ยืนยันด้วย screenshot",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "CIO สั่ง 2026-12-07: ทำงานด่วน RKLB/watchlist stale-price bug ก่อน WP9 (Opus เจอเอง) + ส่ง screenshot ยืนยัน"
+        },
+        {
+          "date": "2026-12-07",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "เสร็จในแชตนี้ — screenshot ยืนยันแล้ว (overview + watchlist tab), plan_smoke PASS"
         }
       ]
     }

@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-07T10:50:53.237Z",
+  "generatedAt": "2026-12-07T11:13:30.615Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -511,6 +511,20 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "t1_check.py max=5 vera=0 (ตรงเป้า) · check_rule_refs.js=0 · plan_smoke.js PASS ก่อนและหลังเขียนจริง"
+    },
+    {
+      "id": "ACT-0037",
+      "type": "intervention",
+      "ticker": null,
+      "title": "CIO สั่ง 2026-12-07: ทำงานด่วน RKLB/watchlist stale-price bug ก่อน WP9 (Opus เจอเอง) + ส่ง screenshot ยืนยัน",
+      "owner": "CIO",
+      "created": "2026-12-07",
+      "due": "2026-12-07",
+      "daysUntilDue": 0,
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "scripts/watch_prices.js ใหม่ + wire closestToBuyRows/Watchlist tab + cron STEP 0.5 — RKLB 5.93 (2026-12-04) ยืนยันด้วย screenshot"
     }
   ]
 };

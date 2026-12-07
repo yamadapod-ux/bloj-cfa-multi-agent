@@ -22,6 +22,7 @@
        the Overview code uses typeof checks and shows a graceful placeholder instead. -->
   <script src="actionsData.js"></script>
   <script src="planProgress.js"></script>
+  <script src="watchPrices.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* WP-DB2 สเปกหน้าตา: โทนเข้ม + ส้มแบรนด์เดิม ย้ายมาเป็นตัวแปร :root
@@ -1277,6 +1278,25 @@ function parseEntryZone(zone) {
   const m = clean.match(/([\d.]+)[–\-]([\d.]+)/);
   if (!m) return null;
   return { low: parseFloat(m[1]), high: parseFloat(m[2]) };
+}
+
+// งานด่วน (Opus 2026-12-07 · CIO เจอเอง): REPORTS[].price เป็นราคา ณ วันวิเคราะห์ ไม่ใช่ราคาปัจจุบัน
+// (RKLB เคยโชว์ $25 ของ 29 เม.ย. ทั้งที่ราคาจริง 4 ธ.ค. คือ $55.93) — ใช้ dashboard/watchPrices.js
+// (scripts/watch_prices.js ดึงจริงจาก >=2 แหล่ง) แทนทุกจุดที่เคยใช้ REPORTS[].price เป็น "ราคาปัจจุบัน"
+function getWatchPrice(ticker) {
+  if (typeof WATCH_PRICES === 'undefined') return null;
+  const w = WATCH_PRICES[ticker];
+  if (!w || w.close == null || !w.date) return null;
+  const staleDays = (typeof WATCH_PRICES_META !== 'undefined' && WATCH_PRICES_META.staleDays) || 4;
+  const ageDays = (Date.now() - new Date(w.date + 'T00:00:00Z').getTime()) / 86400000;
+  if (ageDays > staleDays) return null; // เก่ากว่า 4 วันปฏิทิน -> "ไม่มีราคาล่าสุด"
+  return w;
+}
+// BUY rating เกิน 90 วันจากวันวิเคราะห์ -> ติดป้าย "ต้อง re-verify" และไม่นับใกล้โซนซื้อ
+function needsReverify(analysisDate) {
+  if (!analysisDate) return false;
+  const ageDays = (Date.now() - new Date(analysisDate + 'T00:00:00Z').getTime()) / 86400000;
+  return ageDays > 90;
 }
 
 function zoneStatus(r) {
@@ -2570,11 +2590,14 @@ function buildTeamActivity() {
 // Watchlist tab of the stock table already uses, just re-sorted by proximity and capped to 5.
 function closestToBuyRows() {
   if (typeof REPORTS === 'undefined') return [];
-  return REPORTS.filter(r => shortRec(r.recommendation) === 'BUY').map(r => {
+  return REPORTS.filter(r => shortRec(r.recommendation) === 'BUY' && !needsReverify(r.date)).map(r => {
+    const w = getWatchPrice(r.ticker);
+    if (!w) return null; // ไม่มีราคาล่าสุด -> ไม่เอาไปจัดอันดับ
     const z = parseEntryZone(r.entryZone);
-    const distToEntry = z ? (r.price > z.high ? ((r.price - z.high) / z.high * 100) : (r.price < z.low ? ((r.price - z.low) / z.low * 100) : 0)) : null;
-    return { ticker: r.ticker, company: r.company || '', price: r.price, distToEntry };
-  }).filter(r => r.distToEntry != null).sort((a, b) => Math.abs(a.distToEntry) - Math.abs(b.distToEntry)).slice(0, 5);
+    const price = w.close;
+    const distToEntry = z ? (price > z.high ? ((price - z.high) / z.high * 100) : (price < z.low ? ((price - z.low) / z.low * 100) : 0)) : null;
+    return { ticker: r.ticker, company: r.company || '', price, priceDate: w.date, distToEntry };
+  }).filter(r => r && r.distToEntry != null).sort((a, b) => Math.abs(a.distToEntry) - Math.abs(b.distToEntry)).slice(0, 5);
 }
 function buildClosestToBuy() {
   const el = document.getElementById('ov-closest-buy');
@@ -2584,7 +2607,7 @@ function buildClosestToBuy() {
     <div><span class="st-ticker">${r.ticker}</span><span class="st-company" style="display:block;">${escapeHTML(r.company)}</span></div>
     <div style="text-align:right;">
       <div style="font-family:'JetBrains Mono',monospace;">$${(r.price || 0).toFixed(2)}</div>
-      <div style="color:var(--text-3);font-size:.72rem;">${r.distToEntry <= 0 ? 'ถึงโซนแล้ว' : 'ต้องลงอีก ' + r.distToEntry.toFixed(1) + '%'}</div>
+      <div style="color:var(--text-3);font-size:.72rem;">${r.distToEntry <= 0 ? 'ถึงโซนแล้ว' : 'ต้องลงอีก ' + r.distToEntry.toFixed(1) + '%'} · ราคา ${r.priceDate}</div>
     </div>
   </div>`).join('');
 }
@@ -2804,12 +2827,14 @@ function buildStockRows() {
   if (stockTab === 'buylist') {
     if (typeof REPORTS === 'undefined') return [];
     return REPORTS.filter(r => shortRec(r.recommendation) === 'BUY').map(r => {
+      const w = getWatchPrice(r.ticker);
+      const price = w ? w.close : null;
       const z = parseEntryZone(r.entryZone);
-      const distToEntry = z ? (r.price > z.high ? ((r.price - z.high) / z.high * 100) : (r.price < z.low ? ((r.price - z.low) / z.low * 100) : 0)) : null;
+      const distToEntry = (z && price != null) ? (price > z.high ? ((price - z.high) / z.high * 100) : (price < z.low ? ((price - z.low) / z.low * 100) : 0)) : null;
       return {
-        ticker: r.ticker, company: r.company || '', price: r.price, fv: r.blendedFV,
-        mos: stockMos(r.price, r.blendedFV), rec: 'BUY', conviction: r.convictionAvg, date: r.date,
-        entryZone: r.entryZone, distToEntry,
+        ticker: r.ticker, company: r.company || '', price, priceDate: w ? w.date : null, fv: r.blendedFV,
+        mos: price != null ? stockMos(price, r.blendedFV) : null, rec: 'BUY', conviction: r.convictionAvg, date: r.date,
+        entryZone: r.entryZone, distToEntry, reverify: needsReverify(r.date),
       };
     });
   }
@@ -2974,9 +2999,10 @@ function buildStockTable() {
   }
   const body = rows.map(r => {
     const mosCls = r.mos == null ? '' : (r.mos >= 0 ? 'delta-pos' : 'delta-neg');
+    const noWatchPrice = stockTab === 'buylist' && r.price == null;
     let cells = [
-      `<td><span class="st-ticker">${r.ticker}</span><span class="st-company">${escapeHTML(r.company)}</span></td>`,
-      `<td style="font-family:'JetBrains Mono','Prompt',sans-serif;">${r.price != null ? '$' + r.price.toFixed(2) : '—'}</td>`,
+      `<td><span class="st-ticker">${r.ticker}</span>${stockTab === 'buylist' && r.reverify ? '<span class="badge badge-WAIT" style="margin-left:.3rem;font-size:.65rem;">ต้อง re-verify</span>' : ''}<span class="st-company">${escapeHTML(r.company)}</span></td>`,
+      `<td style="font-family:'JetBrains Mono','Prompt',sans-serif;">${noWatchPrice ? '<span style="color:#8C7F63;font-size:.78rem;">ไม่มีราคาล่าสุด</span>' : (r.price != null ? '$' + r.price.toFixed(2) + (stockTab === 'buylist' && r.priceDate ? `<div style="color:#8C7F63;font-size:.68rem;font-family:inherit;">${r.priceDate}</div>` : '') : '—')}</td>`,
       `<td style="font-family:'JetBrains Mono','Prompt',sans-serif;">${r.fv != null ? '$' + r.fv.toFixed(2) : '—'}</td>`,
       `<td class="${mosCls}" style="font-weight:600;">${r.mos != null ? fmtPct(r.mos.toFixed(1)) : '—'}</td>`,
       `<td><span class="badge badge-${r.rec}">${r.rec}</span></td>`,
