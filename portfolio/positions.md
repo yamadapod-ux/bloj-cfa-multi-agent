@@ -1,6 +1,65 @@
 # Simulated Portfolio — บลจ. CFA
 
-## 📊 Portfolio Review — 2026-12-07 (Mode 3 — Pre-Market Bangkok Run, No New US Session Closed) — Cash-Accrual-Only Update
+## 📊 Portfolio Review — 2026-12-08 (Mode 3 — Full Re-Mark to Dec 7 2026 Close) — 🔴 NOW Stop-Loss Breach Deepens Further to -10.23%; 🟠 REGN MOS Deepens to -4.13%; 🔴🔴 TSLA-SpaceX Merger Abandoned + NVDA PT Cuts (Big 10, No OPEN Position)
+
+> Full re-mark to Dec 7 2026 close (Mon), first new trading day since Dec 4 (Sat Dec 5/Sun Dec 6 non-trading). No trades executed.
+
+### Step 0 — Action Ledger
+`node scripts/actions.js escalate` + `check` run first — 0 items escalated this run ("ไม่มี item ที่ต้อง escalate"). 10 OPEN items total: 6 overdue (ACT-0001 Charlie/ADBE escalation, ACT-0016/ACT-0019 Opus/checkpoints, ACT-0005/ACT-0006 Charlie/NVDA+MSFT pipelines, ACT-0007 Morgan/thesisWatch staleness) — **0 of the 6 overdue items are owned by Max or Atlas**, nothing actionable under Step 0's primary scope this session (consistent with every prior session). 2 due today: ACT-0027 (Charlie, DECK/LVS VS2 pick) and **ACT-0030 (Max, CRM Emma lightweight FV re-verify)** — ACT-0030 reaches its due date today but is **not dispatched this run**; single-stage dispatch budget (D3, max 2/day) reserved for this session's price update + news scan, not spent on a lightweight valuation re-verify that itself requires real financial-statement analysis. Flagged as the top open Max-owned item — if not resolved before the next session it will become genuinely overdue. Separately checked (per standing instruction): no OPEN position past Morgan QA is missing a logged 1.7 Blind Re-derivation beyond already-tracked items (ACT-0028 closed 2026-12-05). No new ledger item opened this session.
+
+### Prices (2-3 source cross-checked)
+| Ticker | Price | Sources | Day Move |
+|---|---|---|---|
+| ADBE | $214.91 | chartmill.com + keenable.ai, exact match | -1.69% |
+| NOW  | $83.49 | 3-source exact match: chartmill.com + keenable.ai + techi.com | -1.15% |
+| CRM  | $180.10 | avg keenable.ai $180.21 + stockmarketwatch.com $179.99 (0.12% diff); stockanalysis.com's $181.36 excluded as a divergent intraday snapshot | -0.07% |
+| REGN | $1,035.23 | exact match fiscal.ai + businessquant.com; investing.com's $1,028.58 noted as a 0.64% outlier, excluded | +1.61% |
+| ADSK | $237.82 | keenable.ai, loosely cross-checked vs marketbeat.com fair-value $238.34 (0.22% diff) | -1.67% |
+| S&P 500 | 7,222.54 | 3-source exact match: portfolio-terminal.com + AP/Yahoo Finance + Xinhua | -1.02% |
+
+NVDA/TSLA/chips dragged the broader index this session — TSLA -10.36% on the formal collapse of Tesla-SpaceX merger talks (SEC filings, both companies), NVDA -5.72% on continuing 10-Q delay fallout plus fresh UBS ($220→$170) and Citi ($240→$190) price-target cuts. The book's software/healthcare tilt held up better than the index.
+
+### P&L / MOS / Weight
+| Ticker | Shares | Cost Basis | Mkt Value | Return% | Blended FV | MOS% | Stop | StopDist% | Weight% |
+|---|---|---|---|---|---|---|---|---|---|
+| ADBE | 4 | $988.10 | $859.64 | -13.00% | $369.00 | +41.76% | $185.00 | 16.17% | 8.48% |
+| NOW | 1 | $89.47 | $83.49 | -6.68% | $110.20 | +24.24% | $93.00 | -10.23% | 0.82% |
+| CRM | 3 | $543.00 | $540.30 | -0.50% | $345.77 | +47.92% | $144.80 | 24.38% | 5.33% |
+| REGN | 0.42 | $252.84 | $434.80 | +71.97% | $994.20 | -4.13% | $482.00 | 114.74% | 4.29% |
+| ADSK | 1.2 | $238.12 | $285.38 | +19.85% | $216.69 | -9.76% | $158.74 | 49.81% | 2.82% |
+
+**Totals:** Invested $2,203.61 · Cash $7,929.70 (78.26%) · Total Value **$10,133.31** · Total Return **+1.33%** · S&P 500 Return **-2.38%** (7,398.93 → 7,222.54) · **Alpha +3.71%** (widened from +2.85% 12-07 — book's software/healthcare tilt fell less than the NVDA/TSLA-driven index drop; no new idiosyncratic fundamental signal, this is a single-session relative move).
+
+Cash accrual (Cash Yield Rule, 3.8% Fed funds proxy): $7,928.87 × 3.8%/365 × 1 day = +$0.83 → $7,929.70.
+
+### 🛑 Stop Loss Check
+🔴 **NOW** stop-loss breach deepens further to stopDist **-10.23%** (from -9.18% 12-07) — held per the **ACT-0014 pre-committed decision** (CIO-ordered 2026-11-24/25/27) through the next scheduled review on 2026-12-31, not re-triggering Max Consultation this session. All other positions comfortable (16.17% to 114.74%).
+
+### 🔍 Re-Analysis Trigger Check (all 5 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| ADBE | No new earnings (next 2026-12-09) | FV 88d (<90d), MOS +41.76% (positive) | N/A | small | Street PT $260-268 vs FV $369 = -27 to -29%, carried | 1/5 carried |
+| NOW | No new earnings | FV 38d (<90d), MOS +24.24% (positive — separate Stop Loss issue, covered by ACT-0014) | N/A | small vs reference | Street mean ~$153 vs FV $110.20, carried | 1/5 carried |
+| CRM | No new earnings (Trigger #1 fired 12-04, ACT-0030 due today, not yet resolved) | FV 88d (<90d), MOS +47.92% (positive) | N/A | small | Street median ~$287 vs FV, under threshold | 0/5 new — ACT-0030 action item remains open |
+| REGN | No new earnings | FV 38d (<90d), MOS -4.13% (negative but FV fresh, <90d) | N/A | small | Street median ~$968-1000 vs FV $994.20, roughly in line | 0/5 — watch item unchanged, not a formal trigger yet |
+| ADSK | No new earnings | FV 7d (fresh, VS2 2026-12-01 re-verify) | N/A | small | n/a (fresh FV) | 0/5 — freshly re-verified |
+
+**0/5 new formal triggers fire this session.** ADBE's next earnings (2026-12-09) is now 2 days away.
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-11-26 re-call) is now **12 days old** — not overdue. No action needed this session.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-05 07:00, all 5 OPEN tickers + Big 10 watchlist)
+**2 NEW HIGH-IMPACT items** written to `dashboard/news.js`:
+- **TSLA** (Big 10, no OPEN position) — Tesla and SpaceX formally abandoned their $3.5T merger talks (Dec 7, SEC filings from both companies), citing inability to agree on valuation. Both special committees dissolved. TSLA fell -10.36% to $368.12, its worst session since July 23.
+- **NVDA** (Big 10, no OPEN position) — UBS cut its price target to $170 from $220 (-22.7%) and Citi cut to $190 from $240 (-20.8%), both clearing the >15% HIGH-IMPACT threshold, citing the ongoing internal-controls/10-Q delay saga and expected stricter export controls. NVDA fell ~7% intraday.
+
+Assessed ROUTINE (not written to news.js): continued coverage of NVDA's 10-Q delay saga (already logged 12-04/12-05) absent the new PT-cut magnitude; general market commentary on the chip-led selloff.
+
+### Max's Take
+วันนี้เป็น full re-mark จริงครั้งแรกตั้งแต่ Dec 4 close — ราคาทุกตัวปรับลงตามตลาดกว้าง (S&P -1.02%) ที่ถูกฉุดจาก NVDA/TSLA เป็นหลัก ไม่ใช่สัญญาณเฉพาะตัวของ 5 positions ในพอร์ต พอร์ตลดลงเล็กน้อยเป็น $10,133.31 (+1.33% total return) แต่ Alpha ขยับขึ้นเป็น +3.71% เพราะพอร์ตร่วงน้อยกว่า index ที่โดน NVDA/TSLA ลากลง NOW ยังหลุด stop ลึกขึ้นเป็น -10.23% (ถือตาม ACT-0014 ไม่ consult ซ้ำ) REGN MOS ลบลึกขึ้นเป็น -4.13% (watch item, FV ยังไม่ stale ไม่ trigger) ACT-0030 (CRM Emma lightweight FV re-verify) ครบกำหนดวันนี้แต่ไม่ dispatch รอบนี้ — เก็บ budget ไว้ priortize รอบหน้า ข่าววันนี้ 2 HIGH-IMPACT (TSLA-SpaceX merger ล่ม, NVDA PT cut >20% จาก UBS/Citi) ทั้งคู่ Big 10 ไม่มี OPEN position ไม่มี trade วันนี้
+
+---
 
 > Monday pre-market Bangkok run (07:01). Dec 4 2026 close remains the latest print (Sat Dec 5/Sun Dec 6 non-trading, Monday Dec 7 NYSE session not yet open at this cron's run time — 07:01 Bangkok = ~19:01 ET Sunday). All 5 OPEN positions + S&P 500 re-verified UNCHANGED via fresh WebSearch (ADBE $218.60 — fiscal.ai/WSJ/finabase.io/stockanalysis.com, exact match; S&P 500 7,297.07 — S&P Dow Jones Indices/portfolio-terminal.com/barchart.com/AP-WTOP/CEO Economy, 5-source exact match). Regime = 🟡 **TRANSITIONAL-CAUTIOUS** (Atlas re-call 2026-11-26, now 11 days old, not overdue). Only cash accrual moves totals.
 

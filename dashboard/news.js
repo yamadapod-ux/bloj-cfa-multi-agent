@@ -6,11 +6,29 @@
 // dashboard/news_archive/YYYY-MM.js (โหลดแบบ dynamic script ตอนกด "ดูข่าวเก่ากว่านี้")
 // รัน scripts/split_news.js เป็นระยะเพื่อย้ายข่าวเก่าออกจากไฟล์นี้ต่อไป
 
-const NEWS_LAST_UPDATED = "2026-12-05 07:00";
+const NEWS_LAST_UPDATED = "2026-12-08 07:00";
 
 const NEWS_ARCHIVED_MONTHS = ["2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"];
 
 const NEWS = [
+  {
+    "date": "2026-12-07",
+    "category": "M&A",
+    "headline": "🔴🔴 Tesla and SpaceX formally ABANDON $3.5T merger talks — valuation disagreement, special committees dissolved",
+    "summary": "Tesla and SpaceX jointly announced Dec 7 that they have terminated merger discussions after the two companies' special committees could not agree on terms, 'including among other things, with respect to valuation' (per SEC filings from both companies, confirmed by NYT/Fortune/BBC/NBC/Investopedia). The deal, first reported in talks since October 2026, would have combined Tesla (~$1.6T market cap) and SpaceX (~$1.7T) into the largest corporate merger in history. Both special committees have been dissolved with no formal process remaining to revive talks, though Kalshi prediction-market odds still assign ~40% chance of a deal by end-2027. TSLA fell as much as -11% intraday, closing -10.36% to $368.12 (Benzinga/swingfolio.com) — its worst session since July 23. Big 10 watchlist only, no OPEN position — no portfolio action, but a major de-escalation of what had been the single biggest Musk-empire catalyst on the watchlist.",
+    "impact": "NEGATIVE",
+    "tickers": ["TSLA"],
+    "url": "https://www.nytimes.com/2026/12/07/business/tesla-spacex-merger-talks-musk.html"
+  },
+  {
+    "date": "2026-12-07",
+    "category": "ANALYST",
+    "headline": "🔴 UBS and Citi slash NVDA price targets >20% (UBS $220→$170, Citi $240→$190) on internal-controls/export-control fallout",
+    "summary": "Following Nvidia's delayed 10-Q and disclosed material weaknesses (logged 2026-12-04/05), UBS cut its NVDA price target to $170 from $220 (-22.7%, clears >15% HIGH-IMPACT threshold) while keeping its Buy rating, citing risk of losing key talent if Jensen Huang no longer runs the company. Citi separately cut its target to $190 from $240 (-20.8%, also clears threshold), trimming 2028 EPS estimates ~10% on expectations of stricter US export controls to Southeast Asia following new Commerce Dept restrictions (Singapore/Thailand/Malaysia), while maintaining its Buy rating. NVDA fell ~7% intraday Dec 7 on the combination of the PT cuts and the unresolved 10-Q saga (company has until Dec 9 to file). Big 10 watchlist only, no OPEN position — no portfolio action; continuation of an already-tracked saga but the magnitude of both PT cuts independently clears the >15% HIGH-IMPACT bar for the first time this week.",
+    "impact": "NEGATIVE",
+    "tickers": ["NVDA"],
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-retains-buy-rating-ubs-191500999.html"
+  },
   {
     "date": "2026-12-04",
     "category": "REGULATORY",
