@@ -11864,3 +11864,77 @@ Sources: [OBDC release](https://www.sec.gov/Archives/edgar/data/1655888/00016558
 **Sources:** stockanalysis.com (BLMN/JACK price+ratios), finviz.com (DIN/CBRL/RRGB/PZZA/CAKE/JACK financials)
 
 *Max — 2026-12-07 | Scout Round 113 (Casual Dining/QSR, shortened scope เนื่องจาก ACT-0001 [L2] เลยกำหนด 8 วันต่อเนื่อง — 7 screened + 1 excluded [DENN]; 0 fast-track / 0 learning-queue / 7 reject [Filter A 2, Filter C 4, B-Zero immediate 1]; prune 0 de-listed, live 11 คงเดิม)*
+
+## Scout Report § Round 114 (Apparel Specialty Retail — GAP, ANF, URBN, PVH, LEVI) — 2026-12-08
+
+**Step 0 (WP3):** `node scripts/actions.js check` ก่อนเริ่ม — เปิดอยู่ **10 เรื่อง** (ลดจาก 13 ของรอบก่อน — ดีขึ้นต่อเนื่องเป็นรอบที่ 2), เลยกำหนด **6 รายการ [L2]**: **ACT-0001 (ADBE, Charlie) เลย 9 วันแล้ว** (แย่ลงต่อเนื่อง 3→4→8→**9 วัน**, 5 รอบ scout ติดกันไม่ขยับ) + ACT-0013/16/19 [L2] Hermes/Opus เลย 5-6 วัน + ACT-0005/0006/0007 [L2] Charlie/Morgan เลย 4 วัน (NVDA/MSFT full pipeline ไม่เคยทำ + thesisWatch ค้าง) · ครบกำหนดวันนี้อีก 2 (ACT-0027 Charlie, ACT-0030 Max เอง — CRM earnings trigger ต้องให้ Emma lightweight re-verify). **ACT-0028/0024 (Max เอง, ADSK) ปิดแล้วทั้งคู่ตั้งแต่รอบก่อน** — ไม่ค้างซ้ำ. จำนวนเปิด+overdue รวมยังสูง (6 overdue + 2 due-today = 8) แต่ลดลงต่อเนื่องจาก 9→8 — **ย่อ scope ลง** (5 ticker ไม่ใช่ full 10-15) ตาม WP3 เพราะ ADBE ยังเป็น L2 เลยกำหนดรุนแรงขึ้นต่อเนื่องทุกรอบ
+
+**Sector:** Apparel Specialty Retail — ไม่ซ้ำ sector ใน 30 วันล่าสุด (เคยมีแค่ finviz pre-screen batch ของ Round 79 [2026-10-18, 51 วันก่อน] ที่ list ชื่อ GAP/ANF/URBN/PVH/LEVI/RL/HBI/COLM ไว้ แต่ไม่มี verdict row จริงยกเว้น CRI/AEO — รอบนี้ปิด gap ด้วย verdict จริงจาก SEC primary data สำหรับ 5 ชื่อ: **GAP, ANF, URBN, PVH, LEVI**) · ไม่ซ้ำ holdings (ADBE/NOW/CRM/REGN/ADSK) / decisions.md / exclusion list
+
+### Regime
+Atlas ล่าสุด (`agent_notes/atlas/2026-11-26_regime.md`) = **TRANSITIONAL-CAUTIOUS** (อายุ 12 วัน — **stale เกิน 30 วันยังไม่ถึง แต่ใกล้ควร re-call**) → Force Deploy suspended · scout รอบนี้เพื่อ buy list เท่านั้นถ้ามี candidate ผ่าน
+
+### Filter A — ราคาปิด 2026-12-04/07 (≥2 sources)
+| Ticker | ราคา | Source 1 | Source 2 | 52W high (วันที่) | % จาก high | Filter A |
+|---|---|---|---|---|---|---|
+| **GAP** | $20.20–21.49 | [stockanalysis.com](https://stockanalysis.com/stocks/GAP) | [fiscal.ai](https://fiscal.ai/company/NYSE_GAP/) | $29.36 | **−27.0% ถึง −31.2%** | ✅ |
+| ANF | $184.17–185.81 | [Yahoo](https://finance.yahoo.com/quote/ANF) | [CNBC](https://cnbc.com/quotes?symbol=anf) | $185.81–193.48 (11-27) | **−1.9% ถึง −4.9%** (ใกล้ 52W high) | ❌ |
+| **URBN** | $70.20–70.53 | [stockanalysis.com](https://stockanalysis.com/stocks/urbn/) | [Investor Relations](https://investor.urbn.com/stock-information) | $93.64 (10-30) | **−24.7% ถึง −25.0%** | ✅ |
+| PVH | $95.51–98.75 | [Yahoo](https://finance.yahoo.com/quote/PVH) | [CNBC](https://cnbc.com/quotes/PVH) | $100.75 (06-03) | **−2.0% ถึง −5.2%** | ❌ |
+| LEVI | $23.14–23.87 | [fiscal.ai](https://fiscal.ai/company/NYSE_LEVI/) | [FinancialContent](https://markets.financialcontent.com/stocks/quote?Symbol=321:2578136327) | $25.70 | **−7.1% ถึง −10.0%** | ❌ |
+
+**ANF/PVH/LEVI → reject ที่ Filter A** — ทั้ง 3 เพิ่งแตะหรือใกล้ 52W high มาก ไม่ beaten-down พอ (sector โดยรวม apparel ปีนี้ค่อนข้างแข็งแกร่ง ยกเว้น GAP/URBN ที่ร่วงหลัง Q3 earnings)
+
+### GAP & URBN — SEC XBRL companyfacts (CIK GAP 0000039911 · CIK URBN 0000912615), FY ended 2026-01-31 (latest 10-K)
+
+| | GAP (FY25) | URBN (FY25) |
+|---|---|---|
+| Revenue (FY23→24→25, $M) | 14,889→15,086→15,366 (+1.3%/+1.9%) | 5,153→5,551→6,165 (+7.7%/+11.1%) |
+| Operating Income ($M) | 1,115 (FY24: 1,112; FY22: **−69**) | 605.6 (FY24: 473.8; FY22: 226.6) |
+| StockholdersEquity ($M, positive — no B-Zero) | 3,801 | 2,815 |
+| Cash ($M) | 2,616 | 369 |
+| LT Debt ($M) | 1,492 | ~0 (last reported 2016, since retired/reclassified) |
+| CFO ($M) | 1,293 | 575.2 |
+| Capex ($M) | 470 | 260.2 |
+| **FCF = CFO−capex ($M)** | **823** | **315.0** |
+| Mkt cap | $7.57B ([stockanalysis](https://stockanalysis.com/stocks/GAP)) | $6.06B ([stockanalysis](https://stockanalysis.com/stocks/urbn/)) |
+| **FCF yield** | **10.9%** ✅ (>6% threshold) | **5.2%** ❌ (<6% threshold — capex spike จาก DC/Nuuly buildout FY25 260M vs 182M FY24) |
+
+Sources: `data.sec.gov/api/xbrl/companyconcept/CIK##########/us-gaap/{OperatingIncomeLoss, StockholdersEquity, CashAndCashEquivalentsAtCarryingValue, LongTermDebtNoncurrent, NetCashProvidedByUsedInOperatingActivities, PaymentsToAcquirePropertyPlantAndEquipment, Revenues|RevenueFromContractWithCustomerExcludingAssessedTax}.json`, pulled 2026-12-08
+
+### Filter B-Zero / B / C
+- **B-Zero:** ✅ ทั้งคู่ (equity บวกแข็งแรง, ไม่มีปัญหา leverage artifact)
+- **B (FCF yield >6%):** GAP ✅ 10.9% · **URBN ❌ 5.2%** (ต่ำกว่าเกณฑ์ แม้ 3Y avg ยังเท่าเดิมเพราะ CFO โตคู่กับ capex)
+- **C (ROIC vs WACC):** WACC จาก Rf 10Y **5.01%** ([Treasury, 2026-12-07](https://orbitalmacro.com/today)) + ERP 4.2% (Damodaran implied, carried forward) — GAP β 2.03 ([Yahoo](https://finance.yahoo.com/quote/GAP)) → Ke 13.5%, debt weight 16.5% (Kd after-tax ~4.5%) → **WACC ≈ 12.0%**; URBN β 1.22 ([OAS](https://optionsanalysissuite.com/stocks/urbn/analyst-ratings)), ~0% debt → **WACC ≈ 10.1%**
+  - GAP: IC = Equity+Debt−Cash = 3,801+1,492−2,616 = **$2,677M**; NOPAT (tax ~25%) = 1,115×0.75 = $836M → **ROIC 31.2%** vs WACC 12.0% = **+19.2pp ✅**
+  - URBN: IC = Equity−Cash (no debt) = 2,815−369 = **$2,446M**; NOPAT = 605.6×0.75 = $454M → **ROIC 18.6%** vs WACC 10.1% = **+8.5pp ✅**
+
+**URBN reject ที่ B** (FCF yield ต่ำกว่าเกณฑ์ 6% แม้ ROIC ผ่าน C สวย — ตัดที่ B ตามลำดับ filter)
+
+### GAP — Filter D (naive FV, no-growth FCF÷WACC + net debt adjustment)
+FV/share = (FCF÷WACC + net cash) ÷ shares = (823/0.12 + (2,616−1,492)) ÷ 352M = (6,858+1,124)/352 = **$22.68** → **P/FV ≈ 0.89–0.95×** (ราคา $20.20–21.49) — มี MOS แต่**บางมาก** (5–11%)
+
+**Street PT cross-check:** consensus **$26.13** ([MarketBeat](https://marketbeat.com/instant-alerts/analyst-gap-nyse-gap-price-target-cut-to-2100-by-analysts-at-bmo-capital-markets-2026-11-20)) = +22–29% upside จากราคาปัจจุบัน — **Street เห็นต่างจาก naive FV พอสมควร** (Street เชื่อ EPS growth 18%/ปีจาก Old Navy recovery+Gap brand momentum ต่อ [UBS](https://finance.yahoo.com/markets/stocks/articles/gap-stock-rallies-q3-earnings-162426168.html), naive FV ไม่ให้ credit กับ growth เลย)
+
+**Beaten-down reason — ก้ำกึ่ง:** Q3 FY26 (รายงาน 11/19) beat EPS ($0.82 vs $0.78) แต่ revenue เกือบพลาด + **ลด FY26 guidance** (sales ~flat จากเดิม +1–1.5%, ลด adj EPS/margin outlook) → หลายสำนักหั่น PT (Telsey $34→$26, JPMorgan $25→$22, BofA $27→$23, Barclays $23→$20) แต่ **UBS คง Buy คาด EPS +18%/ปี 2 ปีข้างหน้า** · BofA ระบุเหตุกังวลเฉพาะ: **"economic pressures on Old Navy's lower-income customers"** — อาจเป็น secular consumer-mix issue ไม่ใช่แค่ noise ชั่วคราว (14/22 analyst = Hold)
+
+### Final routing — Round 114
+| Ticker | ผล | ตกที่ / เหตุผล | re-screen เมื่อ |
+|---|---|---|---|
+| **GAP** | 🟡 **LEARNING-QUEUE (ก้ำกึ่ง)** | A/B/C ผ่านหมด แต่ D = 0.89–0.95× (MOS บางมาก, ไม่ถึงเกณฑ์ปกติที่ scout ใช้ fast-track) + beaten-down reason ก้ำกึ่ง (guidance cut จริง แต่ไม่ permanent impairment ชัดเจน, มี analyst แตกความเห็นหนัก Hold 14/22 vs Buy 8/22) — ต้องให้ Bear ประเมิน Old Navy low-income-consumer overhang ก่อนขยับเป็น fast-track | re-screen ถ้าราคา ≤$18.14 (0.80× @ WACC 12%) หรือ FY27 guidance (รายงานประมาณ มี.ค. 2027) ยืนยันเสถียร |
+| URBN | ❌ reject ที่ Filter B | FCF yield 5.2% < เกณฑ์ 6% (ROIC 18.6% ผ่าน C สวยแต่ไม่ถึงลำดับนั้นเพราะตกที่ B ก่อน) | FCF yield ≥6% (capex กลับสู่ normal level หลัง DC/Nuuly buildout เสร็จ) |
+| ANF | ❌ reject ที่ Filter A | −1.9% ถึง −4.9% จาก 52W high (แตะ high 11-27) | ร่วง ≥20% จาก high |
+| PVH | ❌ reject ที่ Filter A | −2.0% ถึง −5.2% จาก 52W high | ร่วง ≥20% จาก high |
+| LEVI | ❌ reject ที่ Filter A | −7.1% ถึง −10.0% จาก 52W high | ร่วง ≥20% จาก high |
+
+**Funnel: 5 screened · 0 fast-track · 1 learning-queue (GAP) · 4 reject** (Filter A 3: ANF/PVH/LEVI · Filter B 1: URBN) · ไม่เพิ่ม `buy_list.md` (regime TC + ไม่มี candidate fast-track) · ไม่มี fast-track → ไม่สร้าง ledger item (GAP เป็น learning-queue ไม่ใช่ fast-track ตาม WP3 — ไม่ต้อง `actions.js add`)
+
+**ข้อสังเกตส่ง Charlie/CIO:**
+1. **ACT-0001 (ADBE) ค้าง 9 วันแล้ว — เลยกำหนด 5 รอบ scout ติดต่อกันโดยไม่ขยับเลย (3→4→8→9 วัน)** ควรตัดสินใจตรงๆ ว่า escalate จริงหรือปิดทิ้ง — รอบนี้แย่ลงต่อเนื่องเป็นรอบที่ 5 แล้ว
+2. **ACT-0030 (Max เอง) ครบกำหนดวันนี้** — CRM Trigger #1 earnings-driven ต้องให้ Emma lightweight FV re-verify ก่อนตีความ MOS ที่ stale +47.10% (fvVerifiedDate เก่ากว่า 83 วัน) — ไม่ใช่งาน scout แต่ flag ให้เห็นว่าค้างพร้อมกัน
+3. Backlog เปิด+overdue รวมลดลงต่อเนื่องเป็นรอบที่ 2 (13→10 เปิด, 9→8 overdue+due-today) — สัญญาณบวกต่อเนื่อง แต่ ADBE ยังเป็นจุดบอดเดียวที่แย่ลงสวนทางเทรนด์รวม
+4. GAP/URBN เป็นตัวอย่างที่ดีว่า apparel specialty retail ปีนี้ "ถูกจริง" ยากกว่าที่คิด — แม้ร่วงจาก high พอสมควร (−25 ถึง −31%) ROIC/FCF ยังดี (ยกเว้น URBN FCF yield ติดขัดจาก capex cycle) แต่ MOS แคบมากเพราะตลาดราคา recovery ไว้แล้วเยอะ — ไม่แนะนำ fast-track ไม่มี case ชัดพอ
+
+**ข้อจำกัด:** ROIC ใช้ tax rate ประมาณ 25% (ไม่ได้ดึง effective tax rate จริงจาก 10-K) · WACC ไม่ได้คำนวณ two-method เต็มแบบ VS2 (เป็น scout-level only) · ไม่ได้ตรวจ operating lease liability (ตัวเลข debt ที่ใช้เป็น on-balance-sheet LT debt เท่านั้น ตาม convention เดิมที่ใช้มาหลายรอบ)
+
+*Max — 2026-12-08 | Scout Round 114 (Apparel Specialty Retail — GAP/ANF/URBN/PVH/LEVI, shortened scope เนื่องจาก ACT-0001 [L2] เลยกำหนด 9 วันต่อเนื่อง — 5 screened; 0 fast-track / 1 learning-queue [GAP] / 4 reject [Filter A 3, Filter B 1]; prune 0 de-listed, live 11 คงเดิม)*
