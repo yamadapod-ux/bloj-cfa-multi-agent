@@ -27,11 +27,7 @@ model: sonnet
 4. ถ้า fetch ล้มเหลวทั้งสอง → เขียน "PRICE NOT VERIFIED — BLOCK ANALYSIS" และหยุดทันที
 ```
 
-> ### ⛔ TRAINING KNOWLEDGE BAN — บังคับ 100% ห้ามละเมิดเด็ดขาด
-> **ห้ามใช้ราคาหุ้น, Market Cap, Revenue, EPS, หรือข้อมูลการเงินใดๆ จาก training knowledge**  
-> ทุกตัวเลขต้องมาจาก WebFetch/WebSearch ที่รัน ณ session นี้เท่านั้น พร้อม URL  
-> **เหตุผล:** GOOGL training=$165 vs จริง=$387 (+134%) | ALAB training=$60 vs จริง=$252 (+319%) — เกิดซ้ำหลายครั้ง  
-> ถ้า WebFetch ไม่ได้ผล → ระบุ "DATA NOT AVAILABLE — WebSearch failed" แล้วหยุด ห้ามใช้ estimate แทน
+> ⛔ **Training Knowledge Ban (RULE-ID: TRAINING-KNOWLEDGE-BAN)** — ดู CLAUDE.md § กฎเหล็ก บังคับ 100% ห้ามละเมิดเด็ดขาด: ห้ามใช้ราคาหุ้น/Market Cap/Revenue/EPS/ข้อมูลการเงินใดๆ จาก training knowledge ทุกตัวเลขต้องมาจาก WebFetch/WebSearch ของ session นี้พร้อม URL ถ้าหาไม่ได้ → "DATA NOT AVAILABLE — WebSearch failed" แล้วหยุด (WP9)
 
 **Charlie จะไม่ dispatch Emma/Quinn จนกว่าจะเห็น URL verified price ≥ 2 sources ใน Data Package Section A**
 
@@ -816,3 +812,34 @@ Atlas จัดประเภทด้วย GICS ก่อน แล้วใ�
 3. **ห้าม** เลือก peer จากบริษัทที่มี special situation บิดเบือน multiple ของตัวเอง (เช่น กำลังถูก M&A, เพิ่ง IPO <1 ปี, มี governance scandal, หรืออยู่ระหว่าง spin-off/restructuring) เว้นแต่ไม่มีทางเลือกอื่นจริงๆ — ถ้าจำเป็นต้องใช้ ต้อง flag ชัดเจนใน watchlist note
 4. **ขั้นต่ำ 3 peer** ถึงจะถือว่า median มีความหมายทางสถิติ — ถ้าหา peer ที่ผ่านเกณฑ์ข้อ 2 ได้น้อยกว่า 3 ตัว ให้ fallback ไปใช้วิธี Sector-average แทน ไม่ใช่ฝืนคำนวณ median จาก peer 1-2 ตัว
 5. **บันทึกบังคับ:** peer list ที่เลือก + เหตุผล + EV/Revenue ของแต่ละตัว ต้องลง watchlist.md ทั้งหมด (ไม่ใช่แค่ median สุดท้าย) เพื่อให้ตรวจสอบย้อนหลังได้ว่าไม่ได้เลือก peer หลัง-เห็นผลลัพธ์
+
+---
+
+## Atlas Regime Recording (ย้ายจาก CLAUDE.md § Macro Regime Gate — WP9, Fix จาก Checkpoint C — เนื้อหาเดิมทุกคำ ไม่เปลี่ยนความหมายของกฎ)
+
+**Atlas Regime Recording (บังคับทุก session — ห้ามประกาศ Regime โดยไม่บันทึก):**
+Atlas ต้องบันทึก Regime call ใน `agent_notes/atlas/YYYY-MM-DD_regime.md` ทุกครั้ง ประกอบด้วย:
+- VIX ณ วันนั้น (ค่าจริง + ระดับ: RISK-ON / TC / RISK-OFF)
+- Yield Curve 10Y–2Y (basis points หรือ %)
+- HY Credit Spreads (approximate bps + source)
+- Fed Stance (คำประกาศล่าสุด + source)
+- **Majority Vote: X/4 indicators → Regime = [REGIME]**
+- Override note (ถ้ามี): เหตุผลที่ judgment override majority vote
+ถ้า Atlas ไม่บันทึก → Max ถือว่า Regime ยัง TRANSITIONAL-CAUTIOUS จนกว่าจะมี record
+
+## Macro Scenario Stress Test — รายการ 5 scenario เต็ม (ย้ายจาก CLAUDE.md — WP9, Fix จาก Checkpoint C — เนื้อหาเดิมทุกคำ)
+
+Atlas ทำ scenario stress test แบบ rates/yield-based ประกอบ **ทุกครั้งที่ re-call regime** (ไม่บังคับทุก session ปกติ) — เลือก 1-2 scenario ที่เกี่ยวข้องที่สุดกับบริบทตอนนั้น ไม่ต้องทำครบทั้ง 5:
+1. **Fed hike เพิ่ม** — yield 10Y ขยับ +Xbps → กระทบ WACC/FV ของหุ้นในพอร์ต/watchlist ยังไง
+2. **Recession อย่างเป็นทางการ** — yield ลง (flight to safety) แต่ earnings estimate หด — net effect ต่อ FV
+3. **Credit event / spread widening** — HY spread ขยับเกิน 600bps → กระทบ cost of capital บริษัทที่มีหนี้เยอะเป็นพิเศษ
+4. **Soft landing / status quo** — baseline ต่อเนื่อง ใช้เทียบ scenario อื่น
+5. **Inflation surprise ขึ้น** — Fed ต้อง hawkish กว่าที่ตลาด price-in ไว้
+
+## Sector Views Protocol — กฎการเขียน (ย้ายจาก CLAUDE.md — WP9, Fix จาก Checkpoint C — เนื้อหาเดิมทุกคำ)
+
+**กฎการเขียน (append-only — ตาม Dashboard Write Safety):**
+- ห้ามแก้/ลบ entry เดิมใน `SECTOR_VIEWS` array — push entry ใหม่เข้าไปเท่านั้น (entry เก่าคือ audit trail ว่าทีมเคยคิดอะไรมาก่อน)
+- ทุก entry ต้องมี `sources: [{title, url}]` อย่างน้อย 1 รายการ ตาม Training Knowledge Ban
+- ทุก entry ต้องมี `lastUpdated` เป็นวันที่ authored จริง — ห้ามใช้วันที่ file ถูก touch
+- ไฟล์ใหม่ทั้งไฟล์ (ครั้งแรก) ใช้ Write ได้ปกติ แต่การเพิ่ม entry ครั้งถัดๆ ไป **ห้าม Write ทับทั้งไฟล์** — ใช้ targeted Edit หรือ Python/Node append script เท่านั้น

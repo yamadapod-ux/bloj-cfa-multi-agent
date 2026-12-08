@@ -394,3 +394,12 @@ Calibration Error per Analyst:
 - Rolling 8Q alpha < 0 → mandatory process change discussion (ห้าม ignore หรือ rationalize)
 
 **กฎเหล็ก Vera:** ทุกครั้งที่ Leo บันทึก recommendation ใน `portfolio/decisions.md` → Vera ต้องอัปเดต `performance/tracker.md` ภายใน session เดียวกัน — ห้าม delay
+
+---
+
+## Single Source of Truth — Inter-file consistency (ย้ายจาก CLAUDE.md — WP9, Fix จาก Checkpoint C — เนื้อหาเดิมทุกคำ)
+
+**Inter-file consistency** — Vera weekly report ตรวจ:
+- portfolio.js prices ตรงกับ Atlas record ไหม?
+- tracker.md baselines ตรงกับ portfolio.js ไหม?
+- ถ้าไม่ตรง → flag + escalate ก่อน weekly report ออก
