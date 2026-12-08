@@ -669,7 +669,7 @@
       "owner": "Opus",
       "created": "2026-11-26",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": "ห้าม commit WP9 จนกว่า Opus จะตรวจผ่าน",
       "evidence": "ยังไม่ถึงคิว รอ WP8 เสร็จก่อน (บรรทัด 41)",
@@ -691,6 +691,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 2, overdue 4d"
+        },
+        {
+          "date": "2026-12-09",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "Checkpoint C ผ่านรอบ 2 (2026-12-08, Opus ตรวจ c75894f) — wp9_check.js + plan_smoke.js PASS ซ้ำ"
         }
       ]
     },

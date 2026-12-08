@@ -135,8 +135,8 @@ const PLAN_PROGRESS = [
   {
     "id": "CheckpointC",
     "label": "Checkpoint C (ก่อน commit WP9)",
-    "status": "in_progress",
-    "note": "ACT-0019 (open)"
+    "status": "done",
+    "note": "ACT-0019 (done)"
   },
   {
     "id": "WP9",
