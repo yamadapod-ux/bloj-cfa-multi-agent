@@ -146,6 +146,7 @@ Atlas ต้องบันทึก Regime call ใน `agent_notes/atlas/YYYY-
 ถ้า Atlas ไม่บันทึก → Max ถือว่า Regime ยัง TRANSITIONAL-CAUTIOUS จนกว่าจะมี record
 
 ### Macro Scenario Stress Test (เพิ่ม 2026-09-24 — CIO อนุมัติ, Atlas ดูแล)
+> [RULE-ID: MACRO-SCENARIO-STRESS-TEST]
 
 ที่มา: `docs/rule_history.md` § Macro Scenario Stress Test — ที่มา
 
@@ -297,6 +298,7 @@ CIO → "Vera ออก performance report"
 - ห้าม watchlist เป็น dumping ground — ทุก ticker ต้องมี target analysis date
 
 ### Re-Analysis Trigger Rule (บังคับ — ทุก OPEN position, เพิ่ม 2026-08-23)
+> [RULE-ID: RE-ANALYSIS-TRIGGER-RULE]
 
 ที่มา: `docs/rule_history.md` § Re-Analysis Trigger Rule — ที่มา
 
