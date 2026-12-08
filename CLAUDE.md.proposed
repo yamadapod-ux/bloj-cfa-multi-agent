@@ -160,6 +160,8 @@ Atlas ต้องบันทึก Regime call ใน `agent_notes/atlas/YYYY-
 
 ### Cash Yield Rule (เพิ่ม 2026-09-24 — CIO อนุมัติ)
 
+> **[RULE-ID: CASH-YIELD-RULE]** — กลไกคิดผลตอบแทน cash แบบ money-market proxy ด้านล่างคือ single source อ้าง ID นี้แทนคัดลอกซ้ำ (WP9)
+
 ที่มา: `docs/rule_history.md` § Cash Yield Rule — ที่มา
 
 **กลไก:**
@@ -377,6 +379,7 @@ CIO เจตนาชัดเจน (2026-08-23): **ห้ามใช้ป�
 > ย้ายไปที่ `.claude/agents/charlie.md § Research Report Format` _(ย้าย 2026-12-03 ตาม WP-T1 — เนื้อหาเดิมทุกคำ ไม่เปลี่ยนความหมายของกฎ, ดู `improvement_log.md` ตารางย้ายเนื้อหา)_
 
 ### Blended FV Triangulation Weights (บังคับ — ทุกรายงาน)
+> **[RULE-ID: BLENDED-FV-WEIGHTS]** — ตารางน้ำหนัก 40/30/30 นี้คือ single source อ้าง ID นี้แทนคัดลอกซ้ำ (WP9)
 | Analyst | Weight | เหตุผล |
 |---------|--------|--------|
 | Emma (DCF/Fundamental) | **40%** | Equity specialist — primary valuation |
@@ -390,6 +393,7 @@ CIO เจตนาชัดเจน (2026-08-23): **ห้ามใช้ป�
 > ย้ายไปที่ `.claude/agents/emma.md และ .claude/agents/quinn.md § VS2` _(ย้าย 2026-12-03 ตาม WP-T1 — เนื้อหาเดิมทุกคำ ไม่เปลี่ยนความหมายของกฎ, ดู `improvement_log.md` ตารางย้ายเนื้อหา)_
 
 ### MOS Threshold แยกตาม Bucket (บังคับ — ใช้แทนกฎ MOS 20% เดิม)
+> **[RULE-ID: MOS-THRESHOLD-BUCKET]** — เกณฑ์ MOS/conviction แยก Value/Growth ด้านล่างคือ single source อ้าง ID นี้แทนคัดลอกซ้ำ (WP9)
 | Bucket | เกณฑ์ BUY | เหตุผล |
 |--------|-----------|--------|
 | **Value bucket** (~40%) | MOS ≥ 15% + Conviction ≥ 5.0 (ขนาดตาม Tiered Sizing: ≥7.0 Full / 6.0–6.9 Half / 5.0–5.9 Starter 1%) | DCF-based, mature companies |
