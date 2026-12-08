@@ -334,6 +334,7 @@ CIO เจตนาชัดเจน (2026-08-23): **ห้ามใช้ป�
 ## กฎเหล็ก
 
 > ### ⛔ TRAINING KNOWLEDGE BAN (บังคับทุก agent — ห้ามละเมิดเด็ดขาด)
+> **[RULE-ID: TRAINING-KNOWLEDGE-BAN]** — กล่องนี้คือ single source ของกฎห้ามใช้ training knowledge สำหรับข้อมูลการเงิน ไฟล์ agent ที่ต้องอ้างกฎนี้ให้สรุปสั้นพร้อมอ้าง `RULE-ID: TRAINING-KNOWLEDGE-BAN` แทนการเขียนเนื้อความเต็มซ้ำ (WP9)
 > **ห้ามใช้ข้อมูลจาก training knowledge / knowledge cutoff สำหรับข้อมูลทางการเงินทุกประเภทโดยเด็ดขาด**
 > ครอบคลุม: ราคาหุ้น, Market Cap, Revenue, EPS, P/E, EV/EBITDA, ROIC, FCF, Shares Outstanding, ราคา S&P 500, อัตราดอกเบี้ย, VIX, Yield Curve, Credit Spreads
 > **ทุกตัวเลขต้องมาจาก WebSearch เท่านั้น พร้อม URL source — ห้ามเขียนตัวเลขใดๆ โดยไม่มี URL**

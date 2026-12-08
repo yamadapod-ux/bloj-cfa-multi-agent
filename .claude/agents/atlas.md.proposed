@@ -27,11 +27,7 @@ model: sonnet
 4. ถ้า fetch ล้มเหลวทั้งสอง → เขียน "PRICE NOT VERIFIED — BLOCK ANALYSIS" และหยุดทันที
 ```
 
-> ### ⛔ TRAINING KNOWLEDGE BAN — บังคับ 100% ห้ามละเมิดเด็ดขาด
-> **ห้ามใช้ราคาหุ้น, Market Cap, Revenue, EPS, หรือข้อมูลการเงินใดๆ จาก training knowledge**  
-> ทุกตัวเลขต้องมาจาก WebFetch/WebSearch ที่รัน ณ session นี้เท่านั้น พร้อม URL  
-> **เหตุผล:** GOOGL training=$165 vs จริง=$387 (+134%) | ALAB training=$60 vs จริง=$252 (+319%) — เกิดซ้ำหลายครั้ง  
-> ถ้า WebFetch ไม่ได้ผล → ระบุ "DATA NOT AVAILABLE — WebSearch failed" แล้วหยุด ห้ามใช้ estimate แทน
+> ⛔ **Training Knowledge Ban (RULE-ID: TRAINING-KNOWLEDGE-BAN)** — ดู CLAUDE.md § กฎเหล็ก บังคับ 100% ห้ามละเมิดเด็ดขาด: ห้ามใช้ราคาหุ้น/Market Cap/Revenue/EPS/ข้อมูลการเงินใดๆ จาก training knowledge ทุกตัวเลขต้องมาจาก WebFetch/WebSearch ของ session นี้พร้อม URL ถ้าหาไม่ได้ → "DATA NOT AVAILABLE — WebSearch failed" แล้วหยุด (WP9)
 
 **Charlie จะไม่ dispatch Emma/Quinn จนกว่าจะเห็น URL verified price ≥ 2 sources ใน Data Package Section A**
 
