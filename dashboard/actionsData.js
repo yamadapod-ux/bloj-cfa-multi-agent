@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-08T00:09:53.457Z",
+  "generatedAt": "2026-12-08T13:05:21.943Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -525,6 +525,20 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "scripts/watch_prices.js ใหม่ + wire closestToBuyRows/Watchlist tab + cron STEP 0.5 — RKLB 5.93 (2026-12-04) ยืนยันด้วย screenshot"
+    },
+    {
+      "id": "ACT-0038",
+      "type": "other",
+      "ticker": "ALLY",
+      "title": "ALLY: CIO question (core ROTCE sustainability) -> Bear answered + Atlas sector view -> Charlie summary -> Max D5 decision, all in one batch",
+      "owner": "Charlie",
+      "created": "2026-12-08",
+      "due": "2026-12-10",
+      "daysUntilDue": 2,
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null
     }
   ]
 };
