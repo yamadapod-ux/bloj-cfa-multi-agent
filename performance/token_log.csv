@@ -6,3 +6,4 @@ date,task,agent,model,input_tokens,output_tokens,cost_usd
 2026-12-07,opus_checkpoint_E_review_round2,Hermes,opus,26,5012,1.56
 2026-12-07,opus_checkpoint_E_review_round3,Hermes,opus,44,14802,2.10
 2026-12-08,opus_checkpoint_C_review_round1,Hermes,opus,38,12827,1.56
+2026-12-08,opus_checkpoint_C_review_round2,Hermes,opus,36,8517,1.27
