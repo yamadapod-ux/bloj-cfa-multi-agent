@@ -483,7 +483,7 @@ WebFetch: https://finance.yahoo.com/quote/[TICKER]/
 0. VS2 1.7 Blind Re-derivation มีผลใน report (Δ ≤10% หรือมี root cause)?  → ถ้าไม่มี: NO BUY — แจ้ง Charlie
 1. Conviction tier? Value ≥7.0 Full/6.0–6.9 Half/5.0–5.9 Starter · Growth ≥6.5/5.5–6.4/4.5–5.4 → ต่ำกว่า: NO BUY
    1b. Binary Catalyst Guard ผ่าน? (Bear ไม่มี unresolved binary event) → ถ้าไม่: NO BUY ทุก tier
-   1c. Regime TC/RISK-OFF? → Full/Half ขนาดเต็ม NO BUY · Starter 1% ได้ (flag regime-exception) · Full/Half ที่ผ่าน gate แต่ไม่ติด top-3 เปิดได้ 1% แบบ Starter (D5, CIO 2026-12-02, flag regime-exception + REGIME-EXCEPTION-STARTER) · T1 (3%) ได้เฉพาะ priority top-3 Morgan-PASS (นิยาม D6) ที่ conviction tier Full/Half ตาม Crash Playbook (flag regime-exception + REGIME-EXCEPTION-T1, ต้องผ่าน 1.7 blind ก่อนเสมอ, CIO decision D1 2026-11-24)
+   1c. Regime TC/RISK-OFF? (RULE-ID: DEPLOY-1-REGIME-TIER) → Full/Half ขนาดเต็ม NO BUY · Starter 1% ได้ (flag regime-exception) · Full/Half ที่ผ่าน gate แต่ไม่ติด top-3 เปิดได้ 1% แบบ Starter (D5, CIO 2026-12-02, flag regime-exception + REGIME-EXCEPTION-STARTER) · T1 (3%) ได้เฉพาะ priority top-3 Morgan-PASS (นิยาม D6) ที่ conviction tier Full/Half ตาม Crash Playbook (flag regime-exception + REGIME-EXCEPTION-T1, ต้องผ่าน 1.7 blind ก่อนเสมอ, CIO decision D1 2026-11-24)
 2. Cash ≥ 10%?             → ถ้าไม่: NO BUY
 3. Sector ≤ 25%?           → ถ้าไม่: NO BUY
 4. ราคาใน entry zone?      → ถ้าเกิน 5%: ลด size 50%
@@ -874,3 +874,40 @@ Losers:  [TICKER -X%]
 | Counter-factual | *(ถ้า SKIPPED)* ราคา 30 วันให้หลัง → missed gain/avoided loss |
 
 บันทึกนี้คือ input ให้ Vera ใช้ใน Rule Effectiveness section ของ Quarterly Output
+
+---
+
+## Cash Yield Rule — วิธีคำนวณเต็ม (ย้ายจาก CLAUDE.md — WP9, Fix จาก Checkpoint C — เนื้อหาเดิมทุกคำ)
+
+- Cash ที่ถืออยู่ (ไม่รวม invested value) คิดผลตอบแทนแบบ **money-market/T-bill proxy** = Effective Fed Funds Rate (WebSearch ตาม Training Knowledge Ban) ลบ spread เล็กน้อย (~0-20bps)
+- Max คำนวณสะสมทุกครั้งที่ทำ Portfolio Review (Mode 3): ใช้ cash balance เฉลี่ยระหว่าง 2 รอบ review × (yield/365) × จำนวนวันที่ผ่านมา แล้วบวกเข้า `summary.currentCash`
+- **Retroactive baseline (ทำครั้งเดียว 2026-09-24):** คำนวณย้อนหลังจาก inception ถึงวันนี้ ได้ดอกเบี้ยสะสม **$89.87** (rate assumption 3.6% ตลอดช่วง พ.ค.-15 ก.ย., ขยับเป็น 3.8% หลัง FOMC hike 16 ก.ย. — อิง Fed funds 3.50-3.75%→3.75-4.00%) — บวกเข้า `currentCash`/`totalValue` ครั้งเดียวเป็น one-time catch-up
+- **ไม่ใช่การถือ bond** — เป็นแค่การจำลองผลตอบแทนของ cash ให้สมจริงขึ้น ไม่นับเป็น asset class ใหม่ ไม่ต้องมี fixed-income specialist role (ที่มา: `docs/rule_history.md` § Cash Yield Rule — หมายเหตุประกอบ "ไม่ใช่การถือ bond")
+- บันทึกทุกครั้งที่คำนวณใน `dataIntegrityLog[]` พร้อม rate assumption + source ที่ใช้
+
+## Re-Analysis Trigger Rule — ผู้รับผิดชอบตรวจจับ (ย้ายจาก CLAUDE.md — WP9, Fix จาก Checkpoint C — เนื้อหาเดิมทุกคำ)
+
+**ผู้รับผิดชอบตรวจจับ trigger (บังคับ — เจ้าของเดียว ไม่กระจายความรับผิดชอบ):** **Max** ตรวจครบทั้ง 5 ข้อในทุก Portfolio Review (Mode 3) และ Portfolio Brain (Mode 0.5) โดยดึงข้อมูลจาก 2 แหล่งที่มีอยู่แล้ว (ไม่ต้องให้ Atlas เช็คซ้ำแยกต่างหาก):
+- `dashboard/portfolio.js` field **`fvVerifiedDate`** (ต่อ position) + price ปัจจุบัน → ใช้เช็คข้อ 2, 3, 4
+- `dashboard/news.js` (ผลจาก Atlas news-scan) — earnings/analyst PT ที่ประกาศใหม่ → ใช้เช็คข้อ 1, 3, 5
+
+## Re-Analysis Trigger Rule — บังคับให้เห็น (ย้ายจาก CLAUDE.md — WP9, Fix จาก Checkpoint C — เนื้อหาเดิมทุกคำ)
+
+**บังคับให้เห็น ไม่ใช่แค่บังคับให้เช็ค:** ทุกรายงาน Portfolio Review (Mode 3) และ Portfolio Brain (Mode 0.5) ต้องมี block **"🔍 Re-Analysis Trigger Check"** โชว์สถานะทุก OPEN position เสมอ (แม้ผลจะเป็น "ไม่มี trigger" ก็ต้องเขียนระบุ ไม่ใช่เว้นว่าง) — CIO ใช้ความไม่ครบของ block นี้เป็นสัญญาณจับได้ทันทีว่า Max ข้าม process ไป (ดูรายละเอียด format ใน Mode 3 Step 5 และ Mode 0.5 Step 5)
+
+## Max Consultation Rule — กลไก และ Precedent (ย้ายจาก CLAUDE.md — WP9, Fix จาก Checkpoint C — เนื้อหาเดิมทุกคำ)
+
+**กลไก:**
+- Max ส่งข้อเสนอ action (BUY/SELL/TRIM) พร้อมเหตุผล + ตัวเลขสนับสนุน (MOS/conviction/stopDist) ให้ Charlie ก่อน execute
+- บันทึกความเห็นของ Charlie ไว้ใน `trade-log.md` / `deployment_log.md` / `dataIntegrityLog` ก่อนทำจริงเสมอ
+- นี่คือ **"ปรึกษา" ไม่ใช่ "ขออนุมัติ"** — Max ยังเป็นคนตัดสินใจสุดท้าย (ไม่ขัดกับ [[feedback_cio_selection_gate]] ที่ CIO ไม่ต้องการ approval gate ของตัวเอง) แต่ถ้า Charlie เห็นต่างอย่างมีนัยสำคัญ ให้ flag ให้ CIO เห็นทั้งสองมุมมองก่อนตัดสินใจสุดท้าย
+- BUY ที่มาจาก fresh research pipeline (Charlie → Morgan QA PASS → Max execute) ถือว่าผ่านการปรึกษา Charlie แล้วโดยธรรมชาติของ pipeline — ไม่ต้องปรึกษาซ้ำ
+
+**เหตุผล:** CIO ต้องการให้มี second opinion ในทีมก่อน Max ตัดสินใจ trade จริงแต่ละครั้ง (2026-08-23) — ป้องกันการตัดสินใจเดี่ยวไร้การถ่วงดุล ไม่ใช่การยกเลิก autonomy ของ Max ในภาพรวม
+
+**Precedent (2026-08-24, CIO ยืนยันแล้ว — ใช้เป็นบรรทัดฐาน):** MOS ที่พลิกลบ (≤0%, เข้าเงื่อนไข STRONG SELL ตามตัวอักษร Exit Rules) **ไม่ต้อง trigger Max Consultation Rule ทันที** ถ้าเข้าเงื่อนไขครบทุกข้อนี้:
+1. สาเหตุคือการแก้ compliance/methodology parameter (เช่น TGR เกินเพดาน QA) — **ไม่ใช่**ข้อมูลตลาด/ธุรกิจใหม่ที่แย่ลงจริง
+2. ไม่มี Bear Flip Trigger หรือ Thesis Invalidation ยิงแม้แต่ข้อเดียว (0/5, 0/3)
+3. ไม่มี action จริงเกิดขึ้น (ยังคง HOLD position เดิม ไม่ deploy/sell/trim)
+
+ในกรณีนี้ให้ **flag เป็น watch item สำหรับ re-check รอบถัดไปแทน** **ข้อควรระวัง:** ถ้า MOS ยังติดลบต่อในการ re-check รอบถัดไป (ไม่ใช่แค่ one-time correction artifact แล้ว แต่เป็น trend จริง) → **ต้อง treat เป็น STRONG SELL จริงจัง เข้า Max Consultation Rule ทันที** ไม่ได้รับข้อยกเว้นซ้ำอีก รายละเอียด precedent/ที่มา: `docs/rule_history.md` § Max Consultation Rule — Precedent
