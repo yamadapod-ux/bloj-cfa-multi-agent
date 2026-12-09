@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-08T22:36:42.224Z",
+  "generatedAt": "2026-12-09T00:13:22.490Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -382,7 +382,7 @@ const ACTIONS_DATA = {
       "due": "2026-12-08",
       "daysUntilDue": -1,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": null
     },
@@ -424,7 +424,7 @@ const ACTIONS_DATA = {
       "due": "2026-12-08",
       "daysUntilDue": -1,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": null
     },
@@ -539,6 +539,20 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null
+    },
+    {
+      "id": "ACT-0039",
+      "type": "intervention",
+      "ticker": null,
+      "title": "CIO อนุมัติ 2026-12-09: เขียน CLAUDE.md + 4 agent (atlas/max/vera/qa) จริงจาก .proposed -- WP9 เสร็จสมบูรณ์ (Checkpoint C ผ่านรอบ 2 แล้ว 8 ธ.ค.)",
+      "owner": "CIO",
+      "created": "2026-12-09",
+      "due": "2026-12-09",
+      "daysUntilDue": 0,
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "wp9_check.js (a)443->379 บรรทัด/61933->55780 bytes งานจริงลด ~10% ตรง git diff HEAD (b)(c) PASS, check_rule_refs.js PASS, plan_smoke.js PASS"
     }
   ]
 };

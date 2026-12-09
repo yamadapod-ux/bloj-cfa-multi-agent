@@ -1,6 +1,68 @@
 # Simulated Portfolio — บลจ. CFA
 
-## 📊 Portfolio Review — 2026-12-08 (Mode 3 — Full Re-Mark to Dec 7 2026 Close) — 🔴 NOW Stop-Loss Breach Deepens Further to -10.23%; 🟠 REGN MOS Deepens to -4.13%; 🔴🔴 TSLA-SpaceX Merger Abandoned + NVDA PT Cuts (Big 10, No OPEN Position)
+## 📊 Portfolio Review — 2026-12-09 (Mode 3 — Full Re-Mark to Dec 8 2026 Close) — 🟢 NOW Stop-Loss Breach Narrows to -7.34%; 🟠 REGN MOS Deepens Further to -6.67%; CRM Emma Lightweight FV Re-Verify Dispatched (D3)
+
+> Full re-mark to Dec 8 2026 close (Tue), first new trading day since Dec 7. No trades executed.
+
+### Step 0 — Action Ledger
+`node scripts/actions.js escalate` + `check` run first — 2 items escalated to L1 this run (ACT-0027 Charlie/DECK-LVS pick, ACT-0030 Max/CRM Emma re-verify — both 1 day overdue). 9 OPEN items total: of items owned by Max/Atlas, only **ACT-0030** (CRM Emma lightweight FV re-verify) was overdue and actionable this session — **dispatched via `claude -p` CLI this run** (background, 1 of 2 D3 dispatch budget used today; Emma reads the latest CRM report, re-runs DCF with Q3 FY27 actuals, result pending). Added a note to ACT-0030 documenting the dispatch; item remains OPEN pending Emma's output. Separately checked (per standing instruction): no OPEN position past Morgan QA is missing a logged 1.7 Blind Re-derivation beyond already-tracked items. No new ledger item opened this session.
+
+### Step 0.5 — Watchlist Prices
+`node scripts/watch_prices.js` run (no flags) — fetched real last-close prices for 66 tickers (all BUY-rated REPORTS + buy_list.md), wrote `dashboard/watchPrices.js`. No errors.
+
+### Prices (2-3 source cross-checked)
+| Ticker | Price | Sources | Day Move |
+|---|---|---|---|
+| ADBE | $220.58 | barchart.com + fiscal.ai, exact match | +2.64% |
+| NOW  | $86.17 | investing.com + keenable.ai, exact match | +3.21% |
+| CRM  | $183.38 | 5-source exact match: investor.salesforce.com + Yahoo Finance + stockanalysis.com + businessinsurance.com | +1.76% |
+| REGN | $1,060.48 | exact match keenable.ai + marketbeat.com | +2.44% |
+| ADSK | $240.10 | chartmill.com + keenable.ai, exact match | +0.96% |
+| S&P 500 | 7,257.08 | 4-source exact match: Yahoo Finance + AP News + ceoeconomy.com + portfolio-terminal.com | +0.48% |
+
+Tech stocks rebounded from the prior 2-day NVDA/TSLA-led selloff — broad risk-on session, all 5 OPEN positions rose in unison with the index (Nasdaq +0.84%, Dow +0.63%). No idiosyncratic negative catalysts this session. ADBE reports Q4 FY26 earnings TONIGHT after close.
+
+### P&L / MOS / Weight
+| Ticker | Shares | Cost Basis | Mkt Value | Return% | Blended FV | MOS% | Stop | StopDist% | Weight% |
+|---|---|---|---|---|---|---|---|---|---|
+| ADBE | 4 | $988.10 | $882.32 | -10.71% | $369.00 | +40.22% | $185.00 | 19.23% | 8.66% |
+| NOW | 1 | $89.47 | $86.17 | -3.69% | $110.20 | +21.81% | $93.00 | -7.34% | 0.85% |
+| CRM | 3 | $543.00 | $550.14 | +1.31% | $345.77 | +46.96% | $144.80 | 26.64% | 5.40% |
+| REGN | 0.42 | $252.84 | $445.40 | +76.16% | $994.20 | -6.67% | $482.00 | 120.02% | 4.37% |
+| ADSK | 1.2 | $238.12 | $288.12 | +21.00% | $216.69 | -10.80% | $158.74 | 51.25% | 2.83% |
+
+**Totals:** Invested $2,252.15 · Cash $7,930.53 (77.88%) · Total Value **$10,182.68** · Total Return **+1.83%** · S&P 500 Return **-1.92%** (7,398.93 → 7,257.08) · **Alpha +3.74%** (widened slightly from +3.71% 12-08 — both sides rallied together this session, less of a relative divergence than the prior day's selloff).
+
+Cash accrual (Cash Yield Rule, 3.8% Fed funds proxy): $7,929.70 × 3.8%/365 × 1 day = +$0.83 → $7,930.53.
+
+### 🛑 Stop Loss Check
+🟢 **NOW** stop-loss breach narrows to stopDist **-7.34%** (from -10.23% 12-08) — still below the $93.00 stop, held per the **ACT-0014 pre-committed decision** (CIO-ordered 2026-11-24/25/27) through the next scheduled review on 2026-12-31, not re-triggering Max Consultation this session. All other positions comfortable (19.23% to 120.02%).
+
+### 🔍 Re-Analysis Trigger Check (all 5 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| ADBE | ⚠️ Q4 FY26 earnings due TONIGHT (Dec 9 after close) — not yet reported | FV 89d (<90d, 1 day from threshold), MOS +40.22% (positive) | N/A | small | Street PT $260-268 vs FV $369 = -27 to -29%, carried | 1/5 carried — #1 will fire next session |
+| NOW | No new earnings | FV 39d (<90d), MOS +21.81% (positive — separate Stop Loss issue, covered by ACT-0014) | N/A | small vs reference | Street mean ~$153 vs FV $110.20, carried | 1/5 carried |
+| CRM | No new earnings (Trigger #1 fired 12-04, carried; Emma lightweight re-verify dispatched this session, result pending) | FV 89d (<90d), MOS +46.96% (positive) | N/A | small | Street median ~$287 vs FV, under threshold | 0/5 new — carried action item now actively being resolved |
+| REGN | No new earnings | FV 39d (<90d), MOS -6.67% (negative but FV fresh, <90d) | N/A | small | Street median ~$968-1000 vs FV $994.20, roughly in line | 0/5 — watch item deepens, not a formal trigger yet |
+| ADSK | No new earnings | FV 8d (fresh, VS2 2026-12-01 re-verify) | N/A | small | n/a (fresh FV) | 0/5 — freshly re-verified |
+
+**0/5 new formal triggers fire this session.** ADBE's Q4 FY26 earnings are due TONIGHT after close — Trigger #1 will fire next session once reported.
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-11-26 re-call) is now **13 days old** — not overdue. No action needed this session.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-08 07:00, all 5 OPEN tickers + Big 10 watchlist)
+**0 NEW HIGH-IMPACT items** — news.js unchanged this session.
+
+Assessed ROUTINE (not written to news.js): ADBE's Q4 FY26 earnings due tonight after close (future catalyst, not itself news — will be assessed next session); NVDA's 10-Q filing extension deadline is also tonight, continuation of an already-logged saga (material weakness disclosure already logged 12-04/12-05) with no new confirmed fact as of this scan; TSLA analyst actions continuing the already-logged SpaceX-merger-collapse fallout (BNP Paribas downgrade to Underperform PT $268, JPM cut $430→$380, -11.6%, below the >15% threshold, Big 10, no OPEN position); LLY JPM PT raise to $1,750 from $1,650 (+6.06%, below threshold, Big 10, no OPEN position); a ServiceNow "Sweep" acquisition item resurfacing in search results was checked and found to actually be dated September 2026 — stale/already old, not a new item.
+
+### Max's Take
+วันนี้เป็น full re-mark จริงครั้งแรกตั้งแต่ Dec 7 close — ราคาทุกตัวปรับขึ้นตามตลาดกว้างที่ฟื้นตัวจาก 2 วันก่อนที่ NVDA/TSLA ลากลง (S&P +0.48%, Nasdaq +0.84%) ไม่ใช่สัญญาณเฉพาะตัวของ 5 positions ในพอร์ต พอร์ตขึ้นเป็น $10,182.68 (+1.83% total return) Alpha ขยับขึ้นเล็กน้อยเป็น +3.74% NOW ยังหลุด stop แต่แคบลงเป็น -7.34% (ถือตาม ACT-0014 ไม่ consult ซ้ำ) REGN MOS ลบลึกขึ้นเป็น -6.67% (watch item, FV ยังไม่ stale ไม่ trigger) **ACT-0030 (CRM Emma lightweight FV re-verify) ถูก dispatch รอบนี้ผ่าน claude -p CLI** (ใช้ budget D3 1 ใน 2 ของวันนี้) — ผลรอดำเนินการ ข่าววันนี้ 0 HIGH-IMPACT items ไม่มี trade วันนี้ ADBE มี earnings คืนนี้หลังปิดตลาด (Trigger #1 จะ fire รอบหน้า)
+
+---
+
+
 
 > Full re-mark to Dec 7 2026 close (Mon), first new trading day since Dec 4 (Sat Dec 5/Sun Dec 6 non-trading). No trades executed.
 
