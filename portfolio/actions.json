@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 40,
+  "next_seq": 41,
   "items": [
     {
       "id": "ACT-0001",
@@ -1273,6 +1273,27 @@
           "action": "done",
           "by": "Hermes",
           "detail": "เขียนจริงเสร็จในแชตนี้ commit ถัดไป"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0040",
+      "type": "other",
+      "ticker": "ALLY",
+      "title": "ALLY หลังผล FOMC (CIO สั่ง 9 ธ.ค.) -- ครอบคลุม Bear เกณฑ์+ตัดสิน, Atlas regime re-call, Max+Charlie ตัดสินขนาด, buy_list update",
+      "owner": "Max",
+      "created": "2026-12-09",
+      "due": "2026-12-11",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-09",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "ALLY หลังผล FOMC (CIO สั่ง 9 ธ.ค.) -- ครอบคลุม Bear เกณฑ์+ตัดสิน, Atlas regime re-call, Max+Charlie ตัดสินขนาด, buy_list update"
         }
       ]
     }

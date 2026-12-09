@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-09T00:13:22.490Z",
+  "generatedAt": "2026-12-09T15:12:03.738Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -553,6 +553,20 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "wp9_check.js (a)443->379 บรรทัด/61933->55780 bytes งานจริงลด ~10% ตรง git diff HEAD (b)(c) PASS, check_rule_refs.js PASS, plan_smoke.js PASS"
+    },
+    {
+      "id": "ACT-0040",
+      "type": "other",
+      "ticker": "ALLY",
+      "title": "ALLY หลังผล FOMC (CIO สั่ง 9 ธ.ค.) -- ครอบคลุม Bear เกณฑ์+ตัดสิน, Atlas regime re-call, Max+Charlie ตัดสินขนาด, buy_list update",
+      "owner": "Max",
+      "created": "2026-12-09",
+      "due": "2026-12-11",
+      "daysUntilDue": 2,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null
     }
   ]
 };
