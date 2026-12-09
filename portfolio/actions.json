@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 41,
+  "next_seq": 42,
   "items": [
     {
       "id": "ACT-0001",
@@ -1284,7 +1284,7 @@
       "owner": "Max",
       "created": "2026-12-09",
       "due": "2026-12-11",
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null,
@@ -1294,6 +1294,33 @@
           "action": "created",
           "by": "Hermes",
           "detail": "ALLY หลังผล FOMC (CIO สั่ง 9 ธ.ค.) -- ครอบคลุม Bear เกณฑ์+ตัดสิน, Atlas regime re-call, Max+Charlie ตัดสินขนาด, buy_list update"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "ALLY D5 1% deployed post-FOMC 2026-12-10 (2.76 sh @ 6.90 = 01.84). Bear PASS on all 4 pre-registered post-FOMC criteria (25bp in-line, 2027 dot median 4.6% Neutral, 2yr yield +3.9bp, no HY credit stress) -> Binary Catalyst Guard cleared, conviction unchanged 6/10. Atlas regime record 2026-12-10 = TRANSITIONAL-CAUTIOUS (no 3/4 majority, judgment override). D1 (3%) NOT available -- Crash Playbook Tier 1 (-10%) has not fired (S&P -7.48% off ref high). buy_list.md Active prices updated to Dec 9 close (2-source) for all 12 names; SLM flagged stop-breach (new ledger item opened), DECK/LVS marked no-buy pending full VS2 re-analysis (ACT-0027)."
+        }
+      ]
+    },
+    {
+      "id": "ACT-0041",
+      "type": "fv_stale",
+      "ticker": "SLM",
+      "title": "SLM price divergence trigger -- close 6.02 (Dec 8) breached buy_list stop 7.50, FV 6.56 now 55+ days old -- lightweight re-verify before any further buy_list consideration (CIO: do not treat as cheap)",
+      "owner": "Emma",
+      "created": "2026-12-10",
+      "due": "2026-12-15",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-10",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "SLM price divergence trigger -- close 6.02 (Dec 8) breached buy_list stop 7.50, FV 6.56 now 55+ days old -- lightweight re-verify before any further buy_list consideration (CIO: do not treat as cheap)"
         }
       ]
     }

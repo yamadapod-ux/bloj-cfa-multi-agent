@@ -1,5 +1,19 @@
 # Simulated Portfolio — บลจ. CFA
 
+## 🟢 BUY — ALLY D5 1% Regime-Exception — 2026-12-10 (ACT-0040, post-FOMC)
+
+**ALLY opened: 2.76 sh @ $36.90 = $101.84 (1.00% ของพอร์ต $10,182.68).** D5 regime-exception (`REGIME-EXCEPTION-STARTER` tag, `regimeException: true`) — regime ยัง TRANSITIONAL-CAUTIOUS (Atlas re-call 2026-12-10, no 3/4 indicator majority, judgment override) ดังนั้น D1 (T1 3%) **ไม่เปิดได้** เพราะ Crash Playbook severity tier ยังไม่ fire เลย (S&P −7.48% จาก reference high $7,844.52, ยังไม่ถึง Tier 1 ที่ −10%) แม้ ALLY จะอยู่ priority candidate ของ D6 ก็ตาม
+
+**Binary Catalyst Guard คลี่คลาย:** FOMC 9 ธ.ค. ขึ้น 25bp (in-line) · 2027 dot median 4.6% (Neutral, priced in) · 2yr yield +3.9bp (ไม่เกิน ±15bp) · HY spread/HYG-JNK ไม่มีสัญญาณ stress — Bear's pre-registered เกณฑ์ PASS ครบ 4/4 ตาม `agent_notes/bear/2026-11-21_ALLY.md` Update 2026-12-10 → conviction คงที่ 6/10
+
+**Gate check:** MOS +18.9% (Blended FV $45.51 vs ราคาเข้า $36.90, ≥15% Value gate ✅) · Conviction 6.00 = Half tier · Morgan CONDITIONAL PASS รอบ 3 (2026-12-02) + 1.7 Blind Re-derivation PASS (−4.79%) ยังใช้ได้ · cash floor TC 25% — cash หลังเทรด ~76.9% ไม่กระทบ · ราคายืนยัน 2 แหล่ง (stockanalysis.com $36.90, chartexchange.com $36.96) ≤ $38.68 ✅
+
+**เสนอ CIO:** จะเติมจาก D5 1% เป็น 3% เต็มได้เมื่อ Crash Playbook Tier 1 (−10%) fire จริง หรือ Atlas ประกาศ RISK-ON (ปลดล็อก Half tier ขนาดเต็มแทน) — ยังไม่ถึงเงื่อนไขทั้งสองข้อตอนนี้ คงที่ 1% ไปก่อน
+
+ดูรายละเอียดเต็ม: `portfolio/deployment_log.md` § 2026-12-10, `dashboard/portfolio.js` ALLY position, ACT-0040 (closed)
+
+---
+
 ## 📊 Portfolio Review — 2026-12-09 (Mode 3 — Full Re-Mark to Dec 8 2026 Close) — 🟢 NOW Stop-Loss Breach Narrows to -7.34%; 🟠 REGN MOS Deepens Further to -6.67%; CRM Emma Lightweight FV Re-Verify Dispatched (D3)
 
 > Full re-mark to Dec 8 2026 close (Tue), first new trading day since Dec 7. No trades executed.

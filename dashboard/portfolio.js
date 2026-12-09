@@ -249,19 +249,19 @@ const PORTFOLIO = {
 
   summary: {
     startingCapital:  10000.00,
-    currentCash:      7930.53,
-    investedValue:    2252.15,
+    currentCash:      7828.69,
+    investedValue:    2353.99,
     totalValue:       10182.68,
     totalReturnPct:   1.83,
     sp500AtInception: 7398.93,
-    sp500Current:     7257.08,
-    sp500Return:      -1.92,
-    alpha:            3.74,
-    positionCount:    5,
-    cashPct:          77.88,
+    sp500Current:     7258.07,
+    sp500Return:      -1.90,
+    alpha:            3.73,
+    positionCount:    6,
+    cashPct:          76.88,
     benchmark:        "S&P 500",
-    lastUpdated:      "2026-12-09",
-    cashYieldNote:    "2026-12-09: Cash Yield Rule (CLAUDE.md) routine accrual, 1 day since last review (12-08->12-09) — cash $7,929.70 × 3.8%/365 × 1 day = +$0.83 → $7,930.53.",
+    lastUpdated:      "2026-12-10",
+    cashYieldNote:    "2026-12-10: ALLY D5 1% opened ($101.84, 2.76 sh @ $36.90) — cash moved to investedValue, no yield accrual applied this update (same-session trade, not a routine daily review).",
     _prevCashYieldNote_20261208:    "2026-12-08: Cash Yield Rule (CLAUDE.md) routine accrual, 1 day since last review (12-07->12-08) — cash $7,928.87 × 3.8%/365 × 1 day = +$0.83 → $7,929.70.",
     _prevCashYieldNote_20261207:    "2026-12-07: Cash Yield Rule (CLAUDE.md) routine accrual, 2 days since last review (12-05->12-07, pre-market Bangkok Monday run, no new US trading session closed yet — Fri Dec 4 close remains latest print) — cash $7,927.22 × 3.8%/365 × 2 days = +$1.65 → $7,928.87.",
     _prevCashYieldNote_20261205:    "2026-12-05: Cash Yield Rule (CLAUDE.md) routine accrual, 1 day since last review (12-04->12-05) — cash $7,926.39 × 3.8%/365 × 1 day = +$0.83 → $7,927.22.",
@@ -478,6 +478,23 @@ _prevPriceSourceNote_20261008: "2026-10-08: Portfolio Review Mode 3 — full re-
       priceUpdated: "2026-12-09", priceSource: "$240.10 (Dec 8 2026 close — chartmill.com + keenable.ai, exact match, +0.96% day vs Dec 7 $237.82). MOS = (216.69-240.10)/216.69 = -10.80% on VS2 Blended FV $216.69 (fvVerifiedDate 2026-12-01, 8 days old, fresh). No action this session — Half-tier sizing from the 2026-12-02 TRIM holds.",
       regime: "RISK-ON 3/4 (entry) | current Regime TRANSITIONAL-CAUTIOUS (Atlas re-call 2026-11-26)",
     },
+    {
+      ticker: "ALLY", company: "Ally Financial Inc.", sector: "Consumer Finance / Auto Lending (Bank)",
+      recommendation: "D5 REGIME-EXCEPTION 1% — opened 2026-12-10 post-FOMC (ACT-0040). MOS +18.9% at entry, Conviction 6.00/10 (Value Half-tier). D1 (3%) NOT available — Crash Playbook severity tiers have not fired (S&P -7.48% off reference high vs -10% Tier 1 threshold).", conviction: 6.00,
+      tranches: [
+        { tranche: "D5", entryDate: "2026-12-10", entryPrice: 36.90, shares: 2.76, costBasis: 101.84, note: "Regime-exception 1% (REGIME-EXCEPTION-STARTER) per RULE-ID: DEPLOY-1-REGIME-TIER D5 — Half-tier conviction (6.00) opened at Starter-equivalent size during TRANSITIONAL-CAUTIOUS regime; upsize to full Half-tier only when Atlas calls RISK-ON or D1 (Crash Playbook Tier 1, -10%) fires" },
+      ],
+      totalShares: 2.76, avgEntryPrice: 36.90, totalCostBasis: 101.84,
+      entryPrice: 36.90, shares: 2.76, costBasis: 101.84,
+      currentPrice: 36.90, marketValue: 101.84, returnPct: 0.00, weightPct: 1.00,
+      stopLoss: 29.52, stopDistancePct: 20.00, blendedFV: 45.51, mosPct: 18.93, fvVerifiedDate: "2026-11-21",
+      entryZone: "≤ $38.68",
+      regimeException: true,
+      thesis: "Bank/deposit-funded lender, Value bucket. Full VS2 pipeline 2026-11-21 (Atlas→Emma→Quinn→Bear→Morgan CONDITIONAL PASS round 3, 2026-12-02) + VS2 1.7 Blind Re-derivation PASS (-4.79%, Blind RI FV $45.12 vs Emma $47.39). Blended FV $45.51 (Emma $47.39×0.40 + Quinn $46.25×0.30 + Bear $42.27×0.30). Conviction Emma 6/Quinn 6/Bear 6 = 6.00 avg → Value Half-tier. CIO question batch (ACT-0038, 2026-12-08) on core ROTCE 13.1% sustainability answered by Bear: partly structural (asset mix shift to Corporate Finance) but partly mechanical (buyback-driven, credit-normalization tailwind now flattening per Manheim Nov 2026 data) — did not change conviction/gate math. Binary Catalyst Guard (Dec FOMC 8-9) was the sole remaining blocker — Bear's pre-registered pass criteria (in-line 25bp hike, 2027 dot median <=4.6%, 2yr yield +-15bp, HY spread +-15bp from 363bp) all PASSED post-decision (25bp hike in-line, 2027 median 4.6% exactly at Neutral threshold, 2yr yield +3.9bp within band, HYG/JNK showed no credit stress) -> Guard cleared, Bear conviction unchanged at 6/10. Opened D5 1% (REGIME-EXCEPTION-STARTER) per CLAUDE.md D5 rule since regime is still TRANSITIONAL-CAUTIOUS and D1's Crash Playbook Tier 1 trigger (-10% from reference high) has not fired (S&P only -7.48%). Upsize to full Half-tier size pending RISK-ON regime call or D1 trigger.",
+      status: "OPEN", bucket: "Value", reportFile: "reports/ALLY_2026-11-21.md",
+      priceUpdated: "2026-12-10", priceSource: "$36.90 (Dec 9 2026 close — stockanalysis.com $36.90 + chartexchange.com $36.96, <0.2% diff) — entry price = close price, position opened same session.",
+      regime: "TRANSITIONAL-CAUTIOUS (entry, Atlas re-call 2026-12-10 — no 3/4 majority, judgment override) | D5 regime-exception, NOT a RISK-ON full-tier open",
+    },
   ],
 
   tradeLog: [
@@ -499,7 +516,8 @@ _prevPriceSourceNote_20261008: "2026-10-08: Portfolio Review Mode 3 — full re-
     { date: "2026-09-01", action: "PARTIAL_SELL", ticker: "NOW",  shares: 1, price: 147.99, tradeValue: 147.99, conviction: 5.83, tranche: "T1", sellType: "TRIM_50", exitRule: "Exit Rule TRIM — Return +65.40% (>50%) AND conviction ล่าสุด 5.83 (<6); + MOS -15.1% on FRESH FV $125.65 (no Re-Analysis trigger) + Bear Flip #6. Thesis Invalidation 0/4. Regime TC. Max×Charlie reconciled (Charlie Strategic Note 2026-09-01).", realizedPnl: 58.52, realizedReturnPct: 65.40, cashBefore: 6282.47, cashAfter: 6430.46 },
     { date: "2026-09-01", action: "PARTIAL_SELL", ticker: "RDDT", shares: 1, price: 147.81, tradeValue: 147.81, conviction: 6.67, tranche: "T1", sellType: "TRIM_33", exitRule: "Risk-management defensive trim (Regime TRANSITIONAL-CAUTIOUS — Risk-side rules flexible). Thesis review: 0/5 Bear Flip Triggers, 0/3 Thesis Invalidation — NOT invalidated (EU VLOP = DSA obligation not GDPR AI-licensing ban; Google deal not terminated; Rev +61%). Trim rationale: stopDist 4.78% CRITICAL + lowest conviction (6.67) + stacked negatives (EU VLOP 8/31 + ChatGPT citation -86% + Google renewal risk + insider Form 144). Max×Charlie reconciled (Charlie delegated trim-increment to Max).", realizedPnl: -28.13, realizedReturnPct: -15.99, cashBefore: 6430.46, cashAfter: 6578.27 },
     { date: "2026-09-03", action: "SELL", ticker: "RDDT", shares: 2, price: 158.10, tradeValue: 316.20, conviction: 6.67, tranche: "T1", sellType: "FULL_EXIT", exitRule: "Full re-analysis pipeline SELL (Atlas→Emma∥Quinn→Bear→Charlie→Morgan QA PASS 2026-09-03) — escalation flagged in advance 2026-09-01. Blended FV $169.25→$159.25→$103.49 (Emma $118×40% + Quinn $100.62×30% + Bear $87×30%). MOS -34.5% (Bear -45.0%), deepest in book. 0/9 Bear Flip Triggers, 0/3 Thesis Invalidation fired — unanimous valuation-driven exit (S&P 500 index-inclusion flow, +9.31% single-day pop 2026-09-02), not thesis-broken. Fresh-pipeline SELL satisfies Max Consultation Rule by pipeline design; Charlie reviewed and concurs with FULL exit given deepest MOS + unanimous 3/3 EXIT + residual weight too small (2.81%) to hold through 2 remaining binary risks (Google $60M/yr renewal, EU DSA enforcement). Position CLOSED. RDDT lifetime cumulative realized -$63.81.", realizedPnl: -35.68, realizedReturnPct: -10.14, cashBefore: 6578.27, cashAfter: 6894.47 },
-    { date: "2026-12-02", action: "TRIM", ticker: "ADSK", shares: 1.2, price: 247.66, tradeValue: 297.19, conviction: 5.67, tranche: "T1", sellType: "TRIM_50", exitRule: "Max Consultation Rule (ACT-0025) resolved — full VS2 pipeline (ACT-0024: Atlas→Emma∥Quinn→Bear→Morgan QA PASS, 2026-11-30/12-01) landed Blended FV $216.69 (Emma $215.72×0.40 + Quinn $242.56×0.30 + Bear $192.12×0.30), MOS -14.30% at $247.66, conviction avg 5.67/10 — Growth Half-tier (5.5-6.4), below the Full-tier sizing the pre-tiered-rules position was opened at. Morgan QA PASS recommended TRIM (not SELL/HOLD): 0/5 Bear Flip, 0/5 Thesis Invalidation fired, ROIC still comfortably >WACC — a sizing/valuation correction, not a thesis break. Charlie+Max consultation reconciled with no disagreement; TRIM 50% brings the position down toward Half-tier sizing (weight 5.69%→2.91%).", realizedPnl: 59.07, realizedReturnPct: 24.81, cashBefore: 7627.54, cashAfter: 7924.73 }
+    { date: "2026-12-02", action: "TRIM", ticker: "ADSK", shares: 1.2, price: 247.66, tradeValue: 297.19, conviction: 5.67, tranche: "T1", sellType: "TRIM_50", exitRule: "Max Consultation Rule (ACT-0025) resolved — full VS2 pipeline (ACT-0024: Atlas→Emma∥Quinn→Bear→Morgan QA PASS, 2026-11-30/12-01) landed Blended FV $216.69 (Emma $215.72×0.40 + Quinn $242.56×0.30 + Bear $192.12×0.30), MOS -14.30% at $247.66, conviction avg 5.67/10 — Growth Half-tier (5.5-6.4), below the Full-tier sizing the pre-tiered-rules position was opened at. Morgan QA PASS recommended TRIM (not SELL/HOLD): 0/5 Bear Flip, 0/5 Thesis Invalidation fired, ROIC still comfortably >WACC — a sizing/valuation correction, not a thesis break. Charlie+Max consultation reconciled with no disagreement; TRIM 50% brings the position down toward Half-tier sizing (weight 5.69%→2.91%).", realizedPnl: 59.07, realizedReturnPct: 24.81, cashBefore: 7627.54, cashAfter: 7924.73 },
+    { date: "2026-12-10", action: "BUY", ticker: "ALLY", shares: 2.76, price: 36.90, tradeValue: 101.84, conviction: 6.00, tranche: "D5", rulesPass: true, regimeNote: "TRANSITIONAL-CAUTIOUS — D5 regime-exception 1% (REGIME-EXCEPTION-STARTER), NOT full Half-tier size", ipsRule: "Value: Conv 6.00 (Half-tier 6.0-6.9) + MOS +18.9% >= 15% + Binary Catalyst Guard cleared post-FOMC + D1 (3%) unavailable (Crash Playbook Tier 1 -10% not fired, S&P -7.48% off ref high)", note: "ACT-0040 — ALLY D5 1% opened post-FOMC. Bear pre-registered PASS criteria (25bp hike in-line, 2027 dot median 4.6% Neutral, 2yr yield +3.9bp, HYG/JNK no credit stress) all cleared, conviction unchanged 6/10. Morgan CONDITIONAL PASS round 3 (2026-12-02) + 1.7 Blind PASS (-4.79%) already on file.", cashBefore: 7930.53, cashAfter: 7828.69 }
   ],
 
   closedPositions: [
