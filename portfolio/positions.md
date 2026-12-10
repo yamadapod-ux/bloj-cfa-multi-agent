@@ -1,5 +1,72 @@
 # Simulated Portfolio — บลจ. CFA
 
+## 📊 Portfolio Review — 2026-12-10 (Mode 3, cron)
+
+> Full re-mark to Dec 9 2026 close (Wed, FOMC day), first new trading day since Dec 8. No trades executed.
+
+### Step 0 — Action Ledger
+`node scripts/actions.js escalate` + `check` run first — 0 new escalations this run. Open items 10, overdue 7. Of overdue items owned by Max/Atlas, only **ACT-0030** (CRM Emma lightweight FV re-verify, dispatched 2026-12-09) qualified — Emma's result landed this week (`agent_notes/emma/2026-12-09_CRM.md`): v1-method FV $351.75 (MOS +47.9%, stale methodology) vs VS2-indicative FV ~$178 (MOS ≈ -3%, not yet the official team FV). Emma recommends escalating to Full Pipeline. Added a note to ACT-0030 documenting this — **left OPEN**, not closed, since the escalation decision itself is a Charlie/Max consult-level call this cron does not auto-decide. 🔴 New ledger item **ACT-0042** opened (ADBE Trigger #1 earnings-driven fire, owner Max, due 2026-12-12) requiring Emma lightweight FV re-verify. Separately checked (per standing instruction): no OPEN position past Morgan QA is missing a logged 1.7 Blind Re-derivation beyond already-tracked items.
+
+### Step 0.5 — Watchlist Prices
+`node scripts/watch_prices.js` run (no flags) — fetched real last-close prices for 65 tickers, wrote `dashboard/watchPrices.js`, got 50/65 (15 skipped: no cnbc quote for CHYM/CMCSA/DECK/EL/EMN/ENPH/FIS/FSLR/GCT/HRL/HUBB/INTU/IRM/ISRG/JBHT). No blocking errors.
+
+### Prices (2-3 source cross-checked)
+| Ticker | Price | Sources | Day Move |
+|---|---|---|---|
+| ADBE | $208.10 | barchart.com + fiscal.ai, exact match | -5.66% |
+| NOW  | $83.98 | stockanalysis.com + Yahoo Finance chart data, exact match | -2.54% |
+| CRM  | $174.77 | fiscal.ai + tickeron.com, exact match | -4.70% |
+| REGN | $1,052.01 | stockanalysis.com + keenable.ai, exact match | -0.80% |
+| ADSK | $237.30 | avg keenable.ai $237.44 + marketbeat.com $237.16, 0.12% diff | -1.17% |
+| ALLY | $36.95 | keenable.ai (vs Dec 8 ref $36.82) | +0.35% |
+| S&P 500 | 7,258.07 | journalarta.com + Xinhua + FT, 3-source exact match | +0.01% |
+
+FOMC hiked 25bp (in-line) and signaled 2 more hikes in 2027 — the index whipsawed -0.5% intraday before closing essentially flat. The book had 2 real idiosyncratic hits that dwarfed the flat index move: **ADBE -5.66%** (Q4 FY26 beat but FY27 revenue guide missed Street by ~$1B, falling another -6 to -8% after-hours) and **CRM -4.70%** (AI-pricing-pressure report from The Information). NOW fell in sympathy with the broader enterprise-software selloff those two triggered.
+
+### P&L / MOS / Weight
+| Ticker | Shares | Cost Basis | Mkt Value | Return% | Blended FV | MOS% | Stop | StopDist% | Weight% |
+|---|---|---|---|---|---|---|---|---|---|
+| ADBE | 4 | $988.10 | $832.40 | -15.76% | $369.00 | +43.61% | $185.00 | 12.49% | 8.24% |
+| NOW | 1 | $89.47 | $83.98 | -6.14% | $110.20 | +23.79% | $93.00 | -9.70% | 0.83% |
+| CRM | 3 | $543.00 | $524.31 | -3.44% | $345.77 | +49.46% | $144.80 | 20.70% | 5.19% |
+| REGN | 0.42 | $252.84 | $441.84 | +74.76% | $994.20 | -5.82% | $482.00 | 118.27% | 4.38% |
+| ADSK | 1.2 | $238.12 | $284.76 | +19.59% | $216.69 | -9.51% | $158.74 | 49.51% | 2.82% |
+| ALLY | 2.76 | $101.84 | $101.98 | +0.14% | $45.51 | +18.81% | $29.52 | 25.17% | 1.01% |
+
+**Totals:** Invested $2,269.27 · Cash $7,829.51 (77.53%) · Total Value **$10,098.78** · Total Return **+0.99%** · S&P 500 Return **-1.90%** (7,398.93 → 7,258.07) · **Alpha +2.89%** (narrowed from +3.74% 12-09 — ADBE/CRM's idiosyncratic >4% drops outweighed the index's flat FOMC session).
+
+Cash accrual (Cash Yield Rule, 3.8% Fed funds proxy): $7,828.69 × 3.8%/365 × 1 day = +$0.82 → $7,829.51.
+
+### 🛑 Stop Loss Check
+🔴 **NOW** stop-loss breach deepens to stopDist **-9.70%** (from -7.34% 12-09) — still below the $93.00 stop, held per the **ACT-0014 pre-committed decision** (CIO-ordered 2026-11-24/25/27) through the next scheduled review on 2026-12-31, not re-triggering Max Consultation this session. All other positions comfortable (12.49% to 118.27%).
+
+### 🔍 Re-Analysis Trigger Check (all 6 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| ADBE | 🔴 **FIRES** — Q4 FY26 reported Dec 9 AH, beat EPS/Rev but FY27 guide missed Street by ~$1B | FV crosses 90d today (fvVerifiedDate 2026-09-11), MOS +43.61% (positive) | N/A | small vs reference | Street PT $260-268 vs FV $369 = -27 to -29%, carried | **1/5 FIRES — ACT-0042 opened** |
+| NOW | No new earnings | FV 40d (<90d), MOS +23.79% (positive — separate Stop Loss issue, covered by ACT-0014) | N/A | small vs reference | Street mean ~$153 vs FV $110.20, carried | 1/5 carried |
+| CRM | No new earnings (Trigger #1 fired 12-04, carried) | FV crosses 90d today (fvVerifiedDate 2026-09-11), MOS +49.46% (positive, on stale FV) | N/A | small | Street median ~$251 vs FV $345.77 = -27%, ≥25% threshold fires | **Trigger #2 (staleness) + #5 (Street PT) carried — Emma lightweight result in hand recommending Full Pipeline escalation, awaiting Charlie/Max consult** |
+| REGN | No new earnings | FV 40d (<90d), MOS -5.82% (negative but FV fresh, <90d) | N/A | small | Street median ~$968-1000 vs FV $994.20, roughly in line | 0/5 — watch item eases slightly, not a formal trigger yet |
+| ADSK | No new earnings | FV 9d (fresh, VS2 2026-12-01 re-verify) | N/A | small | n/a (fresh FV) | 0/5 — freshly re-verified |
+| ALLY | No new earnings | FV 19d (<90d, fresh VS2 2026-11-21 re-verify) | N/A | small | n/a (fresh FV, new position) | 0/5 — freshly opened |
+
+**1 new formal trigger fires this session (ADBE #1).** CRM's FV also crosses the 90-day staleness line today but Emma's lightweight result (recommending Full Pipeline escalation) is already in hand — this is a live Charlie/Max consult item, not a fresh gap.
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-12-10 re-call, no 3/4 majority, judgment override) is 0 days old — current, no action needed.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-08 07:00, all 6 OPEN tickers + Big 10 watchlist)
+**2 NEW HIGH-IMPACT items** written to `dashboard/news.js`:
+- **ADBE** — Q4 FY26 earnings beat (EPS $6.38 vs $6.33, Rev $6.87B vs $6.83B, first report under new CEO Anil Chakravarthy) but FY27 revenue guide $27.9-28.1B missed the $29.0B Street consensus by ~$1B, ARR growth guided to slow to ~3% from 9.5%. Stock -5.66% regular session, another -6 to -8% after-hours.
+- **CRM** — The Information reported a US industrial customer renegotiated its annual Salesforce bill 57% lower ($7M→$3M) by threatening to build in-house — validates AI-pricing-pressure risk Bear has flagged. Stock -4.70%.
+
+Assessed ROUTINE (not written to news.js): NVDA 10-Q filing extension saga continuation (no new fact this scan window), broad FOMC-day market commentary (macro-level, not idiosyncratic to any single Big 10/OPEN ticker beyond what's logged above), routine small PT tweaks on Big 10 names.
+
+### Max's Take
+วันนี้เป็น full re-mark จริงครั้งแรกตั้งแต่ Dec 8 close (FOMC day, Dec 9) — ตลาดรวม flat (+0.01%) แต่พอร์ตโดนกระทบจาก 2 idiosyncratic hits: **ADBE -5.66%** (Q4 FY26 beat แต่ FY27 guide พลาด consensus ~$1B, AH ร่วงอีก -6 ถึง -8%, Trigger #1 fire, เปิด ACT-0042) และ **CRM -4.70%** (ข่าว AI-pricing-pressure จาก The Information) — ทั้งคู่ลาก NOW ลงไปด้วย (stop breach ลึกขึ้นเป็น -9.70%, ถือตาม ACT-0014). Alpha แคบลงเป็น +2.89% (จาก +3.74%). พอร์ตขึ้นเป็น **$10,098.78** (+0.99% total return). Emma's lightweight re-verify ของ CRM (ACT-0030) เสร็จแล้ว แนะนำ escalate เป็น Full Pipeline — รอ Charlie/Max consult ไม่ auto-decide. ไม่มี trade วันนี้ — ทุก flag ผ่าน Max Consultation Rule เท่านั้น ไม่มี SELL/TRIM execute.
+
+---
+
 ## 🟢 BUY — ALLY D5 1% Regime-Exception — 2026-12-10 (ACT-0040, post-FOMC)
 
 **ALLY opened: 2.76 sh @ $36.90 = $101.84 (1.00% ของพอร์ต $10,182.68).** D5 regime-exception (`REGIME-EXCEPTION-STARTER` tag, `regimeException: true`) — regime ยัง TRANSITIONAL-CAUTIOUS (Atlas re-call 2026-12-10, no 3/4 indicator majority, judgment override) ดังนั้น D1 (T1 3%) **ไม่เปิดได้** เพราะ Crash Playbook severity tier ยังไม่ fire เลย (S&P −7.48% จาก reference high $7,844.52, ยังไม่ถึง Tier 1 ที่ −10%) แม้ ALLY จะอยู่ priority candidate ของ D6 ก็ตาม

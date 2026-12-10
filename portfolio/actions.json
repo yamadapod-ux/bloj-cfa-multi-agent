@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 42,
+  "next_seq": 43,
   "items": [
     {
       "id": "ACT-0001",
@@ -1042,6 +1042,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "2026-12-09: Dispatched Emma lightweight FV re-verify via claude -p CLI (background, D3 dispatch protocol, 1 of 2 budget used today). Prompt: WebSearch CRM price+Q3 FY27 financials, re-run DCF with same methodology as existing report, append findings to agent_notes/emma/2026-12-09_CRM.md, flag if full-pipeline escalation needed. Result pending — item remains OPEN."
+        },
+        {
+          "date": "2026-12-10",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "Emma lightweight FV re-verify COMPLETE 2026-12-09 (agent_notes/emma/2026-12-09_CRM.md): v1 FV 51.75 (MOS +47.9%, stale method) vs VS2-indicative FV ~78 (MOS approx -3%, stale team FV). Emma recommends upgrade to Full Pipeline (Atlas lock WACC/bridge -> Quinn/Bear rerun) due to >15-20% v1-vs-VS2 divergence + Bear Flip #4 (net debt/EBITDA 2.67x) + Street PT trigger #5 fired. This is a Charlie/Max consult-level escalation decision (not a routine re-verify), leaving item OPEN pending that call -- not something this cron auto-decides."
         }
       ]
     },
@@ -1321,6 +1327,27 @@
           "action": "created",
           "by": "Hermes",
           "detail": "SLM price divergence trigger -- close 6.02 (Dec 8) breached buy_list stop 7.50, FV 6.56 now 55+ days old -- lightweight re-verify before any further buy_list consideration (CIO: do not treat as cheap)"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0042",
+      "type": "qa_reanalysis",
+      "ticker": "ADBE",
+      "title": "ADBE Trigger #1 (earnings-driven) fires 2026-12-09 AH: Q4 FY26 beat (EPS 6.38 vs 6.33, Rev 6.87B vs 6.83B) but FY27 guide badly disappoints (Rev 27.9-28.1B vs 29.0B consensus, ARR growth ~3% vs 9.5%). Stock -5.66% regular session Dec9 close 208.10, further -6 to -8% AH. New CEO Anil Chakravarthy first report. Requires Emma lightweight FV re-verify before trusting current MOS (stale FV 369.00).",
+      "owner": "Max",
+      "created": "2026-12-10",
+      "due": "2026-12-12",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-10",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "ADBE Trigger #1 (earnings-driven) fires 2026-12-09 AH: Q4 FY26 beat (EPS 6.38 vs 6.33, Rev 6.87B vs 6.83B) but FY27 guide badly disappoints (Rev 27.9-28.1B vs 29.0B consensus, ARR growth ~3% vs 9.5%). Stock -5.66% regular session Dec9 close 208.10, further -6 to -8% AH. New CEO Anil Chakravarthy first report. Requires Emma lightweight FV re-verify before trusting current MOS (stale FV 369.00)."
         }
       ]
     }

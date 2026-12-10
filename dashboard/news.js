@@ -6,11 +6,29 @@
 // dashboard/news_archive/YYYY-MM.js (โหลดแบบ dynamic script ตอนกด "ดูข่าวเก่ากว่านี้")
 // รัน scripts/split_news.js เป็นระยะเพื่อย้ายข่าวเก่าออกจากไฟล์นี้ต่อไป
 
-const NEWS_LAST_UPDATED = "2026-12-08 07:00";
+const NEWS_LAST_UPDATED = "2026-12-10 07:00";
 
 const NEWS_ARCHIVED_MONTHS = ["2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"];
 
 const NEWS = [
+  {
+    "date": "2026-12-09",
+    "category": "EARNINGS",
+    "headline": "🔴 Adobe beats Q4 FY26 but FY27 revenue guide misses Street by ~$1B — stock falls -5.66% regular session, another -6 to -8% after-hours",
+    "summary": "Adobe reported Q4 FY26 results Dec 9 after close (first earnings report under new CEO Anil Chakravarthy, effective Dec 1, succeeding Shantanu Narayen who moves to Executive Chair): revenue $6.87B (+11% YoY) beat the $6.83B consensus, non-GAAP EPS $6.38 beat $6.33, record operating cash flow $2.80B. However FY27 guidance badly disappointed: revenue guided to $27.90-28.10B vs the $29.0-29.05B Street consensus (~$1B miss), ending ARR growth guided to slow sharply to ~3% from FY26's 9.5%, and Creativity (Creative Cloud) subscription revenue guided roughly FLAT for the year — the most consequential line in the release since Creativity is the company's core profit engine. Stock fell -5.66% in the regular session (ahead of the print, to $208.10, part of broader pre-earnings AI-disruption anxiety) then another -6 to -8% after-hours to approximately $192-196 (Investing.com, GuruFocus, Morningstar, Yahoo Finance, Wall Street Observer all converge on this range). Shares are down nearly 40% year-to-date. This fires Re-Analysis Trigger #1 (earnings-driven) on the OPEN position — Emma lightweight FV re-verify required (ACT-0042, owner Max, due 2026-12-12) before trusting the current MOS, which is now computed against a Blended FV that crossed the 90-day staleness threshold the same day.",
+    "impact": "NEGATIVE",
+    "tickers": ["ADBE"],
+    "url": "https://stockanalysis.com/news/adbe-q4-fy2026-earnings-weak-outlook"
+  },
+  {
+    "date": "2026-12-09",
+    "category": "COMPETITIVE",
+    "headline": "🔴 Salesforce falls -4.70% on AI-pricing-pressure report — customer renegotiated annual bill 57% lower by threatening to build in-house",
+    "summary": "CRM fell -4.70% to $174.77 (fiscal.ai + tickeron.com, exact match) after The Information reported that a US industrial company got its annual Salesforce bill cut from $7 million to $3 million (about 57% off) simply by threatening to build its own software in-house — directly validating the AI-pricing-pressure risk around Salesforce's seat-based licensing model that Bear has repeatedly flagged, landing one week after CRM's light Q4 FY27 guidance (cRPO growth decelerating to ~9-10% from ~11%, Dec 4 Re-Analysis Trigger #1 fire). Separately, Emma's already-dispatched lightweight FV re-verify (ACT-0030, agent_notes/emma/2026-12-09_CRM.md) landed this week: the like-for-like (v1) methodology moves FV only modestly to $351.75, but an indicative VS2-style recompute (not yet the official team-blended FV) lands around $178, implying MOS near -3% versus the +47-49% the stale team FV currently shows. Emma recommends escalating to a Full Pipeline re-analysis (Atlas lock WACC/bridge → Quinn/Bear rerun → Morgan QA) given the large v1-vs-VS2 divergence, a Bear Flip trigger (net debt/EBITDA including lease now 2.67x vs the 2.5x threshold), and the Street-PT-divergence trigger firing (analyst consensus ~$251 vs internal FV, >25% gap). This is left as an open Charlie/Max consultation item, not auto-decided by this review.",
+    "impact": "NEGATIVE",
+    "tickers": ["CRM"],
+    "url": "https://tickeron.com/blogs/salesforce-crm-drops-5-2-on-ai-pricing-fears-is-servicenow-now-the-better-bet-59567/"
+  },
   {
     "date": "2026-12-07",
     "category": "M&A",

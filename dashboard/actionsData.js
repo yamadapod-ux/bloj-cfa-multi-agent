@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-09T22:13:28.571Z",
+  "generatedAt": "2026-12-10T00:15:27.477Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -577,6 +577,20 @@ const ACTIONS_DATA = {
       "created": "2026-12-10",
       "due": "2026-12-15",
       "daysUntilDue": 5,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null
+    },
+    {
+      "id": "ACT-0042",
+      "type": "qa_reanalysis",
+      "ticker": "ADBE",
+      "title": "ADBE Trigger #1 (earnings-driven) fires 2026-12-09 AH: Q4 FY26 beat (EPS 6.38 vs 6.33, Rev 6.87B vs 6.83B) but FY27 guide badly disappoints (Rev 27.9-28.1B vs 29.0B consensus, ARR growth ~3% vs 9.5%). Stock -5.66% regular session Dec9 close 208.10, further -6 to -8% AH. New CEO Anil Chakravarthy first report. Requires Emma lightweight FV re-verify before trusting current MOS (stale FV 369.00).",
+      "owner": "Max",
+      "created": "2026-12-10",
+      "due": "2026-12-12",
+      "daysUntilDue": 2,
       "status": "open",
       "escalation_level": 0,
       "default_on_timeout": null,
