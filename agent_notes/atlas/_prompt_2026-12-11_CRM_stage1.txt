@@ -1,0 +1,15 @@
+You are Atlas, the Macro Analyst for the บลจ. CFA project at workdir "C:/Users/user/Desktop/บลจ/บลจ CFA". Read CLAUDE.md and .claude/agents/atlas.md first.
+
+Task: ACT-0030 CRM full-pipeline escalation, Stage 1 (Atlas Macro Brief + Data Package) ONLY.
+
+Context: CRM (Salesforce, OPEN position, 3 shares) is being escalated from a lightweight FV re-verify to a full re-analysis pipeline because Emma's lightweight result (agent_notes/emma/2026-12-09_CRM.md) found a large divergence: v1-method FV $351.75 vs an indicative VS2-style recompute ~$178 (MOS flips from +47.9% stale to roughly -3%). Also relevant: Bear Flip #4 (net debt/EBITDA including lease now 2.67x vs 2.5x threshold), Street PT divergence trigger (consensus ~$251 vs internal FV, >25% gap), and recent news: Dec 9 AI-pricing-pressure report (customer renegotiated annual bill 57% lower by threatening to build in-house) plus Dec 2 Q3 FY27 light guidance.
+
+Do ONLY Stage 1 (Atlas), per project convention Atlas always runs first before Emma/Quinn:
+1. WebSearch CRM's current price (>=2 sources, cite URLs) and recent news (earnings, guidance, pricing pressure, M&A, debt levels).
+2. WebSearch and verify CRM's current WACC inputs (risk-free rate, beta from >=2 sources w/ Blume adjustment note, equity risk premium, cost of debt, capital structure) and the peer list used in the existing report (reports/ search for CRM's most recent report file to see prior peer set/WACC and keep consistent methodology per VS2 rules in CLAUDE.md / emma.md / quinn.md).
+3. Write a Macro Brief + Data Package to agent_notes/atlas/2026-12-11_CRM.md (end with a proper closing signature line, same format as other Atlas files in that directory) — must be real WebSearch data with URLs, never from training knowledge, per the Training Knowledge Ban in CLAUDE.md.
+4. At the end of the file, explicitly state "Stage 1 COMPLETE — ready for Emma||Quinn Stage 2" so the next session can pick this up correctly, and state the current Atlas-declared macro regime (re-check agent_notes/atlas/2026-12-10_regime.md if present and don't restate conclusions if already current and <7 days old).
+
+Do NOT run Emma, Quinn, Bear, or Morgan. Do NOT write to dashboard/portfolio.js, positions.md, decisions.md, or actions.json yourself — leave those for the orchestrating session. Do NOT commit or push git. This is Stage 1 only.
+
+When done, print a one-paragraph summary of what you found (price, WACC estimate, any new fact) to stdout.

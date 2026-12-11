@@ -6,11 +6,20 @@
 // dashboard/news_archive/YYYY-MM.js (โหลดแบบ dynamic script ตอนกด "ดูข่าวเก่ากว่านี้")
 // รัน scripts/split_news.js เป็นระยะเพื่อย้ายข่าวเก่าออกจากไฟล์นี้ต่อไป
 
-const NEWS_LAST_UPDATED = "2026-12-10 07:00";
+const NEWS_LAST_UPDATED = "2026-12-11 07:00";
 
 const NEWS_ARCHIVED_MONTHS = ["2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"];
 
 const NEWS = [
+  {
+    "date": "2026-12-10",
+    "category": "REGULATORY",
+    "headline": "🔴 Nvidia's delayed 10-Q actually FILED Dec 9, confirming material internal-control weaknesses — stock falls -5.46% to lowest since Nov 20, part of a $1.9T market-wide wipeout",
+    "summary": "Nvidia filed its Form 10-Q (for the quarter ended Oct 25) with the SEC on Dec 9, less than an hour before the extended deadline — confirmed via CNBC, Axios, and InsiderFinance (91-document package including CEO/CFO certifications, CEO Jensen Huang's certification dated Dec 9). The filing follows and confirms the material weaknesses first disclosed via the Dec 4 late-filing notice (Form 12b-25): management failed to set an appropriate tone at the top, and senior management failed to report required Code of Conduct relationships. The market reaction materialized Dec 10: NVDA fell -5.46% to $125.57, its lowest close since Nov 20, as part of a broader ~$1.9 trillion single-day S&P 500 market-cap wipeout that also featured Nscale (an AI-infrastructure neocloud) pausing construction of its $45B Anthropic data-center project (Monarch Compute Campus, financing not yet secured) and a still-elevated November CPI print (3.7% YoY, in-line but unwelcome a day after the Fed's rate hike). S&P 500 fell -2.91% to 7,046.57, VIX jumped +26.53% to 26.23. Big 10 watchlist only, no OPEN position.",
+    "impact": "NEGATIVE",
+    "tickers": ["NVDA"],
+    "url": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html"
+  },
   {
     "date": "2026-12-09",
     "category": "EARNINGS",

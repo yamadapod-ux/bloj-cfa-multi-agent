@@ -928,7 +928,7 @@
       "created": "2026-12-02",
       "due": "2026-12-08",
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": null,
       "history": [
@@ -943,6 +943,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 3d"
         }
       ]
     },
@@ -1021,7 +1027,7 @@
       "created": "2026-12-04",
       "due": "2026-12-08",
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": null,
       "history": [
@@ -1048,6 +1054,18 @@
           "action": "note",
           "by": "Hermes",
           "detail": "Emma lightweight FV re-verify COMPLETE 2026-12-09 (agent_notes/emma/2026-12-09_CRM.md): v1 FV 51.75 (MOS +47.9%, stale method) vs VS2-indicative FV ~78 (MOS approx -3%, stale team FV). Emma recommends upgrade to Full Pipeline (Atlas lock WACC/bridge -> Quinn/Bear rerun) due to >15-20% v1-vs-VS2 divergence + Bear Flip #4 (net debt/EBITDA 2.67x) + Street PT trigger #5 fired. This is a Charlie/Max consult-level escalation decision (not a routine re-verify), leaving item OPEN pending that call -- not something this cron auto-decides."
+        },
+        {
+          "date": "2026-12-11",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 3d"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-11: Max+Charlie consult decision (analysis-escalation only, not a SELL/TRIM, so does not require full Consultation Rule gate) -- APPROVE escalation to Full Pipeline per Re-Analysis Trigger Rule (Emma v1-vs-VS2 divergence >50 pct, Bear Flip #4 net debt/EBITDA 2.67x, Street PT trigger #5). Dispatching Atlas Stage 1 (macro brief + data package lock) via claude -p now, 1 of 2 D3 dispatch budget used today. Item remains OPEN pending Stage 1-4 completion."
         }
       ]
     },
@@ -1348,6 +1366,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "ADBE Trigger #1 (earnings-driven) fires 2026-12-09 AH: Q4 FY26 beat (EPS 6.38 vs 6.33, Rev 6.87B vs 6.83B) but FY27 guide badly disappoints (Rev 27.9-28.1B vs 29.0B consensus, ARR growth ~3% vs 9.5%). Stock -5.66% regular session Dec9 close 208.10, further -6 to -8% AH. New CEO Anil Chakravarthy first report. Requires Emma lightweight FV re-verify before trusting current MOS (stale FV 369.00)."
+        },
+        {
+          "date": "2026-12-10",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "Stage 1 Atlas DONE: agent_notes/atlas/2026-12-10_ADBE.md (close 12-09 208.10, AH ~200.5, stop 197.62 not breached on regular close). Dispatching Emma||Quinn."
         }
       ]
     }
