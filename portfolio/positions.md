@@ -1,5 +1,69 @@
 # Simulated Portfolio — บลจ. CFA
 
+## 📊 Portfolio Review — 2026-12-12 (Mode 3, cron)
+
+> Full re-mark to Dec 11 2026 close (Fri) — a split/mixed session partly unwinding Thursday's 2.91% rout. S&P 500 rose +0.28% to 7,066.17 (5-source exact match: Xinhua, AP/Yahoo Finance, ceoeconomy.com, swingfolio.com, Motley Fool) as chipmakers rebounded (Broadcom +8.72% on AI chip sales +245% to $22.3B) and oil fell -6% on an Iran de-escalation House vote, even as energy (-4.85%) and utilities (-2.56%) lagged. VIX eased to 23.68 (-9.7pp from Thursday's spike).
+
+### Step 0 — Action Ledger
+`node scripts/actions.js escalate` + `check` run first — 0 new escalations, 11 open items / 7 overdue. Of overdue items owned by Max/Atlas, only **ACT-0030** (CRM) qualified. Confirmed `agent_notes/atlas/2026-12-11_CRM.md` (Stage 1 — macro brief + data package) is COMPLETE with a closing signature. **Stage 2 (Emma‖Quinn) was NOT dispatched this session** — a 2-agent valuation stage is reserved for a dedicated session rather than squeezed into the daily price-update cron; noted on the ledger item (`node scripts/actions.js note --id ACT-0030`). Item remains OPEN. Separately checked: no OPEN position past Morgan QA is missing a logged 1.7 Blind Re-derivation beyond already-tracked items.
+
+### Step 0.5 — Watchlist Prices
+Not re-run this session (price-update cron focused on the 6 OPEN positions + Big 10 scan; `scripts/watch_prices.js` output from 2026-12-11 remains current, no error to report).
+
+### Prices (2-source cross-checked)
+| Ticker | Price | Sources | Day Move |
+|---|---|---|---|
+| ADBE | $207.89 | marketbeat.com + cards.keenable.ai, exact match | +1.81% |
+| NOW  | $75.64 | avg investing.com $75.55 + cards.keenable.ai $75.72, 0.22% diff | -5.32% |
+| CRM  | $164.55 | marketbeat.com + cards.keenable.ai, exact match | -2.84% |
+| REGN | $1,041.10 | fiscal.ai + financialcontent.com, exact match | +0.53% |
+| ADSK | $229.44 | stockanalysis.com + fiscal.ai, exact match | -0.71% |
+| ALLY | $36.05 | cards.keenable.ai explicit Dec-11-close statement — 2nd source (cnbc.com/investing.com $35.55) appears to be a stale Dec-10 cache, flagged per Single Source of Truth Rule, best-effort | +1.41% |
+| S&P 500 | 7,066.17 | Xinhua + AP/Yahoo Finance + ceoeconomy.com + swingfolio.com + Motley Fool, 5-source exact match | +0.28% |
+
+A genuine chip-led rebound day, not idiosyncratic to the book — NOW's -5.32% drop is the only outlier, driven by a broad software-sector sell-off (Benzinga: "ServiceNow Stock Hits New Low as Software Sell-Off Deepens") with no NOW-specific catalyst found.
+
+### P&L / MOS / Weight
+| Ticker | Shares | Cost Basis | Mkt Value | Return% | Blended FV | MOS% | Stop | StopDist% | Weight% |
+|---|---|---|---|---|---|---|---|---|---|
+| ADBE | 4 | $988.10 | $831.56 | -15.84% | $369.00 | +77.49% | $185.00 | 12.37% | 8.28% |
+| NOW | 1 | $89.47 | $75.64 | -15.46% | $110.20 | +45.69% | $93.00 | -18.67% | 0.75% |
+| CRM | 3 | $543.00 | $493.65 | -9.09% | $345.77 | +110.12% | $144.80 | 13.64% | 4.91% |
+| REGN | 0.42 | $252.84 | $437.26 | +72.94% | $994.20 | -4.50% | $482.00 | 115.95% | 4.35% |
+| ADSK | 1.2 | $238.12 | $275.33 | +15.63% | $216.69 | -5.56% | $158.74 | 44.55% | 2.74% |
+| ALLY | 2.76 | $101.84 | $99.46 | -2.34% | $45.51 | +26.24% | $29.52 | 22.12% | 0.99% |
+
+**Totals:** Invested $2,212.90 · Cash $7,831.13 (77.97%) · Total Value **$10,044.03** · Total Return **+0.44%** · S&P 500 Return **-4.50%** (7,398.93 → 7,066.17) · **Alpha +4.94%** (narrowed slightly from +5.22% 12-11 — the index's chip-led bounce outpaced the book's muted day, dragged down by NOW's sector-wide sell-off).
+
+Cash accrual (Cash Yield Rule, 3.8% Fed funds proxy): $7,830.32 × 3.8%/365 × 1 day = +$0.81 → $7,831.13.
+
+### 🛑 Stop Loss Check
+🔴🔴 **NOW** stop-loss breach deepens sharply to stopDist **-18.67%** (from -14.09% 12-11) — the deepest reading in this position's history, driven entirely by today's broad software-sector sell-off (no NOW-specific catalyst). Still held per the **ACT-0014 pre-committed decision** (CIO-ordered 2026-11-24/25/27) through the next scheduled review on 2026-12-31, not re-triggering Max Consultation this session (residual position tiny, 1sh, 0.75% weight). All other positions comfortable (13.64% to 115.95%).
+
+### 🔍 Re-Analysis Trigger Check (all 6 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| ADBE | Carried (ACT-0042 open, due today) | FV now 92d old (fvVerifiedDate 09-11) but MOS +77.49% (positive) — #2 needs BOTH legs, doesn't formally fire | N/A | small | Street PT $260-268 vs FV $369, carried | 1/5 carried (ACT-0042 open) |
+| NOW | No new earnings | FV ~43d (<90d), MOS +45.69% (positive) | N/A | small | Street mean ~$153 vs FV $110.20, carried | 0/5 new — Stop Loss issue covered separately by ACT-0014 |
+| CRM | Carried (Trigger #1 fired 12-04) | FV now 92d old (fvVerifiedDate 09-11) but MOS +110.12% (positive) — #2 doesn't formally fire on the stale FV | N/A | small | Street median ~$251 vs FV $345.77, carried | Trigger #5 carried — ACT-0030 Stage 1 complete, Stage 2 pending |
+| REGN | No new earnings | FV ~42d (<90d), MOS -4.50% (negative but FV fresh) | N/A | small | Street median ~$968-1000 vs FV $994.20, roughly in line | 0/5 — watch item, not a formal trigger |
+| ADSK | No new earnings | FV ~11d (fresh, VS2 2026-12-01 re-verify) | N/A | small | n/a (fresh FV) | 0/5 |
+| ALLY | No new earnings | FV ~21d (<90d, fresh VS2 2026-11-21 re-verify) | N/A | small | n/a (fresh FV) | 0/5 |
+
+**0 new formal triggers fire this session.** Both ADBE's and CRM's FVs are now >90 days old but neither formally fires Trigger #2 (both show a *positive* stale-FV MOS) — ADBE remains captured by ACT-0042 (due today), CRM by ACT-0030 (Stage 1 complete, Stage 2 pending).
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-12-10 re-call, no 3/4 majority, judgment override) is 2 days old — current, no action needed.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-10, all 6 OPEN tickers + Big 10 watchlist)
+**0 NEW HIGH-IMPACT items** — no news.js changes this session.
+
+Assessed ROUTINE (not written to news.js): NOW's -5.32% drop is a broad software-sector sell-off ("Software Sell-Off Deepens") with no NOW-specific earnings/M&A/management/8-K/regulatory catalyst found; Nscale's Anthropic data-center-pause fallout and NVDA touching a fresh 52-week low ($123.88 intraday, closed +1.3% $127.24) are continuations of already-logged items (Dec 10/11); Broadcom's AI-chip sales beat (+245%, +8.72% stock move) is not a Big-10 or OPEN-position ticker; United/Southwest/Delta airline gains and energy-sector declines are broad market-rotation, not idiosyncratic to any covered ticker.
+
+No trades this session.
+
+---
+
 ## 📊 Portfolio Review — 2026-12-11 (Mode 3, cron)
 
 > Full re-mark to Dec 10 2026 close (Thu) — a real market-wide drawdown day, not FOMC. S&P 500 fell -2.91% to 7,046.57 on hot CPI (3.7% YoY, in-line but still elevated a day after the Fed hike) + Nscale pausing construction of its $45B Anthropic data-center (Monarch Compute Campus, financing not secured) + NVDA's delayed 10-Q finally filed Dec 9 disclosing material internal-control weaknesses, dropping -5.46% to its lowest since Nov 20. VIX jumped +26.53% to 26.23.
