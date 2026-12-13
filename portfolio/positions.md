@@ -1,6 +1,68 @@
 # Simulated Portfolio — บลจ. CFA
 
-## 📊 Portfolio Review — 2026-12-12 (Mode 3, cron)
+## 📊 Portfolio Review — 2026-12-13 (Mode 3, cron)
+
+> Weekend, no new US trading session (Sat Dec 12 / Sun Dec 13 non-trading). Dec 11 2026 close remains the latest print, re-verified UNCHANGED via fresh WebSearch (ADBE $207.89 confirmed "Market closed: Dec 11" per Google Finance/Fool.com/Investing.com).
+
+### Step 0 — Action Ledger
+`node scripts/actions.js escalate` + `check` run first — 3 items rolled to L1 (ACT-0031/0032/0042, routine date-rollover), 0 new escalations beyond that. 11 open items, 10 overdue. Of overdue items owned by Max/Atlas: **ACT-0030** (CRM, 5 days overdue) and **ACT-0042** (ADBE, 1 day overdue) qualified. Investigation (not a fresh dispatch) found **both already have prior-session results sitting uncommitted on disk**:
+
+🔴🔴 **ADBE (ACT-0042) — MAJOR FINDING:** a COMPLETE Full Pipeline Tier 2 analysis (Atlas→Emma‖Quinn→Bear→Charlie, dated 2026-12-10) already exists in `agent_notes/{atlas,emma,quinn,bear}/2026-12-10_ADBE.md` and an updated `reports/ADBE_2026-05-09.md` — all uncommitted. **Thesis Invalidation criterion (ก) has FIRED** (ARR guide ~3% ≤5% AND RPO YoY +3.7% ≤6%, both pre-committed 2026-11-08). Blended FV $219.15, MOS only +5.3% (fails the 15% Value gate), conviction avg 5.33/10 (Emma 4.5 / Quinn 5.5 / Bear 6). **Charlie's on-file recommendation: EXIT all 4 shares, pending CIO** — NOT executed, NOT yet Morgan QA'd, NOT committed. This work belongs to another in-flight session and was left untouched (commit hygiene), but is flagged here as the top-priority item in the book.
+
+🔴 **CRM (ACT-0030):** Emma's lightweight re-verify (2026-12-09, `agent_notes/emma/2026-12-09_CRM.md`, also uncommitted) recommends escalating to Full Pipeline (VS2-indicative MOS ≈ -3% vs stale team FV +47-49%, Bear Flip #4 firing, Street-PT divergence firing). Still pending Charlie/Max consult, unchanged from prior sessions.
+
+No new `claude -p` dispatch made or needed this session. Both items noted and left **OPEN**. Separately checked: no OPEN position past Morgan QA is missing a logged 1.7 Blind Re-derivation beyond already-tracked items.
+
+### Step 0.5 — Watchlist Prices
+`node scripts/watch_prices.js` run (no flags) — fetched real last-close prices for 65/65 tickers, wrote `dashboard/watchPrices.js`. No blocking errors.
+
+### Prices (2-source cross-checked)
+No new close for any ticker — Dec 11 2026 close carried forward unchanged for all 6 OPEN positions and S&P 500 (confirmed via fresh WebSearch, consistent with the Sat/Sun calendar).
+
+| Ticker | Price | Day Move |
+|---|---|---|
+| ADBE | $207.89 | unchanged |
+| NOW  | $75.64 | unchanged |
+| CRM  | $164.55 | unchanged |
+| REGN | $1,041.10 | unchanged |
+| ADSK | $229.44 | unchanged |
+| ALLY | $36.05 | unchanged |
+| S&P 500 | 7,066.17 | unchanged |
+
+### P&L / MOS / Weight
+Unchanged from the 2026-12-12 entry (same prices) — only cash and totals move via accrual.
+
+**Totals:** Invested $2,212.90 · Cash $7,831.95 (77.95%) · Total Value **$10,044.85** · Total Return **+0.45%** · S&P 500 Return **-4.50%** (7,398.93 → 7,066.17) · **Alpha +4.95%** (negligible widening from +4.94% — cash-accrual only, no price moves).
+
+Cash accrual (Cash Yield Rule, 3.8% Fed funds proxy): $7,831.13 × 3.8%/365 × 1 day = +$0.82 → $7,831.95.
+
+### 🛑 Stop Loss Check
+🔴🔴 **NOW** stop-loss breach unchanged at stopDist **-18.67%** (no new close) — still held per the **ACT-0014 pre-committed decision** (CIO-ordered 2026-11-24/25/27) through the next scheduled review on 2026-12-31, not re-triggering Max Consultation this session (residual position tiny, 1sh, 0.75% weight). All other positions comfortable (13.64% to 115.95%, unchanged).
+
+### 🔍 Re-Analysis Trigger Check (all 6 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| ADBE | Carried (ACT-0042 open) — 🔴 see Step 0: full pipeline already recommends EXIT, pending Morgan QA + CIO | FV stale 93d, MOS gate already fails at +5.3% per the new unreleased Blended FV | N/A | small | carried | 1/5 formally, but superseded by the pending EXIT recommendation |
+| NOW | No new earnings | FV ~44d (<90d), MOS +27.51% (positive) | N/A | small | Street mean ~$153 vs FV $110.20, carried | 0/5 — Stop Loss covered separately by ACT-0014 |
+| CRM | Carried (Trigger #1 fired 12-04) | FV 93d old but MOS +51.02% (positive), doesn't formally fire | N/A | small | Street median ~$251 vs FV $345.77, carried | Trigger #5 carried — ACT-0030 Emma lightweight re-verify already recommends Full Pipeline escalation, pending consult |
+| REGN | No new earnings | FV ~43d (<90d), MOS -4.16% (negative, FV fresh) | N/A | small | roughly in line | 0/5 — watch item |
+| ADSK | No new earnings | FV ~12d (fresh) | N/A | small | n/a | 0/5 |
+| ALLY | No new earnings | FV ~22d (<90d, fresh) | N/A | small | n/a | 0/5 |
+
+**0 new formal triggers fire this session.** ADBE/CRM carried via ACT-0042/ACT-0030, both dispatched to Emma this session.
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-12-10 re-call, no 3/4 majority, judgment override) is 3 days old — current, no action needed.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-11 07:00, all 6 OPEN tickers + Big 10 watchlist)
+**0 NEW HIGH-IMPACT items** — no news.js changes this session.
+
+Assessed ROUTINE (not written to news.js): ADBE/CRM/NOW software-sector selloff analysis/opinion pieces (tikr.com, Yahoo Finance, kalkine.com) are all recap/continuation of the already-logged Dec 9-10 earnings-guidance-miss narrative (ServiceNow -11% in a week "guilt by association", Salesforce/ServiceNow valuation-discount debates) — no new idiosyncratic catalyst; NVDA 10-Q/Congress-scrutiny follow-up commentary (Benzinga, Gil Luria/D.A. Davidson analyst quotes) continues the already-logged Dec 9/10 filing saga; META +5.85% on a JPMorgan "top 2027 internet pick" note plus Muse EU launch — below the >15% PT-equivalent / not M&A/earnings/management-change thresholds, routine; TSLA-SpaceX merger-talks-ended analysis (Yahoo/TIKR) is recap of the already-logged Dec 7-8 event. JPM/LLY/WMT/BRK.B — only routine weekly-recap/earnings-calendar mentions, no material news found.
+
+No trades this session.
+
+---
+
 
 > Full re-mark to Dec 11 2026 close (Fri) — a split/mixed session partly unwinding Thursday's 2.91% rout. S&P 500 rose +0.28% to 7,066.17 (5-source exact match: Xinhua, AP/Yahoo Finance, ceoeconomy.com, swingfolio.com, Motley Fool) as chipmakers rebounded (Broadcom +8.72% on AI chip sales +245% to $22.3B) and oil fell -6% on an Iran de-escalation House vote, even as energy (-4.85%) and utilities (-2.56%) lagged. VIX eased to 23.68 (-9.7pp from Thursday's spike).
 

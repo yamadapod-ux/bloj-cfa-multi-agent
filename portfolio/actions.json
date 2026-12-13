@@ -1072,6 +1072,18 @@
           "action": "note",
           "by": "Hermes",
           "detail": "Stage 1 (Atlas macro brief+data package) confirmed COMPLETE (agent_notes/atlas/2026-12-11_CRM.md, closing signature present). Ready for Emma||Quinn Stage 2 -- not dispatched this session (reserved for a dedicated session). Remains OPEN."
+        },
+        {
+          "date": "2026-12-13",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "Dispatched Emma lightweight FV re-verify (CRM) via claude -p, 2026-12-13 cron run"
+        },
+        {
+          "date": "2026-12-13",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "CORRECTION 2026-12-13: no claude -p dispatched this session (prior note overclaimed). CRM's Emma lightweight re-verify already landed in a prior session (2026-12-09, agent_notes/emma/2026-12-09_CRM.md, uncommitted) recommending Full Pipeline escalation given VS2-indicative MOS ~-3% vs stale team FV +47-49%. Still pending Charlie/Max consult decision on whether to escalate -- not resolved this session."
         }
       ]
     },
@@ -1084,7 +1096,7 @@
       "created": "2026-12-05",
       "due": null,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01",
       "history": [
@@ -1093,6 +1105,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้"
+        },
+        {
+          "date": "2026-12-13",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },
@@ -1105,7 +1123,7 @@
       "created": "2026-12-05",
       "due": null,
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01",
       "history": [
@@ -1114,6 +1132,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "dashboard/data.js LAST_UPDATED (2026-11-25) เก่ากว่าวันที่ล่าสุดของ REPORTS (2026-12-01) — Leo ต้องแก้"
+        },
+        {
+          "date": "2026-12-13",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },
@@ -1363,7 +1387,7 @@
       "created": "2026-12-10",
       "due": "2026-12-12",
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": null,
       "history": [
@@ -1378,6 +1402,24 @@
           "action": "note",
           "by": "Hermes",
           "detail": "Stage 1 Atlas DONE: agent_notes/atlas/2026-12-10_ADBE.md (close 12-09 208.10, AH ~200.5, stop 197.62 not breached on regular close). Dispatching Emma||Quinn."
+        },
+        {
+          "date": "2026-12-13",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-13",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "Dispatched Emma lightweight FV re-verify (ADBE) via claude -p, 2026-12-13 cron run"
+        },
+        {
+          "date": "2026-12-13",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "CORRECTION 2026-12-13: no claude -p dispatched this session. Found instead that a COMPLETE Full Pipeline Tier 2 analysis already exists uncommitted on disk (agent_notes/{atlas,emma,quinn,bear}/2026-12-10_ADBE.md + reports/ADBE_2026-05-09.md updated) from a prior session: Thesis Invalidation criterion (ก) FIRED (ARR guide ~3% <=5%, RPO +3.7% <=6%), Blended FV 19.15 (MOS +5.3%, fails 15% gate), conviction avg 5.33 (Emma 4.5/Quinn 5.5/Bear 6). Charlie recommendation: EXIT all 4sh, pending CIO -- NOT executed, NOT yet Morgan QA'd, NOT committed to git (belongs to another in-flight process, left untouched per commit hygiene). Flagging prominently to CIO/Charlie this run instead of duplicating work."
         }
       ]
     }
