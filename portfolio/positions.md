@@ -1,6 +1,73 @@
 # Simulated Portfolio — บลจ. CFA
 
-## 📊 Portfolio Review — 2026-12-13 (Mode 3, cron)
+## 📊 Portfolio Review — 2026-12-14 (Mode 3, cron)
+
+> Monday pre-market Bangkok run, Dec 14 US session not yet closed at this cron's run time. Dec 11 2026 close remains the latest print, re-verified UNCHANGED via fresh WebSearch for all 6 OPEN positions and S&P 500.
+
+### Step 0 — Action Ledger
+`node scripts/actions.js escalate` + `check` run first — 0 new escalations, 11 open items / 10 overdue (same set as 12-13). Of overdue items owned by Max/Atlas, **ACT-0030** (CRM, 6 days overdue) and **ACT-0042** (ADBE, 2 days overdue) qualified, most-overdue-first.
+
+🔴🔴 **ADBE (ACT-0042) — MOVED FORWARD THIS SESSION:** Rather than re-investigate (already done in detail 2026-12-13), dispatched a real `claude -p --model haiku` **Morgan QA audit (Stage 4/4, read-only, no commit)** against the uncommitted Dec 10 full-pipeline files (`reports/ADBE_2026-05-09.md` + `agent_notes/{atlas,emma,quinn,bear}/2026-12-10_ADBE.md`). **Verdict: PASS (conditional), Data Quality 7/10, 0 HIGH / 2 MEDIUM:**
+- **M1:** the report's stop $197.62 conflicts with `positions.md`/dashboard's live stop $185.00 — must reconcile before any execution.
+- **M2:** Emma–Bear FV spread borderline ~25%, no reconciliation table written.
+
+Thesis Invalidation criterion (ก) independently re-confirmed fired (ARR guide ~3%, RPO +3.7%, pre-committed in git 2026-11-16). QA's own read: *"The EXIT is supportable, but only because of the pre-committed thesis-invalidation rule... On valuation alone, a +5% MOS would mean hold, not sell."* QA report written to `agent_notes/morgan/2026-12-14_ADBE_qa.md` (not committed — belongs to the other in-flight process that owns the report/notes files). **The EXIT recommendation is now QA-PASSED, but the Max Consultation Rule still blocks actual execution** — needs a real Max×Charlie consult (not performed this session, solo cron run) plus the stop-price conflict resolved before any SELL goes through. Ledger note added to ACT-0042 (not closed).
+
+🔴 **CRM (ACT-0030):** unchanged from prior sessions — Emma's lightweight re-verify (2026-12-09) still recommends Full Pipeline escalation, still pending Charlie/Max consult. No new dispatch this session (today's D3 budget of 1/2 spent on the ADBE QA instead; CRM Stage 2 remains reserved for a dedicated session per established precedent).
+
+Separately checked: no OPEN position past Morgan QA is missing a logged 1.7 Blind Re-derivation beyond already-tracked items.
+
+### Step 0.5 — Watchlist Prices
+Not re-run this session (price-update cron focused on the 6 OPEN positions + Big 10 scan; prior `scripts/watch_prices.js` output remains current, no error to report).
+
+### Prices (2-3 source cross-checked)
+No new close for any ticker — Dec 11 2026 close carried forward unchanged for all 6 OPEN positions and S&P 500 (confirmed via fresh WebSearch; US Dec 14 session not yet closed at run time).
+
+| Ticker | Price | Sources | Day Move |
+|---|---|---|---|
+| ADBE | $207.89 | Google Finance + Yahoo Finance + stockanalysis.com, exact match | unchanged |
+| NOW  | $75.55 | Yahoo Finance + fool.com + investing.com, exact match | unchanged (prior session carried $75.64, within source-rounding) |
+| CRM  | $164.55 | investing.com + Fidelity + fool.com, exact match | unchanged |
+| REGN | $1,041.10 | investing.com + Fox Business + keenable.ai, exact match | unchanged |
+| ADSK | $229.44 | Yahoo Finance + investing.com + stockanalysis.com, exact match | unchanged |
+| ALLY | $36.05 | Fiscal.ai + Yahoo Finance + finabase.io, exact match | unchanged |
+| S&P 500 | 7,066.17 | Yahoo Finance + finnewsnetwork.com.au, exact match | unchanged |
+
+### P&L / MOS / Weight
+Unchanged from the 2026-12-13 entry (same prices) — only cash and totals move via accrual.
+
+**Totals:** Invested $2,212.90 · Cash $7,832.77 (77.96%) · Total Value **$10,045.67** · Total Return **+0.46%** · S&P 500 Return **-4.50%** (7,398.93 → 7,066.17) · **Alpha +4.96%** (negligible widening from +4.95% — cash-accrual only, no price moves).
+
+Cash accrual (Cash Yield Rule, 3.8% Fed funds proxy): $7,831.95 × 3.8%/365 × 1 day = +$0.82 → $7,832.77.
+
+### 🛑 Stop Loss Check
+🔴🔴 **NOW** stop-loss breach unchanged at stopDist **-18.67%** (no new close) — still held per the **ACT-0014 pre-committed decision** (CIO-ordered 2026-11-24/25/27) through the next scheduled review on 2026-12-31. All other positions comfortable (13.64% to 115.95%, unchanged).
+
+### 🔍 Re-Analysis Trigger Check (all 6 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| ADBE | Carried (ACT-0042 — see Step 0: full pipeline QA-PASSED today, recommends EXIT, pending Max×Charlie consult + CIO) | FV stale 94d, MOS gate already fails at +5.3% per the new unreleased Blended FV | N/A | small | carried | 1/5 formally, but superseded by the QA-PASSED EXIT recommendation |
+| NOW | No new earnings | FV ~45d (<90d), MOS +45.69% (positive) | N/A | small | Street mean ~$153 vs FV $110.20, carried | 0/5 — Stop Loss covered separately by ACT-0014 |
+| CRM | Carried (Trigger #1 fired 12-04) | FV 94d old but MOS +110.12% (positive), doesn't formally fire | N/A | small | Street median ~$251 vs FV $345.77, carried | Trigger #5 carried — ACT-0030 Emma lightweight re-verify already recommends Full Pipeline escalation, pending consult |
+| REGN | No new earnings | FV ~44d (<90d), MOS -4.50% (negative, FV fresh) | N/A | small | roughly in line | 0/5 — watch item |
+| ADSK | No new earnings | FV ~13d (fresh) | N/A | small | n/a | 0/5 |
+| ALLY | No new earnings | FV ~23d (<90d, fresh) | N/A | small | n/a | 0/5 |
+
+**0 new formal triggers fire this session.** ADBE/CRM carried via ACT-0042/ACT-0030 — ADBE now QA-PASSED, awaiting Max×Charlie consult.
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-12-10 re-call, no 3/4 majority, judgment override) is 4 days old — current, no action needed.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-11 07:00, all 6 OPEN tickers + Big 10 watchlist)
+**0 NEW HIGH-IMPACT items** — no news.js changes this session.
+
+Assessed ROUTINE (not written to news.js): Adobe-OpenAI expanded ChatGPT-integration coverage (recap articles Dec 12-13 of the Dec 9 announcement — routine product partnership, no new PT/earnings/M&A fact, and Adobe's -5.66%/-5% AH moves were already attributed to the earnings/guide miss, not this partnership); NVDA 10-Q "CEO pay cut to $1" detail (recap of the already-logged Dec 9-10 filing); CRM/NOW/SHOP intraday +3-4% rally this morning per GMT Eight (BofA's CRM upgrade cited is a recycled restatement of the already-logged 2026-10-12 BofA double-upgrade $160→$285, not a new rating action — and it's an intraday move on an unclosed session, not marked); JPM/LLY/WMT/BRK.B/AAPL/MSFT/AMZN/GOOGL/TSLA — only routine mixed-big-tech recap coverage, no material new idiosyncratic news found.
+
+No trades this session.
+
+---
+
+
 
 > Weekend, no new US trading session (Sat Dec 12 / Sun Dec 13 non-trading). Dec 11 2026 close remains the latest print, re-verified UNCHANGED via fresh WebSearch (ADBE $207.89 confirmed "Market closed: Dec 11" per Google Finance/Fool.com/Investing.com).
 
