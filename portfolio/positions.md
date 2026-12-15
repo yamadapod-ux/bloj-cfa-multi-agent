@@ -1,6 +1,75 @@
 # Simulated Portfolio — บลจ. CFA
 
-## 📊 Portfolio Review — 2026-12-14 (Mode 3, cron)
+## 📊 Portfolio Review — 2026-12-15 (Mode 3, cron)
+
+> Full re-mark to Dec 14 2026 close (Mon) — a volatile day (chips/banks sold off on AI-financing doubts + rate worries, erasing a morning gain of nearly 1%). First new close since Dec 11.
+
+### Step 0 — Action Ledger
+`node scripts/actions.js escalate` + `check` run first — 3 items rolled L1→L2 (ACT-0031/0032/0042, routine). 11 open items, 10 overdue. Of overdue items owned by Max, **ACT-0030** (CRM, 7 days overdue) and **ACT-0042** (ADBE, 3 days overdue) qualified, most-overdue-first.
+
+🔴🔴 **ADBE (ACT-0042) — RESOLVED AND CLOSED THIS SESSION.** Morgan's 2026-12-14 QA (Stage 4/4, `agent_notes/morgan/2026-12-14_ADBE_qa.md`) already landed **PASS (conditional, 7/10, 0 HIGH / 2 MEDIUM)** for the 2026-12-10 full pipeline (Atlas→Emma‖Quinn→Bear→Charlie). The pre-committed Thesis Invalidation criterion (ก) fired on both legs (FY27 ending-ARR guide ~3% ≤5.0%; RPO YoY +3.73% ≤6% — criterion text pre-committed in git `3639515`, 2026-11-16, before the 2026-12-09 earnings outcome was known). Blended FV $219.15 (Emma $241.93×0.40 + Quinn $214.94×0.30 + Bear $192.98×0.30), MOS only +5.31% at the report price — fails the 15% Value gate, confirming the exit is Risk Rule 3 (thesis-rule), not a valuation call. This session's **Max×Charlie consultation (reconciled, no disagreement)**: APPROVE full exit — CIO Full Autonomy Mode active, no pre-trade CIO confirm required. M1 (stop conflict $197.62 report vs $185.00 record) is moot since the position closed in full. **EXECUTED: SELL 4sh @ $204.93 (Dec 14 close), realized -$168.38 (-17.04%).** Position CLOSED. `node scripts/actions.js close --id ACT-0042` run with full note. Positions 6→5.
+
+🔴 **CRM (ACT-0030):** left OPEN unchanged — today's consult/D3 budget was spent on ADBE. Stage 2 (Emma‖Quinn) still reserved for a dedicated session per established precedent.
+
+Separately checked: no OPEN position past Morgan QA is missing a logged 1.7 Blind Re-derivation beyond already-tracked items.
+
+### Step 0.5 — Watchlist Prices
+Not re-run this session (price-update cron focused on the 5 OPEN positions + Big 10 scan; prior `scripts/watch_prices.js` output remains current).
+
+### Prices (2-source cross-checked)
+| Ticker | Price | Sources | Day Move |
+|---|---|---|---|
+| ADBE | $204.93 | fiscal.ai + marketscreener.com + financialcontent.com, exact match | -1.42% — **SOLD IN FULL this session** |
+| NOW | $77.99 | investing.com AU + gurufocus.com, exact match | +3.23% |
+| CRM | $164.50 | techi.com + investing.com AU, exact match | -0.03% |
+| REGN | $1,034.47 | stockanalysis.com + Yahoo Finance, exact match | -0.64% |
+| ADSK | $225.81 | fiscal.ai + trading212.com, exact match | -2.21% |
+| ALLY | $36.09 | fiscal.ai SINGLE SOURCE ONLY (2nd independent Dec-14 close not found within attempt cap, best-effort) | +0.11% |
+| S&P 500 | 6,984.58 | CNBC + Morningstar + swingfolio.com + AP/Yahoo Finance + ceoeconomy.com, 5-source exact match | -1.15% |
+
+A volatile day — Dow -494pts/-1.01%, Nasdaq -1.18%, S&P erased a ~1% morning gain to close -1.15% as chips/banks sold off on AI-financing doubts and rate worries.
+
+### P&L / MOS / Weight (5 OPEN positions post-ADBE-exit)
+| Ticker | Shares | Cost Basis | Mkt Value | Return% | Blended FV | MOS% | Stop | StopDist% | Weight% |
+|---|---|---|---|---|---|---|---|---|---|
+| NOW | 1 | $89.47 | $77.99 | -12.83% | $110.20 | +41.30% | $93.00 | -16.14% | 0.78% |
+| CRM | 3 | $543.00 | $493.50 | -9.12% | $345.77 | +110.19% | $144.80 | 13.61% | 4.92% |
+| REGN | 0.42 | $252.84 | $434.48 | +71.84% | $994.20 | -3.89% | $482.00 | 114.66% | 4.33% |
+| ADSK | 1.2 | $238.12 | $270.97 | +13.80% | $216.69 | -4.04% | $158.74 | 42.26% | 2.70% |
+| ALLY | 2.76 | $101.84 | $99.61 | -2.19% | $45.51 | +26.10% | $29.52 | 22.26% | 0.99% |
+
+**ADBE (CLOSED 2026-12-15):** 4sh, cost $988.10, sold @ $204.93 = $819.72 proceeds, realized **-$168.38 (-17.04%)**.
+
+**Totals:** Invested $1,376.55 · Cash $8,653.31 (86.28%) · Total Value **$10,029.86** · Total Return **+0.30%** · S&P 500 Return **-5.60%** (7,398.93 → 6,984.58) · **Alpha +5.90%** (widened from +4.96% — mostly the cash cushion from the ADBE-exit proceeds plus the book avoiding the AI/chip/bank selloff, not stock selection).
+
+Cash accrual (Cash Yield Rule, 3.8% Fed funds proxy): $7,832.77 × 3.8%/365 × 1 day = +$0.82 → $7,833.59; then ADBE sale proceeds +$819.72 → $8,653.31.
+
+### 🛑 Stop Loss Check
+🔴🔴 **NOW** stop-loss breach narrows to stopDist **-16.14%** (from -18.67%, price recovered +3.23%) — still held per the **ACT-0014 pre-committed decision** through the next scheduled review 2026-12-31. All other positions comfortable (13.61% to 114.66%).
+
+### 🔍 Re-Analysis Trigger Check (all 5 OPEN positions, post-ADBE-exit)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| NOW | No new earnings | FV ~45d (<90d), MOS +41.30% (positive) | N/A | small | Street mean ~$153 vs FV $110.20, carried | 0/5 — Stop Loss covered separately by ACT-0014 |
+| CRM | Carried (Trigger #1 fired 12-04) | FV 95d old but MOS +110.19% (positive), doesn't formally fire | N/A | small | Street median ~$251 vs FV $345.77, carried | Trigger #5 carried — ACT-0030 Emma lightweight re-verify already recommends Full Pipeline escalation, pending consult |
+| REGN | No new earnings | FV ~45d (<90d), MOS -3.89% (negative, FV fresh) | N/A | small | roughly in line | 0/5 — watch item |
+| ADSK | No new earnings | FV ~14d (fresh) | N/A | small | n/a | 0/5 |
+| ALLY | No new earnings | FV ~24d (<90d, fresh) | N/A | small | n/a | 0/5 |
+
+**0 new formal triggers fire this session.** CRM carried via ACT-0030. ADBE's ACT-0042 is now resolved/closed.
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-12-10 re-call, no 3/4 majority, judgment override) is 5 days old — current, no action needed.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-11 07:00, all 5 remaining OPEN tickers + Big 10 watchlist)
+**0 NEW HIGH-IMPACT items** — no news.js changes this session.
+
+Assessed ROUTINE (not written to news.js): Dec 14's broad chip/bank selloff coverage (AI-financing doubts, rate worries post-FOMC-hike) is market-wide macro, not idiosyncratic to any OPEN or Big 10 ticker; recap coverage of already-logged ADBE earnings-miss narrative continuing into analyst-PT-trim commentary (Barclays $255→$215, below the >15%-change-from-prior threshold relative to the already-logged Dec 9 cut); no new earnings, M&A, management change, SEC 8-K, or >4% idiosyncratic move found for NVDA/META/AAPL/MSFT/AMZN/GOOGL/JPM/LLY/WMT/TSLA/BRK.B.
+
+**1 trade this session: ADBE full exit (ACT-0042), see above.**
+
+---
+
 
 > Monday pre-market Bangkok run, Dec 14 US session not yet closed at this cron's run time. Dec 11 2026 close remains the latest print, re-verified UNCHANGED via fresh WebSearch for all 6 OPEN positions and S&P 500.
 

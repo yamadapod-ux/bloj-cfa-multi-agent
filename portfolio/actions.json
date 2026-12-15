@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 43,
+  "next_seq": 44,
   "items": [
     {
       "id": "ACT-0001",
@@ -1084,6 +1084,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "CORRECTION 2026-12-13: no claude -p dispatched this session (prior note overclaimed). CRM's Emma lightweight re-verify already landed in a prior session (2026-12-09, agent_notes/emma/2026-12-09_CRM.md, uncommitted) recommending Full Pipeline escalation given VS2-indicative MOS ~-3% vs stale team FV +47-49%. Still pending Charlie/Max consult decision on whether to escalate -- not resolved this session."
+        },
+        {
+          "date": "2026-12-15",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-15 cron: left OPEN unchanged. Today's consult/D3 budget spent on ADBE (ACT-0042, now closed). Stage 2 (Emma||Quinn) for CRM still reserved for a dedicated session per established precedent."
         }
       ]
     },
@@ -1096,7 +1102,7 @@
       "created": "2026-12-05",
       "due": null,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01",
       "history": [
@@ -1111,6 +1117,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-15",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 3d"
         }
       ]
     },
@@ -1123,7 +1135,7 @@
       "created": "2026-12-05",
       "due": null,
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01",
       "history": [
@@ -1138,6 +1150,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-15",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 3d"
         }
       ]
     },
@@ -1386,8 +1404,8 @@
       "owner": "Max",
       "created": "2026-12-10",
       "due": "2026-12-12",
-      "status": "open",
-      "escalation_level": 1,
+      "status": "done",
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": null,
       "history": [
@@ -1426,6 +1444,39 @@
           "action": "note",
           "by": "Hermes",
           "detail": "Morgan QA dispatched today via claude -p --model haiku (read-only Stage 4/4 audit of the uncommitted Dec 10 full-pipeline files). VERDICT: PASS (conditional), Data Quality 7/10, 0 HIGH / 2 MEDIUM (M1: report's stop 97.62 conflicts with positions.md/dashboard stop 85 -- must reconcile before any execution; M2: Emma-Bear FV spread borderline 25%, no reconciliation table). Thesis Invalidation criterion (ก) independently confirmed fired (ARR guide ~3%, RPO +3.7%, both <=triggers; pre-committed in git 2026-11-16). QA report: agent_notes/morgan/2026-12-14_ADBE_qa.md. Report is NOT committed yet (belongs to another in-flight process). Max Consultation Rule still blocks actual EXIT execution -- needs real Max x Charlie consult next session, plus the stop-price conflict resolved, before any SELL goes through. Flagged prominently to CIO this session."
+        },
+        {
+          "date": "2026-12-15",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 3d"
+        },
+        {
+          "date": "2026-12-15",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "ADBE full exit executed 2026-12-15: Max x Charlie consultation (reconciled, no disagreement) approved exit per Risk Rule 3 (pre-committed Thesis Invalidation criterion ka fired both legs, Morgan QA PASS CONDITIONAL 7/10 on file). SOLD 4sh @ 204.93, realized -168.38 (-17.04%). See portfolio/decisions.md + dashboard/portfolio.js dataIntegrityLog."
+        }
+      ]
+    },
+    {
+      "id": "ACT-0043",
+      "type": "other",
+      "ticker": "ADBE",
+      "title": "ADBE อยู่ใน THESIS_WATCH แต่ไม่พบ position สถานะ OPEN ใน portfolio.js (thesisWatch) — ถอดออกหรือตรวจสอบ roster",
+      "owner": "Max",
+      "created": "2026-12-15",
+      "due": null,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/thesisWatch.js ticker=ADBE vs dashboard/portfolio.js PORTFOLIO.positions (ไม่มี status OPEN*)",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "ADBE อยู่ใน THESIS_WATCH แต่ไม่พบ position สถานะ OPEN ใน portfolio.js (thesisWatch) — ถอดออกหรือตรวจสอบ roster"
         }
       ]
     }
