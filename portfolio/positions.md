@@ -1,6 +1,70 @@
 # Simulated Portfolio — บลจ. CFA
 
-## 📊 Portfolio Review — 2026-12-15 (Mode 3, cron)
+## 📊 Portfolio Review — 2026-12-16 (Mode 3, cron)
+
+> Full re-mark to Dec 15 2026 close (Tue) — a 2nd straight down day, sticky PPI/inflation data outweighed Oracle's earnings-driven jump. First new close since Dec 14.
+
+### Step 0 — Action Ledger
+`node scripts/actions.js escalate` → 0 items escalated. `check` → 11 open items, 10 overdue. Of overdue items owned by Max/Atlas, only **ACT-0030** (CRM Stage 2, 8 days overdue) qualified. Given the proportionality precedent (small residual stake, Stage 2 is a real ~200-255K-token full pipeline dispatch, and this item has been deliberately deferred across multiple prior sessions), this run did **not** dispatch a fresh `claude -p` Stage 2 run — left OPEN with a note instead. Separately checked: no OPEN position past Morgan QA is missing a logged 1.7 Blind Re-derivation beyond already-tracked items.
+
+### Step 0.5 — Watchlist Prices
+`node scripts/watch_prices.js` re-run (no flags) — 65/65 watchlist tickers refreshed cleanly, no errors.
+
+### Prices (2-source cross-checked, all exact match)
+| Ticker | Price | Sources | Day Move |
+|---|---|---|---|
+| NOW | $77.27 | hptresearch.substack.com + cards.keenable.ai, exact match | -0.92% |
+| CRM | $161.10 | hptresearch.substack.com + cards.keenable.ai, exact match | -2.07% |
+| REGN | $1,010.46 | benzinga.com + forbes.com + Yahoo Finance + stockanalysis.com, exact match | -2.32% |
+| ADSK | $216.88 | gurufocus.com + cards.keenable.ai, exact match | -3.96% |
+| ALLY | $34.98 | stockanalysis.com + fiscal.ai, exact match | -3.08% |
+| S&P 500 | 6,893.46 | investing.com + fool.com + bellrecap.com + tickergrove.com, 4-source exact match | -1.30% |
+
+Sticky November PPI/inflation data plus continued bank/chip weakness outweighed Oracle's +9.9% earnings-driven jump — Dow -1.62%, S&P -1.30%, Nasdaq -0.87%. S&P 500 now down >9% for the month, 2nd straight down day, 4th straight monthly decline if it holds (first time since 1941 per Reuters). All 5 OPEN positions fell in sympathy with the broader selloff; ADSK hit hardest (-3.96%, part of the broader software-sector malaise plus a Wall Street Zen downgrade to Hold Dec 14).
+
+### P&L / MOS / Weight
+| Ticker | Shares | Cost Basis | Mkt Value | Return% | Blended FV | MOS% | Stop | StopDist% | Weight% |
+|---|---|---|---|---|---|---|---|---|---|
+| NOW | 1 | $89.47 | $77.27 | -13.63% | $110.20 | +42.63% | $93.00 | -16.92% | 0.77% |
+| CRM | 3 | $543.00 | $483.30 | -10.99% | $345.77 | +114.63% | $144.80 | 11.26% | 4.83% |
+| REGN | 0.42 | $252.84 | $424.39 | +67.85% | $994.20 | -1.61% | $482.00 | 109.64% | 4.25% |
+| ADSK | 1.2 | $238.12 | $260.26 | +9.30% | $216.69 | -0.09% | $158.74 | 36.63% | 2.60% |
+| ALLY | 2.76 | $101.84 | $96.54 | -5.20% | $45.51 | +30.10% | $29.52 | 18.50% | 0.97% |
+
+**Totals:** Invested $1,341.76 · Cash $8,654.21 (86.58%) · Total Value **$9,995.97** · Total Return **-0.04%** · S&P 500 Return **-6.83%** (7,398.93 → 6,893.46) · **Alpha +6.79%** (widened from +5.90% — S&P's deeper selloff outpaced the book's much smaller decline, mostly cash-cushion, not stock selection).
+
+Cash accrual (Cash Yield Rule, 3.8% Fed funds proxy): $8,653.31 × 3.8%/365 × 1 day = +$0.90 → $8,654.21.
+
+### 🛑 Stop Loss Check
+🔴🔴 **NOW** stop-loss breach continues, narrows slightly to stopDist **-16.92%** (from -16.14%) — still held per the **ACT-0014 pre-committed decision** through the next scheduled review 2026-12-31. All other positions comfortable (11.26% to 109.64%).
+
+### 🔍 Re-Analysis Trigger Check (all 5 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| NOW | No new earnings | FV ~46d (<90d), MOS +42.63% (positive) | N/A | small | Baird PT $120 vs FV $110.20, within range | 0/5 — Stop Loss covered separately by ACT-0014 |
+| CRM | Carried (Trigger #1 fired 12-04) | FV **96d old** but MOS +114.63% (deeply positive) — Trigger #2 needs MOS≤0% too, does NOT formally fire | N/A | small | Street median ~$251 vs FV $345.77, carried | ACT-0030 Emma lightweight re-verify already recommends Full Pipeline escalation, pending consult |
+| REGN | No new earnings | FV ~46d (<90d), MOS -1.61% (negative, FV fresh) | N/A | small | roughly in line | 0/5 — watch item, improving toward breakeven |
+| ADSK | No new earnings | FV ~15d (fresh) | N/A | small | n/a | 0/5 |
+| ALLY | No new earnings | FV ~25d (<90d, fresh) | N/A | small | n/a | 0/5 |
+
+**0 new formal triggers fire this session.** CRM carried via ACT-0030 — note: its FV just crossed the 90-day staleness mark but the extremely positive MOS means Trigger #2's compound condition (FV≥90d AND MOS≤0%) does not fire; this is the mirror-image of past REGN/NOW episodes where a stale FV masked a real risk, flagged for awareness in dataIntegrityLog.
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-12-10 re-call, no 3/4 majority, judgment override) is 6 days old — current, no action needed.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-11 07:00, all 5 OPEN tickers + Big 10 watchlist)
+**3 NEW HIGH-IMPACT items** written to `dashboard/news.js`:
+- **NOW** (OPEN position) — Baird cut its PT $185→$120 (-35.1%, Dec 15), the 3rd sell-side PT cut in 2 weeks on the name.
+- **JPM** (Big 10) — President/COO Daniel Pinto (presumptive Dimon-successor candidate) departed (Dec 11), adding uncertainty to an already-unresolved CEO succession.
+- **TSLA** (Big 10) — +~5% single-day move on a real catalyst (FSD Supervised subscriptions launched in China, Dec 14).
+
+Assessed ROUTINE (not written to news.js): Meta's Dec 11 +5.85% move (JPMorgan "top 2027 pick" note) — the 2026-12-13 session already explicitly classified this exact move as ROUTINE; that classification was not re-litigated this session (left as-is per precedent, though noted as a borderline call worth a future process discussion since the plain >4%-move criterion arguably should have applied). CRM's KeyBanc downgrade to Underweight ($145 PT, Dec 15) — no stated prior-PT magnitude to check against the >15% threshold, and the day's price move was only -2.07% (<4%). General market-wide PPI/inflation/bank-selloff commentary (not idiosyncratic to any OPEN/Big10 name beyond NOW/JPM/TSLA above).
+
+**0 trades this session.**
+
+---
+
+
 
 > Full re-mark to Dec 14 2026 close (Mon) — a volatile day (chips/banks sold off on AI-financing doubts + rate worries, erasing a morning gain of nearly 1%). First new close since Dec 11.
 

@@ -1090,6 +1090,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "2026-12-15 cron: left OPEN unchanged. Today's consult/D3 budget spent on ADBE (ACT-0042, now closed). Stage 2 (Emma||Quinn) for CRM still reserved for a dedicated session per established precedent."
+        },
+        {
+          "date": "2026-12-16",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-16: left OPEN again, 8 days overdue. Proportionality check applied -- small residual CRM stake, Stage 2 (Emma||Quinn) is a real full-pipeline dispatch, deferred to a dedicated session per established precedent. No new dispatch this session."
         }
       ]
     },
@@ -1384,7 +1390,7 @@
       "created": "2026-12-10",
       "due": "2026-12-15",
       "status": "open",
-      "escalation_level": 0,
+      "escalation_level": 1,
       "default_on_timeout": null,
       "evidence": null,
       "history": [
@@ -1393,6 +1399,12 @@
           "action": "created",
           "by": "Hermes",
           "detail": "SLM price divergence trigger -- close 6.02 (Dec 8) breached buy_list stop 7.50, FV 6.56 now 55+ days old -- lightweight re-verify before any further buy_list consideration (CIO: do not treat as cheap)"
+        },
+        {
+          "date": "2026-12-16",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 1, overdue 1d"
         }
       ]
     },

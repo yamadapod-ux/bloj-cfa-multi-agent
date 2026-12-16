@@ -6,11 +6,38 @@
 // dashboard/news_archive/YYYY-MM.js (โหลดแบบ dynamic script ตอนกด "ดูข่าวเก่ากว่านี้")
 // รัน scripts/split_news.js เป็นระยะเพื่อย้ายข่าวเก่าออกจากไฟล์นี้ต่อไป
 
-const NEWS_LAST_UPDATED = "2026-12-11 07:00";
+const NEWS_LAST_UPDATED = "2026-12-16 07:00";
 
 const NEWS_ARCHIVED_MONTHS = ["2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"];
 
 const NEWS = [
+  {
+    "date": "2026-12-15",
+    "category": "ANALYST",
+    "headline": "🔴 ServiceNow (OPEN position) hit with deepest PT cut yet — Baird slashes target $185→$120 (-35.1%), stock closes at $77.27",
+    "summary": "Robert W. Baird analyst Rob Oliver cut his price target on ServiceNow (NOW, OPEN position) from $185.00 to $120.00 (-35.14%, well past the >15% HIGH-IMPACT threshold) on Dec 15, while maintaining an Outperform rating — the new target still implies ~53.7% upside from the Dec 14 close of $77.99, underscoring how far the Street consensus (mean ~$149.85-150.33, 'Moderate Buy', 29 Buy/2 Hold/2 Sell of 33 analysts) now sits above the depressed share price. This follows Canaccord Genuity's own cut from $145 to $105 just one day earlier (Dec 14) and KeyBanc's Dec 4 cut to $80 (Underweight) already logged in this book. NOW closed Dec 15 at $77.27 (-0.92%, confirmed 2-source: hptresearch.substack.com + keenable.ai), extending its stop-loss breach (ACT-0014, held through the 2026-12-31 scheduled review). Residual position remains tiny (1sh, <1% weight) so capital risk is minimal, but the magnitude and pace of PT cuts (four sell-side cuts in six weeks) is now one of the most bearish Street reappraisals logged against any OPEN position in this book.",
+    "impact": "NEGATIVE",
+    "tickers": ["NOW"],
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-servicenow-nyse-now-stock-price-target-cut-by-robert-w-baird-2026-12-15"
+  },
+  {
+    "date": "2026-12-11",
+    "category": "MANAGEMENT",
+    "headline": "🟡 JPMorgan Chase loses President/COO Daniel Pinto — No. 2 executive and presumptive Dimon-successor candidate departs amid unresolved CEO succession",
+    "summary": "JPMorgan Chase confirmed Dec 11 the departure of longtime President and Chief Operating Officer Daniel Pinto, the bank's No. 2 executive, who had been viewed by many as a leading candidate in the long-running, still-unspecified search for Jamie Dimon's eventual CEO successor (reported exit package ~$115M per Simply Wall St/Yahoo Finance coverage). The move adds a fresh layer of uncertainty to JPMorgan's succession timeline just as the stock has fallen ~11% in the past month alongside a broader bank-sector selloff (eight of the ten largest US banks down >=20% from highs) driven by AI-credit-exposure worries, a Fed rate hike, and rising costs (2027 expense guide $116-117B vs ~$114B consensus). Big 10 watchlist only, no OPEN position — but a material C-suite departure at a mega-cap bank with an already-unresolved CEO succession question meets the management-change HIGH-IMPACT bar.",
+    "impact": "NEGATIVE",
+    "tickers": ["JPM"],
+    "url": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-chase-jpm-loses-daniel-182415492.html"
+  },
+  {
+    "date": "2026-12-14",
+    "category": "PRODUCT",
+    "headline": "🟢 Tesla jumps ~5% as FSD Supervised subscriptions go live in China — real catalyst, not market drift",
+    "summary": "Tesla shares climbed about 5% in Monday (Dec 14) morning trading after Tesla's China website began listing the country among markets eligible for monthly Full Self-Driving (FSD) Supervised subscriptions — a concrete product/market-access catalyst distinct from the broader tape, clearing the >4% HIGH-IMPACT idiosyncratic-move threshold. The move comes as Tesla works to rebuild investor confidence after the Tesla-SpaceX merger talks ended Dec 7 (stock -10.36% that day on valuation disagreement) and a subsequent 18%-in-a-week slide. Stifel still cut its PT to $426 from $491 the same day (within the <15% routine band) but kept a Buy rating. Separately, Dec 15 brought EU member states' approval of Tesla's Assisted Driving bloc-wide (qualified majority, Level 2 supervised system, no rollout date yet), +3.51% that day — noted here as context, not independently re-counted as HIGH-IMPACT. Big 10 watchlist only, no OPEN position.",
+    "impact": "POSITIVE",
+    "tickers": ["TSLA"],
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-stock-jumps-major-fsd-165235093.html"
+  },
   {
     "date": "2026-12-10",
     "category": "REGULATORY",
