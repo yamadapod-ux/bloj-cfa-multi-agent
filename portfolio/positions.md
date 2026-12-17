@@ -1,5 +1,68 @@
 # Simulated Portfolio — บลจ. CFA
 
+## 📊 Portfolio Review — 2026-12-17 (Mode 3, cron)
+
+> Full re-mark to Dec 16 2026 close (Wed) — a broad rally, chipmakers rebounded on Trump-Xi chip-export comments + Micron/Apple $8.5B memory deal. First new close since Dec 15.
+
+### Step 0 — Action Ledger
+`node scripts/actions.js escalate` → 0 items escalated. `check` → 11 open items, 10 overdue. Of overdue items owned by Max/Atlas, only **ACT-0030** (CRM Stage 2, now 9 days overdue) qualified. Same proportionality call as every prior session on this item (small residual stake, Stage 2 is a real ~200-255K-token full pipeline dispatch, deliberately deferred) — left OPEN with a note, no new dispatch this session. Separately checked: no OPEN position past Morgan QA is missing a logged 1.7 Blind Re-derivation beyond already-tracked items.
+
+### Step 0.5 — Watchlist Prices
+`node scripts/watch_prices.js` re-run (no flags) — 65/65 watchlist tickers refreshed cleanly, no errors.
+
+### Prices (2-source cross-checked, all exact/near-exact match)
+| Ticker | Price | Sources | Day Move |
+|---|---|---|---|
+| NOW | $75.91 | fiscal.ai + financialcontent.com "Official Closing Price", exact match | -1.76% |
+| CRM | $156.77 | investing.com + cards.keenable.ai, exact match | -2.69% |
+| REGN | $1,022.52 | marketbeat.com + cards.keenable.ai, exact match | +1.19% |
+| ADSK | $216.81 | investing.com + marketbeat.com + cards.keenable.ai, exact match (3-source) | -0.03% |
+| ALLY | $35.28 | avg chartexchange.com $35.27 + cnbc.com $35.28, 0.03% diff | +0.86% |
+| S&P 500 | 6,974.08 | AP News + swingfolio.com + ceoeconomy.com + Reuters/MSN, 4-source exact match | +1.17% |
+
+Chipmakers (AMD +9.30%, Micron +7.87% on an Apple $8.5B US-made memory deal) led a broad rally after reports President Trump told Xi Jinping the US is willing to sell more chips to China — S&P +1.17%, Nasdaq +1.48%, Dow +0.43%. 4 of 5 OPEN positions rose in sympathy; CRM lagged (-2.69%) on a KeyBanc downgrade to Underweight the prior session continuing to weigh, and NOW fell further (-1.76%) on fresh negative legal news (see below).
+
+### P&L / MOS / Weight
+| Ticker | Shares | Cost Basis | Mkt Value | Return% | Blended FV | MOS% | Stop | StopDist% | Weight% |
+|---|---|---|---|---|---|---|---|---|---|
+| NOW | 1 | $89.47 | $75.91 | -15.16% | $110.20 | +45.17% | $93.00 | -18.38% | 0.76% |
+| CRM | 3 | $543.00 | $470.31 | -13.39% | $345.77 | +120.56% | $144.80 | +8.27% | 4.71% |
+| REGN | 0.42 | $252.84 | $429.46 | +69.86% | $994.20 | -2.77% | $482.00 | +112.15% | 4.30% |
+| ADSK | 1.2 | $238.12 | $260.17 | +9.26% | $216.69 | -0.06% | $158.74 | +36.58% | 2.60% |
+| ALLY | 2.76 | $101.84 | $97.37 | -4.39% | $45.51 | +29.00% | $29.52 | +19.51% | 0.97% |
+
+**Totals:** Invested $1,333.22 · Cash $8,655.11 (86.65%) · Total Value **$9,988.33** · Total Return **-0.12%** · S&P 500 Return **-5.74%** (7,398.93 → 6,974.08) · **Alpha +5.62%** (narrowed from +6.79% — the index's chip-led rally outpaced the book's smaller software-sector gains, mostly the cash cushion still doing the work, not stock selection).
+
+Cash accrual (Cash Yield Rule, 3.8% Fed funds proxy): $8,654.21 × 3.8%/365 × 1 day = +$0.90 → $8,655.11.
+
+### 🛑 Stop Loss Check
+🔴🔴 **NOW** stop-loss breach continues, deepens to stopDist **-18.38%** (from -16.92%) — still held per the **ACT-0014 pre-committed decision** through the next scheduled review 2026-12-31. All other positions comfortable (+8.27% to +112.15%).
+
+### 🔍 Re-Analysis Trigger Check (all 5 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| NOW | No new earnings | FV ~47d (<90d), MOS +45.17% (positive) | N/A | small | Baird PT $120 vs FV $110.20, within range | 0/5 — Stop Loss covered separately by ACT-0014 |
+| CRM | Carried (Trigger #1 fired 12-04) | FV **97d old** but MOS +120.56% (deeply positive) — Trigger #2 needs MOS≤0% too, does NOT formally fire | N/A | small | Street median ~$251 vs FV $345.77, carried | ACT-0030 Emma lightweight re-verify already recommends Full Pipeline escalation, pending consult |
+| REGN | No new earnings | FV ~47d (<90d), MOS -2.77% (negative, FV fresh) | N/A | small | roughly in line | 0/5 — watch item, deepened slightly from -1.61% |
+| ADSK | No new earnings | FV ~16d (fresh) | N/A | small | n/a | 0/5 — razor-thin, essentially flat |
+| ALLY | No new earnings | FV ~26d (<90d, fresh) | N/A | small | n/a | 0/5 |
+
+**0 new formal triggers fire this session.** CRM carried via ACT-0030 — same mirror-image note as prior sessions: FV is now 97 days old but the extremely positive MOS means Trigger #2's compound condition (FV≥90d AND MOS≤0%) does not fire.
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-12-10 re-call, no 3/4 majority, judgment override) is 7 days old — current, no action needed.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-16 07:00, all 5 OPEN tickers + Big 10 watchlist)
+**1 NEW HIGH-IMPACT item** written to `dashboard/news.js`:
+- **NOW** (OPEN position) — A securities class action lawsuit was filed/publicized (Dec 16) alleging ServiceNow and certain executives misled investors about cRPO growth, including customers pulling contract renewals forward — tied to the October selloff, ~$42B market value erased cited in coverage. Major regulatory/legal action on an OPEN position.
+
+Assessed ROUTINE (not written to news.js): NOW — KeyBanc's 2nd PT cut in 2 weeks ($80→$70, -12.5%, below the >15% threshold; the 1st cut on Dec 4 is already logged) and a positive BT/UK sovereign-cloud partnership announcement (product/partnership, not earnings/M&A/management/8-K). NVDA — continuing 10-Q/control-weakness fallout commentary, UBS "nothing new" note (all already-logged Dec 5-11 events, no fresh catalyst). TSLA — BNP Paribas PT cut to $268 (already logged Dec 8) and a California driverless-testing-permit application (procedural, not binary). AAPL — Vision Pro sales scale-back (minor product line) and Micron/Apple memory deal (covered under chipmaker-rally macro context, not an AAPL-specific >4% catalyst). META — cloud-capacity internal-target miss per Wired (minor, no stock move cited) and a counter-statement that 2026 targets were met. GOOGL — Wells Fargo PT raise $365→$375 (+2.7%, routine) and continuing post-$259 52-week-low recap (prior-day data, already reflected). JPM/LLY/WMT/BRK.B — no new earnings/M&A/management/8-K/regulatory action or >4% idiosyncratic move found.
+
+**0 trades this session.**
+
+---
+
+
 ## 📊 Portfolio Review — 2026-12-16 (Mode 3, cron)
 
 > Full re-mark to Dec 15 2026 close (Tue) — a 2nd straight down day, sticky PPI/inflation data outweighed Oracle's earnings-driven jump. First new close since Dec 14.

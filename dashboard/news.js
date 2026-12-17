@@ -6,11 +6,20 @@
 // dashboard/news_archive/YYYY-MM.js (โหลดแบบ dynamic script ตอนกด "ดูข่าวเก่ากว่านี้")
 // รัน scripts/split_news.js เป็นระยะเพื่อย้ายข่าวเก่าออกจากไฟล์นี้ต่อไป
 
-const NEWS_LAST_UPDATED = "2026-12-16 07:00";
+const NEWS_LAST_UPDATED = "2026-12-17 07:00";
 
 const NEWS_ARCHIVED_MONTHS = ["2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"];
 
 const NEWS = [
+  {
+    "date": "2026-12-16",
+    "category": "LEGAL",
+    "headline": "🔴 ServiceNow (OPEN position) hit with securities class action over cRPO growth disclosures tied to the October selloff",
+    "summary": "Multiple law firms (Hagens Berman among them, per GlobeNewswire Dec 16) publicized a securities class action filed against ServiceNow (NOW, OPEN position) and certain executives, alleging investors were misled about current remaining performance obligations (cRPO) growth -- specifically the effect of customers pulling contract renewals forward -- ahead of the sharp cRPO sequential-growth-slowdown surprise that erased roughly $42 billion in market value in October. The claims have not been established in court. This lands the same week as a second KeyBanc price-target cut (to $70 from $80, maintaining Underweight) and a positive BT/UK sovereign-cloud partnership announcement -- but the legal/regulatory action is the HIGH-IMPACT item: a major new source of legal and reputational uncertainty layered on top of the already-depressed share price ($75.91 close, extending the OPEN position's stop-loss breach held per ACT-0014 through 2026-12-31).",
+    "impact": "NEGATIVE",
+    "tickers": ["NOW"],
+    "url": "https://www.globenewswire.com/news-release/2026/12/16/3423158/32716/en/servicenow-now-faces-securities-class-action-amid-surprise-crpo-sequential-growth-slowdown-42-billion-market-value-erased-hagens-berman.html"
+  },
   {
     "date": "2026-12-15",
     "category": "ANALYST",
