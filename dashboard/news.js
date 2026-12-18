@@ -6,11 +6,20 @@
 // dashboard/news_archive/YYYY-MM.js (โหลดแบบ dynamic script ตอนกด "ดูข่าวเก่ากว่านี้")
 // รัน scripts/split_news.js เป็นระยะเพื่อย้ายข่าวเก่าออกจากไฟล์นี้ต่อไป
 
-const NEWS_LAST_UPDATED = "2026-12-17 07:00";
+const NEWS_LAST_UPDATED = "2026-12-18 07:00";
 
 const NEWS_ARCHIVED_MONTHS = ["2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"];
 
 const NEWS = [
+  {
+    "date": "2026-12-17",
+    "category": "REGULATORY",
+    "headline": "🟢 Nvidia jumps ~10-11% (+$300B market value) as Senate Lutnick hearing produces 'no smoking gun' -- broad chip-led rally, S&P 500 +3.19% to 7,196.60",
+    "summary": "Commerce Secretary Howard Lutnick testified before the Senate Banking Committee Dec 17 regarding the Nvidia governance/export-control scandal; investors concluded the hearing produced no new damaging disclosure ('no smoking gun' per CNN), and NVDA surged ~10-11% (Bloomberg: +11.36% intraday; MarketWatch: biggest gain since Jensen Huang's reinstatement) adding roughly $300B in market value -- clears the >4% idiosyncratic-move HIGH-IMPACT threshold on real news, not drift. Separately the same day, MarketWatch/The Information reported Anthropic is in talks for ~$17B in financing (via Apollo Global, Goldman Sachs, Blackstone) to buy Nvidia chips, tied to Nvidia's August $500B initiative with Wall Street asset managers -- reinforcing AI-hardware demand sentiment. Led a broad rally: S&P 500 +3.19% to 7,196.60 (second-best day of 2026, multiple sources: Dow Jones Newswires/Morningstar + AP/Yahoo Finance + ceoeconomy.com + Nexqual, all converge), Nasdaq +4.14% to 24,420.18, VIX fell -14.3% to ~20.3. Big 10 watchlist only, no OPEN position.",
+    "impact": "POSITIVE",
+    "tickers": ["NVDA"],
+    "url": "https://www.cnn.com/2026/12/17/investing/dow-nvidia-lutnick-stocks"
+  },
   {
     "date": "2026-12-16",
     "category": "LEGAL",

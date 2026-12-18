@@ -1,6 +1,68 @@
 # Simulated Portfolio — บลจ. CFA
 
-## 📊 Portfolio Review — 2026-12-17 (Mode 3, cron)
+## 📊 Portfolio Review — 2026-12-18 (Mode 3, cron)
+
+> Full re-mark to Dec 17 2026 close (Thu) — a massive chip-led rally, S&P 500's second-best day of 2026, after a Senate Lutnick hearing produced "no smoking gun" on the Nvidia governance scandal.
+
+### Step 0 — Action Ledger
+`node scripts/actions.js escalate` → ACT-0041 (SLM) rolled L1→L2 (3 days overdue). `check` → 11 open items, 10 overdue. Of overdue items owned by Max/Atlas, only **ACT-0030** (CRM Stage 2, now 10 days overdue) qualified. Same proportionality call as every prior session on this item (small residual stake, Stage 2 is a real ~200-255K-token full pipeline dispatch, deliberately deferred) — left OPEN with a note, no new dispatch this session. Separately checked: no OPEN position past Morgan QA is missing a logged 1.7 Blind Re-derivation beyond already-tracked items.
+
+### Step 0.5 — Watchlist Prices
+`node scripts/watch_prices.js` re-run (no flags) — 65/65 watchlist tickers refreshed cleanly, no errors.
+
+### Prices (2-source cross-checked where possible, 2 best-effort single-source flagged)
+| Ticker | Price | Sources | Day Move |
+|---|---|---|---|
+| NOW | $79.14 | CNBC + cards.keenable.ai, exact match | +4.26% |
+| CRM | $159.26 | avg fiscal.ai $159.24 + nexqual.com $159.27, 0.02% diff | +1.59% |
+| REGN | $1,023.72 | cards.keenable.ai, best-effort (2nd source table unreconcilable within attempt cap) | +0.12% |
+| ADSK | $218.53 | cards.keenable.ai, best-effort (2nd source stale/EUR-denominated) | +0.79% |
+| ALLY | $35.94 | cards.keenable.ai, best-effort — loosely corroborated by businessinsider.com $36.00 + au.investing.com $35.96 intraday | +1.87% |
+| S&P 500 | 7,196.60 | AP/Yahoo Finance + Morningstar/Dow Jones Newswires + ceoeconomy.com + Nexqual, 4-source exact match | +3.19% |
+
+NVDA jumped ~10-11% (adding ~$300B market value) as investors concluded a Senate Banking Committee hearing of Commerce Secretary Howard Lutnick produced no new damaging disclosure on the Nvidia governance/export-control scandal — plus reports Anthropic is in talks for ~$17B in Nvidia-chip financing. None of the book's 5 OPEN positions carry AI-hardware exposure, so the book rose only modestly while the index's second-best day of 2026 ran well ahead of it.
+
+### P&L / MOS / Weight
+| Ticker | Shares | Cost Basis | Mkt Value | Return% | Blended FV | MOS% | Stop | StopDist% | Weight% |
+|---|---|---|---|---|---|---|---|---|---|
+| NOW | 1 | $89.47 | $79.14 | -11.55% | $110.20 | +28.18% | $93.00 | -14.90% | 0.79% |
+| CRM | 3 | $543.00 | $477.78 | -12.01% | $345.77 | +53.95% | $144.80 | +9.99% | 4.78% |
+| REGN | 0.42 | $252.84 | $429.96 | +70.05% | $994.20 | -2.97% | $482.00 | +112.39% | 4.30% |
+| ADSK | 1.2 | $238.12 | $262.24 | +10.13% | $216.69 | -0.85% | $158.74 | +37.67% | 2.62% |
+| ALLY | 2.76 | $101.84 | $99.19 | -2.60% | $45.51 | +21.03% | $29.52 | +21.75% | 0.99% |
+
+**Totals:** Invested $1,348.31 · Cash $8,656.01 (86.54%) · Total Value **$10,004.32** · Total Return **+0.04%** · S&P 500 Return **-2.74%** (7,398.93 → 7,196.60) · **Alpha +2.78%** (narrowed sharply from +5.62% — the index's NVDA-led rally far outran a book with zero AI-hardware exposure, same mirror-image pattern as every other chip-rally day in this book's history).
+
+Cash accrual (Cash Yield Rule, 3.8% Fed funds proxy): $8,655.11 × 3.8%/365 × 1 day = +$0.90 → $8,656.01.
+
+### 🛑 Stop Loss Check
+🔴 **NOW** stop-loss breach continues but narrows to stopDist **-14.90%** (from -18.38%), in sympathy with the broad rally — still held per the **ACT-0014 pre-committed decision** through the next scheduled review 2026-12-31. All other positions comfortable (+9.99% to +112.39%).
+
+### 🔍 Re-Analysis Trigger Check (all 5 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| NOW | No new earnings | FV ~48d (<90d), MOS +28.18% (positive) | N/A | small | Baird PT $120 vs FV $110.20, within range | 0/5 — Stop Loss covered separately by ACT-0014 |
+| CRM | Carried (Trigger #1 fired 12-04) | FV **98d old** but MOS +53.95% (positive) — Trigger #2 needs MOS≤0% too, does NOT formally fire | N/A | small | Street median ~$251 vs FV $345.77, carried | ACT-0030 Emma lightweight re-verify already recommends Full Pipeline escalation, pending consult |
+| REGN | No new earnings | FV ~48d (<90d), MOS -2.97% (negative, FV fresh) | N/A | small | roughly in line | 0/5 — watch item, deepened slightly from -2.77% |
+| ADSK | No new earnings | FV ~17d (fresh) | N/A | small | n/a | 0/5 — MOS flips slightly negative to -0.85%, FV too fresh to trigger |
+| ALLY | No new earnings | FV ~27d (<90d, fresh) | N/A | small | n/a | 0/5 |
+
+**0 new formal triggers fire this session.** CRM carried via ACT-0030 — same note as prior sessions: FV is now 98 days old but MOS remains deeply positive so Trigger #2's compound condition (FV≥90d AND MOS≤0%) does not fire.
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-12-10 re-call, no 3/4 majority, judgment override) is 8 days old — current, no action needed.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-17 07:00, all 5 OPEN tickers + Big 10 watchlist)
+**1 NEW HIGH-IMPACT item** written to `dashboard/news.js`:
+- **NVDA** (Big 10, no OPEN position) — Senate Lutnick hearing "no smoking gun" + Anthropic $17B Nvidia-chip financing talks, +~10-11% single-day move (+$300B market value) on real news, clearing the >4% idiosyncratic-move HIGH-IMPACT threshold.
+
+Assessed ROUTINE (not written to news.js): CRM — KeyBanc Underweight/$145-PT downgrade; this is the SAME Dec 16 event the 2026-12-16 session already assessed ROUTINE (Dec 17-dated recap/analysis articles simply re-covered it, not a new catalyst). LLY — Morgan Stanley PT raise $1,596→$1,795 (+12.4%, <15% threshold). AAPL — Apple/Micron $8.5B memory deal (already logged as chipmaker-rally context on 2026-12-17, not an AAPL-specific >4% catalyst). TSLA/META/AMZN/GOOGL — broad-rally participation (each up on the day) with no idiosyncratic catalyst beyond the macro move. JPM/WMT/BRK.B — no new earnings/M&A/management/8-K/regulatory action or >4% idiosyncratic move found.
+
+**0 trades this session.**
+
+---
+
+
 
 > Full re-mark to Dec 16 2026 close (Wed) — a broad rally, chipmakers rebounded on Trump-Xi chip-export comments + Micron/Apple $8.5B memory deal. First new close since Dec 15.
 
