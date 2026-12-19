@@ -1390,7 +1390,7 @@
       "created": "2026-12-10",
       "due": "2026-12-15",
       "status": "open",
-      "escalation_level": 1,
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": null,
       "history": [
@@ -1405,6 +1405,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 1d"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 3d"
         }
       ]
     },

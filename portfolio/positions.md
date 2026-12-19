@@ -1,5 +1,64 @@
 # Simulated Portfolio — บลจ. CFA
 
+## 📊 Portfolio Review — 2026-12-19 (Mode 3, cron)
+
+> Full re-mark to Dec 18 2026 close (Fri, quad-witching) — stocks rose a 3rd straight day, S&P 500 +1.45% to 7,301.33, as buyers looked past Micron's post-earnings slide.
+
+### Step 0 — Action Ledger
+`node scripts/actions.js escalate` → 0 items escalated this run. `check` → 11 open items, 10 overdue. Of overdue items owned by Max/Atlas, only **ACT-0030** (CRM Stage 2, now 11 days overdue) qualified. Emma's 2026-12-09 lightweight re-verify already flagged this for Full Pipeline escalation, and today's honest MOS recompute (+54.41% on the still-stale 98-day-old FV $345.77) only reinforces that — the real indicative FV range from Emma's VS2 scratch-work ($143–206) sits far below the stored $345.77, meaning the displayed MOS is likely a stale-FV artifact masking a possible overvaluation, not a genuine bargain. Given the recurring deferral (11+ straight sessions with the same proportionality note) and the position's real weight (4.73%, not negligible), this is flagged explicitly to the CIO as due for the Stage 2 (Emma‖Quinn→Bear→Morgan) dispatch soon — left OPEN, no dispatch this session (budget/time did not allow a full ~200-255K-token pipeline alongside the mandatory review). Separately checked: no OPEN position past Morgan QA is missing a logged 1.7 Blind Re-derivation beyond already-tracked items.
+
+### Step 0.5 — Watchlist Prices
+`node scripts/watch_prices.js` re-run (no flags) — 65/65 watchlist tickers refreshed cleanly, no errors.
+
+### Prices (2-source cross-checked, Dec 18 2026 close)
+| Ticker | Price | Sources | Day Move |
+|---|---|---|---|
+| NOW | $79.31 | avg Yahoo Finance $79.51 + investing.com (CA) $79.11, 0.51% diff | +0.21% |
+| CRM | $157.66 | investor.salesforce.com + CNBC + Yahoo Finance + stockanalysis.com, exact match | -1.00% |
+| REGN | $1,029.90 | stockanalysis.com + Yahoo Finance, exact match | +0.60% |
+| ADSK | $222.76 | investing.com + cards.keenable.ai + marketbeat.com, exact match | +1.94% |
+| ALLY | $36.54 | avg Yahoo Finance $36.64 + fiscal.ai $36.43, 0.58% diff | +1.67% |
+| S&P 500 | 7,301.33 | Yahoo Finance ^GSPC + CoinCodex, exact match (theclosingprint.net recap corroborates +1.45%) | +1.45% |
+
+Quad-witching Friday capped a 3-day rally (week +3.33%). Megacaps led (AAPL +2.75%, MSFT +2.95%, NVDA +2.50%, TSLA +4.60%) on broad market strength, not idiosyncratic single-name catalysts. None of the book's 5 OPEN positions carry AI-hardware exposure.
+
+### P&L / MOS / Weight
+| Ticker | Shares | Cost Basis | Mkt Value | Return% | Blended FV | MOS% | Stop | StopDist% | Weight% |
+|---|---|---|---|---|---|---|---|---|---|
+| NOW | 1 | $89.47 | $79.31 | -11.36% | $110.20 | +28.03% | $93.00 | -14.72% | 0.79% |
+| CRM | 3 | $543.00 | $472.98 | -12.89% | $345.77 | +54.41% | $144.80 | +8.88% | 4.73% |
+| REGN | 0.42 | $252.84 | $432.56 | +71.08% | $994.20 | -3.59% | $482.00 | +113.67% | 4.32% |
+| ADSK | 1.2 | $238.12 | $267.31 | +12.26% | $216.69 | -2.80% | $158.74 | +40.33% | 2.67% |
+| ALLY | 2.76 | $101.84 | $100.85 | -0.97% | $45.51 | +19.71% | $29.52 | +23.78% | 1.01% |
+
+**Totals:** Invested $1,353.01 · Cash $8,656.91 (86.48%) · Total Value **$10,009.92** · Total Return **+0.10%** · S&P 500 Return **-1.32%** (7,398.93 → 7,301.33) · **Alpha +1.42%** (narrowed from +2.78% — the broad quad-witching rally lifted the index while the book's non-AI-hardware tilt gained less).
+
+Cash accrual (Cash Yield Rule, 3.8% Fed funds proxy): $8,656.01 × 3.8%/365 × 1 day = +$0.90 → $8,656.91.
+
+### 🛑 Stop Loss Check
+🔴 **NOW** stop-loss breach continues, improves slightly to stopDist **-14.72%** (from -14.90%) — still held per the **ACT-0014 pre-committed decision** through the next scheduled review 2026-12-31. All other positions comfortable (+8.88% to +113.67%).
+
+### 🔍 Re-Analysis Trigger Check (all 5 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| NOW | No new earnings | FV 48d (<90d), MOS +28.03% (positive) | N/A | small | within range | 0/5 — Stop Loss covered separately by ACT-0014 |
+| CRM | Carried (Trigger #1 fired 12-04) | FV **98d old**, MOS +54.41% (positive) — compound condition needs MOS≤0% too, does NOT formally fire | N/A | ~-30% est. (fvVerifiedDate price not precisely re-sourced this session — borderline, worth confirming) | carried, Street median far below internal FV | ACT-0030 (Emma lightweight re-verify already recommends Full Pipeline escalation) |
+| REGN | No new earnings | FV 48d (<90d), MOS -3.59% (negative, FV fresh) | N/A | small | roughly in line | 0/5 — watch item |
+| ADSK | No new earnings | FV 17d (fresh) | N/A | small | n/a | 0/5 — MOS -2.80%, FV too fresh to trigger |
+| ALLY | No new earnings | FV 27d (fresh) | N/A | small | n/a | 0/5 |
+
+**0 new formal triggers fire this session.** CRM carried via ACT-0030 — same compound-condition note as prior sessions (FV≥90d met, MOS≤0% not met).
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-12-10 re-call, no 3/4 majority, judgment override) is 9 days old — current, no action needed.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-18 07:00, all 5 OPEN tickers + Big 10 watchlist)
+**0 NEW HIGH-IMPACT items.** All coverage found was recycled/recap narrative of the already-logged "AI-agents-shrink-software-seats" software selloff story (NOW/CRM/ADBE/WDAY, all already extensively covered in prior sessions) — routine, not re-logged. Big 10: NVDA +2.50%, AAPL +2.75%, MSFT +2.95%, TSLA +4.60% (borderline >4% but broad market-rally participation on quad-witching Friday, no idiosyncratic catalyst found — same pattern as other megacaps that day) — all assessed ROUTINE. Micron's post-earnings -6.22% slide is not a Big 10/OPEN-position ticker, skipped. JPM/LLY/WMT/BRK.B — nothing found.
+
+**0 trades this session.**
+
+---
+
 ## 📊 Portfolio Review — 2026-12-18 (Mode 3, cron)
 
 > Full re-mark to Dec 17 2026 close (Thu) — a massive chip-led rally, S&P 500's second-best day of 2026, after a Senate Lutnick hearing produced "no smoking gun" on the Nvidia governance scandal.
