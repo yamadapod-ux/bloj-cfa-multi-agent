@@ -10,8 +10,9 @@ const CRASH_PLAYBOOK_LAST_UPDATED = "2026-11-25";
 
 const CRASH_PLAYBOOK = {
   asOf: "2026-11-25 (priority 6 ชื่อหลัก re-price ซ้ำด้วยราคาปิด Nov 25 — ที่เหลือยังเป็น Oct 30 close, ดู priorityNote)",
-  regimeRecord: "RISK-ON 3/4 — agent_notes/atlas/2026-10-27_regime.md (VIX 17.52 ณ วันนั้น)",
-  regimeWarning: "VIX ปิด 21.03 (Oct 30) = ระดับ TC แล้ว + Fed Stance เป็น RISK-OFF อยู่ก่อน (~73–77% odds hike Dec 9) → เหลือ RISK-ON แค่ 2/4 (Yield Curve, HY) = ไม่มี majority 3/4 — Atlas ต้อง re-call ก่อนใช้ playbook นี้ครั้งแรก. ถ้าไม่มี record ใหม่ Max ถือว่า TC ตาม CLAUDE.md",
+  regimeRecord: "TRANSITIONAL-CAUTIOUS (judgment override, ไม่มี majority 3/4) — agent_notes/atlas/2026-12-10_regime.md (VIX 20.73 ณ วันนั้น, หลังผล FOMC 9-10 ธ.ค.)",
+  regimeWarning: "ยังไม่มี re-call ใหม่หลัง 2026-12-10 — ถ้าไม่มี record ใหม่กว่านี้ Max ถือว่ายัง TRANSITIONAL-CAUTIOUS ตาม CLAUDE.md (ไม่ต้อง re-call ถ้าไม่มี trigger ใหม่ตาม Atlas Regime Recording Rule)",
+  referenceHighNote: "Reference high ที่ใช้ตัดสิน severity tier (closing high, >=3 sources, งานด่วน 2026-12-15 ข้อ 2 แก้ความสับสันเดิมที่ใช้ 7,844.52 ซึ่งเป็นจุดสูงสุดระหว่างวัน): $7,818.93 (6 ต.ค. 2026 close) — WSJ, CNBC, AP News ตรงกัน 3 แหล่ง. market_pulse.js ยังใช้ค่า intraday (CNBC yrhiprice) ภายในตัวเองต่อได้ตามที่ Opus อนุญาต 2026-12-02 (มีไว้ปลุกระบบเร็วขึ้นเท่านั้น ไม่ใช่ตัวตัดสิน tier จริง)",
   readyToDeploy: 0,
   readyNote: "ACT-0040 (2026-12-10, post-FOMC): ALLY D5 1% DEPLOYED (`REGIME-EXCEPTION-STARTER`, see portfolio.js) — ราคาแตะ ≤$38.68 (close $36.90) และ Binary Catalyst Guard คลี่คลาย (Bear PASS หลัง FOMC). D5-D6 เขียนจริงใน CLAUDE.md ไปแล้วตั้งแต่ `c5d43da` (7 ธ.ค.) — Half tier ขนาดเต็มยังเปิดไม่ได้ (regime ยัง TRANSITIONAL-CAUTIOUS) แต่ D5 1% ไม่ติดเงื่อนไขนี้แล้ว ส่วน D1 (T1 3%) ยังไม่เปิดได้เพราะ Crash Playbook severity tier ยังไม่ fire เลย (S&P −7.48% จาก reference high, ยังไม่ถึง Tier 1 ที่ −10%) — `readyToDeploy` เหลือ 0 (ไม่มีชื่ออื่นผ่านครบตามเงื่อนไขนี้ตอนนี้) · `status` ต่อชื่ออื่น — `screen-only` = ยังไม่มี full VS2 report ที่ trigger นี้, `ต้อง re-verify` = มี full VS2 แล้วแต่เก่า/gate ยังไม่ผ่าน/รอ 1.7 blind",
 

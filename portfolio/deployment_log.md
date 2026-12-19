@@ -1335,3 +1335,9 @@
 **2026-12-15 — ADBE full exit (ACT-0042 closed).** Max×Charlie consultation (reconciled, no disagreement): APPROVE full exit per Risk Rule 3. Pre-committed Thesis Invalidation criterion (ก) fired both legs (FY27 ARR guide ~3% ≤5.0%, RPO +3.73% ≤6%, pre-committed git `3639515` 2026-11-16, before Dec 9 earnings outcome known). Morgan QA PASS CONDITIONAL 7/10 (2026-12-14) on the 2026-12-10 full pipeline. SOLD 4sh @ $204.93 (Dec 14 close), realized -$168.38 (-17.04%). Cash $7,833.59→$8,653.31. Positions 6→5. Ledger: `node scripts/actions.js close --id ACT-0042`.
 
 *Max × Charlie (Max Consultation Rule, reconciled no disagreement) — 2026-12-15*
+
+---
+
+**2026-12-15/18 — Crash Playbook Tier 1 น่าจะ fire จริงช่วง 14-16 ธ.ค. แต่ระบบไม่เห็น (งานด่วน 2026-12-15 ข้อ 1-2, CIO สั่ง).** `market_pulse.json` ค้างข้อมูล 30 พ.ย. เพราะไม่มี cron ไหนรัน `market_pulse.js` จริง (News Pulse cron แก้ prompt ให้ต่อแล้ว) → `check-triggers.js` Check 3 ข้ามทุกรอบ 12 รอบติด (15-18 ธ.ค.) ไม่มีใครรู้ ledger ไม่มี item `market_crash` เลย. Atlas เลือก reference high เดียว = **$7,818.93 closing high (6 ต.ค. 2026, >=3 sources: WSJ/CNBC/AP)** แทนค่า intraday $7,844.52 ที่ปนอยู่เดิม (`dashboard/crashPlaybook.js` แก้แล้ว). ด้วยค่านี้: S&P ต่ำสุด 15 ธ.ค. 6,893.46 = **-11.84% จาก reference high — เข้า Tier 1 (-10% ถึง -15%) จริง** ต่อเนื่อง 3 วัน (14-16 ธ.ค.) ก่อนฟื้น +3.19% เป็น 7,196.60 (17 ธ.ค., ~-7.96%) จึงหลุด Tier 1 ไปแล้วตอนที่ระบบเพิ่งมาเห็น. ไม่มีใครตรวจเงื่อนไข D1 ช่วงนั้น (ให้ Vera นับเป็นต้นทุนของการไม่ลงมือใน WP8). แก้แล้ว: News Pulse cron ต่อ `market_pulse.js` เข้าก่อน `check-triggers.js` ทุกรอบ, `check-triggers.js` Check 3 เปลี่ยนจากพิมพ์ `[warn]` เฉยๆ เป็น `add` ledger item เมื่อข้อมูลเก่าเกิน 4 วัน กันเงียบซ้ำ.
+
+*Atlas × Hermes — 2026-12-18/19 | งานด่วน 2026-12-15 ส่วน A ข้อ 1-2: ไม่มีแถวตัดสิน D1 เพราะ Tier 1 fire-and-clear ไปแล้วก่อนระบบเห็น ไม่ใช่เพราะเงื่อนไขไม่ผ่าน*

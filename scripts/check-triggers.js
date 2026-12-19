@@ -212,7 +212,21 @@ function main() {
     const staleDays = calendarDaysBetween(today, todayReal);
     if (staleDays > 4) {
       // (แก้ Opus ตรวจ 2026-12-02 ข้อ 4, T8/T8b) ข้อมูลเก่าเกิน 4 วันปฏิทิน ห้ามใช้ตัดสิน fire/ไม่ fire
+      // (แก้งานด่วน 2026-12-15 ข้อ 1) เดิมพิมพ์แค่ [warn] ทำให้ไม่มีใครเห็นว่า market_pulse.js ไม่ได้ถูกรันมา
+      // 12 รอบติด (15-18 ธ.ค.) — เปลี่ยนเป็น add ledger item (ไม่สร้างซ้ำถ้ามี item เปิดอยู่แล้ว)
       console.log(`[warn] market_pulse ข้อมูลเก่า (${today}, ห่างจากวันนี้ ${todayReal} อยู่ ${staleDays} วัน) — ข้าม check 3`);
+      const alreadyStale = openItems.some(i => i.type === 'other' && i.title.includes('market_pulse.json ข้อมูลเก่า'));
+      if (alreadyStale) {
+        console.log('[skip] market_pulse stale — ledger item เปิดอยู่แล้ว');
+      } else {
+        const title = `market_pulse.json ข้อมูลเก่า (${today}, ห่างจากวันนี้ ${staleDays} วัน) — check 3 ถูกข้ามทุกรอบ ต้องตรวจว่า market_pulse.js ถูกต่อเข้า cron จริงหรือไม่`;
+        const outC = actionsAdd(ledgerFile, {
+          type: 'other', title, owner: 'Atlas',
+          evidence: `${marketFile}: sp500.date=${today}, staleDays=${staleDays} (threshold 4 วัน)`,
+        }, dryRun);
+        console.log(`[fire] market_pulse_stale: ${outC}`);
+        actions.push({ type: 'market_pulse_stale', staleDays });
+      }
     } else {
     const vixClose = marketPulse.vix.close;
     const spxClose = marketPulse.sp500.close;
