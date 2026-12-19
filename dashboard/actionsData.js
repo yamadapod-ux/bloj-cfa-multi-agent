@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-19T13:05:49.991Z",
+  "generatedAt": "2026-12-19T13:13:58.360Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -17,7 +17,7 @@ const ACTIONS_DATA = {
       "created": "2026-11-24",
       "due": "2026-11-29",
       "daysUntilDue": -20,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "portfolio/decisions.md:148 (2026-09-11 lightweight re-verify, Emma recommend escalate, 2.5 เดือนแล้วยังไม่ทำ)"
@@ -73,7 +73,7 @@ const ACTIONS_DATA = {
       "created": "2026-11-24",
       "due": "2026-12-04",
       "daysUntilDue": -15,
-      "status": "open",
+      "status": "dropped",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "ไม่มี reports/NVDA_2026-11* (ล่าสุด reports/NVDA_2026-05-16.md)"
@@ -87,7 +87,7 @@ const ACTIONS_DATA = {
       "created": "2026-11-24",
       "due": "2026-12-04",
       "daysUntilDue": -15,
-      "status": "open",
+      "status": "dropped",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "ไม่มี reports/MSFT_*.md เลย"
@@ -101,7 +101,7 @@ const ACTIONS_DATA = {
       "created": "2026-11-24",
       "due": "2026-12-04",
       "daysUntilDue": -15,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "dashboard/thesisWatch.js lines 28/48/67/87/108 — ADBE มี re-verify จริง 2026-09-11 (decisions.md:148) แต่ field ไม่ sync"
@@ -227,7 +227,7 @@ const ACTIONS_DATA = {
       "created": "2026-11-26",
       "due": "2026-12-03",
       "daysUntilDue": -16,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": "ห้ามเริ่ม WP-T1 จนกว่า Opus จะตรวจผ่าน",
       "evidence": "ยังไม่ถึงคิว รอ WP3 เสร็จก่อน (คุยกับ hermes - แผนปรับปรุง.md บรรทัด 38)"
@@ -437,7 +437,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-05",
       "due": "2026-12-12",
       "daysUntilDue": -7,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01"
@@ -451,7 +451,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-05",
       "due": "2026-12-12",
       "daysUntilDue": -7,
-      "status": "open",
+      "status": "dropped",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01"
@@ -605,10 +605,24 @@ const ACTIONS_DATA = {
       "created": "2026-12-15",
       "due": "2026-12-22",
       "daysUntilDue": 3,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/thesisWatch.js ticker=ADBE vs dashboard/portfolio.js PORTFOLIO.positions (ไม่มี status OPEN*)"
+    },
+    {
+      "id": "ACT-0044",
+      "type": "qa_reanalysis",
+      "ticker": "REGN",
+      "title": "REGN thesisWatch lastReviewDate ค้าง 2026-10-31 (49 วัน > 45) — ต้อง review ใหม่",
+      "owner": "Morgan",
+      "created": "2026-12-19",
+      "due": "2026-12-24",
+      "daysUntilDue": 5,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/thesisWatch.js THESIS_WATCH[ticker=REGN].lastReviewDate=2026-10-31, อายุ 49 วัน (วันนี้ 2026-12-19)"
     }
   ]
 };

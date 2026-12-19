@@ -57,8 +57,8 @@ const PLAN_PROGRESS = [
   {
     "id": "CheckpointB",
     "label": "Checkpoint B (หลัง WP3, ก่อน WP-T1)",
-    "status": "in_progress",
-    "note": "ACT-0016 (open)"
+    "status": "done",
+    "note": "ACT-0016 (done)"
   },
   {
     "id": "WP-T1",

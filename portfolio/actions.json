@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 44,
+  "next_seq": 45,
   "items": [
     {
       "id": "ACT-0001",
@@ -20,7 +20,7 @@
       "owner": "Charlie",
       "created": "2026-11-24",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "portfolio/decisions.md:148 (2026-09-11 lightweight re-verify, Emma recommend escalate, 2.5 เดือนแล้วยังไม่ทำ)",
@@ -48,6 +48,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 2, overdue 3d"
+        },
+        {
+          "date": "2026-12-19",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "full pipeline เสร็จ 10 ธ.ค., ขายหมด 15 ธ.ค. (ACT-0042) -- งานด่วน 2026-12-15 ข้อ 5"
         }
       ]
     },
@@ -87,6 +93,12 @@
           "action": "note",
           "by": "Charlie",
           "detail": "Superseded-by: ACT-0024 (ADSK full pipeline escalation, opened 2026-11-30)"
+        },
+        {
+          "date": "2026-12-19",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "แก้ตัวเลขที่ $ หายไปจาก bash double-quote expansion (งานด่วน 2026-12-15 ข้อ 7): ราคาปิดจริงคือ $251.88 (ไม่ใช่ 51.88) · Blended FV จริงคือ $221.79 (ไม่ใช่ 21.79) ตรงกับ portfolio/decisions.md แถว 2026-11-30 ADSK"
         }
       ]
     },
@@ -152,7 +164,7 @@
       "owner": "Charlie",
       "created": "2026-11-24",
       "due": null,
-      "status": "open",
+      "status": "dropped",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "ไม่มี reports/NVDA_2026-11* (ล่าสุด reports/NVDA_2026-05-16.md)",
@@ -174,6 +186,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 2, overdue 3d"
+        },
+        {
+          "date": "2026-12-19",
+          "action": "dropped",
+          "by": "Hermes",
+          "detail": "CIO อนุมัติปิด 15 ธ.ค.: ไม่ได้ถือ NVDA และไม่อยู่ใน buy_list, ข่าวยังสแกนใน Big 10 -- ถ้าจะกลับมาดูให้ผ่าน scout ตามปกติ"
         }
       ]
     },
@@ -185,7 +203,7 @@
       "owner": "Charlie",
       "created": "2026-11-24",
       "due": null,
-      "status": "open",
+      "status": "dropped",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "ไม่มี reports/MSFT_*.md เลย",
@@ -207,6 +225,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 2, overdue 3d"
+        },
+        {
+          "date": "2026-12-19",
+          "action": "dropped",
+          "by": "Hermes",
+          "detail": "CIO อนุมัติปิด 15 ธ.ค.: ไม่ได้ถือ MSFT และไม่อยู่ใน buy_list (ถอดจาก watchlist 13 ก.ย.), ข่าวยังสแกนใน Big 10 -- ถ้าจะกลับมาดูให้ผ่าน scout ตามปกติ"
         }
       ]
     },
@@ -218,7 +242,7 @@
       "owner": "Morgan",
       "created": "2026-11-24",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "dashboard/thesisWatch.js lines 28/48/67/87/108 — ADBE มี re-verify จริง 2026-09-11 (decisions.md:148) แต่ field ไม่ sync",
@@ -240,6 +264,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 2, overdue 3d"
+        },
+        {
+          "date": "2026-12-19",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "Review REGN/CRM/ADSK ทีละตัวเทียบ note ล่าสุดจริงแล้ว (REGN 10-31 escalate pending, CRM 12-09 FV collapse full pipeline ค้าง, ADSK 12-01/02 full pipeline+TRIM 50% เสร็จ), lastReviewDate อัปเดตตรงจริง -- งานด่วน 2026-12-15 ข้อ 6"
         }
       ]
     },
@@ -534,7 +564,7 @@
       "owner": "Opus",
       "created": "2026-11-26",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": "ห้ามเริ่ม WP-T1 จนกว่า Opus จะตรวจผ่าน",
       "evidence": "ยังไม่ถึงคิว รอ WP3 เสร็จก่อน (คุยกับ hermes - แผนปรับปรุง.md บรรทัด 38)",
@@ -568,6 +598,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 2, overdue 4d"
+        },
+        {
+          "date": "2026-12-19",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "Opus ตรวจ Checkpoint B แล้วผ่าน (opus_log 15 ธ.ค.) -- งานด่วน 2026-12-15 ข้อ 5"
         }
       ]
     },
@@ -1096,6 +1132,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "2026-12-16: left OPEN again, 8 days overdue. Proportionality check applied -- small residual CRM stake, Stage 2 (Emma||Quinn) is a real full-pipeline dispatch, deferred to a dedicated session per established precedent. No new dispatch this session."
+        },
+        {
+          "date": "2026-12-19",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "แก้ตัวเลขที่ $ หายไปจาก bash double-quote expansion (งานด่วน 2026-12-15 ข้อ 7): ปิด 3 ธ.ค. ราคาจริงคือ $182.88 (ไม่ใช่ 82.88) · FV ก่อนงบจริงคือ $345.77 (ไม่ใช่ 45.77) · note 10 ธ.ค. FV จริงคือ $351.75 (ไม่ใช่ 51.75) · title/history เดิมคงไว้ไม่แก้ ยึด note นี้เป็นตัวเลขที่ถูกต้อง"
         }
       ]
     },
@@ -1107,7 +1149,7 @@
       "owner": "Leo",
       "created": "2026-12-05",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01",
@@ -1129,6 +1171,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 2, overdue 3d"
+        },
+        {
+          "date": "2026-12-19",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "LAST_UPDATED ตรงกับวันที่ล่าสุดของ REPORTS แล้ว -- งานด่วน 2026-12-15 ข้อ 5"
         }
       ]
     },
@@ -1140,7 +1188,7 @@
       "owner": "Leo",
       "created": "2026-12-05",
       "due": null,
-      "status": "open",
+      "status": "dropped",
       "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": "dashboard/data.js LAST_UPDATED=2026-11-25, max(REPORTS[].date)=2026-12-01",
@@ -1162,6 +1210,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 2, overdue 3d"
+        },
+        {
+          "date": "2026-12-19",
+          "action": "dropped",
+          "by": "Hermes",
+          "detail": "ซ้ำกับ ACT-0031 -- งานด่วน 2026-12-15 ข้อ 5"
         }
       ]
     },
@@ -1378,6 +1432,12 @@
           "action": "done",
           "by": "Hermes",
           "detail": "ALLY D5 1% deployed post-FOMC 2026-12-10 (2.76 sh @ 6.90 = 01.84). Bear PASS on all 4 pre-registered post-FOMC criteria (25bp in-line, 2027 dot median 4.6% Neutral, 2yr yield +3.9bp, no HY credit stress) -> Binary Catalyst Guard cleared, conviction unchanged 6/10. Atlas regime record 2026-12-10 = TRANSITIONAL-CAUTIOUS (no 3/4 majority, judgment override). D1 (3%) NOT available -- Crash Playbook Tier 1 (-10%) has not fired (S&P -7.48% off ref high). buy_list.md Active prices updated to Dec 9 close (2-source) for all 12 names; SLM flagged stop-breach (new ledger item opened), DECK/LVS marked no-buy pending full VS2 re-analysis (ACT-0027)."
+        },
+        {
+          "date": "2026-12-19",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "แก้ตัวเลขที่ $ หายไปจาก bash double-quote expansion (งานด่วน 2026-12-15 ข้อ 7): ซื้อจริง 2.76 หุ้น @ $36.90 = $101.84 (ตัวเลขนี้ถูกต้องอยู่แล้วในประวัติเดิม ไม่มีการหายของ $ ยืนยันซ้ำเพื่อความชัดเจน)"
         }
       ]
     },
@@ -1411,6 +1471,12 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 2, overdue 3d"
+        },
+        {
+          "date": "2026-12-19",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "แก้ตัวเลขที่ $ หายไปจาก bash double-quote expansion (งานด่วน 2026-12-15 ข้อ 7): ปิดจริงคือ $16.02 · stop จริงคือ $17.50 · FV จริงคือ $26.56"
         }
       ]
     },
@@ -1474,6 +1540,12 @@
           "action": "done",
           "by": "Hermes",
           "detail": "ADBE full exit executed 2026-12-15: Max x Charlie consultation (reconciled, no disagreement) approved exit per Risk Rule 3 (pre-committed Thesis Invalidation criterion ka fired both legs, Morgan QA PASS CONDITIONAL 7/10 on file). SOLD 4sh @ 204.93, realized -168.38 (-17.04%). See portfolio/decisions.md + dashboard/portfolio.js dataIntegrityLog."
+        },
+        {
+          "date": "2026-12-19",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "แก้ตัวเลขที่ $ หายไปจาก bash double-quote expansion (งานด่วน 2026-12-15 ข้อ 7): note 13 ธ.ค. FV จริงคือ $219.15 (ไม่ใช่ 19.15 ที่ขึ้นในประวัติเดิม) · note 14 ธ.ค. stop จริงคือ $197.62"
         }
       ]
     },
@@ -1485,7 +1557,7 @@
       "owner": "Max",
       "created": "2026-12-15",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/thesisWatch.js ticker=ADBE vs dashboard/portfolio.js PORTFOLIO.positions (ไม่มี status OPEN*)",
@@ -1495,6 +1567,33 @@
           "action": "created",
           "by": "Hermes",
           "detail": "ADBE อยู่ใน THESIS_WATCH แต่ไม่พบ position สถานะ OPEN ใน portfolio.js (thesisWatch) — ถอดออกหรือตรวจสอบ roster"
+        },
+        {
+          "date": "2026-12-19",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "ลบ ADBE ออกจาก thesisWatch.js แล้ว (ขายหมด 15 ธ.ค.) -- งานด่วน 2026-12-15 ข้อ 6"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0044",
+      "type": "qa_reanalysis",
+      "ticker": "REGN",
+      "title": "REGN thesisWatch lastReviewDate ค้าง 2026-10-31 (49 วัน > 45) — ต้อง review ใหม่",
+      "owner": "Morgan",
+      "created": "2026-12-19",
+      "due": null,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/thesisWatch.js THESIS_WATCH[ticker=REGN].lastReviewDate=2026-10-31, อายุ 49 วัน (วันนี้ 2026-12-19)",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "REGN thesisWatch lastReviewDate ค้าง 2026-10-31 (49 วัน > 45) — ต้อง review ใหม่"
         }
       ]
     }

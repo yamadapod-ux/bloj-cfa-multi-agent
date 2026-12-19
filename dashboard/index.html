@@ -674,6 +674,16 @@
     <div id="decisions-required" style="display:none;margin-top:.85rem;"></div>
   </div>
 
+  <!-- Team overdue bar (งานด่วน 2026-12-15 ข้อ 4 -- แยกจาก "ต้องตัดสินใจ" ของ CIO) -->
+  <div class="card oc-section" id="team-overdue-card" style="display:none;">
+    <div class="decision-bar-toggle" onclick="toggleTeamOverdueBar()" style="cursor:pointer;display:flex;align-items:center;gap:.65rem;">
+      <span style="font-size:1.05rem;">🛠️</span>
+      <span style="flex:1;"><b>งานทีมเลยกำหนด — ไม่ต้องตัดสินใจ</b> <span id="team-overdue-count-inline"></span></span>
+      <span id="team-overdue-chevron" style="font-size:.9rem;color:var(--text-3);">▸</span>
+    </div>
+    <div id="team-overdue-list" style="display:none;margin-top:.85rem;"></div>
+  </div>
+
   <div style="margin:1.5rem 0 1rem;">
     <h1 class="page-title" style="text-transform:none;font-size:1.9rem;">Portfolio <span class="script">Overview</span></h1>
     <div class="ov-hero-sub" id="ov-hero-sub"></div>
@@ -2342,18 +2352,26 @@ function buildDecisionsRequired() {
     if (card) card.style.display = 'none';
     return;
   }
-  const decisive = ACTIONS_DATA.items.filter(i => i.status === 'open' && (i.owner === 'CIO' || i.escalation_level === 2));
+  const decisive = ACTIONS_DATA.items.filter(i => i.status === 'open' && i.owner === 'CIO');
   // Checkpoints run in sequence (A→B→D→E→C, see "คุยกับ hermes - แผนปรับปรุง.md"); only the
   // earliest still-open one is actually awaiting Opus review right now — later ones are future
   // milestones not yet reached, so don't show them as "must decide" yet (Checkpoint A fix #4).
   const openCheckpoints = ACTIONS_DATA.items
     .filter(i => i.type === 'checkpoint' && i.status === 'open')
     .sort((a, b) => a.id.localeCompare(b.id));
-  if (openCheckpoints.length > 0) decisive.push(openCheckpoints[0]);
+  // (แก้งานด่วน 2026-12-15 ข้อ 4: ของเดิม push ซ้ำถ้า checkpoint ตัวแรกเป็น owner=CIO/L2 อยู่แล้ว
+  // ใน decisive — ตรวจก่อนว่ายังไม่มีใน decisive ค่อย push)
+  if (openCheckpoints.length > 0 && !decisive.includes(openCheckpoints[0])) decisive.push(openCheckpoints[0]);
   if (badge) {
     if (decisive.length > 0) { badge.textContent = decisive.length; badge.style.display = 'inline-block'; }
     else badge.style.display = 'none';
   }
+  // (แก้งานด่วน 2026-12-15 ข้อ 4: แยก item L2 ของทีม (owner != CIO, ไม่ใช่ checkpoint ที่ขึ้นแล้ว)
+  // ออกเป็นแถบ "งานทีมเลยกำหนด" ต่างหาก — CIO อ่านแถบ "ต้องตัดสินใจ" ว่าเป็นเรื่องที่ตัวเองต้องตัดสินเท่านั้น
+  const teamOverdue = ACTIONS_DATA.items.filter(i =>
+    i.status === 'open' && i.owner !== 'CIO' && i.escalation_level === 2 && !decisive.includes(i)
+  ).sort((a, b) => (a.daysUntilDue ?? 999) - (b.daysUntilDue ?? 999));
+  buildTeamOverdueBar(teamOverdue);
   // WP-DB2: hide the whole bar when there's nothing to decide, so the first screenful of the
   // homepage isn't spent on an empty state — the spec asks for "แถบเดียว ... ถ้าไม่มีเรื่องให้ซ่อน".
   if (decisive.length === 0) {
@@ -2383,6 +2401,34 @@ function buildDecisionsRequired() {
 function toggleDecisionsBar() {
   const el = document.getElementById('decisions-required');
   const chevron = document.getElementById('decisions-chevron');
+  const open = el.style.display !== 'none';
+  el.style.display = open ? 'none' : '';
+  if (chevron) chevron.textContent = open ? '▸' : '▾';
+}
+
+// (แก้งานด่วน 2026-12-15 ข้อ 4) แถบแยกสำหรับ item L2 ของทีม (owner != CIO) — ไม่ใช่เรื่องที่ CIO
+// ต้องตัดสินใจ แค่แจ้งว่างานทีมค้างเลยกำหนดนานแล้ว พร้อมชื่อเจ้าของและจำนวนวันที่เลย
+function buildTeamOverdueBar(items) {
+  const card = document.getElementById('team-overdue-card');
+  const countInline = document.getElementById('team-overdue-count-inline');
+  const el = document.getElementById('team-overdue-list');
+  if (!card || !el) return;
+  if (!items || items.length === 0) { card.style.display = 'none'; return; }
+  card.style.display = '';
+  if (countInline) countInline.innerHTML = `<span class="decisions-badge" style="display:inline-block;">${items.length}</span>`;
+  el.innerHTML = items.map(i => {
+    const overdueDays = i.daysUntilDue != null ? Math.abs(i.daysUntilDue) : null;
+    const dueLabel = overdueDays != null ? `⏰ เลยกำหนด ${overdueDays} วัน` : 'ไม่มีกำหนด';
+    return `<div class="decision-row l2">
+      <div class="decision-title">${i.id} · ${escapeHTML(i.title)}${i.ticker ? ` <span class="tag-pill">${i.ticker}</span>` : ''} <span class="tag-pill">owner: ${i.owner}</span> <span class="tag-pill warn">L2</span></div>
+      <div class="decision-due overdue">${dueLabel}</div>
+    </div>`;
+  }).join('');
+}
+
+function toggleTeamOverdueBar() {
+  const el = document.getElementById('team-overdue-list');
+  const chevron = document.getElementById('team-overdue-chevron');
   const open = el.style.display !== 'none';
   el.style.display = open ? 'none' : '';
   if (chevron) chevron.textContent = open ? '▸' : '▾';

@@ -4,7 +4,7 @@
 // อ้างอิง Bear Flip Triggers / Thesis Invalidation จาก reports/ ต้นฉบับของแต่ละ ticker
 // currentPrice / MOS / Conviction / Return ดึงสดจาก PORTFOLIO.positions ตอน render — ไม่ duplicate ตัวเลขไว้ที่นี่ (Single Source of Truth)
 
-const THESIS_WATCH_LAST_UPDATED = "2026-11-24"; // roster cleanup only (ลบตำแหน่งที่ exit แล้ว 3 ตัว) — เนื้อหา entry ที่เหลือยังอิง lastReviewDate ของแต่ละตัว (2026-08-09) ไม่ได้ review ใหม่
+const THESIS_WATCH_LAST_UPDATED = "2026-12-19"; // งานด่วน 2026-12-15 ข้อ 6: ลบ ADBE (ขายหมด 15 ธ.ค., ปิด ACT-0043) + review REGN/CRM/ADSK เทียบ note ล่าสุดจริง (ไม่ใช่แค่เปลี่ยนวันที่)
 
 const THESIS_WATCH = [
   {
@@ -23,9 +23,9 @@ const THESIS_WATCH = [
       { criteria: "JAK inhibitors ครองส่วนแบ่งตลาด AD 40% ภายในปี 2029", status: "NOT_MET", note: "long-horizon, ยังประเมินไม่ได้ตอนนี้" },
       { criteria: "CEO Schleifer ลาออกโดยไม่มีแผนสืบทอด", status: "NOT_MET" },
     ],
-    verdict: "ไม่มี trigger ไหนยิงจริง fundamentals ยังแข็งแกร่ง (Health Canada อนุมัติ Libtayo ใหม่, Guggenheim ปรับ PT ขึ้น) แต่ MOS หดเหลือใกล้ 0% แล้ว (valuation ตึงมาก) และ IRA Q4 2026 decision คือความเสี่ยง binary ตัวใหญ่สุดที่ยังไม่คลี่คลาย",
-    nextCatalyst: "IRA Medicare negotiation announcement (Q4 2026) — ตัวชี้ขาดสำคัญสุดของทั้ง position ถ้าไม่เลือก Dupixent = thesis ยืนยันแข็งแกร่งขึ้นอีก",
-    lastReviewDate: "2026-08-09",
+    verdict: "ไม่มี trigger ไหนยิงจริง fundamentals ยังแข็งแกร่ง แต่ MOS หดเหลือใกล้ 0% ที่ fvVerifiedDate เดิม (2026-08-09). Emma lightweight re-verify 2026-10-31 (ยังไม่ escalate เป็น full pipeline): FV standalone $1,061→$1,323 (+24.7%) จาก Sanofi development-balance repayment ที่ชำระหมด (structural, ไม่ใช่ one-off) — ถ้าใช้ Blended เดิมที่ Quinn/Bear ยังไม่ปรับ MOS +6.7%, ถ้าขยับตามกันคาด +16.3%. Emma แนะนำ ESCALATE TO FULL PIPELINE (ยังไม่ได้ dispatch จริง ณ 2026-12-19) IRA Q4 2026 decision ยังเป็นความเสี่ยง binary ตัวใหญ่สุดที่ยังไม่คลี่คลาย",
+    nextCatalyst: "IRA Medicare negotiation announcement (Q4 2026) — ตัวชี้ขาดสำคัญสุดของทั้ง position + full pipeline escalation ที่ Emma แนะนำไว้ 10 ต.ค. ยังไม่ได้ dispatch",
+    lastReviewDate: "2026-10-31",
   },
   {
     ticker: "NOW",
@@ -49,7 +49,7 @@ const THESIS_WATCH = [
   },
   {
     ticker: "CRM",
-    healthStatus: "INTACT",
+    healthStatus: "WATCH",
     reportFile: "reports/CRM_2026-05-29.md",
     bearFlipTriggers: [
       { trigger: "Revenue growth <5% YoY 2 ไตรมาสติด", status: "NOT_FIRED", note: "Q1 FY27 +13% YoY" },
@@ -62,49 +62,29 @@ const THESIS_WATCH = [
       { criteria: "Revenue YoY ติดลบ", status: "NOT_MET" },
       { criteria: "FCF หลุดต่ำกว่า $8B (จาก $14.4B)", status: "NOT_MET", note: "FCF ยังคง $14.4B" },
     ],
-    verdict: "Thesis intact บัฟเฟอร์กว้าง (MOS +30.92%) จุดอ่อนเดียวที่ต้องเฝ้าระวังคือ ROIC 6.3% < WACC (ยังห่างจาก Bear Flip threshold 5%) Executive reshuffle (Tallapragada→advisor, Milano→COO) เป็น governance noise ไม่ใช่ trigger — ตลาดตอบรับบวกหลัง reassess",
-    nextCatalyst: "Q2 FY27 earnings (26 ส.ค. 2026) — จับตา ROIC trend และ Agentforce ARR momentum ต่อเนื่อง",
-    lastReviewDate: "2026-08-09",
-  },
-  {
-    ticker: "ADBE",
-    healthStatus: "INTACT",
-    reportFile: "reports/ADBE_2026-05-09.md",
-    bearFlipTriggers: [
-      { trigger: "Revenue growth ≤8% YoY 2 ไตรมาสติด (AI cannibalization)", status: "NOT_FIRED" },
-      { trigger: "Canva/Google ชนะ RFP enterprise Fortune 500 ≥3 ครั้งใน 12 เดือน", status: "NOT_FIRED" },
-      { trigger: "FCF margin หลุดต่ำกว่า 35%", status: "NOT_FIRED", note: "FCF margin 42%" },
-      { trigger: "DOJ/EU เปิดการสอบสวน antitrust ใหม่", status: "NOT_FIRED" },
-      { trigger: "CEO Narayen ลาออกโดยไม่มีแผนสืบทอด", status: "NOT_FIRED", note: "การลาออกเป็น planned transition มีผู้สืบทอดชัดเจน — ไม่เข้าเกณฑ์ trigger" },
-    ],
-    thesisInvalidation: [
-      { criteria: "Firefly ไม่ถึง $200M revenue ภายใน Q2 FY2027", status: "NOT_MET", note: "รอข้อมูลติดตาม" },
-      { criteria: "Creative Cloud subscribers ลดลง (absolute) 2 ไตรมาสติด", status: "NOT_MET" },
-      { criteria: "ประกาศ M&A ที่ไม่ synergistic ≥$10B", status: "NOT_MET" },
-    ],
-    verdict: "Thesis intact ไม่มี trigger ไหนใกล้ยิง CEO succession จัดการเรียบร้อย (planned, ไม่ใช่ crisis exit) — ต่างจาก INTU ที่เคย auto-sell ก่อนหน้า CFO Dan Durn ลาออก (มิ.ย.) เพิ่ม governance noise แต่ไม่ใช่ trigger ที่กำหนดไว้",
-    nextCatalyst: "Q3 FY2026 earnings (คาด ~10 ก.ย. 2026) — จับตา Firefly ARR progress",
-    lastReviewDate: "2026-08-09",
+    verdict: "⚠️ Emma lightweight re-verify 2026-12-09 พบ FV collapse ใหญ่: ของเดิม $351.75 vs VS2-style re-run ใหม่ราว $178 (conviction 7.5→6.5) — ราคาร่วงจาก $183.38 (ตอน Emma ทำ) เหลือ $159.26 (ปิด 17 ธ.ค.) ด้วย MOS +53.95% บนหน้าเว็บยังมาจาก FV เดือน ก.ย. ห้ามใช้ตัดสินอะไร. Full pipeline escalation (ACT-0030, Atlas Stage 1 เสร็จ 11 ธ.ค.) ค้าง Stage 2 (Emma∥Quinn) มา 4 รอบ cron ติด — เลยกำหนด 11 วัน ณ 19 ธ.ค. กำลังทำต่อให้จบตามงานด่วน 2026-12-15 ข้อ 9",
+    nextCatalyst: "Full pipeline (ACT-0030) สรุปผล Emma∥Quinn→Bear→Charlie→Morgan QA — กำลังทำอยู่ (งานด่วน 2026-12-15 ข้อ 9)",
+    lastReviewDate: "2026-12-09",
   },
   {
     ticker: "ADSK",
-    healthStatus: "INTACT",
+    healthStatus: "WATCH",
     reportFile: "reports/ADSK_2026-06-09.md",
     bearFlipTriggers: [
-      { trigger: "Revenue growth <12% YoY 2 ไตรมาสติด", status: "NOT_FIRED", note: "Q1 FY27 +18.4% YoY กำลังเร่งขึ้น" },
+      { trigger: "Revenue growth <12% YoY 2 ไตรมาสติด", status: "NOT_FIRED", note: "Q3 FY27 +17% YoY (reported), +14% cc — แต่ growth rate ลดจาก ~20%+ เดิม" },
       { trigger: "ARR growth ชะลอต่ำกว่า 10%", status: "NOT_FIRED" },
       { trigger: "คู่แข่ง AI เปิดตัว BIM/CAD ฟรี/ถูก ที่ AEC market >15% adoption", status: "NOT_FIRED" },
-      { trigger: "NRR หลุดต่ำกว่า 100%", status: "NOT_FIRED" },
-      { trigger: "อัตราดอกเบี้ย 'higher for longer' ต่อเนื่องถึง FY2028", status: "WATCH", note: "Fed ยังคงอัตรา 3.50-3.75% ต่อเนื่อง — เป็นความเสี่ยง macro ระยะยาวที่ต้องติดตาม ไม่ใช่ trigger เฉพาะตัวบริษัท" },
+      { trigger: "NRR หลุดต่ำกว่า 100%", status: "NOT_FIRED", note: "NRR ยัง top-of-range 100-110% CC" },
+      { trigger: "Autodesk เอง: Forma จะมาแทน Revit ระยะยาว (AU 2026) + RPO ชะลอ 20%→2-3% YoY 2 ไตรมาสติด", status: "WATCH", note: "Bear flag ใหม่ 2026-12-01 เป็นความเสี่ยง Structural (moat-erosion) — ส่วนใหญ่ของ RPO slowdown (~75-80%) ยังเป็น Temporary (planned multi-year-discount wind-down) ตาม Bear's Discount Classification" },
     ],
     thesisInvalidation: [
       { criteria: "Subscription churn พุ่ง >5% ต่อปี", status: "NOT_MET" },
       { criteria: "EU Open BIM mandate บังคับย้ายออกจาก DWG format ≥30% ของ revenue base", status: "NOT_MET" },
       { criteria: "AI tool ฟรีคุณภาพสูงถูกใช้เป็น primary workflow โดยบริษัท AEC รายใหญ่", status: "NOT_MET" },
-      { criteria: "Scandal ผู้บริหาร / บัญชีผิดปกติ / hostile M&A", status: "NOT_MET", note: "MaintainX เป็น planned acquisition ปิดดีลสำเร็จ — ยืนยัน thesis ไม่ใช่บั่นทอน" },
+      { criteria: "Scandal ผู้บริหาร / บัญชีผิดปกติ / hostile M&A", status: "NOT_MET" },
     ],
-    verdict: "แข็งแกร่งสุดในพอร์ต ไม่มี trigger ไหนใกล้ยิงเลย MaintainX integration ปิดดีลสำเร็จยืนยัน FCF-inflection thesis แทนที่จะเป็นความเสี่ยง ความเสี่ยงเดียวที่เหลือคือ macro-level (rates higher for longer) ไม่ใช่ปัญหาเฉพาะบริษัท",
-    nextCatalyst: "Q2 FY27 earnings (27 ส.ค. 2026) — จับตา MaintainX integration progress + ARR momentum",
-    lastReviewDate: "2026-08-09",
+    verdict: "Full pipeline เสร็จ 2026-12-01 (ACT-0024, Morgan QA PASS 8.2/10): Blended FV $216.69 (Emma $215.72×40% + Quinn $242.56×30% + Bear $192.12×30%), MOS −13.97%, conviction เฉลี่ยลด 7.0→5.67/10. 0/5 Bear Flip, 0/5 Thesis Invalidation ยิง — เป็น sizing/valuation correction ไม่ใช่ thesis break. TRIM 50% EXECUTED 2026-12-02 (SOLD 1.2 ของ 2.4sh @ $247.66, realized +24.81%) ตาม Tiered Position Sizing (conviction 5.67 = Growth Half-tier) ไม่ใช่ full-tier เดิม",
+    nextCatalyst: "Q4 FY2027 earnings — จับตา RPO trend (ชะลอ temporary หรือ structural ต่อ) และ Forma/Revit transition progress",
+    lastReviewDate: "2026-12-02",
   },
 ];

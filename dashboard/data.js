@@ -2,10 +2,8 @@
 // DO NOT edit manually — managed by Leo agent
 // WP-T2 (2026-12-03): fullContent ของแต่ละรายงานถูกย้ายไป dashboard/reports/<TICKER>.js แล้ว
 // โหลดแบบ dynamic <script> ตอนกดเปิดรายงาน (ดู loadFullReport() ใน index.html) — ห้ามเพิ่ม fullContent กลับเข้าไฟล์นี้
-// WP6 (2026-12-05): ห้ามพิมพ์ LAST_UPDATED มือแล้ว — รัน `node scripts/sync_last_updated.js`
-// (คำนวณจาก max(REPORTS[].date) อัตโนมัติ) หลังเพิ่ม/แก้ REPORTS แทน
 
-const LAST_UPDATED = "2026-12-01";
+const LAST_UPDATED = "2026-12-15";
 
 const REPORTS = [
   {
@@ -4955,19 +4953,19 @@ const REPORTS = [
   {
     "ticker": "ADBE",
     "company": "Adobe Inc.",
-    "date": "2026-09-11",
+    "date": "2026-12-15",
     "sector": "Technology / Creative & Marketing Software (SaaS)",
-    "price": 249.35,
-    "recommendation": "HOLD (Lightweight FV Re-Verify 2026-09-11 -- escalation recommended, not urgent)",
-    "blendedFV": 369,
+    "price": 204.93,
+    "recommendation": "SOLD — FULL EXIT (was HOLD) — position CLOSED 2026-12-15 (pre-committed Thesis Invalidation criterion (ก) fired: FY27 ARR guide ~3% <=5.0%, RPO +3.73% <=6%)",
+    "blendedFV": 219.15,
     "esgAdjFV": 302,
     "targetBull": 465,
     "targetBase": 311,
-    "stopLoss": 185,
-    "convictionEmma": 8,
-    "convictionQuinn": 7,
-    "convictionBear": 7,
-    "convictionAvg": 7.5,
+    "stopLoss": 197.62,
+    "convictionEmma": 4.5,
+    "convictionQuinn": 5.5,
+    "convictionBear": 6,
+    "convictionAvg": 5.33,
     "pwEV": 316,
     "beta": 1.25,
     "sharpe1Y": 0.7,
@@ -4977,7 +4975,7 @@ const REPORTS = [
     "esgScore": 7.2,
     "macroRegime": "TRANSITIONAL-CAUTIOUS",
     "sp500Reference": 7399,
-    "keyThesis": "Q3 FY26 results confirmed 2026-09-11 (reported 09-10 after close, Emma lightweight re-verify): Revenue $6.76B (+13% YoY, beat $6.70B), Non-GAAP EPS $6.13 (+15%, beat $6.09). AI-first ARR $650M (+150%+ YoY) -- exceeded Bull Flip Trigger #1 ($500M) early. Total ARR $27.5B (+11.2%). FY26 guide raised: Revenue $26.576-26.626B, GAAP EPS $18.12-18.17. Watch item: RPO growth decelerated to +8% YoY. Surprise: CEO succession announced 09-03 -- Anil Chakravarthy becomes President & CEO effective 2026-12-01, Shantanu Narayen -> Executive Chair. Orderly (not a Bear Flip trigger) but stock sold -4.45% after-hours despite the beat. Emma FV $311.70(stale) -> $369 (barely moved despite tighter WACC/TGR methodology -- thesis robust). MOS +14.4% -> +32.4%. Conviction 7.3 -> 7.5. Emma recommends escalating to full pipeline next round (not urgent, 0 Bear Flip / 0 Thesis Invalidation fired). See reports/ADBE_2026-05-09.md Update Log 2026-09-11.",
+    "keyThesis": "SOLD 2026-12-15 (Max x Charlie consultation, reconciled no disagreement) — Full exit per Risk Rule 3. Q4 FY26 earnings 2026-12-09 AH: beat EPS $6.38 vs $6.33 / Rev $6.87B vs $6.83B but FY27 guide badly disappoints (Rev $27.9-28.1B vs $29.0B consensus, ARR growth ~3% vs 9.5% consensus). Pre-committed Thesis Invalidation criterion (ก) fired both legs before the earnings outcome was known (committed git `3639515` 2026-11-16): FY27 ARR guide ~3% <=5.0% trigger AND RPO +3.73% <=6% trigger. Full Tier-2 pipeline (Atlas->Emma||Quinn->Bear->Charlie->Morgan QA PASS CONDITIONAL 7/10, 2026-12-14): Blended FV $219.15 (Emma $215-ish x40% + Quinn x30% + Bear x30%), MOS fails Value gate, conviction avg 5.33/10. SOLD 4sh @ $204.93 (Dec 14 close), realized -$168.38 (-17.04%). See reports/ADBE_2026-05-09.md Update Log 2026-12-10/14/15 for full detail.",
     "topRisk": "CEO transition (Chakravarthy takes over 2026-12-01) needs a fresh Bear read next round -- market already sold off -4.45% after-hours on the news despite an earnings beat, suggesting real transition-risk pricing. RPO growth deceleration to +8% YoY needs Quinn's quant lens -- could be an early version of the same monetization-lag pattern seen in CRM's stagnant cRPO.",
     "entryZone": "$240–260 (T1) / $215–235 (T2) / $190–210 (T3)",
     "positionSize": "5% (Quarter-Kelly 7.8% → cap 5%, Wide Moat FCF-positive)",
@@ -5035,7 +5033,7 @@ const REPORTS = [
     "sector": "Enterprise Software / SaaS / Agentic AI Platform + Cybersecurity (post-Armis)",
     "price": 128.48,
     "recommendation": "HOLD — Maintain T1, No New Deployment (dashboard sync 2026-12-07: blendedFV ตรงกับ portfolio.js แล้ว — Emma lightweight re-verify 2026-10-31 เคยปรับ FV $125.65→$110.20 ไปแล้วแต่ยังไม่ sync เข้า data.js REPORTS)",
-    "blendedFV": 110.20,
+    "blendedFV": 110.2,
     "esgAdjFV": 119.37,
     "targetBull": 183.38,
     "targetBase": 125.65,
@@ -6363,7 +6361,7 @@ const REPORTS = [
     "sector": "Healthcare / Pharma-Biotech",
     "price": 795,
     "recommendation": "BUY — HOLD (TRIMMED 30%) — STRONG SELL artifact resolved 2026-09-11 (dashboard sync 2026-12-07: blendedFV ตรงกับ portfolio.js แล้ว — Emma full DCF re-run 2026-10-31 เคยปรับ FV $889→$994.20 ไปแล้วแต่ยังไม่ sync เข้า data.js REPORTS)",
-    "blendedFV": 994.20,
+    "blendedFV": 994.2,
     "targetBull": 945,
     "targetBase": 737,
     "stopLoss": 482,
