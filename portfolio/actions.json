@@ -985,6 +985,18 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 2, overdue 3d"
+        },
+        {
+          "date": "2026-12-19",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "Charlie เลือก DECK ก่อน LVS (งานด่วน 2026-12-15 ข้อ 11): เหตุผล (1) DECK มี full pipeline เดิมแล้ว (reports/DECK_2026-09-25_v2_full_pipeline.md, 8yr FCFF DCF) MOS +34.2% ผ่าน Value gate ชัดเจน ติดแค่ conviction 6.67<7.0 (เดิม) ซึ่งภายใต้ Tiered Position Sizing ปัจจุบันเข้า Half tier พอดี (2) LVS formal decision เดิม (20 ก.ย.) ระบุ MOS fragile ชัดเจน (headline +16.0% แต่ no-rerate scenario เหลือแค่ ~1.75%) แม้ ROIC จะสูงกว่า (3) ทั้งคู่ผ่านงบใหม่ไปแล้วตั้งแต่วิเคราะห์ครั้งก่อน ต้องรันใหม่ทั้งคู่อยู่ดี แต่ DECK มี baseline แข็งแรงกว่าให้เริ่มจาก -- เริ่ม full VS2 ของ DECK ตอนนี้เลย ไม่รอ LVS"
+        },
+        {
+          "date": "2026-12-20",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-20: Non-Max/Atlas dispatch (Step 0b, D3 2/2 budget used) -- dispatched Atlas Stage 1 (macro brief + data package) for DECK full VS2 re-analysis per Charlie's 2026-12-19 choice. Background claude -p run, result pending -- item remains OPEN."
         }
       ]
     },
@@ -1138,6 +1150,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "แก้ตัวเลขที่ $ หายไปจาก bash double-quote expansion (งานด่วน 2026-12-15 ข้อ 7): ปิด 3 ธ.ค. ราคาจริงคือ $182.88 (ไม่ใช่ 82.88) · FV ก่อนงบจริงคือ $345.77 (ไม่ใช่ 45.77) · note 10 ธ.ค. FV จริงคือ $351.75 (ไม่ใช่ 51.75) · title/history เดิมคงไว้ไม่แก้ ยึด note นี้เป็นตัวเลขที่ถูกต้อง"
+        },
+        {
+          "date": "2026-12-20",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-20: Dispatched Emma||Quinn Stage 2 for CRM via claude -p (background, D3 1/2 budget used). Atlas Stage 1 already complete (2026-12-11). Result pending -- item remains OPEN."
         }
       ]
     },

@@ -1,5 +1,54 @@
 # Simulated Portfolio — บลจ. CFA
 
+## 📊 Portfolio Review — 2026-12-20 (Mode 3, cron)
+
+> Weekend, no new trading day (Dec 19 Sat / Dec 20 Sun non-trading). Dec 18 2026 close remains latest print, re-verified UNCHANGED via fresh WebSearch (S&P 500 $7,301.33 — Yahoo Finance ^GSPC explicit historical row "Dec 18, 2026 ... 7,301.33" + AP recap "rose 104.73 points to 7,301.33" + portfolio-terminal.com, all converge exactly). All 5 OPEN positions carried forward unchanged at Dec 18 close (no newer print exists for any ticker, consistent with the calendar).
+
+### Step 0 — Action Ledger
+`node scripts/actions.js escalate` → 0 items escalated this run. `check` → 4 open items, 3 overdue. Of overdue items owned by Max/Atlas, only **ACT-0030** (CRM Stage 2, now 12 days overdue) qualified — dispatched Emma‖Quinn Stage 2 (independent DCF + quant) for CRM via `claude -p` in the background this session (Atlas Stage 1 already complete since 2026-12-11); result pending, item left OPEN. Step 0b (new): with 1 of 2 D3 dispatch budget remaining, picked the most-overdue non-Max/Atlas item — **ACT-0027** (owner Charlie, 12 days overdue, DECK/LVS choice) — Charlie already chose DECK on 2026-12-19; dispatched Atlas Stage 1 (macro brief + data package) for DECK's full VS2 re-analysis via `claude -p` in the background; result pending, item left OPEN. Separately checked: no OPEN position past Morgan QA is missing a logged 1.7 Blind Re-derivation beyond already-tracked items — no new ledger item needed.
+
+### Step 0.5 — Watchlist Prices
+`node scripts/watch_prices.js` re-run (no flags) — 65/65 watchlist tickers refreshed cleanly, no errors.
+
+### Prices (carried forward, Dec 18 2026 close unchanged)
+| Ticker | Price | Day Move |
+|---|---|---|
+| NOW | $79.31 | unchanged (weekend) |
+| CRM | $157.66 | unchanged (weekend) |
+| REGN | $1,029.90 | unchanged (weekend) |
+| ADSK | $222.76 | unchanged (weekend) |
+| ALLY | $36.54 | unchanged (weekend) |
+| S&P 500 | 7,301.33 | unchanged (weekend) |
+
+### P&L / MOS / Weight
+Unchanged from 2026-12-19 entry (same Dec 18 close) — see table above in that section. Only cash accrues.
+
+**Totals:** Invested $1,353.01 (unchanged) · Cash $8,656.91 → **$8,657.81** (3.8% Cash Yield Rule, 1 day: $8,656.91 × 3.8%/365 × 1 = +$0.90) · Total Value **$10,010.82** · Total Return **+0.11%** · S&P 500 Return **-1.32%** (unchanged, weekend) · **Alpha +1.43%** (negligible move from +1.42%, cash-accrual only, both sides essentially flat).
+
+### 🛑 Stop Loss Check
+🔴 **NOW** stop-loss breach continues, unchanged at stopDist **-14.72%** (price unchanged over the weekend) — still held per the **ACT-0014 pre-committed decision** through the next scheduled review 2026-12-31. All other positions comfortable (unchanged from 12-19: +8.88% to +113.67%).
+
+### 🔍 Re-Analysis Trigger Check (all 5 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% from fvVerifiedDate | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| NOW | No new earnings | FV 49d (<90d), MOS +28.03% (positive) | N/A | small | within range | 0/5 — Stop Loss covered separately by ACT-0014 |
+| CRM | Carried (Trigger #1 fired 12-04) | FV **99d old**, MOS +54.41% (positive) — compound condition needs MOS≤0% too, does NOT formally fire | N/A | borderline, unchanged from 12-19 | carried, Street median far below internal FV | ACT-0030 (Emma‖Quinn Stage 2 dispatched this session, result pending) |
+| REGN | No new earnings | FV 49d (<90d), MOS -3.59% (negative, FV fresh) | N/A | small | roughly in line | 0/5 — watch item |
+| ADSK | No new earnings | FV 18d (fresh) | N/A | small | n/a | 0/5 — MOS -2.80%, FV too fresh to trigger |
+| ALLY | No new earnings | FV 28d (fresh) | N/A | small | n/a | 0/5 |
+
+**0 new formal triggers fire this session** (prices unchanged over the weekend) — CRM carried via ACT-0030, now with Stage 2 dispatched.
+
+### ⚠️ Process Note — Atlas Regime Re-call Aging
+Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-12-10 re-call, no 3/4 majority, judgment override) is 10 days old — current, no action needed.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-18 07:00, all 5 OPEN tickers + Big 10 watchlist)
+**0 NEW HIGH-IMPACT items.** Weekend coverage found no new idiosyncratic catalyst for any of the 5 OPEN tickers or the Big 10 watchlist beyond what was already logged 12-19 (recycled "AI-agents-shrink-software-seats" recap narrative, already extensively covered). No earnings, M&A, management change, SEC 8-K, >15% PT change, or >4% idiosyncratic move found. `dashboard/news.js` **unchanged**, NEWS_LAST_UPDATED stays "2026-12-18 07:00".
+
+**0 trades this session.**
+
+---
+
 ## 📊 Portfolio Review — 2026-12-19 (Mode 3, cron)
 
 > Full re-mark to Dec 18 2026 close (Fri, quad-witching) — stocks rose a 3rd straight day, S&P 500 +1.45% to 7,301.33, as buyers looked past Micron's post-earnings slide.
