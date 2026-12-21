@@ -997,6 +997,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "2026-12-20: Non-Max/Atlas dispatch (Step 0b, D3 2/2 budget used) -- dispatched Atlas Stage 1 (macro brief + data package) for DECK full VS2 re-analysis per Charlie's 2026-12-19 choice. Background claude -p run, result pending -- item remains OPEN."
+        },
+        {
+          "date": "2026-12-21",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-21 (Step 0b check): Atlas Stage 1 dispatch for DECK (เริ่ม 2026-12-20 ตาม note ก่อนหน้า) ยังไม่พบไฟล์ agent_notes/atlas/2026-12-2*_DECK*.md ใหม่ (มีแค่ไฟล์เดิม 2026-09-25) -- ดูเหมือนยังไม่เสร็จหรือผลไม่ถูกเขียนลงดิสก์. ไม่ dispatch ซ้ำรอบนี้ (D3 budget สงวนไว้) -- รอ verify รอบหน้าก่อนตัดสินใจ."
         }
       ]
     },
@@ -1156,6 +1162,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "2026-12-20: Dispatched Emma||Quinn Stage 2 for CRM via claude -p (background, D3 1/2 budget used). Atlas Stage 1 already complete (2026-12-11). Result pending -- item remains OPEN."
+        },
+        {
+          "date": "2026-12-21",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-21: พบ scratch python model files (agent_notes/emma/2026-12-20_CRM_model.py, scripts/crm_2026-12-20/) จาก dispatch เมื่อวาน (Step 0b 2026-12-20) แต่ไม่พบไฟล์ .md ปิดงานจริงของ Emma หรือ Quinn Stage 2 (ไม่มี closing signature, ไม่ commit) -- งานดูเหมือนยังค้างกลางทางหรือเป็นของ process อื่นที่กำลังรันอยู่ (พบ claude.exe หลาย process ใน tasklist ตอนนี้). ไม่ dispatch ซ้ำรอบนี้เพื่อไม่ชนงานที่อาจกำลังรันอยู่ -- รอ verify รอบหน้าว่าไฟล์เสร็จสมบูรณ์หรือไม่ก่อนตัดสินใจ dispatch ใหม่. ไม่แตะไฟล์ scratch เหล่านี้ตาม commit hygiene rule."
         }
       ]
     },

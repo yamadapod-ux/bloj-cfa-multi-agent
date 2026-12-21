@@ -6,11 +6,20 @@
 // dashboard/news_archive/YYYY-MM.js (โหลดแบบ dynamic script ตอนกด "ดูข่าวเก่ากว่านี้")
 // รัน scripts/split_news.js เป็นระยะเพื่อย้ายข่าวเก่าออกจากไฟล์นี้ต่อไป
 
-const NEWS_LAST_UPDATED = "2026-12-18 07:00";
+const NEWS_LAST_UPDATED = "2026-12-21 07:00";
 
 const NEWS_ARCHIVED_MONTHS = ["2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"];
 
 const NEWS = [
+  {
+    "date": "2026-12-20",
+    "category": "REGULATORY",
+    "headline": "🔴 US Senate unanimously passes chip export-control crackdown package aimed squarely at Nvidia -- heads to House Monday",
+    "summary": "The US Senate passed, by unanimous consent early Sunday Dec 20, a combined export-control package incorporating the AI Overwatch Act, the Chip Security Act, and the MATCH Act -- after the annual defense bill that was meant to carry these provisions failed to pass. The bill gives Congress direct power over advanced chip exports, imposes new chip-tracking requirements to combat smuggling, and would pressure US allies (including the Netherlands re: ASML's DUV immersion lithography tools) to restrict chipmaking-equipment sales to China. Senate Democratic leader Chuck Schumer framed it explicitly against Nvidia: 'When the House passes this bill tomorrow, it throws up a giant stop sign telling [CEO] Jensen Huang and Nvidia: stop putting your profits over American security.' The legislation follows weeks of Congressional hearings into alleged Nvidia chip-smuggling to China and CEO Jensen Huang's personal conduct, and clears the HIGH-IMPACT 'major regulatory action' bar well past the >15% PT-change or >4% move thresholds used for other categories -- this is a legislative crackdown specifically targeting the company's core export business model, with a House vote expected as early as this week. Big 10 watchlist only, no OPEN position.",
+    "impact": "NEGATIVE",
+    "tickers": ["NVDA"],
+    "url": "https://www.fidelity.com/news/article/company-news/202612201455RTRSNEWSCOMBINED_KBN3XP0JR-OUSBS_1"
+  },
   {
     "date": "2026-12-17",
     "category": "REGULATORY",
