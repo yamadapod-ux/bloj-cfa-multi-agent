@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 45,
+  "next_seq": 48,
   "items": [
     {
       "id": "ACT-0001",
@@ -1003,6 +1003,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "2026-12-21 (Step 0b check): Atlas Stage 1 dispatch for DECK (เริ่ม 2026-12-20 ตาม note ก่อนหน้า) ยังไม่พบไฟล์ agent_notes/atlas/2026-12-2*_DECK*.md ใหม่ (มีแค่ไฟล์เดิม 2026-09-25) -- ดูเหมือนยังไม่เสร็จหรือผลไม่ถูกเขียนลงดิสก์. ไม่ dispatch ซ้ำรอบนี้ (D3 budget สงวนไว้) -- รอ verify รอบหน้าก่อนตัดสินใจ."
+        },
+        {
+          "date": "2026-12-22",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-22 (Step 0, Max scout): status re-check — ยังไม่พบไฟล์ agent_notes/atlas/2026-12-2*_DECK*.md ใหม่ (มีแค่ 2026-09-25 และ 2026-12-11 ที่เกี่ยวข้อง) จาก dispatch เมื่อ 12-20 -- ยังไม่เสร็จหรือผลไม่ถูกเขียนดิสก์. ไม่ dispatch ซ้ำ (D3 2/2 budget). ACT-0030 ตามข้างหน้า"
         }
       ]
     },
@@ -1168,6 +1174,24 @@
           "action": "note",
           "by": "Hermes",
           "detail": "2026-12-21: พบ scratch python model files (agent_notes/emma/2026-12-20_CRM_model.py, scripts/crm_2026-12-20/) จาก dispatch เมื่อวาน (Step 0b 2026-12-20) แต่ไม่พบไฟล์ .md ปิดงานจริงของ Emma หรือ Quinn Stage 2 (ไม่มี closing signature, ไม่ commit) -- งานดูเหมือนยังค้างกลางทางหรือเป็นของ process อื่นที่กำลังรันอยู่ (พบ claude.exe หลาย process ใน tasklist ตอนนี้). ไม่ dispatch ซ้ำรอบนี้เพื่อไม่ชนงานที่อาจกำลังรันอยู่ -- รอ verify รอบหน้าว่าไฟล์เสร็จสมบูรณ์หรือไม่ก่อนตัดสินใจ dispatch ใหม่. ไม่แตะไฟล์ scratch เหล่านี้ตาม commit hygiene rule."
+        },
+        {
+          "date": "2026-12-22",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-22 (Status check): Stage 1 is COMPLETE — agent_notes/atlas/2026-12-11_CRM.md is the 12-11 Stage 1 macro brief + data package for 57.66, with a closing signature line 'Atlas — 2026-12-19 | CRM Price Refresh (Update to Stage 1)'. Section 7 re-verified the Re-Analysis Trigger Check at close and Section 8 gives Emma/Quinn the exact inputs (locked WACC 9.65%, mcap 25.497B, D/V 25.19%, EV 60.43B incl lease, regime = TC, Street consensus 44.93 avg / 40 median, −29.2% vs stored FV). Nothing blocks a fresh Stage 2 dispatch; no new dispatch this run (D3 budget). Step 0b: most-overdue non-Max/Atlas item ACT-0041 (Emma, SLM, 7d) left OPEN -- no Stage-1-quality output found in agent_notes/emma for SLM; noted for the next run with D3 budget. Step 0.5 watch_prices re-run."
+        },
+        {
+          "date": "2026-12-22",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-22 Step 0 (Max scout): Step-0b status re-check -- เบื้องต้น: ตรวจไฟล์-- scratch Emma/Quinn model files มีอยู่แล้ว (agent_notes/emma/2026-12-19_CRM_full_model.py 197KB, 2026-12-20_CRM_model.py 197KB, scripts/crm_2026-12-19/ + scripts/crm_2026-12-20/ 3 files each incl. dcf_output.txt 101 lines) -- คำนวณ DCG ไฟล์แล้วจบ แต่ยังไม่มีไฟล์ agent_notes/emma/2026-12-19_CRM_full.md หรือ 2026-12-20_CRM.md ที่เป็น formal write-up (closing signature line ไม่มี) หรือ quinn note -- ยังไม่ถือว่า Stage 2 สำเร็จ. ต้องรอ/เรียกให้ Emma หรือ Quinn เขียน formal note ก่อน. ไม่มี dispatch ใหม่."
+        },
+        {
+          "date": "2026-12-22",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-22 (Step 0, Max scout): status re-check = ยังไม่มีไฟล์ .md ปิดงานจริงของ Emma หรือ Quinn Stage 2 (agent_notes/emma/2026-12-19_CRM_full_model.py + 2026-12-20_CRM_model.py มีแค่ .py = input/scratch ไม่ใช่ write-up; ไม่มี closing signature, ไม่ commit). แต่ผล .py กำหนันทำงานได้จริง: python -I dcf_model.py ให้ P-W EV 00.39, MOS (FV-P)/FV +21.3%, FV/P-1 +27.1%, base FV 07.43, Bear 35.13 / Bull 80.64, basis-B (accounting NOPAT, SBC ต้องหัก) P-W 50.70, reverse-DCF ที่ราคา 57.66 ต้องการ WACC 11.48% หรือ margin 20.27% — ตลาดสั้นมากเกิน no-growth floor (35.02) ราว +16.8% · MC/DC ไม่มี (TGR ไม่มีคำตอบที่เป็นบวกใน 2-8% grid) · FV5 05.99 = implied 14.18%/yr. ข้อสรุปสำหรับ Charlie: ตัวเลข Stage 2 มีอยู่แล้วแต่ยังไม่มี formal write-up → ต้องมี Emma/Quinn เขียน 2026-12-20_CRM.md (closing line) ก่อนจะถือว่า ACT-0030 ครบ. ไม่ dispatch ใหม่รอบนี้."
         }
       ]
     },
@@ -1507,6 +1531,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "แก้ตัวเลขที่ $ หายไปจาก bash double-quote expansion (งานด่วน 2026-12-15 ข้อ 7): ปิดจริงคือ $16.02 · stop จริงคือ $17.50 · FV จริงคือ $26.56"
+        },
+        {
+          "date": "2026-12-22",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-22 (Step 0, Max scout): status re-check -- ไม่พบไฟล์ agent_notes/emma/*_SLM*.md ใหม่ในรอบนี้ (ล่าสุดคือ 2026-10-16_SLM.md). ไม่ dispatch ซ้ำเพราะของ Emma อยู่ใน ownership ของเธอ; flag ให้ทราบว่าค้าง 7 วัน [L2]"
         }
       ]
     },
@@ -1624,6 +1654,93 @@
           "action": "created",
           "by": "Hermes",
           "detail": "REGN thesisWatch lastReviewDate ค้าง 2026-10-31 (49 วัน > 45) — ต้อง review ใหม่"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0045",
+      "type": "other",
+      "ticker": null,
+      "title": "market_pulse.json ข้อมูลเก่า (2026-12-17, ห่างจากวันนี้ 5 วัน) — check 3 ถูกข้ามทุกรอบ ต้องตรวจว่า market_pulse.js ถูกต่อเข้า cron จริงหรือไม่",
+      "owner": "Atlas",
+      "created": "2026-12-22",
+      "due": null,
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "C:\\Users\\user\\Desktop\\บลจ\\บลจ CFA\\data\\market_pulse.json: sp500.date=2026-12-17, staleDays=5 (threshold 4 วัน)",
+      "history": [
+        {
+          "date": "2026-12-22",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "market_pulse.json ข้อมูลเก่า (2026-12-17, ห่างจากวันนี้ 5 วัน) — check 3 ถูกข้ามทุกรอบ ต้องตรวจว่า market_pulse.js ถูกต่อเข้า cron จริงหรือไม่"
+        },
+        {
+          "date": "2026-12-22",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "market_pulse.json regenerated 2026-12-22T00:01Z (generatedAt, sp500 7301.33 / VIX 17.39 dated 2026-12-18) via scripts/market_pulse.js — แก้ stale แล้ว"
+        },
+        {
+          "date": "2026-12-22",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "Recheck 2026-12-22T12:30+07: cron run: market_pulse.json generatedAt 2026-12-22T00:01Z, sp500 7301.33 dated 2026-12-18, VIX 17.39 — fresh, ไม่มีข้อมูลเก่า. ปิดแล้วที่ 00:30+07"
+        },
+        {
+          "date": "2026-12-22",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "Stolen-closed during 12-22 cron before reopen check — reopen for re-close"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0046",
+      "type": "consultation",
+      "ticker": null,
+      "title": "ACT-0030 CRM Stage 2 — Emma||Quinn full VS2 re-analysis pending (Stage 1 complete: agent_notes/atlas/2026-12-11_CRM.md; blocked items: none; D3 budget permitting)",
+      "owner": "Max",
+      "created": "2026-12-22",
+      "due": "2026-12-24",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-22",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "ACT-0030 CRM Stage 2 — Emma||Quinn full VS2 re-analysis pending (Stage 1 complete: agent_notes/atlas/2026-12-11_CRM.md; blocked items: none; D3 budget permitting)"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0047",
+      "type": "other",
+      "ticker": null,
+      "title": "WP3/SCOUT: ACT-0030 (CRM Stage 2) มี .py คำนวณแล้ว แต่ไม่มี formal write-up .md ที่มี closing signature ของ Emma หรือ Quinn — ต้องให้หนึ่งในสองคนเขียน agent_notes/emma/2026-12-20_CRM.md (หรือ quinn) สรุป P-W EV 00.39 / MOS +21.3% / basis-B 50.70 / reverse-DCF WACC 11.48% ก่อนถึงจะปิด ACT-0030 ได้ (Max เคลื่อนที่ใน ledger ไม่ได้เป็นผู้เขียน)",
+      "owner": "Charlie",
+      "created": "2026-12-22",
+      "due": "2026-12-29",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-22",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "WP3/SCOUT: ACT-0030 (CRM Stage 2) มี .py คำนวณแล้ว แต่ไม่มี formal write-up .md ที่มี closing signature ของ Emma หรือ Quinn — ต้องให้หนึ่งในสองคนเขียน agent_notes/emma/2026-12-20_CRM.md (หรือ quinn) สรุป P-W EV 00.39 / MOS +21.3% / basis-B 50.70 / reverse-DCF WACC 11.48% ก่อนถึงจะปิด ACT-0030 ได้ (Max เคลื่อนที่ใน ledger ไม่ได้เป็นผู้เขียน)"
+        },
+        {
+          "date": "2026-12-22",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-22 correction (ไม่ใช่ตัวเลขใหม่): ตัวเลขใน title ถูก shell expansion กินเครื่องหมาย $ เหมา — ค่าที่ตั้งใจคือ P-W EV $200.39 / MOS +21.3% / basis-B P-W $150.70 / reverse-DCF WACC 11.48% / no-growth floor $135.02 (ใกล้ราคามาก ราว +16.8% ตลาด)"
         }
       ]
     }
