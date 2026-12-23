@@ -8,7 +8,7 @@
 // WP6 (2026-12-05): ห้ามพิมพ์ MACRO_LAST_UPDATED มือแล้ว — รัน `node scripts/sync_last_updated.js`
 // (คำนวณจาก max(MACRO_REGIME_HISTORY[].date) อัตโนมัติ) หลัง Atlas เพิ่ม regime record ใหม่แทน
 
-const MACRO_LAST_UPDATED = "2026-11-30";
+const MACRO_LAST_UPDATED = "2026-12-19";
 
 // เรียงตามลำดับเวลา (เก่า -> ใหม่) — dashboard จะ sort ใหม่ (ใหม่ -> เก่า) เอง
 const MACRO_REGIME_HISTORY = [
@@ -525,6 +525,20 @@ const MACRO_REGIME_HISTORY = [
     regime: "TRANSITIONAL-CAUTIOUS",
     override: "Maintained from 2026-11-26: VIX improved sharply (28.29->23.81) but still inside TC band (not <20); Fed clearly hawkish (97-99% hike priced, Waller even proposed 50bp); HY OAS technically under 400bps threshold but widest in a year (+97bps from Sept low, 3bps from +100bps red-flag rule) with concentrated AI-infra credit stress (CoreWeave CDS +140bps despite stock +12%, NVDA AA on CreditWatch negative) not fully reflected in the raw OAS number.",
     note: "Re-call closing ACT-0023 (VIX tier flagged TC on 2026-11-27). Confirms no regime change despite further VIX decline.",
-    source: "agent_notes/atlas/2026-11-30_regime.md",
-  },
-];
+        source: "agent_notes/atlas/2026-11-30_regime.md",
+      },
+      {
+        date: "2026-12-19",
+        indicators: {
+          vix: { value: "17.39 (12/18 close; 12/17 20.38, 12/15 25.40, 12/16 23.77)", classification: "RISK-ON" },
+          yieldCurve: { value: "+17 bps (10Y 4.99% / 2Y 4.82%, 12/18)", classification: "RISK-ON" },
+          hySpread: { value: "371 bps (12/17, FRED BAMLH0A0HYM2; 12/16 389, 12/15 391, 12/14 385)", classification: "RISK-ON" },
+          fedStance: { value: "Dec 9 FOMC unanimous +25bp to 4.00-4.25%, Warsh chairs, 2027 dot median 4.6% (2 hikes), Jan-2027 hike ~70% priced (Kalshi proxy)", classification: "RISK-OFF" },
+        },
+        vote: "3/4 RISK-ON (VIX, curve, HY) vs 1/4 RISK-OFF (Fed) — majority = RISK-ON",
+        regime: "TRANSITIONAL-CAUTIOUS",
+        override: "Judgment override, CIO-directed 2026-12-21: รอ Atlas re-call ตามเงื่อนไขที่ Atlas ตั้งเอง ยังไม่ใช้ RISK-ON ตามสูตร. เหตุผล: (1) VIX <20 เพียง 1 session หลัง 25.40 ไม่ใช่ regime ที่ยืนยัน (2) HY headroom 29bp เท่านั้น (3) Fed stance ชี้ hawkish ชัด (4) S&P ยัง -6.9% จาก high + monthly losing streak ยาวสุดตั้งแต่ 2011 (5) ทิศ override เป็น conservative ไม่ใช่ loosening. หมายเหตุ: ไฟล์นี้เป็นหลัก — worktree version 6.2KB คัดลอกมาซ้ำ คำตัดสินตรงกัน.",
+        note: "Re-call ตาม ACT-0044/C4 — majority formula 3/4 RISK-ON แต่ Atlas ใช้ judgment override คง TC. เงื่อนไขที่ Atlas ตั้งให้ re-call เป็น RISK-ON: VIX ปิด <20 ต่อเนื่อง >=2 session ถัดไป + HY OAS <400bp + Fed Stance ไม่แย่ลง. ผู้ตัดสินสุดท้ายคือ Charlie/CIO.",
+        source: "agent_notes/atlas/2026-12-19_regime.md",
+      },
+    ];

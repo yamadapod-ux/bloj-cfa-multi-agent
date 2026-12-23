@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 49,
+  "next_seq": 50,
   "items": [
     {
       "id": "ACT-0001",
@@ -1810,6 +1810,33 @@
           "action": "dropped",
           "by": "Hermes",
           "detail": "Round 117 ไม่มี fast-track/learning-queue เลย (15 reject, 0 survivor) - ไม่มีงานรออนุมัติ pipeline จริง; ปิดเพื่อไม่ให้ ledger แพร่ โดยไม่ต้องมี action"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0049",
+      "type": "regime_recall",
+      "ticker": null,
+      "title": "Atlas re-call regime (C4): majority 3/4 = RISK-ON แต่ judgment override คง TC — รอเงื่อนไข VIX <20 >=2 session + HY <400bp + Fed ไม่แย่ลง",
+      "owner": "Atlas",
+      "created": "2026-12-23",
+      "due": "2026-12-24",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-23",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "Atlas re-call regime (C4): majority 3/4 = RISK-ON แต่ judgment override คง TC — รอเงื่อนไข VIX <20 >=2 session + HY <400bp + Fed ไม่แย่ลง"
+        },
+        {
+          "date": "2026-12-23",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-23: Atlas re-call วันที่ 2026-12-19 เขียนแล้ว — dashboard/macroRegime.js (MACRO_LAST_UPDATED 2026-12-19) + agent_notes/atlas/2026-12-19_regime.md. majority 3/4 = RISK-ON แต่ judgment override คง TC ตาม CIO สั่ง 21 ธ.ค. เงื่อนไขที่ต้องเห็นก่อน flip: VIX ปิด <20 ต่อเนื่อง >=2 session + HY OAS <400bp + Fed stance ไม่แย่ลง"
         }
       ]
     }
