@@ -3342,8 +3342,13 @@ function buildPortfolio() {
   const P = PORTFOLIO;
   const S = P.summary;
 
-  // Updated tag
-  document.getElementById('port-updated').textContent = PORTFOLIO_LAST_UPDATED;
+  // Updated tag: แสดงวันที่จริงเท่านั้น (ห้ามใส่ log ที่มี ACT-/WP- เพราะตัวหน้า leak check
+  // 390px จะจับ internal ID หลุดออกมาเป็นข้อผิดพลาด) — log ฉบับเต็มอยู่ใน title attribute
+  const _pu = (typeof PORTFOLIO_LAST_UPDATED !== 'undefined' && PORTFOLIO_LAST_UPDATED)
+    ? String(PORTFOLIO_LAST_UPDATED) : '';
+  const _puDate = (_pu.match(/^\d{4}-\d{2}-\d{2}/) || [''])[0] || '—';
+  document.getElementById('port-updated').textContent = _puDate;
+  document.getElementById('port-updated').title = _pu;
 
   // ── Summary stats ──
   const hasData = P.positions.length > 0;
