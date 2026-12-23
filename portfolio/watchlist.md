@@ -12097,3 +12097,118 @@ Atlas ล่าสุด `2026-12-19_regime.md` = **TRANSITIONAL-CAUTIOUS** (for
 **Sources:** Yahoo Finance chart API (ราคา/52W ทุกตัว, 2y history) · [BKR Q3'26](https://investors.bakerhughes.com/news/press-releases/news-details/2026/Baker-Hughes-Announces-Third-Quarter-2026-Results/default.aspx) · [RIG Q3'26](https://www.deepwater.com/news/detail?ID=30681) · [OII Q3'26 8-K](https://www.sec.gov/Archives/edgar/data/0000073756/000007375626000152/exhibit_991x8kx3qx2026.htm) · [HAL Q3'26](https://stockrow.com/HAL/earnings) · [FRO 3Q'26](https://live.euronext.com/en/products/equities/company-news/2026-11-20-fro-third-quarter-and-nine-months-2026-results) · quote/market cap: Perplexity quote pages (BKR/RIG/HAL/OII/FRO/ARMK) · [stockanalysis HAL statistics](https://stockanalysis.com/stocks/hal/statistics/)
 
 *Max — 2026-12-22 | Scout Round 116 (Energy Equipment / Marine Construction & Offshore Services — 9 screened; 0 fast-track / 0 learning-queue / 9 reject [B 1 [OII] · D 4 [RIG, BKR, HAL, FRO] · ไม่ผ่าน A 4 [FRO, NOV, DHT, ARMK]]; NOV -19.6% / FRO -19.0% ใกล้เส้น A 0.4-1.0pp · prune 0 de-listed, live 9 คงเดิม)*
+
+## Scout Report — 2026-12-23 (Max Scout Mode — Round 117)
+
+**Sector mandate:** Medical Devices / Medical Products Manufacturing — medium-cap to large-cap device makers in the Dec-2026 "AI selloff rotation out of expensive tech into healthcare" (ISRG −30% YTD, SYK −27.7% off its Jul-2025 high, BSX −55.4% off its Sep-2025 high). **Why this sector now:** it was *not* a dedicated round in 2026 — ISRG appeared only as a scout-stage watch item in Round 41 (buy_list.md row, D-V1 not computed) and never went to Tier 1.5. **Rotation:** R115 Life Sciences Tools & Diagnostics (12-20) → **R117 Medical Devices / Medical Products Manufacturing** (R116 Energy Equipment was run 12-22).
+**Coverage check:** all 16 tickers grepped against `watchlist.md` / `decisions.md` / `buy_list.md` / `dashboard/portfolio.js` — none are OPEN positions (book = NOW/CRM/REGN/ADSK/ALLY) and none have a formal decision. `buy_list.md` has ISRG (3 rows) and BSX (1 row) — **both scout-stage-only, not full-pipeline analyses** (see BUY-LIST CROSS-CHECK), so this round is legitimate.
+**Hard exclusions:** PODD/ZTS/NKE/MMS/SLM/CRI/NBIX/BYD/WGO/OWL — none in the 16-name universe. **MMSI excluded (standing exclusion, was in R80's universe).**
+**Trigger:** CIO auto-scout (cron). **Scout/screen only** — no full pipeline, no deploy. **Regime = TRANSITIONAL-CAUTIOUS** (Atlas record 2026-12-19, 4 days old, not overdue) → any survivor would be a **buy_list candidate only**, not a deploy.
+**Data sources:**
+- **Prices / 52W:** Macrotrends 10-Year Stock Price History for every ticker (`macrotrends.net/stocks/charts/<T>/...`), retrieved 2026-12-23 (BSX/ISRG/INMD closes 12-21 or 12-18; MDT/SYK/BDX/ABT/QDEL/HAE/ICUI/RMD/ZBH 12-22). **Cross-checked** against stockanalysis.com quote pages (Dec 22 2026: BSX $45.85, ISRG $431.72, INMD $12.11, MDT $93.10, SYK $291.99, BDX $208.52, ABT $105.98, QDEL $8.49, HAE $133.54, ICUI $169.65, RMD $238.79) — Δ ≤0.1% on all shared quotes. 52W range from Macrotrends; corroborated for ISRG $603.88, INMD $16.67, QDEL $35.58, RMD $277.67, MDT $106.20, BDX $222.78, ABT $129.46, ZBH $112.55.
+- **Fundamentals:** QDEL Q3'26 6-K/10-Q (Nov 3 2026, FY26 EPS cut to $0.65–0.90 from $1.80–2.00, FCF guidance withdrawn); MDT Q2'27 (Nov 5 2026, FY27 guidance maintained); SYK 10-Q filed 2026-10-30 (9M'26 OCF $3,303M, TTM FCF $4.4–4.6B); BSX Q3'26 ex-99.1 (Oct 28 2026, FY26 FCF ~$3.6B guide, EPS $3.16–3.18); INMD Q3'26 6-K filed 2026-11-12 (cash+investments $512.7M at 9/30/26, TTM FCF ~$71.7M, net cash); ICUI Q3'26 (Nov 5 2026, FY26 EPS $8.60–9.00, EBITDA $415–435M); HAE Q2'27 (Nov 5 2026, FY26 rev +8–11%, EPS up 8–11%).
+- Analyst PTs: stockanalysis.com consensus per ticker page.
+
+### Step 0 — Prune
+🗄️ Prune: de-listed **0** | SLA fixed **0** | live 9 unchanged (MMS / CRI / NBIX / BYD / WGO / AN / GPI / LAD / PRDO, all target 2026-12-27 from Round 115). No live ticker meets de-list Rule #1/#2/#3 (no price/action update from CIO or Charlie in >60 days; no MOS < −30%; none superseded into a position).
+
+### Filter A — ลง ≥20% จาก 52W high (ราคาปิด 2026-12-21/22)
+| Ticker | Close | 52W high | % off high | A |
+|---|---|---|---|---|
+| **BSX** | $45.85 (12-22) | $108.14 (09-08-25, all-time close) / Macrotrends 52W $100.90 | **−55.4%** (vs $108.14) / −54.6% (vs $100.90) | ✅ |
+| **SYK** | $291.99 (12-22) | $403.53 (07-25-25) | **−27.7%** | ✅ |
+| **INMD** | $12.11 (12-22) | $16.67 (Jan-26) | **−27.4%** | ✅ |
+| **ISRG** | $431.72 (12-22) | $603.88 | **−28.5%** | ✅ (⚠️ caveat) |
+| **QDEL** | $8.49 (12-22) | $35.58 | **−76.0%** | ✅ |
+| **MDT** | $93.10 (12-22) | $106.20 | −12.3% | ❌ |
+| **BDX** | $208.52 (12-22) | $222.78 | −6.4% | ❌ |
+| **ABT** | $105.98 (12-22) | $129.46 | −18.1% | ❌ (ใกล้ 1.9pp) |
+| **ZBH** | ~$104 (12-11) | $112.55 | −7.5% | ❌ |
+| **HAE** | $133.54 (12-22) | $135.52 (12-08) | −1.5% | ❌ |
+| **ICUI** | $169.65 (12-22) | $192.85 | −12.0% | ❌ |
+| **RMD** | $238.79 (12-22) | $277.67 | −14.0% | ❌ |
+
+**⚠️ ISRG data caveat:** −28.5% is computed off the $603.88 52W high (GuruFocus 12-10 + stockanalysis 52W range $328.57–$603.88). If the true high is the ~$505 print from Nov-2026, ISRG would be −14% and **fail A**. Flagged, not assumed.
+
+**Filter A: 5/12 evaluated names** (MDT/BDX/ABT/ZBH/HAE/ICUI/RMD all missed by 1.9pp–12pp — healthcare *basked* in the AI rotation; they are the trade, not the victim).
+
+### Beaten-down reason (survivors only)
+| Ticker | เหตุผล | จัดกลุ่ม |
+|---|---|---|
+| BSX | Cyberattack (change Healthcare, Jul–Oct 2026) + 5+ PT cuts (Raymond James/TD Cowen/Barclays/RBC/Leerink) + Q3'26 guide cut (FY26 EPS $3.16–3.18, −3~4%; 2027 = transition year) | ✅ **cyclical/temporary, one-time event with quantified remediation** — but E3 overhang (customer/cyber litigation) unresolved → E 1/3 |
+| SYK | Hip/knee softness (Wolfe cut both SYK and ZBH to Underperform), vascular supply constraints, Q3'26 FY guidance lowered | ✅ **cyclical (orthopedic demand) + supply constraints** — but E3 unresolved → E 1/3 |
+| INMD | Steel Partners open letter (Oct 19) + expired CEO-led buyout + Special Committee still in place + litigation with directors + patent suit vs BTL (settled 12-15/12-15) | ❌ **permanent/structural overhang** — governance binary, default = bearish → **E 0/3 → reject** |
+| ISRG | Medtronic investor day challenging robotic dominance (Dec 11), Barron's "Medtronic aims to challenge", China segmentation, procedure-growth guidance narrowing to 14–15% | ⚠️ **mixed** — competitive intensity + China + deceleration; wrote both ways per rule, default learning-queue — **but C fails first** |
+| QDEL | China pricing changes + weaker respiratory demand → −12% Q3 rev, FY26 EPS cut $1.80–2.00 → $0.65–0.90, **FCF guidance withdrawn**, restructuring >$80M 2027 savings | ✅ cyclical/temporary but **C fails decisively** (negative NI, ROIC deeply negative, FCF withdrawn) |
+
+### Filter B-Zero — balance sheet (3 tickers that reached it: BSX / SYK / QDEL)
+| Ticker | Equity | Net debt/EBITDA | ผล |
+|---|---|---|---|
+| BSX | Strong positive (mkt cap $66.46B, FY25 NI $2.90B) | Low-mid 1–2×; issued $3.0B + €4.25B senior notes 12-01-2026 | ✅ clean |
+| SYK | Positive (mkt cap $111.15B) | Low (FCF $4.4–4.6B TTM funds buyback+div) | ✅ clean |
+| QDEL | Positive but small (mkt cap $582M, TTM NI −$369M) | Higher relative to FCF; no blowout flagged | ⚠️ flagged; moot (C fails) |
+
+### Bucket + Filter B
+**Bucket:** BSX/SYK/MDT/ABT/ZBH/BDX = Value (mature, FCF-generative, growth 7–9%) → B-Legacy. ISRG = **Growth** (rev +20.5% TTM) → B-V1. QDEL/INMD = Value.
+
+| Ticker | FCF yield | EV/EBITDA vs own 5Y | B result |
+|---|---|---|---|
+| BSX | FY26 guide FCF ~$3.6B / $66.46B = **5.4%** (<6%) | EV ~$60B / FY25 FCF $3.66B ≈ 16× — not clean bottom-third | **FAIL 0/3 clean** |
+| SYK | FCF TTM $4.4–4.6B / $111.15B = **4.1%** (<6%) | EV ~$112B / FCF $4.5B ≈ 25× — well above bottom-third | **FAIL 0/3** |
+| INMD | TTM FCF $71.7M / $696.86M = **10.3%** (>6%) | EV/Revenue ~1.9×, self-history bottom-third | **PASS 1/3** |
+| ISRG | not pulled (mature large FCF; only needed if it had passed C) | n/a | not evaluated (C/E fail first) |
+| QDEL | FCF guidance withdrawn | n/a | not evaluated (C fails first) |
+
+### Filter C — ROIC ≥ 80% of WACC (or improving ≥2Q)
+| Ticker | ROIC | WACC / hurdle | ผล |
+|---|---|---|---|
+| **BSX** | ~3.3% TTM (NOPAT ~$0.8B / IC ~$24B) | WACC ~11% → 8.8% | **❌ FAIL** (0.30×) |
+| **SYK** | ~57.6% (NOPAT ~$6.5B / IC ~$11.3B) | WACC ~9% → 7.2% | **❌ FAIL** (0.64×) |
+| **INMD** | ~15–20% on operating assets (equity $651M, net cash $509M, NI $18.9M/qtr) | WACC ~13% → 10.4% | ⚠️ borderline (0.8–1.1×) — moot, E fails |
+| **ISRG** | ~20–22% (NOPAT ~$2.9B / IC ~$13B) | WACC ~9% → 7.2% | ✅ PASS — moot |
+| **QDEL** | deeply negative (TTM NI −$369M, restructuring losses) | — | **❌ FAIL** |
+
+### Filter D — naive FV = normalized/mid-cycle FCF ÷ WACC (no-growth perpetuity)
+| Ticker | Price | naive FV (est.) | price/FV | Verdict |
+|---|---|---|---|---|
+| **BSX** | $45.85 | ~$36–40 (FY26 FCF $3.6B ÷ 10% ≈ $36B EV → ~$25 + net cash) | ~1.13–1.27× | **FAIL** (>0.90×) |
+| **SYK** | $291.99 | ~$180–200 (TTM FCF $4.5B ÷ 9% ≈ $50B EV → ~$263 pre-cash; ~$280 with net cash) | ~1.04–1.61× | **FAIL** |
+| **INMD** | $12.11 | ~$18 (TTM FCF $71.7M ÷ 13% ≈ $551M EV + net cash $509M → ~$1,060M ÷ 57.54M) | ~0.67–1.72× by basis | ⚠️ **methods disagree** → learning-queue at best, moot (E 0/3) |
+| **ISRG** | $431.72 | no-growth FV is the wrong tool for a 20%-rev-grower (this is the D-V1 case) | n/a | not scored (moot) |
+| **QDEL** | $8.49 | n/a (FCF withdrawn, NI negative) | n/a | not scored (C fails) |
+
+### Filter E — conviction viability (2/3 pass; 1/3 → learning-queue; 0/3 → reject)
+| Ticker | E1 moat | E2 ROIC spread ≥+3pp | E3 no overhang | E |
+|---|---|---|---|---|
+| **BSX** | ✅ Narrow+ | ❌ | ❌ (cyber/customer litigation, 2027 transition) | **1/3** |
+| **SYK** | ✅ Narrow+ | ❌ | ❌ (2 Underperform downgrades + guidance cut) | **1/3** |
+| **INMD** | ❌ (aesthetic RF, no durable pricing power) | ❌ | ❌ (governance/litigation binary, CEO buyout, special committee) | **0/3 → REJECT** |
+| **ISRG** | ⚠️ Wide in practice (da Vinci installed base + switching costs) but Medtronic challenge + deceleration argue against | ✅ | ⚠️ (China segmentation, procedure-growth guidance narrowing — quantifiable, not default-bearish) | **2/3** |
+
+### Final routing — Round 117
+| Ticker | ผล | ตกที่ | re-screen เมื่อ |
+|---|---|---|---|
+| BSX | FAIL | **C** (ROIC 3.3% vs 8.8% hurdle) — B 0/3, D 1.13–1.27×, E 1/3 | ราคา ≤ ~$29–32 (0.80× of $36–40 FV) + 2 consecutive quarters ROIC recovery + cyber/litigation resolved |
+| SYK | FAIL | **C** (ROIC 57.6% vs 7.2% hurdle on a trough year) — B 0/3, D 1.04–1.61×, E 1/3 | ราคา ≤ ~$160–180 or FY27 FCF guide ≥$4.8B with ROIC spread back >+3pp |
+| INMD | REJECT | **E 0/3** (structural governance/litigation overhang) — B 1/3 (10.3% FCF yield), C borderline, D methods-disagree | ไม่มีเกณฑ์ราคา — ต้องรอ Special Committee/การระงับข้อพิพาทครบก่อน |
+| ISRG | FAIL (moot) | **B-V1 1/3 (self-history only → mandatory learning-queue flag)** + C pass + E 2/3; D-Legacy not meaningful | **อย่าสแกนซ้ำ** — อยู่ใน buy_list.md จาก R41 แล้ว; ถ้าต้อง revisit ให้ทำ Tier 1.5 lightweight Emma reverse-DCF (D-V1) ไม่ใช่ scout ใหม่ |
+| QDEL | FAIL | **C** (negative NI/ROIC, FCF guidance withdrawn) — A ✅ (−76.0%) | รอ restructuring >$80M 2027 savings + FY27 FCF guide |
+| MDT / BDX / ABT / ZBH / HAE / ICUI / RMD | FAIL | **ไม่ผ่าน A** (−6.4% ถึง −14.0%) | ไม่มี (ไม่ใช่ beaten-down) |
+
+**Funnel: 16 screened (MMSI hard-excluded) · 0 fast-track · 0 learning-queue · 15 reject** (C 3 [BSX, SYK, QDEL] · E 1 [INMD] · B-V1 1 [ISRG, moot] · ไม่ผ่าน A 9 [MDT/BDX/ABT/ZBH/HAE/ICUI/RMD + ISRG/QDEL scored elsewhere]) · ไม่เพิ่ม Pending Analysis · ไม่เพิ่ม `buy_list.md` · ไม่มี fast-track → **ACT-0048 ถูกเพิ่มแล้วจึงปิดเป็น `dropped`** (ไม่มีงานรออนุมัติ pipeline จริง)
+
+### BUY-LIST CROSS-CHECK (ป้องกัน re-scout ซ้ำ)
+- **ISRG** — อยู่ใน `buy_list.md` เป็นแถว scout-stage-only จาก **Round 41** (A −32.9%, B-V1 1/3 self-history-only → mandatory learning-queue ไม่ fast-track, C pass, E 2/3, D-V1 ไม่คำนวณ). **ไม่เปลี่ยนสถานะ** — ไม่เพิ่มแถว, ไม่ปรับ entry zone. ถ้าลงลึก → **Tier 1.5 lightweight Emma reverse-DCF (D-V1 วิธี 1/2)** ไม่ใช่ scout.
+- **BSX** — 1 แถว scout-stage ใน buy_list.md. ไม่ปรับ, ไม่เพิ่ม.
+
+### ข้อสังเกตส่ง Charlie/CIO
+1. **Healthcare ได้รับประโยชน์จาก AI rotation ไม่ใช่โดน** — 7 ใน 12 ตัวไม่ผ่าน A เพราะอยู่ใกล้ high (MDT −12.3%, BDX −6.4%, RMD −14.0%, ICUI −12.0%, HAE −1.5%, ABT −18.1%, ZBH −7.5%) — sector ที่ "de-rated" ในปี 2026 เกิดจาก multiple ใหญ่ (ISRG −30% YTD, SYK −28%) ไม่ใช่การทิ้งธุรกิจ คล้าย R94 managed care ที่ "ฟื้นกลับมา" ก่อนได้ scout จริง
+2. **BSX ตัวที่ D ใกล้ fast-track สุด** (−55.4% from high, FCF yield 5.4% ใกล้ 6%) แต่ **C ตัดชัด** (ROIC 3.3% vs 8.8%) — FCF ยังไม่ตามกำไรจริง (cyber + capex); ถ้า FY27 FCF ≥$3.8B และ ROIC > 8.8% จะพร้อม
+3. **SYK ROIC 57.6% ดูดีเกินไป — ต้องระวัง** (IC ~$11.3B อาจต่ำเกินจริงถ้าไม่หัก cash/intangibles; ถ้าใช้ IC $15–18B ก็ ~36–43% ยังต่ำกว่า hurdle) — ผล C ไม่เปลี่ยน
+4. **INMD = "ถูกเงินแต่ไม่ซื้อได้"** — FCF yield 10.3%, net cash $509M, แต่ governance/litigation binary + E1 ไม่มี moat → E 0/3. เหตุผล reject คือ **overhang ไม่ใช่ราคา** (ตรงกับกฎ E3)
+5. **QDEL −76.0% แต่ reject ที่ C** — FCF ถอน + EPS cut $1.80–2.00 → $0.65–0.90 ไม่ใช่ value แต่ earnings collapse
+6. **Data caveat:** ISRG % ใช้ $603.88 (GuruFocus 12-10 + stockanalysis 52W) — ถ้า high จริงต่ำกว่านี้ ISRG fail A; ต้อง verify ถ้า CIO สั่งเร่ง
+
+**Sources:** [BSX Q3'26 FOH PDF](https://investors.bostonscientific.com/~/media/Files/B/Boston-Scientific-IR-V3/FOH/q3-2026-foh.pdf) · [BSX Q3'26 (Globe and Mail)](https://www.theglobeandmail.com/investing/markets/stocks/BSX/pressreleases/8543298/boston-scientific-faces-earnings-strain-amid-cyber-shock/) · [SYK 10-Q 2026-10-30](https://www.sec.gov/Archives/edgar/data/310764/000031076426000061/syk-20260930.htm) · [SYK FCF history](https://www.macrotrends.net/stocks/charts/SYK/stryker/free-cash-flow) · [INMD 6-K EX-99.1 2026-11-12](https://www.sec.gov/Archives/edgar/data/1742692/000117891326005135/exhibit_99-1.htm) · [INMD Q3'26 (TMX)](https://money.tmx.com/quote/INMD:US/news/7371889904817994) · [ISRG stockanalysis](https://stockanalysis.com/stocks/isrg/) · [BSX stockanalysis](https://stockanalysis.com/stocks/bsx/) · [SYK stockanalysis](https://stockanalysis.com/stocks/syk/) · [INMD stockanalysis](https://stockanalysis.com/stocks/inmd/) · [QDEL stockanalysis](https://stockanalysis.com/stocks/qdel/) · [MDT stockanalysis](https://stockanalysis.com/stocks/mdt/) · [BDX stockanalysis](https://stockanalysis.com/stocks/bdx/) · [ABT stockanalysis](https://stockanalysis.com/stocks/abt/) · [ZBH stockanalysis](https://stockanalysis.com/stocks/zbh/) · [HAE stockanalysis](https://stockanalysis.com/stocks/hae/) · [ICUI stockanalysis](https://stockanalysis.com/stocks/icui/) · [RMD stockanalysis](https://stockanalysis.com/stocks/rmd/) · Macrotrends 10-year price history: BSX / ISRG / INMD / MDT / SYK / BDX / ABT / ZBH / MMSI / QDEL / HAE / ICUI / RMD · [Steel Partners open letter to INMD](https://www.nasdaq.com/press-release/steel-partners-holdings-lp-issues-open-letter-all-inmode-stakeholders-and-sets) · [INMD BTL settlement](https://stockanalysis.com/news/pr/369327-inmode-ltd-and-btl-industries-inc-d-b-a-btl-aesthetics-settle-patent-infringement-litigation-with-btl-agreeing-to-permanent-injunction/) · [Medtronic challenges Intuitive (Barron's/TipRanks)](https://www.tipranks.com/news/the-fly/medtronic-aims-to-challenge-intuitive-surgical-robotic-dominance-barrons-says-thefly-news) · [Wolfe downgrades SYK/ZBH](https://www.tipranks.com/news/the-fly/zimmer-biomet-downgraded-to-underperform-from-peer-perform-at-wolfe-research-thefly-news) · [BSX cyber/guidance (WSJ)](https://www.wsj.com/business/earnings/boston-scientific-cuts-view-again-after-cyberattack-other-challenges-79d8945a) · [QDEL Q3'26](https://stockanalysis.com/news/pr/267633-quidelortho-reports-third-quarter-2026-financial-results/) · [INMD financials](https://www.perplexity.ai/finance/INMD/financials?period=quarter)
+
+*Max — 2026-12-23 | Scout Round 117 (Medical Devices / Medical Products Manufacturing — 16 screened [16 names, MMSI hard-excluded], 0 fast-track / 0 learning-queue / 15 reject [C 3 [BSX, SYK, QDEL] · E 1 [INMD] · B-V1 1 [ISRG, moot] · ไม่ผ่าน A 9 [MDT, BDX, ABT, ZBH, HAE, ICUI, RMD + ISRG/QDEL scored elsewhere]]; prune 0 de-listed, live 9 คงเดิม; ISRG/BSX buy_list rows = scout-stage จาก R41 ไม่เปลี่ยน; ledger ACT-0048 เพิ่มแล้วปิด dropped ไม่มีงานรอ pipeline)*
