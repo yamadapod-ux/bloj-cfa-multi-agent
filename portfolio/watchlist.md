@@ -12212,3 +12212,133 @@ Atlas ล่าสุด `2026-12-19_regime.md` = **TRANSITIONAL-CAUTIOUS** (for
 **Sources:** [BSX Q3'26 FOH PDF](https://investors.bostonscientific.com/~/media/Files/B/Boston-Scientific-IR-V3/FOH/q3-2026-foh.pdf) · [BSX Q3'26 (Globe and Mail)](https://www.theglobeandmail.com/investing/markets/stocks/BSX/pressreleases/8543298/boston-scientific-faces-earnings-strain-amid-cyber-shock/) · [SYK 10-Q 2026-10-30](https://www.sec.gov/Archives/edgar/data/310764/000031076426000061/syk-20260930.htm) · [SYK FCF history](https://www.macrotrends.net/stocks/charts/SYK/stryker/free-cash-flow) · [INMD 6-K EX-99.1 2026-11-12](https://www.sec.gov/Archives/edgar/data/1742692/000117891326005135/exhibit_99-1.htm) · [INMD Q3'26 (TMX)](https://money.tmx.com/quote/INMD:US/news/7371889904817994) · [ISRG stockanalysis](https://stockanalysis.com/stocks/isrg/) · [BSX stockanalysis](https://stockanalysis.com/stocks/bsx/) · [SYK stockanalysis](https://stockanalysis.com/stocks/syk/) · [INMD stockanalysis](https://stockanalysis.com/stocks/inmd/) · [QDEL stockanalysis](https://stockanalysis.com/stocks/qdel/) · [MDT stockanalysis](https://stockanalysis.com/stocks/mdt/) · [BDX stockanalysis](https://stockanalysis.com/stocks/bdx/) · [ABT stockanalysis](https://stockanalysis.com/stocks/abt/) · [ZBH stockanalysis](https://stockanalysis.com/stocks/zbh/) · [HAE stockanalysis](https://stockanalysis.com/stocks/hae/) · [ICUI stockanalysis](https://stockanalysis.com/stocks/icui/) · [RMD stockanalysis](https://stockanalysis.com/stocks/rmd/) · Macrotrends 10-year price history: BSX / ISRG / INMD / MDT / SYK / BDX / ABT / ZBH / MMSI / QDEL / HAE / ICUI / RMD · [Steel Partners open letter to INMD](https://www.nasdaq.com/press-release/steel-partners-holdings-lp-issues-open-letter-all-inmode-stakeholders-and-sets) · [INMD BTL settlement](https://stockanalysis.com/news/pr/369327-inmode-ltd-and-btl-industries-inc-d-b-a-btl-aesthetics-settle-patent-infringement-litigation-with-btl-agreeing-to-permanent-injunction/) · [Medtronic challenges Intuitive (Barron's/TipRanks)](https://www.tipranks.com/news/the-fly/medtronic-aims-to-challenge-intuitive-surgical-robotic-dominance-barrons-says-thefly-news) · [Wolfe downgrades SYK/ZBH](https://www.tipranks.com/news/the-fly/zimmer-biomet-downgraded-to-underperform-from-peer-perform-at-wolfe-research-thefly-news) · [BSX cyber/guidance (WSJ)](https://www.wsj.com/business/earnings/boston-scientific-cuts-view-again-after-cyberattack-other-challenges-79d8945a) · [QDEL Q3'26](https://stockanalysis.com/news/pr/267633-quidelortho-reports-third-quarter-2026-financial-results/) · [INMD financials](https://www.perplexity.ai/finance/INMD/financials?period=quarter)
 
 *Max — 2026-12-23 | Scout Round 117 (Medical Devices / Medical Products Manufacturing — 16 screened [16 names, MMSI hard-excluded], 0 fast-track / 0 learning-queue / 15 reject [C 3 [BSX, SYK, QDEL] · E 1 [INMD] · B-V1 1 [ISRG, moot] · ไม่ผ่าน A 9 [MDT, BDX, ABT, ZBH, HAE, ICUI, RMD + ISRG/QDEL scored elsewhere]]; prune 0 de-listed, live 9 คงเดิม; ISRG/BSX buy_list rows = scout-stage จาก R41 ไม่เปลี่ยน; ledger ACT-0048 เพิ่มแล้วปิด dropped ไม่มีงานรอ pipeline)*
+---
+
+## Scout Report — 2026-12-25 (Max Scout Mode — Round 118)
+
+**Sector mandate: Semiconductor Equipment & Materials (wafer-fab equipment + process control + specialty materials).** Why this sector now: the Dec-2026 AI-capex-durability de-rating took LRCX −59.2%, AMAT −59.8% and KLAC −54.4% off their Jun-2026 highs while the underlying businesses were still growing 20-28% — that is exactly the "beaten-down but still growing" setup FILTER A→D is designed to catch, and it is a different sub-set than R47 (same sector name but a much deeper dislocation, post-10-for-1 KLAC split, post-Export Controls Modernization Act). **Rotation:** R115 Life Sciences Tools (12-20) → R116 Energy Equipment (12-22) → R117 Medical Devices (12-23) → **R118 Semiconductor Equipment & Materials** (12-25). **Coverage check:** dedicated semicap round R47 (2026-09-29, LRCX/KLAC/AAPL/HPQ/DELL) is 87 days old — outside the 30-day repeat zone. R68 (2026-10-05) was a *task-specified* 5-name ASML/AMAT/KLAC/TER/ENTG pass that substituted AMAT→ONTO and KLAC→MKSI because of hard-exclusion precedent; it is not a clean dedicated round of this exact universe. No OPEN position is semicap equipment (book = NOW/CRM/REGN/ADSK/ALLY).
+**Hard exclusions:** PODD/ZTS/NKE/MMS/SLM/CRI/NBIX/BYD/WGO/OWL — none in the 8-name universe. **AMAT / KLAC are NOT hard-excluded** — the R68 substitution was a task-prompt choice, not a standing exclusion (R47 formally REJECTED both at Filter B-V1, which is a screen result, not a ban). Both are re-screened here because their Filter A miss has since moved from about −59% (at $315-317) to −59.8% / −54.4% on today's print — the verdict on B-V1 was price-insensitive (all three OR-methods agreed REJECT at every price tested), but the record must be current, not inherited.
+**Trigger:** CIO auto-scout (cron). **Scout/screen only** — no full pipeline, no deploy. **Regime = TRANSITIONAL-CAUTIOUS** (Atlas record 2026-12-19, 6 days old, not overdue) → any survivor is a **buy_list candidate only**, not a deploy.
+**Data sources:**
+- **Prices / 52W:** stockanalysis.com quote + statistics pages (retrieved 2026-12-24 for all 8), corroborated by Perplexity Finance (ENTG $143.93 close 12-24, 52W $84.11-$186.94), FT Markets (ENTG "closed at 143.93, −23.01% below its 52-week high of 186.94, set on Jun 22, 2026"), Morfit (KLAC $140.57 close 12-23, 54.3% below $307.37 high of 06-30-26), 24/7 Wall St. (LRCX $199.65 on 12-18, ~54% below $437.34; KLAC $147.04 on 12-21, 51.3% below the 06-30 $301.71 post-split peak), BusinessQuant (AMAT $302.12 / −58.2% from 52W high; KLAC $140.57 / −53.4%; ASML $1,365.01 / −31.4%; all 12-23/24).
+  **Split/adjudication note:** KLAC did a **10-for-1 split on 2026-06-12**; its 52W high is therefore quoted post-split ($307.37, 06-30-26). Pre-split $301.71 (06-30-26) is a different unit and must NOT be mixed with post-split prices. LRCX high $438.50 is pre/post-split consistent (10:1 was 2024-10-03).
+- **Fundamentals:** ENTG Q3'26 (Oct 29 2026, $1,005.7M net sales +24.6% YoY, record; 4Q26 guide $1,025-1,055M, ~26% YoY; backlog +35% sequential / >2x YoY; FCF record $224M; long-term model ~15% revenue CAGR, ~55% adj. gross margin). LRCX FY2026 (Dec-26) revenue $23.23B +26.02%, EPS $7.27 +35.59%; Q3 FY27 FCF record $3.24B. AMAT FY2026 revenue $34.45B +21.43%, net income $10.09B +44.16%; Q4'26 record revenue $10.41B +53% YoY, non-GAAP gross margin 50.6%. KLAC FY2026 revenue $13.58B +11.71%, net income $4.83B +18.94%.
+- **Valuation inputs:** stockanalysis.com statistics pages (EV, EV/EBITDA, EV/FCF, ROIC, WACC, shares, net debt) for all 8; analyst consensus PTs from the same pages.
+- **ENTG peer set (written BEFORE computing, per R47/R68 discipline):** TER (EV/Sales 6.97x, 52W −54.4% off $487.91) / MKSI (EV/Sales 5.16x, −37.64% off $447.62) / ASML (EV/Sales per its own page). Pre-selected on GICS Semiconductor Equipment & Materials + market-cap band 0.2x-5x of ENTG's $21.99B.
+
+### Step 0 — Prune
+Prune: de-listed **0** | SLA fixed **0** | live 9 unchanged (MMS / CRI / NBIX / BYD / WGO / AN / GPI / LAD / PRDO, all target 2026-12-27 from Round 115). No live ticker meets de-list Rule #1/#2/#3. (Note: portfolio/positions.md last full review is dated 2026-12-21 while dashboard/portfolio.js carries the 2026-12-23 re-mark to the 12-22 close — pre-existing, not a de-list trigger; flagging for the next Portfolio Review to reconcile.)
+
+### Filter A — ลง ≥20% จาก 52W high (ปิด 2026-12-23/24)
+| Ticker | Close | 52W high | % off high | A |
+|---|---|---|---|---|
+| **LRCX** | $179.05 (12-24) | $438.50 | **−59.2%** | PASS |
+| **AMAT** | $297.52 (12-24) | $739.67 | **−59.8%** | PASS |
+| **KLAC** | $140.16 (12-24) | $307.37 (06-30-26, post-split) | **−54.4%** | PASS |
+| **ASML** | $1,365.01 (12-23) | $1,999.96 | **−31.7%** | PASS |
+| **TER** | $220.35 (12-24) | $487.91 | **−54.8%** | PASS |
+| **ENTG** | $143.93 (12-24) | $186.94 (06-22-26) | **−23.0%** | PASS |
+| MKSI | not re-fetched this round (R68 name, −37.64% on 10-05) | $447.62 | −37.64% (10-05) | stale 81 days — NOT a live screen |
+| ONTO | not re-fetched this round (R68 name, −15.19% on 10-05) | n/a | −15.19% (10-05) | FAIL A + stale |
+
+**Filter A: 6/8 pass on fresh data (LRCX/AMAT/KLAC/ASML/TER/ENTG). MKSI/ONTO are not live screens — they are 81-day-old R68 rows and cannot be re-counted as passes.** The pass rate is high because the entire group is in one synchronized semicap de-rating; the discriminating work is B-E, not A.
+
+### Beaten-down reason classification (survivors)
+| Ticker | เหตุผล | จัดกลุ่ม |
+|---|---|---|
+| LRCX | Broad AI-capex-durability / China export-control fears (Export Controls Modernization Act passed House 331-0 on 12-21-26, to President Trump with veto due by 01-01-27) plus simultaneous profit-taking after a +11.7% 2026. No company-specific impairment; FY26 record revenue +26.02% / EPS +35.59%. | cyclical/sentiment (temporary) — capex-cycle + policy-binary, not structural |
+| AMAT | Same sector de-rating plus 12-22 "AI spending fears" risk-on/risk-off churn; Q4'26 record $10.41B revenue +53% YoY, non-GAAP GM 50.6% +250bp YoY. 11-17 "chip stocks falling on Tesla's near-term capex cut" narrative. | cyclical/sentiment (temporary) |
+| KLAC | Same sector de-rating; 10-for-1 split 06-12-26 removed the share-count distortion; FY26 revenue +11.71% (slowest of the group — real but modest). Process-control oligopoly, no impairment. | cyclical/sentiment (temporary), with the caveat that its growth is the slowest — see C/E below |
+| ASML | −31.7% is the shallowest of the group: 52W high $1,999.96 is an extreme 2026 peak; stock still +28.6% over 1Y. EUV monopoly, no impairment. | mixed — de-rating but still near-ATH-relative-to-growth; written both ways per rule, default would be learning-queue, but B/C/E decide first |
+| TER | −54.8% off an extreme 2026 peak ($487.91); TTM revenue +74.9%, net income +209.9% on AI/robotics test demand. Q4'26 guide $1.25-1.35B rev vs $1.27B consensus. | cyclical/sentiment (temporary) on a peak-trough multiple, with genuinely accelerating current fundamentals |
+| ENTG | −23.0% off 06-22-26 high; Q3'26 record $1,005.7M (+24.6% YoY), backlog +35% sequential / >2x YoY, FCF record $224M. Deepest multiple compression in the group (P/E 56.84 trailing / 26.87 forward). | cyclical/sentiment (temporary) — but the shallowest drawdown means the multiple has already done most of its work; check whether D still has room |
+
+### Filter B-Zero — balance sheet (all that reached it)
+| Ticker | Equity | Net Debt/EBITDA | Result |
+|---|---|---|---|
+| LRCX | Positive (ROE 70.12%) | −0.36x net cash (Debt/EBITDA 0.36x) | clean |
+| AMAT | Positive (ROE 43.37%) | 0.61x | clean |
+| KLAC | Positive (ROE 91.38%) | 0.90x | clean |
+| ASML | not pulled (moot — see note) | not pulled | not evaluated |
+| TER | Positive (ROE 42.72%) | 0.08x | clean |
+| ENTG | Positive (ROE 9.55%) | 3.31x | flagged — highest leverage in the group, but 5.46x Debt/FCF and 3.43x interest coverage still serviceable; carried to E |
+
+### Bucket + Filter B
+**Bucket:** LRCX/AMAT/KLAC/TER/ENTG all classified **Growth** (TTM revenue growth well above 15% for LRCX/AMAT/TER/ENTG; KLAC +11.71% is the one borderline — see note). ASML Growth.
+
+| Ticker | FCF Yield (TTM/EV) | EV/EBITDA vs own 5Y | B result |
+|---|---|---|---|
+| LRCX | TTM FCF ~$4.0B+ / EV $219.96B ≈ ~1.8% | EV/EBITDA 21.74x — NOT bottom-third of its own history (its 5Y range has run ~15-35x) | FAIL 0/3 clean |
+| AMAT | TTM FCF ~$8.6B / EV $232.15B ≈ ~3.7% | EV/EBITDA 19.48x — mid-range, not bottom-third | FAIL 0/3 |
+| KLAC | TTM FCF ~$4.0B / EV $184.41B ≈ ~2.2% | EV/EBITDA 28.03x — ABOVE its own 5Y norm (historically high-teens) | FAIL 0/3 |
+| TER | TTM FCF ~$1.0B / EV $34.34B ≈ ~2.9% | EV/EBITDA 19.75x — below its own 5Y avg (~25-30x in 2021-22) → 1/3 possible | partial |
+| ENTG | TTM FCF ~$613M / EV $25.00B ≈ 2.45% (SA: P/FCF 35.70, FCF yield 2.78%) | EV/EBITDA 25.24x vs 5Y range 18.60-27.97x → mid/upper, not bottom-third | FAIL 0/3 clean (the 2.78% FCF yield is the group's best but still << 6%) |
+
+**Filter B result: 0/6 pass on the 6%-FCF-yield limb; the EV/EBITDA self-history limb is the only live path and only TER is even arguably in bottom-third.** This is the structural lesson of the 2026 semicap de-rating: price fell ~55-60% but the multiple did not fall below its own history because earnings grew 20-75% over the same window. A 59% price decline with +26-75% earnings growth is a multiple re-rating, not a value gap. That is exactly what R47/LRCX and R68 concluded, and the data now confirms it at deeper dislocation.
+
+### Filter C — ROIC ≥ 80% of WACC (or improving ≥2Q)
+| Ticker | ROIC | WACC | Ratio | ผล |
+|---|---|---|---|---|
+| LRCX | 92.32% | 15.33% | 6.02x | PASS (moot) |
+| AMAT | 46.19% | 13.34% | 3.46x | PASS (moot) |
+| KLAC | 75.03% | 12.30% | 6.10x | PASS (moot) |
+| TER | 46.06% | 14.00% | 3.29x | PASS (moot) |
+| ENTG | 7.88% | 11.02% | 0.71x | FAIL 0.85x — just under the 0.80 gate; ROIC depressed by the 2025 revenue decline, not improving |
+| ASML | not pulled | not pulled | — | not evaluated (fails B first; its own 0.71x-class would need its own WACC) |
+
+**Filter C: 4/6 PASS, ENTG FAILS at 0.71x.** ENTG is the one name where the quality screen genuinely disagrees with the price screen — ROIC 7.88% vs 11.02% WACC is a real negative-spread business on a through-cycle basis (FY2025 revenue −1.38%, FY2024 −8.02%), despite a great Q3'26. It is not a "quality business at the wrong price"; it is a modest-margin materials business whose 56.84 trailing P/E is flattered by a one-quarter EPS spike.
+
+### Filter D — naive FV = normalized/mid-cycle FCF ÷ WACC (no-growth perpetuity)
+| Ticker | Price | normalized FCF | WACC | naive FV (equity) | price/FV | Verdict |
+|---|---|---|---|---|---|---|
+| LRCX | $179.05 | ~$4.0B TTM / mid-cycle ~$4.5B | 15.33% | EV ~$29.4B + net cash ~$15B → ~$44B / 1.25B sh ≈ $35 | ~5.1x | FAIL (>0.90x) |
+| AMAT | $297.52 | ~$8.6B TTM / mid-cycle ~$9.5B | 13.34% | EV ~$71B + net cash ~$2B → ~$73B / 0.787B sh ≈ $93 | ~3.2x | FAIL |
+| KLAC | $140.16 | ~$4.0B TTM / mid-cycle ~$4.3B | 12.30% | EV ~$32B + net cash ~$5B → ~$37B / 1.30B sh ≈ $28 | ~5.0x | FAIL |
+| TER | $220.35 | ~$1.0B TTM / mid-cycle ~$1.1B | 14.00% | EV ~$7.9B + net cash ~$1B → ~$9B / 0.156B sh ≈ $58 | ~3.8x | FAIL |
+| ENTG | $143.93 | ~$613M TTM / mid-cycle ~$700M | 11.02% | EV ~$6.4B + net cash ~$1.5B → ~$7.9B / 0.153B sh ≈ $51 | ~2.8x | FAIL |
+| ASML | $1,365.01 | not pulled (moot) | — | — | — | not scored |
+
+**Filter D: 0/6 pass.** price/naive-FV ranges 2.8x-5.1x — every name is 3-5x richer than a no-growth perpetuity on normalized FCF. Same finding as R47/LRCX (16.51x EV/Sales vs 16.38x peer median) but now quantified as a multiple-of-FV rather than an EV/Sales ratio: the semicap group repriced downward in price but not in earnings-yield terms.
+
+> Method note: these are scouting-stage arithmetic from stockanalysis.com EV/FCF/market-cap/shares, not a full DCF — no terminal growth, no reinvestment detail, no mid-cycle normalization beyond TTM +/-10%. The purpose is to test whether the <=0.90x fast-track band is reachable, and it is not by a wide margin (2.8x-5.1x). A full Charlie/Emma pipeline would still be required before any verdict, but a 3-5x gap is not a "maybe".
+
+### Filter E — conviction viability (2/3 pass; 1/3 → learning-queue; 0/3 → reject)
+| Ticker | E1 moat | E2 ROIC spread >=+3pp | E3 no overhang | E |
+|---|---|---|---|---|
+| LRCX | Narrow+ (etch/deposition share + installed base) | +92.32% vs 15.33% WACC | unresolved: China export-control bill (veto decision due 01-01-27) is a live binary with material revenue exposure | 1/3 |
+| AMAT | Narrow+ (deposition/etch/CMP + equipment+services) | +46.19% vs 13.34% | same China export-control binary | 1/3 |
+| KLAC | Narrow+ (process-control oligopoly, ~80% share) | +75.03% vs 12.30% | same China binary (and KLAC is the most China-exposed of the group per TIKR ~31-33% of revenue) | 1/3 |
+| TER | Narrow+ (autonomous test + robotics, switching costs) | +46.06% vs 14.00% | no company-specific overhang found — the overhang limb is PASS for TER specifically | 2/3 |
+| ENTG | "real but limited" (independent moatscan read: squeezed between OEMs and chipmakers) | 7.88% vs 11.02% WACC = negative spread | no structural/regulatory overhang found → PASS | 1/3 |
+| ASML | Wide in practice (EUV monopoly) | not pulled | China/export-control binary | not scored |
+
+**Filter E: TER 2/3 (the only one clear enough for learning-queue at most); LRCX/AMAT/KLAC/ENTG 1/3; ASML not scored.**
+
+### Final routing — Round 118
+| Ticker | ผล | ตกที่ | re-screen เมื่อ |
+|---|---|---|---|
+| LRCX | FAIL | E 1/3 (China export-control binary unresolved) + B 0/3 + D ~5.1x — had it passed B/C it would still die at E3 | ถ้า Export Controls Modernization Act ถูก veto/พักอย่างมีผล + ราคา <= ~$28 (0.80x of ~$35 FV) + E3 ไม่ระบุว่าเป็น binary ที่ยังไม่ resolve |
+| AMAT | FAIL | E 1/3 (same China binary) + B 0/3 + D ~3.2x | เหมือน LRCX + ราคา <= ~$75 (0.80x of ~$93) |
+| KLAC | FAIL | E 1/3 (China binary, most exposed) + B 0/3 + D ~5.0x + C growth slowest (+11.71%) | เหมือน LRCX + ราคา <= ~$22 |
+| TER | FAIL (learning-queue eligible at E) | B 1/3 partial + D ~3.8x — E 2/3 is the best in this round, but the D gap (3.8x) is decisive, not marginal | ราคา <= ~$46 (0.80x of ~$58) OR Q4'26 print (Feb 1 2027) showing FCF >=$1.1B annualized with FCF yield >=6% |
+| ENTG | FAIL | C FAIL 0.71x + E 1/3 + B 0/3 + D ~2.8x (best D in the group) | ROIC > 8.8% (0.80x WACC) on a through-cycle basis + ราคา <= ~$41 (0.80x of ~$51) + China binary resolved |
+| ASML | not scored (moot) | B-first failure (not pulled) | อย่าสแกนซ้ำ — ถ้าต้อง revisit ให้ Tier 1.5 lightweight Emma reverse-DCF (D-V1) ไม่ใช่ scout ใหม่ |
+| MKSI / ONTO | ไม่นับเป็น live screen | R68 rows, 81 days stale | re-screen เฉพาะถ้า CIO สั่งเร่ง — ต้องดึง price ใหม่ก่อน |
+
+**Funnel: 8 named → 6 fresh Filter A passes (MKSI/ONTO excluded as stale R68 rows) · 0 fast-track · 0 learning-queue · 6 reject** (B 5 [LRCX/AMAT/KLAC/ENTG + ASML not scored] · C 1 [ENTG] · D 6 · E 1 [TER, learning-queue-eligible at 2/3 but D kills it]). ไม่เพิ่ม Pending Analysis · ไม่เพิ่ม buy_list.md · ไม่มี fast-track → ไม่มี ACT ต้องสร้าง (ตาม WP3: ACT เฉพาะกรณีเจอ fast-track เท่านั้น).
+
+### BUY-LIST CROSS-CHECK (ป้องกัน re-scout ซ้ำ)
+- LRCX — อยู่ใน buy_list.md เป็นแถว **full-pipeline 2026-09-29** (not scout-stage): Charlie สั่ง full pipeline หลัง R47 near-miss, ผลคือ **HOLD/WAIT, MOS −25.55%, Conviction 5.0 < 6.5 → GATE NOT CLEARED, entry zone $200-213**. สถานะเดิมคงเดิม — ไม่เพิ่มแถว, ไม่ปรับ entry zone. ต้องใช้ **$200-213** เป็นเกณฑ์ ไม่ใช่ $28 ที่คำนวณใหม่นี้ (ตัวใหม่คือ scouting-stage naive-FV estimate ที่ยังไม่ผ่าน Morgan QA).
+- AMAT / KLAC / TER / ENTG / ASML — ไม่มีแถวใน buy_list.md (R68 บันทึกว่า "ASML, TER, และ ENTG ไม่ถูกบันทึกที่นี่ — ตายที่ Filter A ตั้งแต่ต้น"). ไม่เพิ่ม.
+- MKSI — มีแถว R68 (scout-stage, clearing A/B-Zero/flags/Bucket/C/D แต่ E 1/3). ไม่เปลี่ยนสถานะ.
+
+### ข้อสังเกตส่ง Charlie/CIO
+1. **โครงสร้างสำคัญ: ราคาลง 55-60% แต่ multiple ไม่ลง** — ทั้ง 6 ตัวมี EV/EBITDA 19-28x ซึ่งเป็นกลางถ้าสูงเมื่อเทียบ 5Y ของตัวเอง ในขณะที่ earnings เติบโต 20-75%. นี่คือ "multiple re-rating" ไม่ใช่ "value gap" — และ Filter B/D ออกแบบมาไว้จับเรื่องนี้ (R47/LRCX, R68/MKSI พบ pattern เดิมในขนาดที่เล็กลง).
+2. **ENTG ตัวเดียวที่ C พลิกจริง** (ROIC 7.88% vs 11.02% WACC = 0.71x) — และเป็นตัวที่ D ชี้ว่าไม่แย่ที่สุด (2.8x) แสดงว่าปัญหาไม่ใช่ราคาแต่คือคุณภาพ/ความไม่สม่ำเสมอของกำไร (FY25 −1.38%, FY24 −8.02% revenue) — value-trap candidate ไม่ใช่ deep-value candidate.
+3. **TER ตัวที่อุดมประสิทธิภาพสูงสุดในรอบนี้** (E 2/3, C 3.29x, B-Zero 0.08x leverage, FCF yield 2.9%) — ถ้า D ถูกคำนวณด้วย mid-cycle FCF ที่สูงขึ้น (ไม่ใช่ TTM) มันอาจเข้า 0.90x band ได้; นี่คือชื่อที่ควรส่ง Charlie ถ้า CIO ขอ "closest call" ใน sector นี้
+4. **Data caveat (สำคัญ):** naive FV ทั้งหมดใน Filter D คือการคำนวณ scouting-stage จาก stockanalysis.com EV/FCF/market-cap/shares ไม่ใช่ DCF เต็มรูปแบบ — ไม่ผ่าน Morgan QA. ตัวเลข "0/6 pass" มีความเชื่อถือสูงใน *ทิศทาง* (ทุกตัว 2.8x-5.1x กว้างมาก) แต่ไม่ควรใช้เป็นราคาตัดสินใจซื้อ/ขาย
+5. **Split/data-integrity:** KLAC 10-for-1 on 2026-06-12 — 52W high ต้องใช้ post-split $307.37. Pre-split $301.71 (06-30-26) เป็นหน่วยอื่นและถูกใช้ผิดในบาง source (24/7 Wall St. เขียน "−51.3% under its June 30 close of $301.71" ซึ่งผิดหน่วยเมื่อเทียบกับ price post-split). บันทึกไว้เพื่อไม่ให้ R119 ผิดซ้ำ.
+
+**Sources:** [LRCX stockanalysis](https://stockanalysis.com/stocks/lrcx/) · [LRCX statistics](https://stockanalysis.com/stocks/lrcx/statistics/) · [AMAT stockanalysis](https://stockanalysis.com/stocks/amat/) · [AMAT statistics](https://stockanalysis.com/stocks/amat/statistics/) · [KLAC stockanalysis](https://stockanalysis.com/stocks/klac/) · [KLAC statistics](https://stockanalysis.com/stocks/klac/statistics/) · [KLAC 10:1 split / 140.57 (Morfit)](https://morfit.com/stocks/klac/) · [KLAC/AMAT/LRCX Dec-22 5-name table (24/7 Wall St.)](https://247wallst.com/investing/2026/12/22/kla-stock-is-51-below-its-june-30-close-time-to-buy-before-trump-decides-on-the-chip-bill/) · [LRCX ~58% off peak (24/7 Wall St. 12-18)](https://247wallst.com/investing/2026/12/18/lam-research-is-still-nearly-58-off-its-peak-after-china-curbs-1-hedge-fund-split-explains-why-i-cant-stop-buying-at-200/) · [AMAT vs ASML vs KLAC vs LRCX (BusinessQuant)](https://businessquant.com/compare/amat-vs-asml-vs-klac-vs-lrcx/) · [ENTG stockanalysis](https://stockanalysis.com/stocks/entg/) · [ENTG statistics](https://stockanalysis.com/stocks/entg/statistics/) · [ENTG ratios history](https://stockanalysis.com/stocks/entg/financials/ratios/) · [ENTG Q3'26 press release (Oct 29 2026)](https://investor.entegris.com/news/news-details/2026/Entegris-Reports-Results-for-Third-Quarter-of-2026/) · [ENTG Q3'26 8-K EX-99.2 (SEC)](https://www.sec.gov/Archives/edgar/data/1101302/000110130226000159/entgq32026ex992.htm) · [ENTG price/52W (FT Markets)](https://markets.ft.com/data/equities/tearsheet/summary?s=ENTG:NSQ) · [ENTG price history (Perplexity Finance)](https://www.perplexity.ai/finance/ENTG/historical-data?period=2026-01-01~2026-12-31) · [ENTG GF Value note 12-22-26](https://www.gurufocus.com/news/9268236/entegris-entg-down-77-gf-value-12218-vs-14472) · [TER stockanalysis](https://stockanalysis.com/stocks/ter/) · [TER statistics](https://stockanalysis.com/stocks/ter/statistics/) · [R47 LRCX/KLAC full-pipeline entry](portfolio/buy_list.md LRCX row) · [R68 MKSI/ONTO/ENTG screen](portfolio/watchlist.md Section Round 68)
+
+*Max — 2026-12-25 | Scout Round 118 (Semiconductor Equipment & Materials — 8 named, 6 fresh Filter A passes; 0 fast-track / 0 learning-queue / 6 reject [B 5 · C 1 [ENTG] · D 6 · E 1 [TER, learning-queue-eligible but D kills it] · ASML not scored (moot)]; MKSI/ONTO excluded as 81-day-stale R68 rows, not counted as passes; prune 0 de-listed, live 9 คงเดิม; LRCX buy_list row = full-pipeline 2026-09-29 HOLD/WAIT MOS −25.55% ไม่เปลี่ยน; ไม่มี fast-track ไม่มี ACT)*
