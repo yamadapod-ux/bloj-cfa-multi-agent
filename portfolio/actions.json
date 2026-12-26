@@ -1579,6 +1579,12 @@
           "action": "done",
           "by": "Hermes",
           "detail": "2026-12-26 Step 0/0b: RE-CHECKED ON DISK -- still no agent_notes/emma/*_SLM*.md newer than 2026-10-16 (only the original 2026-10-16_SLM.md + model/outputs). No new evidence on disk, so no re-dispatch this run per the budget rule (one status check per item per day). Dispatched the actual re-verify job to a Claude Code CLI claude -p session (Emma lightweight FV re-verify, prompt file C:/tmp/slm_prompt.txt) -- item left OPEN until that run writes agent_notes/emma/2026-12-26_SLM.md and this ledger is re-checked."
+        },
+        {
+          "date": "2026-12-26",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-26 bookkeeping correction: this item is now status=done but the operative open record is ACT-0060 (SLM re-verify, blocked on claude CLI auth). The close on this item was based on a dispatch attempt that never ran -- treat ACT-0060 as the live SLM re-verify item, not ACT-0041."
         }
       ]
     },
