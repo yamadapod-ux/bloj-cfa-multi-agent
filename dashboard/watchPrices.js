@@ -5,1044 +5,1044 @@
 // งานด่วน (Opus 2026-12-07 · CIO เจอเอง) — แก้บั๊ก RKLB โชว์ $25 ทั้งที่ราคาจริง $55.93
 const WATCH_PRICES = {
   "ACN": {
-    "close": 223.89,
-    "date": "2026-12-23",
+    "close": 225.76,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 223.89,
-        "date": "2026-12-23"
+        "close": 225.76,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 223.89,
+        "close": 225.76,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "ADI": {
-    "close": 362.62,
-    "date": "2026-12-23",
+    "close": 359.32,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 362.62,
-        "date": "2026-12-23"
+        "close": 359.32,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 362.62,
+        "close": 359.32,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "ALL": {
-    "close": 260.9,
-    "date": "2026-12-23",
+    "close": 264.27,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 260.9,
-        "date": "2026-12-23"
+        "close": 264.27,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 260.9,
+        "close": 264.27,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "AMT": {
-    "close": 201.18,
-    "date": "2026-12-23",
+    "close": 204.29,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 201.18,
-        "date": "2026-12-23"
+        "close": 204.29,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 201.18,
+        "close": 204.29,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "AMZN": {
-    "close": 273.24,
-    "date": "2026-12-23",
+    "close": 274.21,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 273.24,
-        "date": "2026-12-23"
+        "close": 274.21,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 273.24,
+        "close": 274.21,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "APLD": {
-    "close": 11.58,
-    "date": "2026-12-23",
+    "close": 11.76,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 11.58,
-        "date": "2026-12-23"
+        "close": 11.76,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 11.58,
+        "close": 11.76,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "AVGO": {
-    "close": 399.65,
-    "date": "2026-12-23",
+    "close": 398.38,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 399.65,
-        "date": "2026-12-23"
+        "close": 398.38,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 399.65,
+        "close": 398.38,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "AXP": {
-    "close": 302.54,
-    "date": "2026-12-23",
+    "close": 306.66,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 302.54,
-        "date": "2026-12-23"
+        "close": 306.66,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 302.54,
+        "close": 306.66,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "AYI": {
-    "close": 311.43,
-    "date": "2026-12-23",
+    "close": 313.37,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 311.43,
-        "date": "2026-12-23"
+        "close": 313.37,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 311.43,
+        "close": 313.37,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "BNTX": {
-    "close": 83.29,
-    "date": "2026-12-23",
+    "close": 83.32,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 83.29,
-        "date": "2026-12-23"
+        "close": 83.32,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 83.29,
+        "close": 83.32,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "BWXT": {
-    "close": 141.3,
-    "date": "2026-12-23",
+    "close": 141.05,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 141.3,
-        "date": "2026-12-23"
+        "close": 141.05,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 141.3,
+        "close": 141.05,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "CBRE": {
-    "close": 137.75,
-    "date": "2026-12-23",
+    "close": 139.8,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 137.75,
-        "date": "2026-12-23"
+        "close": 139.8,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 137.75,
+        "close": 139.8,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "CCI": {
-    "close": 90.51,
-    "date": "2026-12-23",
+    "close": 91.89,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 90.51,
-        "date": "2026-12-23"
+        "close": 91.89,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 90.51,
+        "close": 91.89,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "CCL": {
-    "close": 30.4,
-    "date": "2026-12-23",
+    "close": 30.51,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 30.4,
-        "date": "2026-12-23"
+        "close": 30.51,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 30.4,
+        "close": 30.51,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "CEG": {
-    "close": 281.66,
-    "date": "2026-12-23",
+    "close": 280.65,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 281.66,
-        "date": "2026-12-23"
+        "close": 280.65,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 281.66,
+        "close": 280.66,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "CHYM": {
-    "close": 33.92,
-    "date": "2026-12-23",
+    "close": 34.01,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 33.92,
-        "date": "2026-12-23"
+        "close": 34.01,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 33.93,
+        "close": 34.01,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "CMCSA": {
-    "close": 27.1,
-    "date": "2026-12-23",
+    "close": 27.36,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 27.1,
-        "date": "2026-12-23"
+        "close": 27.36,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 27.1,
+        "close": 27.36,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "DECK": {
-    "close": 75.37,
-    "date": "2026-12-23",
+    "close": 76.37,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 75.37,
-        "date": "2026-12-23"
+        "close": 76.37,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 75.37,
+        "close": 76.37,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "EL": {
-    "close": 104.96,
-    "date": "2026-12-23",
+    "close": 104.07,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 104.96,
-        "date": "2026-12-23"
+        "close": 104.07,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 104.96,
+        "close": 104.07,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "EMN": {
-    "close": 55.7,
-    "date": "2026-12-23",
+    "close": 55.85,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 55.7,
-        "date": "2026-12-23"
+        "close": 55.85,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 55.7,
+        "close": 55.85,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "ENPH": {
-    "close": 21.46,
-    "date": "2026-12-23",
+    "close": 21.76,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 21.46,
-        "date": "2026-12-23"
+        "close": 21.76,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 21.46,
+        "close": 21.76,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "FIS": {
-    "close": 24.6,
-    "date": "2026-12-23",
+    "close": 25.01,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 24.6,
-        "date": "2026-12-23"
+        "close": 25.01,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 24.6,
+        "close": 25.01,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "FSLR": {
-    "close": 150.71,
-    "date": "2026-12-23",
+    "close": 149.78,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 150.71,
-        "date": "2026-12-23"
+        "close": 149.78,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 150.71,
+        "close": 149.78,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "GCT": {
-    "close": 66.9,
-    "date": "2026-12-23",
+    "close": 65.32,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 66.9,
-        "date": "2026-12-23"
+        "close": 65.32,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 66.9,
+        "close": 65.32,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "HRL": {
-    "close": 18.5,
-    "date": "2026-12-23",
+    "close": 18.73,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 18.5,
-        "date": "2026-12-23"
+        "close": 18.73,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 18.5,
+        "close": 18.73,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "HUBB": {
-    "close": 443.03,
-    "date": "2026-12-23",
+    "close": 444.82,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 443.03,
-        "date": "2026-12-23"
+        "close": 444.82,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 443.03,
+        "close": 444.82,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "INTU": {
-    "close": 279,
-    "date": "2026-12-23",
+    "close": 284.41,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 279,
-        "date": "2026-12-23"
+        "close": 284.41,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 279,
+        "close": 284.41,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "IRM": {
-    "close": 115.06,
-    "date": "2026-12-23",
+    "close": 115.56,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 115.06,
-        "date": "2026-12-23"
+        "close": 115.56,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 115.06,
+        "close": 115.56,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "ISRG": {
-    "close": 436,
-    "date": "2026-12-23",
+    "close": 438.28,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 436,
-        "date": "2026-12-23"
+        "close": 438.28,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 436,
+        "close": 438.28,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "JBHT": {
-    "close": 224.59,
-    "date": "2026-12-23",
+    "close": 224.32,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 224.59,
-        "date": "2026-12-23"
+        "close": 224.32,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 224.59,
+        "close": 224.32,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "KR": {
-    "close": 68.28,
-    "date": "2026-12-23",
+    "close": 69.17,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 68.28,
-        "date": "2026-12-23"
+        "close": 69.17,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 68.28,
+        "close": 69.17,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "LMT": {
-    "close": 620.56,
-    "date": "2026-12-23",
+    "close": 624.79,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 620.56,
-        "date": "2026-12-23"
+        "close": 624.79,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 620.56,
+        "close": 624.79,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "LRCX": {
-    "close": 181.28,
-    "date": "2026-12-23",
+    "close": 179.05,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 181.28,
-        "date": "2026-12-23"
+        "close": 179.05,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 181.28,
+        "close": 179.05,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "LUV": {
-    "close": 43.01,
-    "date": "2026-12-23",
+    "close": 43.65,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 43.01,
-        "date": "2026-12-23"
+        "close": 43.65,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 43.01,
+        "close": 43.65,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "LVS": {
-    "close": 35.21,
-    "date": "2026-12-23",
+    "close": 36.61,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 35.21,
-        "date": "2026-12-23"
+        "close": 36.61,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 35.21,
+        "close": 36.61,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "MCHP": {
-    "close": 66.85,
-    "date": "2026-12-23",
+    "close": 67.3,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 66.85,
-        "date": "2026-12-23"
+        "close": 67.3,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 66.85,
+        "close": 67.3,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "MELI": {
-    "close": 1517.36,
-    "date": "2026-12-23",
+    "close": 1529.8,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 1517.36,
-        "date": "2026-12-23"
+        "close": 1529.8,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 1517.36,
+        "close": 1529.8,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "MGM": {
-    "close": 32.87,
-    "date": "2026-12-23",
+    "close": 33.26,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 32.87,
-        "date": "2026-12-23"
+        "close": 33.26,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 32.87,
+        "close": 33.26,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "MKSI": {
-    "close": 194.63,
-    "date": "2026-12-23",
+    "close": 189.89,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 194.63,
-        "date": "2026-12-23"
+        "close": 189.89,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 194.63,
+        "close": 189.89,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "MOS": {
-    "close": 22.52,
-    "date": "2026-12-23",
+    "close": 22.42,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 22.52,
-        "date": "2026-12-23"
+        "close": 22.42,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 22.52,
+        "close": 22.42,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "MPWR": {
-    "close": 1449.62,
-    "date": "2026-12-23",
+    "close": 1435.27,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 1449.62,
-        "date": "2026-12-23"
+        "close": 1435.27,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 1449.62,
+        "close": 1435.27,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "MRVL": {
-    "close": 164.58,
-    "date": "2026-12-23",
+    "close": 160.61,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 164.58,
-        "date": "2026-12-23"
+        "close": 160.61,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 164.58,
+        "close": 160.61,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "NFLX": {
-    "close": 64.75,
-    "date": "2026-12-23",
+    "close": 65.59,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 64.75,
-        "date": "2026-12-23"
+        "close": 65.59,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 64.75,
+        "close": 65.59,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "NXT": {
-    "close": 75.22,
-    "date": "2026-12-23",
+    "close": 74.97,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 75.22,
-        "date": "2026-12-23"
+        "close": 74.97,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 75.22,
+        "close": 74.98,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "ONTO": {
-    "close": 171.42,
-    "date": "2026-12-23",
+    "close": 168.72,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 171.42,
-        "date": "2026-12-23"
+        "close": 168.72,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 171.42,
+        "close": 168.72,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "OSCR": {
-    "close": 26.08,
-    "date": "2026-12-23",
+    "close": 26,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 26.08,
-        "date": "2026-12-23"
+        "close": 26,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 26.08,
+        "close": 26,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "PDD": {
-    "close": 89.88,
-    "date": "2026-12-23",
+    "close": 90.13,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 89.88,
-        "date": "2026-12-23"
+        "close": 90.13,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 89.88,
+        "close": 90.13,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "PHM": {
-    "close": 113.06,
-    "date": "2026-12-23",
+    "close": 113.93,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 113.06,
-        "date": "2026-12-23"
+        "close": 113.93,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 113.06,
+        "close": 113.93,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "POWL": {
-    "close": 169.16,
-    "date": "2026-12-23",
+    "close": 166.42,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 169.16,
-        "date": "2026-12-23"
+        "close": 166.42,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 169.16,
+        "close": 166.42,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "QCOM": {
-    "close": 164.19,
-    "date": "2026-12-23",
+    "close": 164.86,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 164.19,
-        "date": "2026-12-23"
+        "close": 164.86,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 164.19,
+        "close": 164.86,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "REGN": {
-    "close": 1043.34,
-    "date": "2026-12-23",
+    "close": 1049.51,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 1043.34,
-        "date": "2026-12-23"
+        "close": 1049.51,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 1043.34,
+        "close": 1049.51,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "RKLB": {
-    "close": 57.4,
-    "date": "2026-12-23",
+    "close": 56.44,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 57.4,
-        "date": "2026-12-23"
+        "close": 56.44,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 57.4,
+        "close": 56.44,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "SBUX": {
-    "close": 105.4,
-    "date": "2026-12-23",
+    "close": 106.66,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 105.4,
-        "date": "2026-12-23"
+        "close": 106.66,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 105.4,
+        "close": 106.66,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "SLM": {
-    "close": 15.22,
-    "date": "2026-12-23",
+    "close": 15.52,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 15.22,
-        "date": "2026-12-23"
+        "close": 15.52,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 15.22,
+        "close": 15.52,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "T": {
-    "close": 24.18,
-    "date": "2026-12-23",
+    "close": 24.44,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 24.18,
-        "date": "2026-12-23"
+        "close": 24.44,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 24.18,
+        "close": 24.44,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "TSN": {
-    "close": 63.1,
-    "date": "2026-12-23",
+    "close": 63.68,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 63.1,
-        "date": "2026-12-23"
+        "close": 63.68,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 63.1,
+        "close": 63.68,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "TTWO": {
-    "close": 211.3,
-    "date": "2026-12-23",
+    "close": 211.25,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 211.3,
-        "date": "2026-12-23"
+        "close": 211.25,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 211.3,
+        "close": 211.25,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "TU": {
-    "close": 9.97,
-    "date": "2026-12-23",
+    "close": 10.07,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 9.97,
-        "date": "2026-12-23"
+        "close": 10.07,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 9.97,
+        "close": 10.07,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "TXT": {
-    "close": 82.39,
-    "date": "2026-12-23",
+    "close": 82.41,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 82.39,
-        "date": "2026-12-23"
+        "close": 82.41,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 82.39,
+        "close": 82.41,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "VMC": {
-    "close": 283.45,
-    "date": "2026-12-23",
+    "close": 286.24,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 283.45,
-        "date": "2026-12-23"
+        "close": 286.24,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 283.45,
+        "close": 286.24,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "VST": {
-    "close": 147.92,
-    "date": "2026-12-23",
+    "close": 148.74,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 147.92,
-        "date": "2026-12-23"
+        "close": 148.74,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 147.92,
+        "close": 148.74,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "WDC": {
-    "close": 362.62,
-    "date": "2026-12-23",
+    "close": 359.77,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 362.62,
-        "date": "2026-12-23"
+        "close": 359.77,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 362.62,
+        "close": 359.77,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "WPM": {
-    "close": 135.53,
-    "date": "2026-12-23",
+    "close": 136.91,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 135.53,
-        "date": "2026-12-23"
+        "close": 136.91,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 135.53,
+        "close": 136.91,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "YUM": {
-    "close": 165.73,
-    "date": "2026-12-23",
+    "close": 167.88,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 165.73,
-        "date": "2026-12-23"
+        "close": 167.88,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 165.73,
+        "close": 167.88,
         "marketStatus": "POST_MKT"
       }
     ]
   },
   "ZETA": {
-    "close": 36.8,
-    "date": "2026-12-23",
+    "close": 37.25,
+    "date": "2026-12-24",
     "sources": [
       {
         "name": "yahoo-chart-api",
-        "close": 36.8,
-        "date": "2026-12-23"
+        "close": 37.25,
+        "date": "2026-12-24"
       },
       {
         "name": "cnbc-quote-api",
-        "close": 36.8,
+        "close": 37.25,
         "marketStatus": "POST_MKT"
       }
     ]
   }
 };
-const WATCH_PRICES_META = { generatedAt: "2026-12-24T00:00:47.807Z", staleDays: 4, skipped: [] };
+const WATCH_PRICES_META = { generatedAt: "2026-12-26T00:06:14.161Z", staleDays: 4, skipped: [] };

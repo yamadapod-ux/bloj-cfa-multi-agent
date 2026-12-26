@@ -1,12 +1,40 @@
 {
   "status": "DATA_NOT_AVAILABLE",
-  "generatedAt": "2026-12-23T11:00:12.879Z",
+  "generatedAt": "2026-12-26T00:00:38.955Z",
   "marketOpen": true,
-  "note": "ตลาดยังเปิดอยู่ (curmktstatus=REG_MKT) และวันที่ของ 2 แหล่งไม่ตรงกัน — yahoo prev-close date=2026-12-18, cnbc last_time=2026-12-22 (คาดวันปิดก่อนหน้า=2026-12-21)",
+  "note": "ตลาดยังเปิดอยู่ — 2 แหล่งต่างกันเกิน 2% เทียบ previousDayClosing — spxDiffPct=0.00, vixDiffPct=5.48",
   "raw": {
-    "yahooSpxDate": "2026-12-18",
-    "cnbcLastTime": "2026-12-22",
-    "expectedPrevClose": "2026-12-21"
+    "spxPick": {
+      "close": 7378.44,
+      "date": "2026-12-23",
+      "pctChangeDay": 0.82
+    },
+    "vixPick": {
+      "close": 15.68,
+      "date": "2026-12-23",
+      "pctChangeDay": -9.63
+    },
+    "cnbc": {
+      "spx": {
+        "last": 7430.93,
+        "previousDayClosing": 7378.44,
+        "yrHi": 7844.52,
+        "yrHiDate": "2026-10-06",
+        "changePct": 0.71,
+        "marketStatus": "REG_MKT",
+        "time": "2026-12-24"
+      },
+      "vix": {
+        "last": 14.82,
+        "previousDayClosing": 14.82,
+        "yrHi": 40.03,
+        "yrHiDate": "11/20/2026",
+        "changePct": null,
+        "marketStatus": "REG_MKT",
+        "time": "2026-12-24"
+      },
+      "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=.SPX|.VIX&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1"
+    }
   },
   "referenceHighCarryForward": {
     "value": 7844.52,
