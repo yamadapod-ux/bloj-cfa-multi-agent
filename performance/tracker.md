@@ -1359,7 +1359,6 @@ Cash $6,894.47 → **$7,143.33** (69.5%). Positions 7 → **6**. Total value ~$1
 > ⚠️ **Cadence Gap Flag (updated 2026-08-21, PARTIALLY RESOLVED 2026-09-04 — see Week 2026-W36 entry below):** Week 2026-W24 (Jun 9-15) ยังคงสถานะ "IN PROGRESS" และไม่มี weekly report ถูกสร้างสำหรับ W25-W34 (Jun 16 – Aug 21) แม้จะมี analysis ใหม่เกิดขึ้นต่อเนื่อง (TOST 2026-06-17, CRDO 2026-07-06, WPM 2026-07-12, PGR 2026-07-22, DXCM 2026-07-29, ABBV 2026-08-02, ETN 2026-08-05, VRT 2026-08-05, ICE 2026-08-10, NET 2026-08-10, ACGL re-analysis 2026-08-18, TDG 2026-08-18, VEEV re-analysis 2026-08-20, **SHOP 2026-08-21**) — เป็นหลายสัปดาห์ที่ไม่มี weekly output ตาม Vera Protocol บังคับ ("ห้าม run experiment โดยไม่มี Vera output") ควร escalate ให้ Charlie/CIO ทราบและพิจารณาให้ Vera ออก catch-up weekly/quarterly report ครอบคลุมช่วง Jun 16 – Aug 21 ในรอบถัดไป (นอกขอบเขต session นี้ — บันทึกเฉพาะ SHOP entry สำหรับตอนนี้). **เพิ่มเติม:** RDDT stop loss breach ครั้งแรก (2026-08-01, resolved 2026-08-04), NOW STRONG SELL territory ครั้งแรก (2026-08-09, resolved 2026-08-18), GOOGL stopDist หลุดต่ำกว่า 10% ครั้งแรก (2026-08-18), REGN + RDDT STRONG SELL territory (2026-08-18) ยังไม่มี weekly report ครอบคลุมด้วยเช่นกัน — สมควรมีความสำคัญสูงในรอบ catch-up ถัดไป
 
 ### Week 2026-W36 (Sept 4, 2026) — COMPLETE (cadence resumed after ~4-week gap)
-- **Alpha (fully verified, full remark):** Portfolio +5.14% vs S&P 500 +4.71% (2026-09-03 close 7,747.71) → **Alpha +0.42%** — positive but narrower than the provisional +1.56% recorded at RDDT-exit execution time (which only refreshed RDDT's price, not the other 6 tickers or S&P — see full explanation in `weekly_2026-W36.md` § 1)
 - **RDDT full exit confirmed:** lifetime realized -$63.81 on $527.82 cost basis (3sh) — TRIM 33% (-$28.13, 09-01) + FULL EXIT (-$35.68, 09-03). Portfolio now 7 positions: ADBE, NOW(1sh), GOOGL, CRM, REGN(0.42sh), ACN(1.4sh), ADSK
 - **Stop loss flag:** GOOGL stopDist 9.48% — 4th consecutive review under 10% (Aug18→Aug22→Aug31→Sep3), core business intact, no Thesis Invalidation
 - **FV Maintenance:** 6 of 7 open positions carry ≥1 unresolved Re-Analysis Trigger (only NOW is current, fvVerifiedDate 2026-08-24) — CRM (Trigger #1+#4, earnings 8/26 unmodeled) and ADSK (Trigger #1, earnings 8/27 unmodeled) specifically flagged pending per CIO instruction, alongside ADBE/GOOGL/REGN/ACN already flagged
@@ -1429,3 +1428,16 @@ Cash $6,894.47 → **$7,143.33** (69.5%). Positions 7 → **6**. Total value ~$1
 ### Week 2026-W17 (Apr 21–27, 2026) — Initial Sessions
 - Analyses: NVDA, CCJ, HIMS, TMDX, AVGO v1
 - Portfolio inception — no capital deployed yet
+
+---
+
+### Week 2026-W53 (Dec 28, 2026) — COMPLETE (regular weekly cadence)
+- **Alpha:** **-0.25%** (inception-to-date, mark 2026-12-24: portfolio +0.18% vs S&P 500 +0.43% [7,398.93 → 7,430.93]) — negative but noise-level (Pre-commitment Rule: alpha < 0 in one quarter = no action). Portfolio.js did **not** re-mark after 12-24 (Dec 25-28 no new print), so this is the last available mark, not a new close
+- **Positions:** 5 open (NOW 1sh, CRM 3sh, REGN 0.42sh, ADSK 1.2sh, ALLY 2.76sh) = $1,359.02 of $10,017.73 (13.56% deployed / 86.43% cash); ADBE full exit 2026-12-15 (-$168.38, -17.04%) already closed
+- **Trades:** 0 (no price re-mark in the week — stale price note recorded above)
+- **Stop proximity:** NOW stopDist -13.70% (breached, held per ACT-0014 through 2026-12-31); CRM 8.20% 🟡 watch (closest to 10% threshold) — no new breaches
+- **FV Maintenance:** CRM oldest FV 2026-09-11 = 104 days, unresolved; NOW/REGN 54 days; ADSK 23 days; ALLY 33 days — only CRM carries a formal Trigger #1 (earnings unmodeled)
+- **Ledger:** `actions.js check` 2026-12-28 → 8 open / 0 overdue / 0 due today / 0 CIO-owned. ACT-0059 closed as done (SLM 12-24 was already resolved before the re-run); ACT-0060 (CRM live SLM re-verify, due 2027-01-09) kept open with a status note — I will not close an item whose owner is mid-task. CRM model files exist on disk (`crm_2026-12-19/20`, `agent_notes/emma/2026-12-20_CRM_model.py`) but no formal .md write-up with closing signature, so ACT-0060 stays open
+- **Inter-file consistency:** Atlas regime record 12-24 == portfolio.js `macroRegime` + `regimeMultiplier` 0.75 ✅; summary fields re-verified (cash $8,658.71 + invested $1,359.02 = $10,017.73) ✅
+- **Data quality flag for Leo:** portfolio.js summary still carries `alpha: -0.25` and 12-24 prices after 4 days without a re-mark — dashboard will show stale numbers until Max's next Portfolio Review
+- See `performance/weekly_2026-W53.md` for full detail
