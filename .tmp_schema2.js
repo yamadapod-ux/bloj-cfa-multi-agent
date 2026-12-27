@@ -1,0 +1,11 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = __dirname;
+const code = fs.readFileSync(root + '/dashboard/portfolio.js', 'utf8') + '\n;this.__P=PORTFOLIO;';
+const sb = {}; vm.createContext(sb); vm.runInContext(code, sb);
+const p = sb.__P;
+const e = p.dataIntegrityLog.find(x => x.date === '2026-12-24');
+console.log('12/24 entry fields:', Object.keys(e));
+console.log('12/21 entry fields:', Object.keys(p.dataIntegrityLog.find(x => x.date === '2026-12-21')));
+console.log('\n=> 12/24 entry has ticker+severity (proper), 12/21 has action (legacy).');
+console.log('   The 12/24 entry is schema-correct. Good.');

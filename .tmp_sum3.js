@@ -1,0 +1,11 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = __dirname;
+const code = fs.readFileSync(root + '/dashboard/portfolio.js', 'utf8') + '\n;this.__P=PORTFOLIO;';
+const sb = {}; vm.createContext(sb); vm.runInContext(code, sb);
+const p = sb.__P;
+console.log('priceSourceNote:', p.summary.priceSourceNote);
+console.log('\nmacroRegime:', p.summary.macroRegime);
+console.log('\nregimeMultiplier:', p.summary.regimeMultiplier);
+console.log('\nlastTradeAction:', p.summary.lastTradeAction);
+console.log('\n_cashYieldNote_20261220:', (p.summary._prevCashYieldNote_20261220 || '').slice(0, 200));

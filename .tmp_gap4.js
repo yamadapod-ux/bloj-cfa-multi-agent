@@ -1,0 +1,13 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = __dirname;
+const n = fs.readFileSync(root + '/dashboard/news.js', 'utf8');
+const sb2 = {}; vm.createContext(sb2); vm.runInContext(n + '\n;this.__N=NEWS;', sb2);
+const arr = sb2.__N;
+const byDate = {};
+for (const x of arr) byDate[x.date] = (byDate[x.date] || 0) + 1;
+console.log('entries per date, 2026-11-20+:');
+Object.keys(byDate).sort().reverse().filter(d => d >= '2026-11-20').forEach(d => console.log(' ', d, byDate[d]));
+console.log('\nmax date:', arr.map(x => x.date).sort().pop());
+console.log('\nGap: 12/21-12/25 = 0 entries despite 4 sessions of real news (ACCESS-1, NOW/CRM alerts, ADSK upgrade, ALLY PT, Trump signing intent).');
+console.log('NEWS_LAST_UPDATED = 2026-12-21 07:00 but the newest actual entry is 12-20 -> the constant is 1 day ahead of data.');

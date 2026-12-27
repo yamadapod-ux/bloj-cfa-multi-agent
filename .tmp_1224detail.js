@@ -1,0 +1,13 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = __dirname;
+const code = fs.readFileSync(root + '/dashboard/portfolio.js', 'utf8') + '\n;this.__P=PORTFOLIO;';
+const sb = {}; vm.createContext(sb); vm.runInContext(code, sb);
+const p = sb.__P;
+const e = p.dataIntegrityLog.find(x => x.date === '2026-12-24');
+console.log('severity:', e.severity);
+console.log('\n=> severity says ROUTINE, no new items. Consistent with check-triggers fired 0.');
+console.log('\nNow the key question: does the 12/24 DIL mention news.js unchanged?');
+console.log(e.issue.includes('news.js unchanged'));
+console.log('\nAnd does it mention positions update?');
+console.log(e.issue.includes('positions re-priced') ? 'yes (re-priced in DIL text only)' : 'no');

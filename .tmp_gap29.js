@@ -1,0 +1,27 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = __dirname;
+const n = fs.readFileSync(root + '/dashboard/news.js', 'utf8');
+const sb2 = {}; vm.createContext(sb2); vm.runInContext(n + '\n;this.__N=NEWS;', sb2);
+const arr = sb2.__N;
+// Confirm which 12/22-12/24 events are material enough to log per the HIGH-IMPACT bar
+console.log('=== HIGH-IMPACT test for 12/22-12/24 events ===');
+console.log('\n1) REGN 12/22 ACCESS-1 readout');
+console.log('   - Clinical/pivotal readout, co-primary met, non-inferiority, BLA planned 2027.');
+console.log('   - Not an approval. Position 4.40% weight, conviction 7.5.');
+console.log('   - Bar: "new HIGH-IMPACT" — a Phase 3 readout that de-risks a 2027 filing is material to a pharma thesis.');
+console.log('   - Verdict: arguably HIGH-IMPACT (new binary catalyst resolved in our favor). Not logged.\n');
+console.log('2) ADSK 12/24 upgrade to Buy');
+console.log('   - Rating action on held name; 25 Buy / 4 Hold; avg PT $315.73 vs price $218.67.');
+console.log('   - PT is far above price but no specific PT change given per-firm.');
+console.log('   - Bar: rating action / PT >15%. A "upgrade to Buy" from Hold-equivalent is a rating action.');
+console.log('   - Verdict: should be logged (similar to 11/13 Loop Capital upgrade). Not logged.\n');
+console.log('3) NOW/CRM 12/22-12/23 alerts');
+console.log('   - Investor alerts from Rosen/Hagens Berman/Pomerantz. No new lawsuit filed (Pomerantz: none as of 12/9).');
+console.log('   - The 12/16 entry already covers the NOW class action; these are follow-up notices.');
+console.log('   - Verdict: routine, not high-impact. OK not logged.\n');
+console.log('4) NVDA 12/24 Trump signing intent');
+console.log('   - No position. Bill not signed; date unspecified. Market reaction muted (NVDA slightly higher).');
+console.log('   - Verdict: not high-impact (binary unresolved, no position). OK not logged.');
+console.log('\n=> 2 of 6 candidates should have been logged: REGN ACCESS-1 and ADSK upgrade.');
+console.log('   The 12/24 DIL claim "0 NEW HIGH-IMPACT items" is therefore too generous for REGN/ADSK.');

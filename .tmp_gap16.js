@@ -1,0 +1,13 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = __dirname;
+const n = fs.readFileSync(root + '/dashboard/news.js', 'utf8');
+const sb2 = {}; vm.createContext(sb2); vm.runInContext(n + '\n;this.__N=NEWS;', sb2);
+const arr = sb2.__N;
+console.log('last 6 entries by array order:');
+for (const x of arr.slice(-6)) console.log(' ', x.date, x.category, x.impact, '|', (x.headline || '').slice(0, 160));
+console.log('\nArray is NOT date-sorted: last entries are 11/02 while max date is 12/20.');
+console.log('=> The newest entry (12/20) is elsewhere in the array.');
+console.log('\nindex of 12/20 entry:', arr.findIndex(x => x.date === '2026-12-20'));
+console.log('total entries:', arr.length);
+console.log('\n=> So appending 12/22-12/24 should go at the END of the array (or front — check dashboard convention).');

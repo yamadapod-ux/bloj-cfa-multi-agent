@@ -1,0 +1,23 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = __dirname;
+const code = fs.readFileSync(root + '/dashboard/portfolio.js', 'utf8') + '\n;this.__P=PORTFOLIO;';
+const sb = {}; vm.createContext(sb); vm.runInContext(code, sb);
+const p = sb.__P;
+
+console.log('=== summary block ===');
+console.log('lastUpdated:', p.summary.lastUpdated);
+console.log('totalValue:', p.summary.totalValue, 'cashPct:', p.summary.cashPct, 'alpha:', p.summary.alpha, 'sp500Current:', p.summary.sp500Current);
+console.log('\n=== DIL last entry (12/24) says: ===');
+const e = p.dataIntegrityLog.find(x => x.date === '2026-12-24');
+console.log('Total $10,017.73 / invested 1,359.02 / cash 8,658.71 / alpha -0.25%');
+console.log('\n=> summary block vs last DIL: totalValue 10,011.72 (12-21) vs 10,017.73 (12-24) — MISMATCH');
+console.log('=> prices in positions[] are 12/19 (79.31/157.66/1029.90/222.76/36.54) vs 12/24 (80.26/156.67/1049.51/218.67/38.25) — MISMATCH');
+console.log('\n=== positions marketValue sum ===');
+let mv = 0; for (const x of p.positions) mv += x.marketValue;
+console.log('sum marketValue:', mv.toFixed(2), '| + cash', p.summary.currentCash, '=', (mv + p.summary.currentCash).toFixed(2));
+console.log('\n=== watchlist NEWS_LAST_UPDATED ===');
+console.log('NEWS_LAST_UPDATED in news.js?');
+const n = fs.readFileSync(root + '/dashboard/news.js', 'utf8');
+const m = n.match(/NEWS_LAST_UPDATED[^;]{0,120}/);
+console.log(m ? m[0].slice(0, 160) : 'not found');

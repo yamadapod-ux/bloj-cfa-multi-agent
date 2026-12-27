@@ -1,0 +1,13 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = __dirname;
+const code = fs.readFileSync(root + '/dashboard/portfolio.js', 'utf8') + '\n;this.__P=PORTFOLIO;';
+const sb = {}; vm.createContext(sb); vm.runInContext(code, sb);
+const p = sb.__P;
+const e = p.dataIntegrityLog.find(x => x.date === '2026-12-24');
+console.log('12/24 entry keys:', Object.keys(e));
+console.log('12/24 ticker:', e.ticker, 'severity:', e.severity);
+console.log('\n12/21 entries keys:', Object.keys(p.dataIntegrityLog.find(x => x.date === '2026-12-21')));
+console.log('\n=> 12/24 is schema-correct (date,ticker,issue,severity).');
+console.log('   The 12/21 entries use legacy action field and have no severity.');
+console.log('   2 entries with only date,issue,ticker are older schema variants.');

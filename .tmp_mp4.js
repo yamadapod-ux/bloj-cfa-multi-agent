@@ -1,0 +1,10 @@
+const fs = require('fs');
+const root = __dirname;
+const s1 = fs.readFileSync(root + '/data/market_pulse.json', 'utf8');
+const s2 = fs.readFileSync(root + '/data/market_pulse.json.bak', 'utf8');
+console.log('bak exists:', fs.existsSync(root + '/data/market_pulse.json.bak'));
+const g = (s) => { try { return JSON.parse(s); } catch (e) { return { err: e.message }; } };
+console.log('\ncurrent:', JSON.stringify(g(s1)).slice(0, 300));
+if (fs.existsSync(root + '/data/market_pulse.json.bak')) console.log('bak:', JSON.stringify(g(s2)).slice(0, 300));
+console.log('\nall files in data/:');
+for (const f of fs.readdirSync(root + '/data')) console.log(' ', f, fs.statSync(root + '/data/' + f).size);

@@ -1,0 +1,18 @@
+const fs = require('fs');
+const root = __dirname;
+const j = JSON.parse(fs.readFileSync(root + '/data/market_pulse.json', 'utf8'));
+const r = j.raw;
+const vixNow = r.cnbc.vix.last;
+const spxNow = r.cnbc.spx.last;
+const refHigh = r.cnbc.spx.yrHi;
+const below = (1 - refHigh / spxNow) * 100;
+console.log('12/24: SPX', spxNow, 'VIX', vixNow, 'belowRef', below.toFixed(2) + '%');
+console.log('Check-3 predicates on the TRUE 12/24 close:');
+console.log('  VIX > 30 ?', vixNow > 30);
+console.log('  belowRef >= 10 ?', below >= 10);
+console.log('  dayChange <= -3 ?', r.cnbc.spx.changePct <= -3);
+console.log('=> fired =', (vixNow > 30 || below >= 10 || r.cnbc.spx.changePct <= -3));
+console.log('\nSo today the market pulse is NORMAL, and the only reason check 3 is blind is the');
+console.log('false DATA_NOT_AVAILABLE block from CNBC prevDayClosing == last.');
+console.log('\nObserved VIX sequence: 12/21 17.00, 12/22 17.35, 12/23 15.68, 12/24 14.82');
+console.log('That is a steady grind down, consistent with a risk-on tape, not a crash.');

@@ -1,0 +1,12 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = __dirname;
+const code = fs.readFileSync(root + '/dashboard/portfolio.js', 'utf8') + '\n;this.__P=PORTFOLIO;';
+const sb = {}; vm.createContext(sb); vm.runInContext(code, sb);
+const p = sb.__P;
+const ally = p.positions.find(x => x.ticker === 'ALLY');
+console.log('ALLY tranche field:', ally.tranche);
+console.log('ALLY tranches:', JSON.stringify(ally.tranches));
+console.log('\nALLY has tranches[0].tranche = D5');
+console.log('=> tranche field on the position object is undefined but tranches[0].tranche is D5.');
+console.log('   Inconsistent field naming, but data is there.');

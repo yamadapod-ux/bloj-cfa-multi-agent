@@ -1,0 +1,11 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = __dirname;
+const n = fs.readFileSync(root + '/dashboard/news.js', 'utf8');
+const sb2 = {}; vm.createContext(sb2); vm.runInContext(n + '\n;this.__N=NEWS;', sb2);
+const arr = sb2.__N;
+const ally = arr.filter(x => (x.tickers || []).includes('ALLY'));
+console.log('ALLY entries:', ally.length);
+console.log('Any ALLY:', arr.filter(x => JSON.stringify(x).includes('ALLY')).length);
+console.log('\n=> ALLY has zero entries in news.js, yet there were 12/21 Truist PT cut and 12/8 JP Morgan/Piper initiations.');
+console.log('   Those are <15% PT changes or initiations, so not HIGH-IMPACT. Acceptable.');

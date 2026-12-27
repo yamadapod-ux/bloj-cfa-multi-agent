@@ -1,0 +1,18 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = __dirname;
+const code = fs.readFileSync(root + '/dashboard/portfolio.js', 'utf8') + '\n;this.__P=PORTFOLIO;';
+const sb = {}; vm.createContext(sb); vm.runInContext(code, sb);
+const p = sb.__P;
+const sorted = [...p.performanceHistory].sort((a, b) => a.date.localeCompare(b.date));
+const last = sorted[sorted.length - 1];
+console.log('last perf row:', last.date, last.portfolioValue);
+console.log('\n12/24 DIL total:', 10017.73);
+console.log('diff vs last perf row:', (10017.73 - last.portfolioValue).toFixed(2));
+console.log('\n12/24 DIL says "Total $10,017.73 (+0.18% total return)"');
+console.log('12/21 perf says returnPct', last.returnPct);
+console.log('=> 12/24 would add a row at 10,017.73 / +0.18% / alpha -0.25%. Absent.');
+console.log('\nAlso check priceAudit / tradeLog for 12/24:');
+console.log('tradeLog last date:', p.tradeLog[p.tradeLog.length - 1].date);
+console.log('priceAudit last date:', p.priceAudit[p.priceAudit.length - 1].analysisDate);
+console.log('\n=> No 12/24 trade (correct, NO trades) and no new priceAudit entry.');

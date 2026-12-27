@@ -1,0 +1,11 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = __dirname;
+const n = fs.readFileSync(root + '/dashboard/news.js', 'utf8');
+const sb2 = {}; vm.createContext(sb2); vm.runInContext(n + '\n;this.__N=NEWS;', sb2);
+const arr = sb2.__N;
+console.log('entries dated 12/15+:', arr.filter(x => x.date >= '2026-12-15').map(x => x.date + ' ' + x.impact).join(' | '));
+console.log('\nNote: 12/17, 12/16, 12/15 have entries; 12/18-12/25 have none.');
+console.log('12/18-19 weekend, 12/21 Monday pre-market (no close), 12/22-24 trading days.');
+console.log('So the missing sessions are 12/22 (ACCESS-1), 12/23 (NOW/CRM alerts), 12/24 (ADSK upgrade, Trump signing).');
+console.log('=> 3 trading days of news unlogged, not 4. 12/21 is a pre-market Monday with no close.');

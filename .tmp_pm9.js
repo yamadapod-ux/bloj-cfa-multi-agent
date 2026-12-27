@@ -1,0 +1,10 @@
+const fs = require('fs');
+const root = __dirname;
+const pm = fs.readFileSync(root + '/portfolio/positions.md', 'utf8');
+const re = /## 📊 Portfolio Review — 2026-12-(\d\d)/g;
+let m, found = [];
+while ((m = re.exec(pm))) found.push(m[0]);
+console.log('Dec 2026 sections:');
+console.log(found.join('\n'));
+console.log('\nlast 2000 chars of file:');
+console.log(pm.slice(-2000));

@@ -1,0 +1,13 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = __dirname;
+const n = fs.readFileSync(root + '/dashboard/news.js', 'utf8');
+const sb2 = {}; vm.createContext(sb2); vm.runInContext(n + '\n;this.__N=NEWS;', sb2);
+const arr = sb2.__N;
+const now = arr.filter(x => (x.tickers || []).includes('NOW'));
+const crm = arr.filter(x => (x.tickers || []).includes('CRM'));
+console.log('NOW entries:', now.length, '| dates:', now.map(x => x.date).join(', '));
+console.log('CRM entries:', crm.length, '| dates:', crm.map(x => x.date).join(', '));
+console.log('\n12/22-12/24 alerts (Hagens Berman 12/22, Rosen 12/23, Pomerantz 12/23) are investigation notices,');
+console.log('not new filings or PT changes. So 0 new HIGH-IMPACT for NOW/CRM is defensible.');
+console.log('\nBut ADSK upgrade and REGN ACCESS-1 readout are NEW substantive catalysts and are unlogged.');

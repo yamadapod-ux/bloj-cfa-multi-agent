@@ -1,0 +1,12 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = __dirname;
+const code = fs.readFileSync(root + '/dashboard/portfolio.js', 'utf8') + '\n;this.__P=PORTFOLIO;';
+const sb = {}; vm.createContext(sb); vm.runInContext(code, sb);
+const p = sb.__P;
+const arr = p.performanceHistory;
+const sorted = [...arr].sort((a, b) => a.date.localeCompare(b.date));
+console.log('sorted last 6:');
+for (const h of sorted.slice(-6)) console.log(' ', h.date, h.portfolioValue, '|', (h.note || '').slice(0, 120));
+console.log('\n=> sorted by date, last is', sorted[sorted.length - 1].date);
+console.log('   => performanceHistory has NO entry after 12/21. The 12/24 review did not append one.');

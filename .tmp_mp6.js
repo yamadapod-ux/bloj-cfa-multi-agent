@@ -1,0 +1,14 @@
+const fs = require('fs');
+const root = __dirname;
+const j = JSON.parse(fs.readFileSync(root + '/data/market_pulse.json', 'utf8'));
+console.log('status:', j.status);
+console.log('generatedAt:', j.generatedAt);
+console.log('marketOpen:', j.marketOpen);
+console.log('note:', j.note);
+console.log('has sp500 key:', !!j.sp500, '| has vix key:', !!j.vix);
+console.log('raw keys:', Object.keys(j.raw || {}));
+const now = new Date();
+console.log('\nnow UTC:', now.toISOString());
+console.log('now Bangkok:', new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(now));
+const g = new Date(j.generatedAt);
+console.log('generatedAt diff (min):', Math.round((now - g) / 60000));

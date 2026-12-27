@@ -1,0 +1,11 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = __dirname;
+const code = fs.readFileSync(root + '/dashboard/portfolio.js', 'utf8') + '\n;this.__P=PORTFOLIO;';
+const sb = {}; vm.createContext(sb); vm.runInContext(code, sb);
+const p = sb.__P;
+const r = p.summary.regimeMultiplier;
+console.log('regimeMultiplier:', r);
+console.log('=> 0.75 corresponds to TRANSITIONAL-CAUTIOUS (per CLAUDE.md table: RISK-ON 1.0x, TC 0.75x, RISK-OFF 0.5x).');
+console.log('   Even though 12/19 record is TC and conditions for RISK-ON are now met (VIX<20 x3, HY 355bp, 2s10s +17bp).');
+console.log('   If Atlas re-calls RISK-ON: multiplier should go 0.75 -> 1.0, cash floor 25% -> 10%, Force Deploy re-activates.');

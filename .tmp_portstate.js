@@ -1,0 +1,11 @@
+const fs = require('fs'), vm = require('vm');
+const root = __dirname;
+const code = fs.readFileSync(root + '/dashboard/portfolio.js', 'utf8') + '\n;this.__P = PORTFOLIO;';
+const sb = {}; vm.createContext(sb); vm.runInContext(code, sb);
+const p = sb.__P;
+console.log('portfolio.js date keys:', p.dataIntegrityLog.map(e => e.date).filter(d => d >= '2026-12-01').join(' | '));
+console.log('\npositions summary:');
+for (const x of p.positions) console.log(' ', x.ticker, x.status, 'price', x.currentPrice, 'weight', x.weightPct, 'regimeException', x.regimeException);
+console.log('\nsummary:', JSON.stringify(p.summary, null, 1).slice(0, 1200));
+console.log('\nlast 3 DIL entries:');
+for (const e of p.dataIntegrityLog.slice(-3)) console.log(' ', JSON.stringify(e).slice(0, 400));

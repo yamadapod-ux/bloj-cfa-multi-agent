@@ -1,0 +1,14 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = __dirname;
+const code = fs.readFileSync(root + '/dashboard/portfolio.js', 'utf8') + '\n;this.__P=PORTFOLIO;';
+const sb = {}; vm.createContext(sb); vm.runInContext(code, sb);
+const p = sb.__P;
+const last = p.dataIntegrityLog[p.dataIntegrityLog.length - 1];
+console.log('last DIL entry date:', last.date);
+console.log('last DIL severity:', last.severity);
+console.log('positions[] priceUpdated:', p.positions.map(x => x.priceUpdated).join(', '));
+console.log('summary.lastUpdated:', p.summary.lastUpdated);
+console.log('\n=> DIL last 12-24 but positions/summary stale at 12-19/12-21.');
+console.log('=> check-triggers reads positions[] stopDistancePct (12/19) so NOW stopDist is -14.72 (12/19), not -13.70 (12/24).');
+console.log('=> The 12/24 review wrote the DIL entry but did not update positions[] or summary — a partial write.');
