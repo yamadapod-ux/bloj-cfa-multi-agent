@@ -1045,4 +1045,4 @@ const WATCH_PRICES = {
     ]
   }
 };
-const WATCH_PRICES_META = { generatedAt: "2026-12-26T00:06:14.161Z", staleDays: 4, skipped: [] };
+const WATCH_PRICES_META = { generatedAt: "2026-12-27T00:00:43.689Z", staleDays: 4, skipped: [] };

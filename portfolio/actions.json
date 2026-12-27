@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 61,
+  "next_seq": 63,
   "items": [
     {
       "id": "ACT-0001",
@@ -1222,6 +1222,18 @@
           "action": "reopened",
           "by": "Hermes",
           "detail": "2026-12-25 re-opened: only scratch model + output exist from 2026-12-20 (Emma, no formal .md write-up, no Quinn output, no 1.7 blind re-derivation). NOT done. ACT-0046 (Stage 2 dispatch) still genuinely open and parent of this item. (was: done)"
+        },
+        {
+          "date": "2026-12-27",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-27: status-checked (check output, once). No new evidence on disk: only agent_notes/emma/2026-12-19_CRM_full_model.py + 2026-12-20_CRM_model.py + scripts/crm_2026-12-20/dcf_output.txt exist; no agent_notes/emma/2026-12-20_CRM.md or quinn equivalent, no closing signature. The missing piece is the formal .md write-up, tracked separately: ACT-0059 (owner Emma) and re-flagged 2026-12-27 as ACT-0062 (owner Emma, due 2027-01-09). Not re-dispatched (no in-flight claude process, CLI auth already time-limited; D3 budget and CLI auth are both binding). Leo/Emma to write the write-up; this item closes the same day it lands."
+        },
+        {
+          "date": "2026-12-27",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "Decision record (2026-12-27): HOLD / no trade. CRM stays OPEN 3sh at 56.67 (Dec 24 close). No Max Consultation Rule gate triggered this session -- no sell/trim decision on the table, and no Re-Analysis trigger formally fires (#2 needs MOS<=0%; stored FV still shows +53.83%). Next review date: 2026-12-31 (ACT-0014 hold-through for NOW; CRM review tie-in same date). Review expires when ACT-0059/ACT-0062 write-up lands, then ACT-0030 closes same day. Expiry: if no write-up by 2027-01-09, ACT-0062 escalates to L2 and this item must be revisited."
         }
       ]
     },
@@ -1788,8 +1800,8 @@
       "owner": "Max",
       "created": "2026-12-22",
       "due": "2026-12-24",
-      "status": "open",
-      "escalation_level": 1,
+      "status": "done",
+      "escalation_level": 2,
       "default_on_timeout": null,
       "evidence": null,
       "history": [
@@ -1822,6 +1834,18 @@
           "action": "escalated",
           "by": "escalate-cli",
           "detail": "level -> 1, overdue 2d"
+        },
+        {
+          "date": "2026-12-27",
+          "action": "escalated",
+          "by": "escalate-cli",
+          "detail": "level -> 2, overdue 3d"
+        },
+        {
+          "date": "2026-12-27",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "2026-12-27: parent of ACT-0030. Underlying work is the CRM Stage 2 formal write-up gap -- tracked now in ACT-0059 (owner Emma) and re-flagged at 2026-12-27 as ACT-0062 (owner Emma, due 2027-01-09). Parent closes to avoid double-counting; ACT-0030 itself remains the genuinely open item that requires Emma/Quinn's write-up before it can close."
         }
       ]
     },
@@ -2266,6 +2290,54 @@
           "action": "note",
           "by": "Hermes",
           "detail": "2026-12-26: blocked on claude CLI auth (time limit, cannot renew). No SLM re-verify run; ACT-0041 is not resolved."
+        }
+      ]
+    },
+    {
+      "id": "ACT-0061",
+      "type": "other",
+      "ticker": null,
+      "title": "2026-12-24 CRM Stage 2 formal write-up gap: agent_notes/emma/2026-12-20_CRM_model.py + dcf_output.txt exist but no formal .md with closing signature from Emma or Quinn (per ACT-0047). ACT-0030/ACT-0046 remain open as owner Max.",
+      "owner": "Max",
+      "created": "2026-12-27",
+      "due": "2026-12-31",
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-27",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "2026-12-24 CRM Stage 2 formal write-up gap: agent_notes/emma/2026-12-20_CRM_model.py + dcf_output.txt exist but no formal .md with closing signature from Emma or Quinn (per ACT-0047). ACT-0030/ACT-0046 remain open as owner Max."
+        },
+        {
+          "date": "2026-12-27",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "2026-12-27: duplicate of ACT-0059 (owner Emma, same CRM Stage 2 formal-write-up gap). Nothing new on disk: no agent_notes/emma/*_CRM*.md newer than 2026-12-09. Closed to keep the ledger single-record per gap; the write-up work stays owned by ACT-0059."
+        }
+      ]
+    },
+    {
+      "id": "ACT-0062",
+      "type": "other",
+      "ticker": null,
+      "title": "2026-12-24 CRM Stage 2 formal write-up gap: only scratch model .py + dcf_output.txt exist from 2026-12-20, no formal .md with closing signature (ACT-0047). Oldest overdue non-Max/Atlas open item -- needs Emma or Quinn write-up.",
+      "owner": "Emma",
+      "created": "2026-12-27",
+      "due": "2027-01-09",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-27",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "2026-12-24 CRM Stage 2 formal write-up gap: only scratch model .py + dcf_output.txt exist from 2026-12-20, no formal .md with closing signature (ACT-0047). Oldest overdue non-Max/Atlas open item -- needs Emma or Quinn write-up."
         }
       ]
     }

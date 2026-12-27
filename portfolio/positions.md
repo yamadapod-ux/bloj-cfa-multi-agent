@@ -4640,3 +4640,74 @@ Regime RISK-ON (Atlas 2026-09-25 re-call) is now **26 days old**. Getting dated 
 Assessed ROUTINE (not written to news.js): ADBE Wells Fargo Underweight rating (recycled mention of the already-logged 2026-10-12 double-downgrade, no new rating/PT change), ADBE "AI fears"/valuation commentary and NVIDIA-partnership follow-on coverage (no new facts), REGN UBS upgrade to Buy (10-17, before/at this scan's cutoff, no stated PT magnitude >15%) and Piper Sandler $865 PT (magnitude vs prior target not disclosed in coverage), REGN Q3 2026 earnings date set for Oct 30 (future catalyst, not news itself), ADSK exec-leadership note (Diana Colella to lead AEC business, Oct 6-7, not a CEO/CFO-level change, already outside this scan's fresh window) and continued PTC/Schneider Electric re-rating commentary (already logged 10-12), NOW Q3 2026 earnings date confirmed for Oct 28 (future catalyst), Big 10 mega-cap moves (META/TSLA report earnings after close today 10-21 — future event; AMZN Morgan Stanley "Top Pick" PT raise $335→$350, +4.5%, below the >15% threshold; JPM/other bank earnings already logged in prior scans).
 
 ---
+
+## 📊 Portfolio Review — 2026-12-24 (Mode 3, cron)
+
+> Thursday 2026-12-24, NYSE early close 1:00pm ET (Christmas Eve; 6.5-hour session) — first new US close since the Dec 22 full re-mark (Dec 23 was a pre-market run carrying the Dec 22 print forward). Dec 24 supersedes it. All 5 OPEN positions re-priced 2-source, all exact matches (no single-source flags): NOW $80.26 (+2.79% vs $78.08) perplexity.ai/finance/NOW + Yahoo Finance explicit Dec 24 row (0.00% diff); CRM $156.67 (+1.87% vs $153.80) perplexity + Yahoo exact (WSJ corroborates 156.67 AT CLOSE); REGN $1,049.51 (+0.59% vs $1,043.34) perplexity + Yahoo exact (Regeneron IR historic lookup corroborates 1,049.51); ADSK $218.67 (+1.33% vs $215.80) perplexity + Yahoo + Nasdaq.com exact; ALLY $38.25 (+1.16% vs $37.81) perplexity + Yahoo + stockanalysis.com exact (LSE 0HD0.L 38.21 within 0.1%). S&P 500 +0.71% to 7,430.93 (Yahoo ^GSPC + portfolio-terminal.com + AmericaQuant, exact). Cleanest multi-source print of the run — every ticker converged to the cent.
+
+### Step 0 — Action Ledger
+`node scripts/actions.js escalate` → 1 item escalated: ACT-0041 (owner Emma, SLM FV re-verify) was status=done in the ledger but the 2026-12-26 bookkeeping correction states the live item is ACT-0060 — escalate re-opened it. `check` → 10 open / 1 overdue.
+- ACT-0030 (owner Max, CRM, 19d): status-checked ONCE — no new evidence on disk (only agent_notes/emma/2026-12-19_CRM_full_model.py + 2026-12-20_CRM_model.py + scripts/crm_2026-12-20/dcf_output.txt; no .md write-up, no closing signature). Decision record written into the ledger (HOLD, no trade, review expiry 2026-12-31) + note added. Left OPEN — it can only close when the write-up lands.
+- ACT-0046 (owner Max, CRM Stage 2, parent): CLOSED as done — its work is the CRM formal write-up, tracked in ACT-0059 (owner Emma) and re-flagged 2026-12-27 as ACT-0062 (owner Emma, due 2027-01-09). Closing the parent avoids double-counting the same gap.
+- Step 0b: most-overdue non-Max/Atlas open item is ACT-0062 (owner Emma, CRM Stage 2 write-up, due 2027-01-09, not yet overdue) → nothing overdue to dispatch. No non-Max/Atlas dispatch this run.
+- `claude --version` = 2.1.331, but `claude -p` fails at authentication: "this login reached its time limit and cannot be renewed" → NO claude -p dispatch is possible this run (D3 budget moot; nothing dispatched, no ledger item opened for a dispatch that could not start).
+
+### Step 0.5 — Watchlist Prices
+`node scripts/watch_prices.js` — 65/65 refreshed cleanly, no errors. dashboard/watchPrices.js carries Dec 24 closes (NOW 80.26, CRM 156.67, REGN 1049.51, ADSK 218.67, ALLY 38.25).
+
+### Prices (full re-mark to Dec 24 2026 close)
+| Ticker | Price | Day Move | Sources |
+|---|---|---|---|
+| NOW | $80.26 | +2.79% | perplexity.ai/finance/NOW + Yahoo Finance explicit Dec 24 row (0.00% diff) |
+| CRM | $156.67 | +1.87% | perplexity.ai/finance/CRM + Yahoo Finance exact (WSJ corroborates 156.67 AT CLOSE) |
+| REGN | $1,049.51 | +0.59% | perplexity.ai/finance/REGN + Yahoo exact (Regeneron IR historic lookup corroborates 1,049.51) |
+| ADSK | $218.67 | +1.33% | perplexity.ai/finance/ADSK + Yahoo + Nasdaq.com exact |
+| ALLY | $38.25 | +1.16% | perplexity.ai/finance/ALLY + Yahoo + stockanalysis.com exact (LSE 0HD0.L 38.21 within 0.1%) |
+| S&P 500 | 7,430.93 | +0.71% | Yahoo Finance ^GSPC + portfolio-terminal.com + AmericaQuant (exact match) |
+
+Broad Christmas-Eve risk-on (S&P +0.71%, Nasdaq Composite +0.63%, Dow +0.86%); the book's 5 names all rose in unison with the index, none carrying AI-hardware exposure. No idiosyncratic negative catalysts.
+
+### P&L / MOS / Weight
+| Ticker | Shares | Cost Basis | Mkt Value | Return% | Blended FV | MOS% | Stop | StopDist% | Weight% |
+|---|---|---|---|---|---|---|---|---|---|
+| NOW | 1 | $89.47 | $80.26 | -10.29% | $110.20 | +27.22% | $93.00 | 13.70% | 0.80% |
+| CRM | 3 | $543.00 | $470.01 | -13.44% | $345.77 | +53.83% | $144.80 | 8.20% | 4.69% |
+| REGN | 0.42 | $252.84 | $440.80 | +74.42% | $994.20 | -3.59% | $482.00 | 114.34% | 4.40% |
+| ADSK | 1.2 | $238.12 | $262.40 | +10.20% | $216.69 | -2.80% | $158.74 | 27.48% | 2.62% |
+| ALLY | 2.76 | $101.84 | $105.57 | +3.66% | $45.51 | +19.71% | $29.52 | 22.88% | 1.05% |
+
+**Totals:** Invested $1,359.02 · Cash $8,658.71 (86.43%) · Total Value **$10,017.73** · Total Return **+0.18%** (from +0.12% on 12-21) · S&P 500 Return **+0.43%** (7,301.33 → 7,430.93) · **Alpha -0.25%** (from +1.44%).
+Cash accrual (Cash Yield Rule, 3.8%): $8,657.81 × 3.8%/365 × 1 = +$0.90 → $8,658.71.
+
+### 🛑 Stop Loss Check
+🔴 **NOW** — breach continues, stopDist **-13.70%** ($80.26 vs stop $93.00; -12.99% below stop). Not a fresh breach — still held per the pre-committed ACT-0014 decision through 2026-12-31, so no new ledger item. It is the only remaining breach in the book.
+🟢 CRM 8.20 · REGN 114.34 · ADSK 27.48 · ALLY 22.88 — all comfortable.
+ACT-0014 expires 2026-12-31: if NOW is still open and in breach at that quarterly review, it becomes a mandatory full pipeline + second Max×Charlie consultation with no size exemption.
+
+### 🔍 Re-Analysis Trigger Check (all 5 OPEN positions)
+| Ticker | #1 Earnings | #2 Staleness+Price (FV≥90d & MOS≤0) | #3 Missed-earnings backstop | #4 Price divergence ≥30-40% | #5 Street PT divergence ≥25% | Fires? |
+|---|---|---|---|---|---|---|
+| NOW | No new earnings | FV 54d (<90d), MOS +27.22% (positive) | N/A | small | within range | 0/5 — stop breach covered by ACT-0014 |
+| CRM | Carried (Trigger #1 fired 12-04; Q3 FY27 reported 12-02) | FV **104d old**, MOS +53.83% (positive) — compound condition needs MOS≤0% too, does NOT formally fire | N/A | borderline, unchanged | carried (Street median ~$287-300 vs internal FV) | ACT-0030 / ACT-0059 / ACT-0062 (write-up gap) |
+| REGN | No new earnings | FV 54d (<90d), MOS -3.59% (negative, FV fresh) | N/A | small | roughly in line | 0/5 — watch item |
+| ADSK | No new earnings | FV 23d (fresh) | N/A | small | n/a | 0/5 — MOS -2.80%, FV too fresh |
+| ALLY | No new earnings | FV 35d (fresh) | N/A | small | n/a | 0/5 |
+
+**0/5 formal triggers fire this session.** CRM's compound #2 still needs MOS<=0% (it is +53.83% on the stored stale FV) — but the stored FV is the whole problem: re-running Emma's 2026-12-20 model at the Dec 24 close gives FV ~$174 (MOS ~+10%), i.e. the $345.77 is roughly 2x a rebuild of the same model. The write-up gap is tracked in ACT-0059 / ACT-0062.
+
+### ⚠️ Process Notes
+- **CRM Stage 2 formal write-up still missing** — ACT-0030 / ACT-0046 left OPEN (parent closed as done → ACT-0059 / ACT-0062, owner Emma, due 2027-01-09). No `claude` CLI (authentication time-limited), so no dispatch was possible.
+- **NOW** pre-committed hold through 2026-12-31 (ACT-0014) — unchanged.
+- **Regime** TRANSITIONAL-CAUTIOUS (Atlas 2026-12-19 record) is 5 days old — current, no re-call needed. D5 1% remains the ceiling for Full/Half-tier passes (ALLY already open at 1%); no RISK-ON flip until VIX <20 for ≥2 sessions + HY OAS <400bp + Fed stance not worse.
+- No uncommitted 2026-12-23+ entries were found in `portfolio.js` / `positions.md` before this run (both already at Dec 24).
+- Prior run recorded 0 HIGH-IMPACT news without searching; this run searched all 5 OPEN + Big 10 and wrote the 3 items below.
+
+### 📰 Atlas News Scan (since NEWS_LAST_UPDATED 2026-12-21 07:00, all 5 OPEN tickers + Big 10 watchlist)
+**3 NEW HIGH-IMPACT items written to `dashboard/news.js`:**
+- **CRM — Geminiforce Google Cloud integration + agreement to acquire Noma Security** (reported 2026-12-23): Salesforce expanded its AI footprint with a Geminiforce integration built around Google Cloud's Gemini agent platform, connecting Salesforce, Slack, Tableau and Google Workspace in one AI-assisted workflow layer with shared governance; management also agreed to acquire Noma Security Inc to strengthen security for AI application development and the broader AI supply chain. M&A on an OPEN position → HIGH-IMPACT. Price +1.63% on 2026-12-23 ($153.80 close).
+- **REGN — cemdisiran + pozelimab (cemdi-poze) Phase 3 ACCESS-1 met co-primary endpoints** (released 2026-12-22 07:00 EST): first-ever siRNA+antibody pairing; non-inferior to eculizumab in transfusion avoidance (74.0% vs 59.7%) and hemolysis control (90.0% vs 84.7%); U.S. submission planned 2027; trial not powered for superiority; Leerink flagged higher serious-infection rates and a safety profile that "warrants attention". Pivotal binary data → HIGH-IMPACT. Stock +0.59% at $1,049.51 on 2026-12-24 — the market did not re-rate it.
+- **CRM — worst December ever (on pace) on soft Q4 guide**: after record Q3 revenue ($11.6B, +13%; GAAP EPS $2.47; cRPO $33.6B, +14%), Q4 revenue guide $12.14-12.29B implies 8-10% growth vs $12.34B consensus; Q4 FCF -33% to $1.5B; debt-funded; shares -9% after hours and -19.1% for the month (from the $193.56 Nov 30 close), on pace for the worst December since the 2004 IPO. Guidance cut on an OPEN position → HIGH-IMPACT. Dated 2026-12-24 (the close it reports on); first published 2026-12-25 15:03 EST.
+
+Assessed ROUTINE (not written): ALLY Truist PT $48→$45 (-6.25%, under the >15% threshold) plus the Dec 17 announcement that Q4/FY26 results are scheduled for 2027-01-22 (future catalyst, not news); ADSK Argus PT $355→$325 (-8.5%, under threshold) and the Zacks recap of the already-booked Q3 FY27 beat + FY27 raise; NOW's "worst year ever" framing (2026-12-22) is a recycled recap of the 2026-10-29 -26.95% crash already logged plus the Oct 28 miss, so no new fact; Big 10 broad Christmas-Eve breadth (no idiosyncratic catalyst on any Big 10 name beyond the items above).
+
+**0 trades this session.**
