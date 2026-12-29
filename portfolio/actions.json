@@ -2203,6 +2203,18 @@
           "action": "note",
           "by": "Hermes",
           "detail": "status: ยังอยู่ใน actions.json (CLI ไม่มี delete) — done"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "ปิดซ้ำ"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "status: ยังอยู่ใน actions.json (CLI ไม่มี delete) — done"
         }
       ]
     },
