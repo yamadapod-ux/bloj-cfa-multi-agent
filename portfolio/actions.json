@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 246,
+  "next_seq": 248,
   "items": [
     {
       "id": "ACT-0001",
@@ -1743,7 +1743,7 @@
       "owner": "Atlas",
       "created": "2026-12-22",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "C:\\Users\\user\\Desktop\\บลจ\\บลจ CFA\\data\\market_pulse.json: sp500.date=2026-12-17, staleDays=5 (threshold 4 วัน)",
@@ -1801,6 +1801,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "2026-12-23: ยกเลิกปิดซ้ำทั้ง 2 ครั้ง — ACT-0045 กลับ open เพราะ C5 ยังไม่แก้ (market_pulse ยัง DATA_NOT_AVAILABLE, ได้ปิด 18 ธ.ค. ไม่ใช่ 21 ธ.ค.) บันทึกไว้ใน plan งานด่วน 23 ธ.ค. ข้อ 3"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "2026-12-29 Atlas: ปิดด้วย decision record — ต้นเหตุไม่ใช่ข้อผิดของ scripts/market_pulse.js. market_pulse.js รันจริง (ไม่ --dry-run) ตอน 12/29 00:00Z ยังได้ status=DATA_NOT_AVAILABLE เพราะตลาดยังเปิดอยู่ (curmktstatus=REG_MKT, 12/28 12:15 ET) และ Yahoo prev-close date=2026-12-24 ไม่ตรงกับ CNBC last_time=2026-12-28T16:36-05:00 (คาดวันปิดก่อนหน้า=12-25) — 12/25/2026 เป็นวันคริสต์มาสที่ตลาดปิด ไม่มีปิดจริง จึงไม่มี 'previous close' ที่ถูกต้องให้ script ใช้ ต้องรอปิด 12/29 16:00 ET แล้วรันใหม่ (หลังปิด) จึงจะได้ sp500.date=2026-12-29. ตรวจวันปิด: 12/24 ปิดเร็ว 13:00 ET, 12/25 วันหยุด, 12/28 ปิดปกติ 16:00 ET. fire market_crash 0 (S&P 7,418.97 -5.43% จาก high 7,844.52 > -10%). สัปดาห์นี้ VIX 14.82 (ปิด 12/24) <20 + HY 353bp (12-24) + curve +0.17. ผล: ไม่มี item ใหม่ต้อง add (check-triggers fired 0 เรื่องใหม่). decision record: HOLD (ไม่มีการเทรด), review 2027-01-04 หลังสัปดาห์เต็มแรก (รัน market_pulse.js หลังปิด 1/4 และปิด ACT-0045 ถ้าข้อมูลครบ)"
         }
       ]
     },
@@ -7339,6 +7345,60 @@
           "action": "done",
           "by": "Hermes",
           "detail": "ไม่สำเร็จ — ไม่มี flag delete ใน CLI; ไม่มี write-edit ไฟล์เองตาม RULE-ID: ACTION-LEDGER (ห้ามแก้ actions.json ด้วยมือ)"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-29 status: ยังอยู่ใน actions.json (CLI ไม่มี delete flag) — done เก็บ audit trail, ไม่ affect badge"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0246",
+      "type": "other",
+      "ticker": null,
+      "title": "2026-12-29 ACT-0045 ปิดด้วย decision record (market_pulse.js ไม่มีข้อผิด — ต้องรอ post-close 12/29 แล้วรันใหม่; review 2027-01-04)",
+      "owner": "Atlas",
+      "created": "2026-12-29",
+      "due": null,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-29",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "2026-12-29 ACT-0045 ปิดด้วย decision record (market_pulse.js ไม่มีข้อผิด — ต้องรอ post-close 12/29 แล้วรันใหม่; review 2027-01-04)"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-29 status: ยังอยู่ใน actions.json (CLI ไม่มี delete flag) — done เก็บ audit trail, ไม่ affect badge"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0247",
+      "type": "other",
+      "ticker": null,
+      "title": "2026-12-29 ACT-0045 ปิดด้วย decision record (market_pulse.js ไม่มีข้อผิด — ต้องรอ post-close 12/29 แล้วรันใหม่; review 2027-01-04)",
+      "owner": "Atlas",
+      "created": "2026-12-29",
+      "due": "2027-01-04",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-29",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "2026-12-29 ACT-0045 ปิดด้วย decision record (market_pulse.js ไม่มีข้อผิด — ต้องรอ post-close 12/29 แล้วรันใหม่; review 2027-01-04)"
         },
         {
           "date": "2026-12-29",

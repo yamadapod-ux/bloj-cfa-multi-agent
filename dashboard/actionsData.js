@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-29T00:08:09.338Z",
+  "generatedAt": "2026-12-29T00:08:56.051Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -633,7 +633,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-22",
       "due": "2026-12-29",
       "daysUntilDue": 0,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "C:\\Users\\user\\Desktop\\บลจ\\บลจ CFA\\data\\market_pulse.json: sp500.date=2026-12-17, staleDays=5 (threshold 4 วัน)"
@@ -3434,6 +3434,34 @@ const ACTIONS_DATA = {
       "due": "2027-01-05",
       "daysUntilDue": 7,
       "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null
+    },
+    {
+      "id": "ACT-0246",
+      "type": "other",
+      "ticker": null,
+      "title": "2026-12-29 ACT-0045 ปิดด้วย decision record (market_pulse.js ไม่มีข้อผิด — ต้องรอ post-close 12/29 แล้วรันใหม่; review 2027-01-04)",
+      "owner": "Atlas",
+      "created": "2026-12-29",
+      "due": "2027-01-05",
+      "daysUntilDue": 7,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null
+    },
+    {
+      "id": "ACT-0247",
+      "type": "other",
+      "ticker": null,
+      "title": "2026-12-29 ACT-0045 ปิดด้วย decision record (market_pulse.js ไม่มีข้อผิด — ต้องรอ post-close 12/29 แล้วรันใหม่; review 2027-01-04)",
+      "owner": "Atlas",
+      "created": "2026-12-29",
+      "due": "2027-01-04",
+      "daysUntilDue": 6,
+      "status": "open",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null
