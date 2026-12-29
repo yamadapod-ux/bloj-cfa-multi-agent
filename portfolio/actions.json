@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 251,
+  "next_seq": 252,
   "items": [
     {
       "id": "ACT-0001",
@@ -7492,6 +7492,33 @@
           "action": "created",
           "by": "Hermes",
           "detail": "2026-12-29 ACT-0047 ปิดด้วย decision record (ไม่มี claude -p dispatch — CLI auth time-limited; work-up ต้องทำโดย Emma/Quinn เมื่อ CLI กลับมา)"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-29 status: ยังอยู่ใน actions.json (CLI ไม่มี delete flag) — done เก็บ audit trail, ไม่ affect badge"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0251",
+      "type": "other",
+      "ticker": null,
+      "title": "2026-12-29 ACT-0047 ปิดด้วย decision record (no dispatch possible - CLI auth) + record ซ้ำ ACT-0250",
+      "owner": "Charlie",
+      "created": "2026-12-29",
+      "due": "2027-01-09",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-29",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "2026-12-29 ACT-0047 ปิดด้วย decision record (no dispatch possible - CLI auth) + record ซ้ำ ACT-0250"
         },
         {
           "date": "2026-12-29",
