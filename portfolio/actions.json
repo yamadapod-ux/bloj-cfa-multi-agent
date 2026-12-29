@@ -1909,6 +1909,18 @@
           "action": "done",
           "by": "Hermes",
           "detail": "2026-12-29 Max: ปิดด้วย decision record — ลอง dispatch ผ่าน claude -p แล้วพบว่า CLI fail ที่ authentication ('this login reached its time limit and cannot be renewed') หลัง runtime อัปเดต claude 2.1.331 (ตรวจก่อน dispatch ครบทุกรอบ) → ไม่มี dispatch เกิดขึ้น ACT-0047 จึงยังปิดเป็น 'done' เฉพาะ bookkeeping ไม่ใช่ completion. เนื้องจริงยังชี้ไปที่ Emma/Quinn: ต้องเขียน agent_notes/emma/2026-12-20_CRM.md (หรือ quinn) สรุป P-W EV 00.39 / MOS +21.3% / basis-B 50.70 / reverse-DCF WACC 11.48% ก่อน ACT-0030 (CRM Stage 2) จะปิดได้ — คงเดิม ไม่มีการดำเนินการเพิ่ม ไม่มี item ใหม่"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "ปิดซ้ำเพื่อเคลียร์ duplicate — เนื้อหา decision record ครบอยู่ใน ACT-0251"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-29 status: ตัว ACT-0047 ยังอยู่ใน actions.json (CLI ไม่มี delete) — status=done เก็บ audit trail, ไม่ affect badge"
         }
       ]
     },
