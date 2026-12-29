@@ -1819,6 +1819,18 @@
           "action": "note",
           "by": "Hermes",
           "detail": "2026-12-29 status: ตัว ACT-0045 ยังอยู่ใน actions.json (CLI ไม่มี delete) — status=done เก็บ audit trail, ไม่ affect badge"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "ปิดซ้ำเพื่อเคลียร์ duplicate — decision record อยู่ใน ACT-0249 แล้ว"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "status: ตัว ACT-0045 ยังอยู่ใน actions.json (CLI ไม่มี delete) — done เก็บ audit trail"
         }
       ]
     },
@@ -1921,6 +1933,18 @@
           "action": "note",
           "by": "Hermes",
           "detail": "2026-12-29 status: ตัว ACT-0047 ยังอยู่ใน actions.json (CLI ไม่มี delete) — status=done เก็บ audit trail, ไม่ affect badge"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "ปิดซ้ำเพื่อเคลียร์ duplicate — decision record อยู่ใน ACT-0251 แล้ว"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "status: ตัว ACT-0047 ยังอยู่ใน actions.json (CLI ไม่มี delete) — done เก็บ audit trail"
         }
       ]
     },
