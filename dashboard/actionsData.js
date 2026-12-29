@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-29T00:09:29.216Z",
+  "generatedAt": "2026-12-29T00:09:53.163Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -3454,6 +3454,20 @@ const ACTIONS_DATA = {
     },
     {
       "id": "ACT-0247",
+      "type": "other",
+      "ticker": null,
+      "title": "2026-12-29 ACT-0045 ปิดด้วย decision record (market_pulse.js ไม่มีข้อผิด — ต้องรอ post-close 12/29 แล้วรันใหม่; review 2027-01-04)",
+      "owner": "Atlas",
+      "created": "2026-12-29",
+      "due": "2027-01-04",
+      "daysUntilDue": 6,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null
+    },
+    {
+      "id": "ACT-0248",
       "type": "other",
       "ticker": null,
       "title": "2026-12-29 ACT-0045 ปิดด้วย decision record (market_pulse.js ไม่มีข้อผิด — ต้องรอ post-close 12/29 แล้วรันใหม่; review 2027-01-04)",
