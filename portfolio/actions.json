@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 244,
+  "next_seq": 246,
   "items": [
     {
       "id": "ACT-0001",
@@ -1956,7 +1956,7 @@
       "owner": "Atlas",
       "created": "2026-12-24",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/macroRegime.js MACRO_REGIME_HISTORY[-1].indicators.vix = {\"value\":\"17.39 (12/18 close; 12/17 20.38, 12/15 25.40, 12/16 23.77)\",\"classification\":\"RISK-ON\"}",
@@ -2002,6 +2002,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "2026-12-24 correction: formula 3/4 RISK-ON แต่ Atlas 2026-12-19 บันทึก judgment override → TRANSITIONAL-CAUTIOUS (VIX <20 เพียง 1 session, HY headroom 29bp, Fed hawkish) และกำหนดเงื่อนไขต่อ: VIX <20 ต่อเนื่อง ≥2 session + HY OAS <400bp + Fed Stance ไม่แย่ลง. ดังนั้นยังไม่ใช่ flip จริง — item เปิดคงไว้ เพื่อ re-call เมื่อเงื่อนไขต่อครบ"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "2026-12-29 Atlas re-call regime เสร็จแล้ว: ประกาศ RISK-ON จาก TRANSITIONAL-CAUTIOUS (agent_notes/atlas/2026-12-29_regime.md) — VIX 15.43 close 12/28 <20 ต่อเนื่อง ≥2 session (12/24 14.82, 12/18 17.39), HY OAS 353bp (FRED 12-24) <400, 10Y-2Y +0.17 (2Y 4.85/10Y 5.02) = 3/4 RISK-ON; Fed Stance ยัง RISK-OFF (Jan 27 hike 88.5% Kalshi / 86% futures) แต่ไม่แย่ลงในมิติ risk appetite (credit ห่างต่ำสุด, curve กลับปกติ, S&P 7,418.97 -5.43% จาก high 7,844.52). Force Deploy กลับ active + cash floor 10% + 1.0x. decision record: HOLD regime (ไม่มีการเทรด), review 2027-01-27 หลัง FOMC (ถ้า hike จริงและ VIX >20/YT <0/HY >400 → re-call กลับ TC)"
         }
       ]
     },
@@ -7261,6 +7267,84 @@
           "action": "done",
           "by": "Hermes",
           "detail": "R119 scout round (2026-12-27, NoAm/OTC/Utility peers): no fast-track / no learning-queue survivor; live watchlist 9 unchanged; no Pending row added. Log only."
+        }
+      ]
+    },
+    {
+      "id": "ACT-0244",
+      "type": "regime_recall",
+      "ticker": null,
+      "title": "2026-12-29 Atlas: RISK-ON re-call เสร็จแล้ว (agent_notes/atlas/2026-12-29_regime.md) — ACT-0050 ปิด, decision record อยู่ใน ledger note",
+      "owner": "Atlas",
+      "created": "2026-12-29",
+      "due": "2027-01-27",
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-29",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "2026-12-29 Atlas: RISK-ON re-call เสร็จแล้ว (agent_notes/atlas/2026-12-29_regime.md) — ACT-0050 ปิด, decision record อยู่ใน ledger note"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "decision record 2026-12-29: Atlas re-call RISK-ON เสร็จ (มี record แหล่ง: agent_notes/atlas/2026-12-29_regime.md) — ACT-0050 ถูกปิดแล้วด้วย decision record ที่ละเอียดกว่าใน note นั้น (HOLD regime ไม่มีเทรด, review 2027-01-27 หลัง FOMC) อยู่ใน history ของ ACT-0050 จึงปิดรายการนี้เป็น duplicate เพื่อไม่ให้มี 2 เรื่องซ้ำ"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "ไม่สำเร็จ — ไม่มี flag delete ใน CLI (เช็ค usage แล้วมีแค่ add|close|reopen|note|check|escalate|digest); ไม่มี write-edit ไฟล์เองตาม RULE-ID: ACTION-LEDGER (ห้ามแก้ actions.json ด้วยมือ)"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-29 status: ยังอยู่ใน actions.json (CLI ไม่มี delete flag) — จึงเป็น 'done' เก็บเป็น audit trail, ไม่ affect dashboard badge"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0245",
+      "type": "other",
+      "ticker": null,
+      "title": "2026-12-29 ACT-0050 ปิดด้วย decision record + regime re-call เสร็จ (RISK-ON ประกาศ, record ที่ agent_notes/atlas/2026-12-29_regime.md) — review 2027-01-27",
+      "owner": "Atlas",
+      "created": "2026-12-29",
+      "due": null,
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-29",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "2026-12-29 ACT-0050 ปิดด้วย decision record + regime re-call เสร็จ (RISK-ON ประกาศ, record ที่ agent_notes/atlas/2026-12-29_regime.md) — review 2027-01-27"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "decision record 2026-12-29 (สรุป ACT-0050): Atlas re-call regime เสร็จ — ประกาศ RISK-ON จาก TRANSITIONAL-CAUTIOUS. แหล่ง: agent_notes/atlas/2026-12-29_regime.md. คำนวณ: VIX 15.43 close 12/28 (<20 ต่อเนื่อง ≥2 session: 12/24 14.82, 12/18 17.39) + HY OAS 353bp (FRED 12-24) + 10Y-2Y +0.17 = 3/4 RISK-ON; Fed Stance ยัง RISK-OFF (Jan 27 hike 88.5% Kalshi / 86% futures) แต่ไม่แย่ลงในมิติ risk appetite (HY ห่างต่ำสุด 47bp, curve กลับปกติ, S&P 7,418.97 -5.43% จาก high 7,844.52). ผล: Force Deploy กลับ active, cash floor 10%, multiplier 1.0x, ห้าม open Full/Half ระงับ = เลิกรายการ (Starter/D5/D1 ยังใช้ตามเดิม). Decision: HOLD regime, ไม่มีการเทรด. review 2027-01-27 หลัง FOMC + สัญญาณ re-call: VIX >20 / HY >400bp / curve <0 / index < -10% จาก high."
+        },
+        {
+          "date": "2026-12-29",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "ไม่สำเร็จ — ไม่มี flag delete ใน CLI; ไม่มี write-edit ไฟล์เองตาม RULE-ID: ACTION-LEDGER (ห้ามแก้ actions.json ด้วยมือ)"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-29 status: ยังอยู่ใน actions.json (CLI ไม่มี delete flag) — done เก็บ audit trail, ไม่ affect badge"
         }
       ]
     }
