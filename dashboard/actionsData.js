@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-29T00:13:33.987Z",
+  "generatedAt": "2026-12-29T00:13:59.752Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -3489,7 +3489,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-29",
       "due": "2027-01-04",
       "daysUntilDue": 6,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null
@@ -3517,7 +3517,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-29",
       "due": "2027-01-09",
       "daysUntilDue": 11,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null
