@@ -7495,6 +7495,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "2026-12-29 status: ยังอยู่ใน actions.json (CLI ไม่มี delete flag) — done เก็บ audit trail, ไม่ affect badge"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-29 status: ตัว ACT-0249 ยังอยู่ใน actions.json (CLI ไม่มี delete flag) — done เก็บ audit trail, ไม่ affect badge"
         }
       ]
     },
@@ -7549,6 +7555,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "2026-12-29 status: ยังอยู่ใน actions.json (CLI ไม่มี delete flag) — done เก็บ audit trail, ไม่ affect badge"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-29 status: ตัว ACT-0251 ยังอยู่ใน actions.json (CLI ไม่มี delete flag) — done เก็บ audit trail, ไม่ affect badge"
         }
       ]
     }
