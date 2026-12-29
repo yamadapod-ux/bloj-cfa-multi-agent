@@ -1807,6 +1807,18 @@
           "action": "done",
           "by": "Hermes",
           "detail": "2026-12-29 Atlas: ปิดด้วย decision record — ต้นเหตุไม่ใช่ข้อผิดของ scripts/market_pulse.js. market_pulse.js รันจริง (ไม่ --dry-run) ตอน 12/29 00:00Z ยังได้ status=DATA_NOT_AVAILABLE เพราะตลาดยังเปิดอยู่ (curmktstatus=REG_MKT, 12/28 12:15 ET) และ Yahoo prev-close date=2026-12-24 ไม่ตรงกับ CNBC last_time=2026-12-28T16:36-05:00 (คาดวันปิดก่อนหน้า=12-25) — 12/25/2026 เป็นวันคริสต์มาสที่ตลาดปิด ไม่มีปิดจริง จึงไม่มี 'previous close' ที่ถูกต้องให้ script ใช้ ต้องรอปิด 12/29 16:00 ET แล้วรันใหม่ (หลังปิด) จึงจะได้ sp500.date=2026-12-29. ตรวจวันปิด: 12/24 ปิดเร็ว 13:00 ET, 12/25 วันหยุด, 12/28 ปิดปกติ 16:00 ET. fire market_crash 0 (S&P 7,418.97 -5.43% จาก high 7,844.52 > -10%). สัปดาห์นี้ VIX 14.82 (ปิด 12/24) <20 + HY 353bp (12-24) + curve +0.17. ผล: ไม่มี item ใหม่ต้อง add (check-triggers fired 0 เรื่องใหม่). decision record: HOLD (ไม่มีการเทรด), review 2027-01-04 หลังสัปดาห์เต็มแรก (รัน market_pulse.js หลังปิด 1/4 และปิด ACT-0045 ถ้าข้อมูลครบ)"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "ปิดซ้ำเพื่อเคลียร์ duplicate — เนื้อหา decision record ครบอยู่ใน ACT-0249 (ACT-0045 history) แล้ว"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-29 status: ตัว ACT-0045 ยังอยู่ใน actions.json (CLI ไม่มี delete) — status=done เก็บ audit trail, ไม่ affect badge"
         }
       ]
     },
