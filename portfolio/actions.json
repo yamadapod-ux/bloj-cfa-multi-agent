@@ -7621,6 +7621,18 @@
           "action": "note",
           "by": "Hermes",
           "detail": "status: ตัว ACT-0251 ยังอยู่ใน actions.json (CLI ไม่มี delete) — done เก็บ audit trail"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "ปิดซ้ำ — duplicate closure"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "status: ยังอยู่ใน actions.json (CLI ไม่มี delete) — done"
         }
       ]
     }
