@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 249,
+  "next_seq": 250,
   "items": [
     {
       "id": "ACT-0001",
@@ -7410,6 +7410,39 @@
     },
     {
       "id": "ACT-0248",
+      "type": "other",
+      "ticker": null,
+      "title": "2026-12-29 ACT-0045 ปิดด้วย decision record (market_pulse.js ไม่มีข้อผิด — ต้องรอ post-close 12/29 แล้วรันใหม่; review 2027-01-04)",
+      "owner": "Atlas",
+      "created": "2026-12-29",
+      "due": "2027-01-04",
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-29",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "2026-12-29 ACT-0045 ปิดด้วย decision record (market_pulse.js ไม่มีข้อผิด — ต้องรอ post-close 12/29 แล้วรันใหม่; review 2027-01-04)"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-29 status: ยังอยู่ใน actions.json (CLI ไม่มี delete flag) — done เก็บ audit trail, ไม่ affect badge"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "decision record 2026-12-29 (ACT-0045 ปิด): ต้นเหตุไม่ใช่ข้อผิดของ scripts/market_pulse.js — รันจริง 12/29 00:00Z ได้ status=DATA_NOT_AVAILABLE เพราะตลาดยังเปิดอยู่ (curmktstatus=REG_MKT 12/28 12:15 ET) และ Yahoo prev-close date=2026-12-24 ไม่ตรงกับ CNBC last_time=2026-12-28T16:36-05:00 (คาดวันปิดก่อนหน้า=12-25 ซึ่งเป็นวันคริสต์มาสที่ตลาดปิด ไม่มีปิดจริง) จึงไม่มี previous close ที่ถูกต้องให้ script ใช้ ต้องรอหลังปิด 12/29 16:00 ET แล้วรันใหม่จึงจะ sp500.date=2026-12-29. market_crash fire 0 (S&P 7,418.97 -5.43% จาก high 7,844.52 > -10%). สัปดาห์นี้ VIX 14.82 (ปิด 12/24) <20 + HY OAS 353bp (12-24) + 10Y-2Y +0.17 = 3/4 RISK-ON → Atlas ประกาศ RISK-ON และปิด ACT-0050 (record: agent_notes/atlas/2026-12-29_regime.md; decision: HOLD ไม่มีเทรด, review 2027-01-27 หลัง FOMC). check-triggers fired 0 เรื่องใหม่. ไม่มีการเทรด, ไม่มี item ใหม่ต้อง add. review 2027-01-04: รัน market_pulse.js หลังปิดสัปดาห์แรกและปิดรายการนี้ถ้าข้อมูลครบ"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0249",
       "type": "other",
       "ticker": null,
       "title": "2026-12-29 ACT-0045 ปิดด้วย decision record (market_pulse.js ไม่มีข้อผิด — ต้องรอ post-close 12/29 แล้วรันใหม่; review 2027-01-04)",
