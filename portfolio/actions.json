@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 250,
+  "next_seq": 251,
   "items": [
     {
       "id": "ACT-0001",
@@ -1875,7 +1875,7 @@
       "owner": "Charlie",
       "created": "2026-12-22",
       "due": "2026-12-29",
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null,
@@ -1891,6 +1891,12 @@
           "action": "note",
           "by": "Hermes",
           "detail": "2026-12-22 correction (ไม่ใช่ตัวเลขใหม่): ตัวเลขใน title ถูก shell expansion กินเครื่องหมาย $ เหมา — ค่าที่ตั้งใจคือ P-W EV $200.39 / MOS +21.3% / basis-B P-W $150.70 / reverse-DCF WACC 11.48% / no-growth floor $135.02 (ใกล้ราคามาก ราว +16.8% ตลาด)"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "2026-12-29 Max: ปิดด้วย decision record — ลอง dispatch ผ่าน claude -p แล้วพบว่า CLI fail ที่ authentication ('this login reached its time limit and cannot be renewed') หลัง runtime อัปเดต claude 2.1.331 (ตรวจก่อน dispatch ครบทุกรอบ) → ไม่มี dispatch เกิดขึ้น ACT-0047 จึงยังปิดเป็น 'done' เฉพาะ bookkeeping ไม่ใช่ completion. เนื้องจริงยังชี้ไปที่ Emma/Quinn: ต้องเขียน agent_notes/emma/2026-12-20_CRM.md (หรือ quinn) สรุป P-W EV 00.39 / MOS +21.3% / basis-B 50.70 / reverse-DCF WACC 11.48% ก่อน ACT-0030 (CRM Stage 2) จะปิดได้ — คงเดิม ไม่มีการดำเนินการเพิ่ม ไม่มี item ใหม่"
         }
       ]
     },
@@ -7459,6 +7465,33 @@
           "action": "created",
           "by": "Hermes",
           "detail": "2026-12-29 ACT-0045 ปิดด้วย decision record (market_pulse.js ไม่มีข้อผิด — ต้องรอ post-close 12/29 แล้วรันใหม่; review 2027-01-04)"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "note",
+          "by": "Hermes",
+          "detail": "2026-12-29 status: ยังอยู่ใน actions.json (CLI ไม่มี delete flag) — done เก็บ audit trail, ไม่ affect badge"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0250",
+      "type": "other",
+      "ticker": null,
+      "title": "2026-12-29 ACT-0047 ปิดด้วย decision record (ไม่มี claude -p dispatch — CLI auth time-limited; work-up ต้องทำโดย Emma/Quinn เมื่อ CLI กลับมา)",
+      "owner": "Charlie",
+      "created": "2026-12-29",
+      "due": "2027-01-09",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-29",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "2026-12-29 ACT-0047 ปิดด้วย decision record (ไม่มี claude -p dispatch — CLI auth time-limited; work-up ต้องทำโดย Emma/Quinn เมื่อ CLI กลับมา)"
         },
         {
           "date": "2026-12-29",

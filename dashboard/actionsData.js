@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-29T00:10:54.299Z",
+  "generatedAt": "2026-12-29T00:11:34.102Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -661,7 +661,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-22",
       "due": "2026-12-29",
       "daysUntilDue": 0,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null
@@ -3489,6 +3489,20 @@ const ACTIONS_DATA = {
       "created": "2026-12-29",
       "due": "2027-01-04",
       "daysUntilDue": 6,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null
+    },
+    {
+      "id": "ACT-0250",
+      "type": "other",
+      "ticker": null,
+      "title": "2026-12-29 ACT-0047 ปิดด้วย decision record (ไม่มี claude -p dispatch — CLI auth time-limited; work-up ต้องทำโดย Emma/Quinn เมื่อ CLI กลับมา)",
+      "owner": "Charlie",
+      "created": "2026-12-29",
+      "due": "2027-01-09",
+      "daysUntilDue": 11,
       "status": "open",
       "escalation_level": 0,
       "default_on_timeout": null,
