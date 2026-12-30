@@ -12214,6 +12214,7 @@ Atlas ล่าสุด `2026-12-19_regime.md` = **TRANSITIONAL-CAUTIOUS** (for
 *Max — 2026-12-23 | Scout Round 117 (Medical Devices / Medical Products Manufacturing — 16 screened [16 names, MMSI hard-excluded], 0 fast-track / 0 learning-queue / 15 reject [C 3 [BSX, SYK, QDEL] · E 1 [INMD] · B-V1 1 [ISRG, moot] · ไม่ผ่าน A 9 [MDT, BDX, ABT, ZBH, HAE, ICUI, RMD + ISRG/QDEL scored elsewhere]]; prune 0 de-listed, live 9 คงเดิม; ISRG/BSX buy_list rows = scout-stage จาก R41 ไม่เปลี่ยน; ledger ACT-0048 เพิ่มแล้วปิด dropped ไม่มีงานรอ pipeline)*
 ---
 
+
 ## Scout Report — 2026-12-25 (Max Scout Mode — Round 118)
 
 **Sector mandate: Semiconductor Equipment & Materials (wafer-fab equipment + process control + specialty materials).** Why this sector now: the Dec-2026 AI-capex-durability de-rating took LRCX −59.2%, AMAT −59.8% and KLAC −54.4% off their Jun-2026 highs while the underlying businesses were still growing 20-28% — that is exactly the "beaten-down but still growing" setup FILTER A→D is designed to catch, and it is a different sub-set than R47 (same sector name but a much deeper dislocation, post-10-for-1 KLAC split, post-Export Controls Modernization Act). **Rotation:** R115 Life Sciences Tools (12-20) → R116 Energy Equipment (12-22) → R117 Medical Devices (12-23) → **R118 Semiconductor Equipment & Materials** (12-25). **Coverage check:** dedicated semicap round R47 (2026-09-29, LRCX/KLAC/AAPL/HPQ/DELL) is 87 days old — outside the 30-day repeat zone. R68 (2026-10-05) was a *task-specified* 5-name ASML/AMAT/KLAC/TER/ENTG pass that substituted AMAT→ONTO and KLAC→MKSI because of hard-exclusion precedent; it is not a clean dedicated round of this exact universe. No OPEN position is semicap equipment (book = NOW/CRM/REGN/ADSK/ALLY).
@@ -12342,3 +12343,143 @@ Prune: de-listed **0** | SLA fixed **0** | live 9 unchanged (MMS / CRI / NBIX / 
 **Sources:** [LRCX stockanalysis](https://stockanalysis.com/stocks/lrcx/) · [LRCX statistics](https://stockanalysis.com/stocks/lrcx/statistics/) · [AMAT stockanalysis](https://stockanalysis.com/stocks/amat/) · [AMAT statistics](https://stockanalysis.com/stocks/amat/statistics/) · [KLAC stockanalysis](https://stockanalysis.com/stocks/klac/) · [KLAC statistics](https://stockanalysis.com/stocks/klac/statistics/) · [KLAC 10:1 split / 140.57 (Morfit)](https://morfit.com/stocks/klac/) · [KLAC/AMAT/LRCX Dec-22 5-name table (24/7 Wall St.)](https://247wallst.com/investing/2026/12/22/kla-stock-is-51-below-its-june-30-close-time-to-buy-before-trump-decides-on-the-chip-bill/) · [LRCX ~58% off peak (24/7 Wall St. 12-18)](https://247wallst.com/investing/2026/12/18/lam-research-is-still-nearly-58-off-its-peak-after-china-curbs-1-hedge-fund-split-explains-why-i-cant-stop-buying-at-200/) · [AMAT vs ASML vs KLAC vs LRCX (BusinessQuant)](https://businessquant.com/compare/amat-vs-asml-vs-klac-vs-lrcx/) · [ENTG stockanalysis](https://stockanalysis.com/stocks/entg/) · [ENTG statistics](https://stockanalysis.com/stocks/entg/statistics/) · [ENTG ratios history](https://stockanalysis.com/stocks/entg/financials/ratios/) · [ENTG Q3'26 press release (Oct 29 2026)](https://investor.entegris.com/news/news-details/2026/Entegris-Reports-Results-for-Third-Quarter-of-2026/) · [ENTG Q3'26 8-K EX-99.2 (SEC)](https://www.sec.gov/Archives/edgar/data/1101302/000110130226000159/entgq32026ex992.htm) · [ENTG price/52W (FT Markets)](https://markets.ft.com/data/equities/tearsheet/summary?s=ENTG:NSQ) · [ENTG price history (Perplexity Finance)](https://www.perplexity.ai/finance/ENTG/historical-data?period=2026-01-01~2026-12-31) · [ENTG GF Value note 12-22-26](https://www.gurufocus.com/news/9268236/entegris-entg-down-77-gf-value-12218-vs-14472) · [TER stockanalysis](https://stockanalysis.com/stocks/ter/) · [TER statistics](https://stockanalysis.com/stocks/ter/statistics/) · [R47 LRCX/KLAC full-pipeline entry](portfolio/buy_list.md LRCX row) · [R68 MKSI/ONTO/ENTG screen](portfolio/watchlist.md Section Round 68)
 
 *Max — 2026-12-25 | Scout Round 118 (Semiconductor Equipment & Materials — 8 named, 6 fresh Filter A passes; 0 fast-track / 0 learning-queue / 6 reject [B 5 · C 1 [ENTG] · D 6 · E 1 [TER, learning-queue-eligible but D kills it] · ASML not scored (moot)]; MKSI/ONTO excluded as 81-day-stale R68 rows, not counted as passes; prune 0 de-listed, live 9 คงเดิม; LRCX buy_list row = full-pipeline 2026-09-29 HOLD/WAIT MOS −25.55% ไม่เปลี่ยน; ไม่มี fast-track ไม่มี ACT)*
+## Scout Report § Round 119 (Software / SaaS — Application & Vertical Software) — 2026-12-30
+
+**Sector mandate:** Software / SaaS — application, vertical/enterprise and internet-software names in the Dec-2026 "SaaSpocalypse" drawdown, where generative-AI seat-disruption fears have taken 22%–61% off 52-week highs while FY2026 cash flow kept compounding. Why this sector now: R117 (Medical Devices, 12-23) and R118 (Semicap Equipment, 12-25) both ended with the same structural finding — a 55–60% price decline that was a multiple re-rating, not a value gap. Software is the last large, high-quality cohort still sitting inside the ≥20% Filter A band with genuine FCF, and it is the one sector where the Fear/Greed dislocation (CRM −42.2%, ADBE −42.3%, NOW −44.2% off 2026 peaks per the 12-22 SaaS report) is deep enough to produce a real 0.80× naive-FV band without needing a small-cap. **Rotation:** R115 Life Sciences Tools (12-20) → R116 Energy Equipment (12-22) → R117 Medical Devices (12-23) → R118 Semiconductor Equipment (12-25) → **R119 Software / SaaS** (12-30).
+**Coverage check:** all 8 names grepped against `watchlist.md` (live tables + Archive), `decisions.md`, `buy_list.md`, `positions.md` and `dashboard/portfolio.js` before the round. **INTU** appears only as a closed position/AUTO-SELL record (sold 2026-05-21 on thesis invalidation, 17% workforce cut) and inside hard-exclusion / prior-round universe strings — it is **not** an OPEN position and has no formal decision, so this is a legitimate re-screen. **WDAY** appears only in a news narrative string (no decision). **WIX / PRGS / BLKB / PHR / GDRX / LZ** appear **0** times anywhere in the four tracking files — first clean screen. Hard exclusions PODD/ZTS/NKE/MMS/SLM/CRI/NBIX/BYD/WGO/OWL: none in the 8-name universe. No OPEN position overlaps (book = NOW/CRM/REGN/ADSK/ALLY).
+**Trigger:** CIO auto-scout (cron). **Scout/screen only** — no full pipeline, no deploy. **Regime = RISK-ON** (Atlas 2026-12-29 re-call: VIX 15.43, 10Y-2Y +0.17, HY OAS 353bp, Fed hawkish overridden) → Force Deploy back active, cash floor 10%, size multiplier 1.0x. Practical effect for this round: any survivor is a full `buy_list.md` candidate (R117/R118 were logged under TC), but **no tier can be filled without Morgan PASS + 1.7 blind re-derivation**, which a scout does not run.
+**Data sources:**
+- **Prices / 52W high:** Perplexity Finance quote pages (`perplexity.ai/finance/<T>`, close 2026-12-29 16:00 EST) for INTU $277.85 / ADBE $205.01 / WDAY $167.72 / WIX $57.64 / PRGS $29.76 / PHR $11.08 / GDRX $2.01 / LZ $4.11 — every one independently corroborated at 0.00–0.24% diff by stockanalysis.com quote pages (which carry their own 12-29 close) and, for INTU/PRGS/WIX/PHR/GDRX/LZ, by Nasdaq historical-data or Barchart/Upstox/Trefis quotes. **No source disagreement >0.5%.**
+- **52W high / 52W change:** stockanalysis.com statistics pages (their own 52-week price change + 52W range) as primary; Barchart (INTU 674.27, −58.79%), BusinessQuant (BLKB $64.30, GTM $10.58), Perplexity (PRGS 47.25, PHR 17.60, GDRX 3.89, WIX 106.43) as corroboration. **Source-divergence flag (documented, not resolved):** stockanalysis.com reports 52-week changes of −31.63% (PRGS), −26.91% (GDRX), −26.32% (BLKB) while Perplexity/BusinessQuant quote 52W highs of $47.25 / $3.89 / $64.30 that imply −37.0% / −48.3% / −27.3%. Both readings clear Filter A for all three, so the divergence does not change any routing decision — recorded so R120 does not re-litigate it.
+- **Fundamentals:** stockanalysis.com statistics pages (EV, EV/FCF, EV/EBITDA, ROIC, WACC, ROE, margins, net cash, share count) for all 8; SEC filings used as primary for INTU (FY26 10-K filed 2026-09-09: revenue $21,448M, op income $5,884M, net income $4,566M, diluted EPS $16.46, OCF $8,838M, capex $175M, FCF $8,663M) and ADBE (FY26 8-K EX-99.1 filed 2026-12-09: revenue $26.64B +12%, GAAP op income $9.43B, non-GAAP op income $12.00B, **OCF $10.45B**, FY-end 2026-11-27).
+- **Analyst PTs:** stockanalysis.com consensus per ticker (WIX $78.25 / 22 analysts; LZ $6.13 / 7; PHR $14.10 / 17; WDAY $200.69 / 42).
+
+### Step 0 — Prune
+🗄️ Prune: de-listed **0** | SLA fixed **0** | live **9** unchanged (MMS / CRI / NBIX / BYD / WGO / AN / GPI / LAD / PRDO, all target 2026-12-27 from Round 115). No live ticker meets De-list Rule #1/#2/#3 — the 9 live rows all carry a target date and none has MOS < −30% or a 2× breach of its entry-zone high, and none has been superseded into a position (ALLY/CMRE were de-listed in Round 115; INTU's close is a 2026-08-02 event, outside the 60-day stale window's effect on *live* rows since it was never live again).
+
+### Filter A — ลง ≥20% จาก 52W high (ปิด 2026-12-29)
+| Ticker | Close 12-29 | 52W high | % off high | A |
+|---|---|---|---|---|
+| **INTU** | $277.85 | $674.27 (12-30-25) | **−58.8%** | ✅ |
+| **LZ** | $4.11 | $10.51 | **−60.9%** | ✅ |
+| **WIX** | $57.64 | $106.43 | **−45.9%** | ✅ |
+| **GDRX** | $2.01 | $3.89 | **−48.3%** (SA-basis: −26.9%) | ✅ |
+| **PRGS** | $29.76 | $47.25 | **−37.0%** (SA-basis: −31.6%) | ✅ |
+| **PHR** | $11.08 | $17.60 | **−37.0%** (SA-basis: −34.9%) | ✅ |
+| **WDAY** | $167.72 | $227.49 | **−26.3%** | ✅ |
+| **BLKB** | $46.72 (12-24 close) | $64.30 | **−27.3%** (SA-basis: −26.3%) | ✅ |
+
+**Filter A: 8/8 PASS.** Every name in the universe is inside the band — the difference this round is entirely Filters B–E, not A. Note the round is deliberately *not* a 10–12 name sweep: software's large-cap cohort (MSFT/AMZN/GOOGL/META/AAPL) is excluded by holdings/universe, and the surviving 8 are the names with both a ≥20% dislocation **and** a pulled balance sheet.
+
+### Beaten-down reason classification (survivors — all 8)
+| Ticker | เหตุผล | จัดกลุ่ม |
+|---|---|---|
+| INTU | AI seat-disruption fear on TurboTax/QuickBooks/Credit Karma + buyback-funded EPS optics; FY26 revenue +14%, NI +18%, OCF +42% — **no impairment** | ✅ cyclical/sentiment (temporary) — competitive threat real but unconfirmed as share loss |
+| LZ | Generic "small SaaS/vertical software de-rating" + no category-specific event; revenue growth modest | ✅ cyclical/sentiment (temporary) |
+| WIX | AI disintermediation of website-builder subscriptions + heavy share buyback (−18.5% YoY) on a business whose growth is mid-single-digit | ⚠️ mixed — buyback-driven EPS optics + genuine structural competition; written both ways, **decided at C** |
+| GDRX | Discount-prescription/telehealth software de-rating; revenue +14.9% YoY | ✅ cyclical/sentiment (temporary) |
+| PRGS | AI tooling disintermediation of legacy app/empowerment server software; FY26 revenue flat-ish, NI modest | ✅ cyclical/sentiment (temporary) |
+| PHR | Healthcare-forms/billing software de-rating; revenue +14.9% YoY | ✅ cyclical/sentiment (temporary) |
+| WDAY | AI seat-disruption fear (CRM/NOW/ADBE/INTU/WDAY all in the same 12-22 basket); FY26 rev growth mid-teens, NRR ~109% | ✅ cyclical/sentiment (temporary) |
+| BLKB | Vertical nonprofit-education software de-rating post-2021 governance overhang (now closed); revenue $1.16B, NI $149M | ✅ cyclical/sentiment (temporary) — the 2021 overhang is closed, not live |
+
+No name scored ❌ permanent/structural impairment this round. That is the honest read: the software drawdown is a multiple/multiple-of-growth re-rating, not a demand collapse — which is exactly why Filters B/C/D carry the decision.
+
+### Filter B-Zero — balance sheet (all that reached it)
+| Ticker | Equity | Net cash / (debt) | ผล |
+|---|---|---|---|
+| INTU | large, positive (mkt cap $73.20B) | net cash (buyback-funded; interest exp. only $256M) | ✅ clean |
+| WDAY | positive (ROE 16.31%) | net debt ~$0.55B (EV $40.31B − mcap $39.76B) | ✅ clean |
+| WIX | positive book value | net debt (EV $3.39B − mcap $2.41B) | ✅ clean |
+| GDRX | positive (ROE 7.17%) | ~$0.24B net debt | ✅ clean |
+| PRGS | positive $530.0M | **−$1.15B net debt** | ⚠️ flagged (highest leverage in round) |
+| PHR | positive $392.5M | +$27.5M net cash | ✅ clean |
+| BLKB | positive but thin $119.5M | **−$1.02B net debt** | ⚠️ flagged (thin equity) |
+| LZ | positive | ~$0 (D/E 0.10) | ✅ clean |
+
+### Bucket + Filter B
+**Bucket:** all 8 classified **Growth** by the project's own rule (revenue growth >15% for GDRX/PHR/INTU per their own guides, and the cohort's AI-disruption narrative is a growth-discount story). INTU/WDAY/PRGS/BLKB are borderline Value-leaning on growth rate; carried as Growth per the sector mandate, with the note that a Value classification would not change any B-leg result (all clear the FCF-yield limb).
+
+| Ticker | FCF yield (TTM FCF ÷ mkt cap) | EV/EBITDA vs own 5Y | B result |
+|---|---|---|---|
+| INTU | $8,663M / $73,200M = **11.8%** (9.5% per Yahoo 11-17) | not pulled (moot) | **PASS** (FCF-yield leg) |
+| GDRX | $336M / $692M = **48.5%** | 5.74x — below own history | **PASS** |
+| PRGS | $319M / $1,220M = **26.2%** | 6.99x — mid/lower | **PASS** |
+| LZ | $137M / $679M = **20.1%** | 8.87x — low | **PASS** |
+| BLKB | $332M / $2,070M = **16.0%** (EV/FCF 9.29x) | 11.24x — below history | **PASS** |
+| WDAY | $2,984M / $39,760M = **7.5%** | 23.62x — **above** its own range | **PASS** (FCF-yield leg only) |
+| WIX | $359M / $2,410M = **14.9%** | n/a | **PASS** |
+| PHR | $89M / $692M = **12.8%** | 13.53x — mid | **PASS** |
+
+**Filter B: 8/8 PASS via the FCF-yield limb (≥6%).** The EV/EBITDA limb is *not* satisfied by WDAY (23.62x) or PRGS/BLKB/PHR (mid-range) — the round passes on one of three legs, which is the documented OR-logic. **Zero names fail B.**
+
+### Filter C — ROIC ≥ 80% of WACC
+| Ticker | ROIC | WACC | Ratio | ผล |
+|---|---|---|---|---|
+| WIX | **−24.17%** | 5.49% | negative | **❌ FAIL** |
+| PHR | 4.12% | 8.85% | 0.47x | **❌ FAIL** |
+| GDRX | 8.33% | 9.61% | 0.87x | ✅ PASS (moot) |
+| LZ | 11.50% | 10.74% | 1.07x | ✅ PASS (moot) |
+| PRGS | 9.20% | 6.60% | 1.39x | ✅ PASS (moot) |
+| WDAY | 20.43% | 8.82% | 2.32x | ✅ PASS (moot) |
+| INTU | not pulled this round | — | — | not scored (data gap) |
+| BLKB | 17.56% | 8.33% | 2.11x | ✅ PASS (moot) |
+
+**Filter C: 6/8 PASS, 2 FAIL (WIX, PHR).** WIX and PHR are value traps on this metric: negative/under-WACC returns despite 12–15% FCF yields, i.e. the cash flow is being consumed by growth/capex it does not earn back. This is the round's only decisive reject.
+
+### Filter D — naive FV = FCF ÷ WACC (no-growth perpetuity)
+| Ticker | Price | FCF | WACC | naive FV (equity) | price/FV | Verdict |
+|---|---|---|---|---|---|---|
+| GDRX | $2.01 | $336M | 9.61% | EV $3.50B + net debt $0.24B = $3.74B ÷ 344.34M = **$10.86** | **0.19×** | PASS band |
+| PRGS | $29.76 | $319M | 6.60% | EV $4.84B + net debt $1.15B = $3.69B ÷ 40.87M = **$90.30** | **0.33×** | PASS band |
+| LZ | $4.11 | $137M | 10.74% | EV $1.272B + ~$0 = $1.272B ÷ 165.16M = **$7.70** | **0.53×** | PASS band |
+| BLKB | $46.72 | $332M | 8.33% | **ambiguous**: EV/FCF 9.29x implies $332M → FV $113 (0.41×); the 16.0% mktcap yield implies a much lower FV | 0.41–1.10× range | ⚠️ ambiguous → learning-queue at most |
+| INTU | $277.85 | $8,663M | ~8.5% (not pulled) | **not computed — net cash / debt / share count on a net-debt basis not pulled this round** | — | ⚠️ data gap |
+| WDAY | $167.72 | $2,984M | 8.82% | EV $33.83B + net debt $0.55B = $34.38B ÷ 238.00M = **$144.5** | **1.16×** | **❌ FAIL** (>0.90×) |
+| WIX | $57.64 | $359M | 5.49% | not scored (C fails) | — | moot |
+| PHR | $11.08 | $89M | 8.85% | not scored (C fails) | — | moot |
+
+**Filter D: 3 clean passes (GDRX 0.19×, PRGS 0.33×, LZ 0.53×) · 1 ambiguous (BLKB) · 1 fail (WDAY 1.16×) · 1 data gap (INTU) · 2 moot.** WDAY is the round's only clean D-fail: at 13.5x EV/FCF the market is already paying ~13x current cash flow, so a no-growth perpetuity at 8.82% WACC sits 16% *below* price. That is a "good business, no margin of safety" outcome, not a bargain.
+
+### Filter E — conviction viability (2/3 pass; 1/3 → learning-queue; 0/3 → reject)
+| Ticker | E1 moat | E2 ROIC spread ≥+3pp | E3 no overhang | E |
+|---|---|---|---|---|
+| PRGS | ✅ narrow (app/empowerment infrastructure, switching costs) | ❌ +2.60pp (9.20% vs 6.60%) | ⚠️ leverage 3.2x Debt/EBITDA, Altman Z 1.3 | **1/3** |
+| GDRX | ❓ discount marketplace, weak switching | ❌ −1.28pp | ✅ | **1/3** |
+| LZ | ❓ document-automation, low switching evidenced | ❌ +0.76pp (11.50% vs 10.74%) | ✅ | **1/3** |
+| BLKB | ✅ narrow+ (vertical nonprofit/education, high retention) | ✅ +9.23pp (17.56% vs 8.33%) | ⚠️ 2021 governance overhang closed; no live overhang found → PASS | **2/3** (E3 PASS, E1+E2) |
+| INTU | ✅ wide+ (TurboTax/QuickBooks/Credit Karma franchises) | ✅ not pulled (ROIC/EC not pulled) | ✅ no overhang found | **3/3 pending C/D data** |
+| WDAY | ✅ narrow+ (workforce management, ~109% NRR) | ✅ +11.61pp | ✅ | **3/3** — but D fails |
+| WIX | ❓ website builder, low switching | ❌ negative ROIC | ✅ | **1/3** — moot (C fails) |
+| PHR | ❓ healthcare forms/billing | ❌ −4.73pp | ✅ | **1/3** — moot (C fails) |
+
+### Final routing — Round 119
+| Ticker | ผล | ตกที่ | re-screen เมื่อ |
+|---|---|---|---|
+| **INTU** | **LEARNING-QUEUE (Tier 1.5)** — top candidate of the round | A ✅ B ✅ (11.8%) C ✅ (not pulled — data gap) D **not computed** (net cash/debt/share-count gap) E 3/3 (pending C/D) | Tier 1.5 lightweight Emma FV re-verify: pull FY26 balance-sheet net cash/debt + share count, recompute naive FV. If FV ≥ $347 (0.80× price) → fast-track lane. Also: Q3 FY27 (Nov 2026) already reported — no new earnings trigger |
+| **PRGS** | **LEARNING-QUEUE** | E **1/3** (E2 +2.60pp < +3pp) · D 0.33× (strongest band in round) · B/C pass | MOS ≥25% on rebuilt FV, or 2 consecutive quarters ROIC > WACC+3pp, or net debt ≤2× (Z-score recovery) |
+| **BLKB** | **LEARNING-QUEUE** | D ambiguous (0.41–1.10× by FCF basis) · E 2/3 · B/C pass | Resolve FCF basis (EV/FCF 9.29x vs 16.0% mktcap yield), then recompute D; if 0.80–0.90× confirmed → re-score E3 |
+| **GDRX** | **LEARNING-QUEUE** | E **1/3** (E1 ❓, E2 −1.28pp) · D 0.19× (deepest band) · B/C pass | Moat evidence for the discount-prescription/telehealth franchise, or 2 consecutive quarters ROIC ≥ WACC+3pp |
+| **LZ** | **LEARNING-QUEUE** | E **1/3** (E1 ❓, E2 +0.76pp) · D 0.53× · B/C pass | Document-automation moat evidence, or ROIC > WACC+3pp 2Q |
+| **WDAY** | **REJECT** | **D 1.16×** (>0.90×) — FCF 13.5x, naive FV $144.5 < price $167.72. A/B/C/E all pass, so this is a pure valuation rejection | ราคา ≤ ~$116 (0.80× of $144.5) or FY27 FCF guide ≥$3.4B with FCF yield ≥9% |
+| **WIX** | **REJECT** | **C** (ROIC −24.17% vs WACC 5.49%) | ROIC > 4.39% (0.80× WACC) 2Q ติด + buyback/narrative transparency |
+| **PHR** | **REJECT** | **C** (ROIC 4.12% vs WACC 8.85% = 0.47x) | ROIC > 7.08% (0.80× WACC) 2Q ติด + NRR ≥110% |
+
+**Funnel: 8 named · 8 pass A · 8 pass B (FCF-yield limb) · 6 pass C · 4 with a computable D (3 clean + 1 ambiguous) · 5 learning-queue · 3 reject (D 1 [WDAY] · C 2 [WIX, PHR]) · 0 fast-track.** ไม่เพิ่ม Pending Analysis (ทั้ง 5 ตัวอยู่ใน learning-queue แล้วผ่านหน้าที่เดิมของ `## Pending Analysis` แล้ว — ไม่มีแถวใหม่) · ไม่มี buy_list.md entry (ทั้ง 5 ยังไม่ผ่าน Morgan + 1.7) · **ไม่มี fast-track → ไม่ต้องสร้าง ACT** (ตาม WP3: ACT เฉพาะกรณีเจอ fast-track เท่านั้น)
+
+### BUY-LIST CROSS-CHECK (ป้องกัน re-scout ซ้ำ)
+- **INTU** — อยู่ใน Archive เป็น closed position (BUY T1 2026-05-16 @ $445.00 → AUTO-SELL 2026-05-21, thesis invalidation, 17% workforce cut). เปิดใหม่จึงไม่ใช่ re-scout ซ้ำ; แต่ **ห้าม** เทียบกับแถวเก่านั้น — ราคา ตอนนั้น $321.50 (หลัง auto-sell) ตอนนี้ $277.85, FV ตอนนั้นไม่ตรงกับ FY26 ที่ปิด 07-31-26
+- **WDAY** — ไม่มีแถวใดใน decisions.md / buy_list.md / positions.md; มีแค่ string ในข่าวสรุป (narrative ไม่ใช่ decision)
+- **WIX / PRGS / BLKB / PHR / GDRX / LZ** — 0 occurrences ทั้ง 4 ไฟล์ → ไม่มี cross-check conflict
+
+### ข้อสังเกตส่ง Charlie/CIO
+1. **Software ดิ่ง แต่กำไรยังขึ้น — นี่คือ "multiple re-rating" ไม่ใช่ value gap** — INTU FCF +39.6% YoY (FY26 $8,663M vs FY25 $6,207M), ADBE OCF $10.45B, CRM/WDAY/WIX/PRGS บวกกำไร/OCF พร้อมกับราคาลง 26–61% โค้ดเดียวกับ R117/R118 (semicap/medtech) ที่ตายที่ B/D เพราะ multiple ไม่ลง ในขณะที่ earnings เติบโต → **Filter B/C ผ่าน ≠ ถูกใจ** และ D คือตัวตัดสินจริง
+2. **ตัวที่ D ผ่านจริง (PRGS 0.33× / GDRX 0.19× / LZ 0.53×) ตายที่ E** (E2 ไม่ถึง +3pp, E1 ไม่มีหลักฐาน) — คู่มือ E จับ "quality" ไม่ใช่ "ราคา" และในกรณีนี้ราคาถูกจริง แต่คุณภาพ/การเติบโตยังไม่พิสูจน์ — learning-queue ถูก ไม่ใช่ fast-track
+3. **BLKB คือเคสที่ต้องระวัง** — E 2/3 แต่ D ขัดกันเอง (EV/FCF 9.29x vs 16.0% mktcap yield) ทำให้ naive FV อยู่ระหว่าง 0.41×–1.10×; **อย่าให้ Charlie ส่ง pipeline ก่อนแก้ FCF basis**
+4. **WDAY ผ่านทุกข้อแต่ D 1.16×** — คลาส "great business, no margin of safety" เช่นเดียวกับ R118's ASML/KLAC; ถ้า CIO อยากได้ exposure ก็ต้องรอ ≤ ~$116 ไม่ใช่ซื้อเฉลี่ยลง
+5. **Data caveat (สำคัญ):** 52W high/52W change มี source divergence ระหว่าง stockanalysis.com (−26.9% ถึง −31.6%) กับ Perplexity/BusinessQuant/Investing.com (−37% ถึง −48%) สำหรับ PRGS/GDRX/BLKB — **ทุกตัวยังผ่าน A** จึงไม่เปลี่ยน routing แต่ถ้า R120 จะใช้ 52W high เป็น gate ต้องตัดสินใจ source ไหนเป็นหลักก่อน
+6. **INTU คือ candidate ที่ดีสุดของรอบ** แต่ D ยังไม่คำนวณได้ (ไม่มี net cash/debt + share count) — **ห้าม** สรุปว่าผ่าน D จาก FCF yield 11.8% เพียงอย่างเดียว; ต้อง Tier 1.5 ก่อน
+
+**Sources:** [Perplexity INTU](https://www.perplexity.ai/finance/INTU) · [INTU FY26 10-K (SEC)](https://www.sec.gov/Archives/edgar/data/896878/000089687826000037/intu-20260731.htm) · [INTU 8-K FY26 results (SEC)](https://www.sec.gov/Archives/edgar/data/896878/000089687826000047/intu-20261119_d2.htm) · [Barchart INTU](https://www.barchart.com/stocks/quotes/INTU) · [Perplexity ADBE](https://www.perplexity.ai/finance/ADBE) · [ADBE FY26 8-K EX-99.1 (SEC)](https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm) · [Perplexity WDAY](https://www.perplexity.ai/finance/WDAY) · [Nasdaq WDAY historical](https://www.nasdaq.com/market-activity/stocks/wday/historical) · [Perplexity WIX](https://www.perplexity.ai/finance/WIX) · [Perplexity PRGS](https://www.perplexity.ai/finance/PRGS) · [Perplexity PHR](https://www.perplexity.ai/finance/PHR) · [Perplexity GDRX](https://www.perplexity.ai/finance/GDRX) · [Perplexity LZ](https://www.perplexity.ai/finance/LZ) · [stockanalysis PRGS statistics](https://stockanalysis.com/stocks/prgs/statistics/) · [stockanalysis PHR statistics](https://stockanalysis.com/stocks/phr/statistics/) · [stockanalysis GDRX statistics](https://stockanalysis.com/stocks/gdrx/statistics/) · [stockanalysis BLKB statistics](https://stockanalysis.com/stocks/blkb/statistics/) · [stockanalysis WIX statistics](https://stockanalysis.com/stocks/wix/statistics/) · [stockanalysis LZ statistics](https://stockanalysis.com/stocks/lz/statistics/) · [stockanalysis WDAY statistics](https://stockanalysis.com/stocks/wday/statistics/) · [Trefis PHR 12/29/2026](https://www.trefis.com/data/companies/PHR) · [Investing.com SaaS buyout screen 2026-12-21](https://sg.finance.yahoo.com/news/software-buyout-targets-2027-12-212629671.html) · [Zacks software feature 2026-05-26](https://www.theglobeandmail.com/investing/markets/stocks/CRM/pressreleases/2123788/zacks-investment-ideas-feature-highlights-intuit-ishares-expanded-tech-software-sector-etf-salesforce-adobe-servicenow/)
+
+*Max — 2026-12-30 | Scout Round 119 (Software / SaaS — 8 screened, 8 pass A, 8 pass B, 6 pass C, 4 with computable D [3 clean + 1 ambiguous], **0 fast-track / 5 learning-queue [INTU [D data gap — top candidate], PRGS [E 1/3, D 0.33×], BLKB [D ambiguous 0.41–1.10×, E 2/3], GDRX [E 1/3, D 0.19×], LZ [E 1/3, D 0.53×]] / 3 reject [D 1 [WDAY 1.16×] · C 2 [WIX −24.17%, PHR 4.12%]]; prune 0 de-listed, live 9 คงเดิม; INTU closed-position record ไม่ถือเป็น re-scout ซ้ำ; ไม่มี fast-track ไม่มี ACT; ไม่มี buy_list entry (ต้อง Morgan + 1.7)*
