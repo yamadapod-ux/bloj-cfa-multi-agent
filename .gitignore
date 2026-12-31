@@ -28,3 +28,7 @@ pipeline/*/
 # และเป็นข้อมูลระหว่างทาง ไม่ใช่ source of truth — source of truth คือ data/fundamentals/)
 raw/
 /scratch/
+
+# ไฟล์ทดเลขชั่วคราวที่ Hermes เคยทิ้งไว้ใน repo (ลบไป 135 ไฟล์ 2026-12-31 commit 43daaa0)
+# งานตั้งเวลาใน Claude ต้องใช้ scratchpad ของ session แทน ห้ามสร้างไฟล์ทดในนี้
+.tmp_*
