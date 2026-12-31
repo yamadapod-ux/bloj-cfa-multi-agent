@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 464,
+  "next_seq": 465,
   "items": [
     {
       "id": "ACT-0001",
@@ -16350,7 +16350,7 @@
       "owner": "CIO",
       "created": "2026-12-31",
       "due": "2027-01-22",
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "reports/NOW_2026-05-11.md Update Log 2026-12-31: เสนอ SELL แบบก้ำกึ่ง (FV $79.59 เทียบ $81.02, conviction 3.92, Quinn เห็นต่าง) · ก่อนขายต้องรัน 1.7 blind ฉบับเต็มหรือ CIO ยกเว้นเป็นลายลักษณ์อักษร · ถ้าถือ ใช้ stop $71.50 และเงื่อนไขของ Bear",
@@ -16366,6 +16366,12 @@
           "action": "note",
           "by": "Opus (Max)",
           "detail": "CIO อนุมัติขาย NOW 1 หุ้น 2026-12-31 พร้อมยกเว้น VS2 1.7 ฉบับเต็ม · ลงราคาปิด 31 ธ.ค. 2026 (ตลาดยังไม่เปิดตอนอนุมัติ) · ปิดรายการนี้เมื่อบันทึกการขายครบทุกไฟล์"
+        },
+        {
+          "date": "2027-01-01",
+          "action": "done",
+          "by": "Opus (Max)",
+          "detail": "ขาย NOW 1 หุ้นสุดท้าย @ $81.63 (ปิด 31 ธ.ค. 2026 — Yahoo + CNBC) ตามที่ CIO อนุมัติ · Realized -$7.84 (-8.76%) · รวม trim 1 ก.ย. NOW ได้ +$50.68 · เงินสด $8,668.32 -> $8,749.95 · S&P 500 วันขาย 7,265.61"
         }
       ]
     },
@@ -16387,6 +16393,27 @@
           "action": "created",
           "by": "Hermes",
           "detail": "CRM: CIO ตัดสิน ลด 1 จาก 3 หุ้น (เสนอ) / ถือ / ขายหมด — และล็อกอิน Claude CLI เพื่อรัน VS2 1.7 blind"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0464",
+      "type": "other",
+      "ticker": null,
+      "title": "เครื่องมือ: extract_fundamentals.js หยิบงวดเก่าโดยไม่เตือน และกติกา 2 จุดไม่ชัด/ขัดกัน (พบจากรอบ CRM กับ REGN)",
+      "owner": "Opus",
+      "created": "2027-01-01",
+      "due": "2027-01-08",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "(1) data/fundamentals/CRM.json: D&A รายไตรมาสเป็นงวด 2012-04-30, CapexProductiveAssets เป็นงวด 2021-01-31 · REGN.json: จำนวนหุ้นเป็นงวด 2012-07-13, D&A และ capex รายไตรมาสเป็นงวด 2026-03-31 ทั้งที่งบล่าสุดคือ 2026-09-30 (2) VS2 ไม่ระบุว่าคิดลดกลางปีหรือสิ้นปี — ทำให้คำแนะนำ CRM พลิกได้ (3) .claude/agents/qa.md:251 เขียน Bear weight 25% ขัดกับ CLAUDE.md และ qa.md:261 ที่ใช้ 30% · ข้อ 2-3 เป็นไฟล์กติกา ต้องผ่าน .proposed และ CIO อนุมัติ",
+      "history": [
+        {
+          "date": "2027-01-01",
+          "action": "created",
+          "by": "Opus (Max)",
+          "detail": "เครื่องมือ: extract_fundamentals.js หยิบงวดเก่าโดยไม่เตือน และกติกา 2 จุดไม่ชัด/ขัดกัน (พบจากรอบ CRM กับ REGN)"
         }
       ]
     }

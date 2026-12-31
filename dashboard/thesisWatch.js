@@ -28,26 +28,6 @@ const THESIS_WATCH = [
     lastReviewDate: "2026-12-31",
   },
   {
-    ticker: "NOW",
-    healthStatus: "WATCH",
-    reportFile: "reports/NOW_2026-05-11.md",
-    bearFlipTriggers: [
-      { trigger: "Revenue growth <15% YoY 2 ไตรมาสติด", status: "NOT_FIRED", note: "Q3 +20.5% · ไม่รวมดีลซื้อ ~18.75% · ยอดจองล่วงหน้า Q4 guide +18.5%" },
-      { trigger: "IT budget freeze: hyperscaler customer ≥3 รายตัดสัญญาต่อ", status: "WATCH", note: "แบบสำรวจ CIO ของ KeyBanc (16 ธ.ค.): 38% จะลดงบซอฟต์แวร์เดิม และ 35% ระบุ NOW · ยังไม่มีข่าวยกเลิกสัญญาจริง" },
-      { trigger: "Microsoft Copilot Studio ชนะดีล ITSM ใหญ่แทน NOW", status: "NOT_FIRED", note: "ไม่พบ · แต่ Salesforce เปิดตัว Maestro (2 ธ.ค.) ช่วยย้ายลูกค้าออกจาก ServiceNow" },
-      { trigger: "SBC สูงกว่า 18% ของ revenue", status: "NOT_FIRED", note: "Q3 = 15.4% (เพิ่มจาก 14.4%)" },
-      { trigger: "Gross margin หลุดต่ำกว่า 74%", status: "FIRED", note: "GAAP 70.7% ใน Q2 และ 70.5% ใน Q3 · ตัดรายการพิเศษแล้วยังลด 3.6pp ใน 1 ปี" },
-    ],
-    thesisInvalidation: [
-      { criteria: "Revenue growth หลุดต่ำกว่า 10%", status: "NOT_MET", note: "ยังโต +23%" },
-      { criteria: "Microsoft bundle ITSM ฟรีใน M365 Enterprise", status: "NOT_MET" },
-      { criteria: "CEO Bill McDermott ลาออก", status: "NOT_MET", note: "ยังไม่ลาออก แต่เตือนเรื่อง headcount cut เพิ่มอีก ~700 ตำแหน่งก่อนสิ้นปี" },
-    ],
-    verdict: "ทีมเสนอขายหุ้นสุดท้ายก่อนงบ Q4 รอ CIO ยืนยัน · มูลค่ารวม $79.59 เท่ากับราคา $81.02 โดยประมาณ ความมั่นใจเฉลี่ย 3.92/10 ผลตอบแทนคาด 9.0%/ปี ไม่ชนะ S&P 500 · Quinn เห็นต่างว่าควรถือ และถ้าไม่นับคะแนน Bear จะไม่เข้าเกณฑ์ขาย จึงเป็นการตัดสินใจก้ำกึ่ง",
-    nextCatalyst: "CIO ยืนยันขายหรือถือ · งบ Q4 FY26 วันที่ 26–27 ม.ค. 2027 (ยังไม่ยืนยันจากบริษัท)",
-    lastReviewDate: "2026-12-31",
-  },
-  {
     ticker: "CRM",
     healthStatus: "WATCH",
     reportFile: "reports/CRM_2026-05-29.md",
