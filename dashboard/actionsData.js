@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-31T00:25:35.719Z",
+  "generatedAt": "2026-12-31T00:36:22.177Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -787,7 +787,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-25",
       "due": "2026-12-31",
       "daysUntilDue": 0,
-      "status": "done",
+      "status": "open",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "ACT-0027 (Charlie, 17 days overdue). Charlie's 2026-12-19 note selected DECK over LVS: DECK has full pipeline history (reports/DECK_2026-09-25_v2_full_pipeline.md, 8yr FCFF DCF) with MOS +34.2% passing Value gate but conviction 6.67<7.0 (Half tier under Tiered Sizing), vs LVS formal decision (2026-09-20) with MOS fragile (~1.75% no-rerate). Dispatched Atlas Stage 1 (macro brief + data package) on 2026-12-20 via claude -p. As of 2026-12-22 check: agent_notes/atlas/2026-12-2*_DECK*.md does NOT exist (only 2026-09-25_DECK.md + _data.md). No output on disk -- either not finished or result never written to disk. Do NOT re-dispatch blindly; verify for a real claude.exe process / in-flight scratch first."
@@ -801,7 +801,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-26",
       "due": "2026-12-31",
       "daysUntilDue": 0,
-      "status": "done",
+      "status": "open",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/thesisWatch.js THESIS_WATCH[ticker=REGN].lastReviewDate=2026-10-31, อายุ 56 วัน (วันนี้ 2026-12-26)"
@@ -843,7 +843,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-26",
       "due": "2027-01-09",
       "daysUntilDue": 9,
-      "status": "done",
+      "status": "open",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null
@@ -871,7 +871,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-27",
       "due": "2027-01-09",
       "daysUntilDue": 9,
-      "status": "done",
+      "status": "open",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null
