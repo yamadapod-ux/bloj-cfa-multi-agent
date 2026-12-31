@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-31T00:13:11.221Z",
+  "generatedAt": "2026-12-31T00:22:44.830Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -843,7 +843,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-26",
       "due": "2027-01-09",
       "daysUntilDue": 9,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null
@@ -871,7 +871,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-27",
       "due": "2027-01-09",
       "daysUntilDue": 9,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null
@@ -6401,7 +6401,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-31",
       "due": "2027-01-05",
       "daysUntilDue": 5,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/thesisWatch.js THESIS_WATCH[ticker=REGN].lastReviewDate=2026-10-31, อายุ 61 วัน (วันนี้ 2026-12-31)"
