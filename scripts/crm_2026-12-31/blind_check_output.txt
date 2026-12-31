@@ -1,0 +1,49 @@
+Emma base recomputed  $168.13  (submitted 168.13)
+Blind base recomputed $219.91  PV(TV)/EV 49.6%  (submitted 219.9 / 49.6%)
+Blind vs Emma +30.8%   pass band 151.3 - 184.9
+
+Blind sensitivity lines, recomputed
+  WACC 9.13%                   $ 245.0  submitted 245.0
+  WACC 10.47%                  $ 199.2  submitted 199.2
+  TGR 2.0%                     $ 212.0  submitted 212.0
+  terminal RONIC = WACC        $ 203.7  submitted 203.7
+  flat margin 24.4%            $ 179.8  submitted 179.8
+  reinvest g/15% every year    $ 170.0  submitted 170.0
+  shares 830M                  $ 213.8  submitted 213.8
+  strategic 100%               $ 221.4  submitted 221.4
+  strategic 0%                 $ 206.3  submitted 206.3
+
+Bridge Emma -> blind (cumulative)
+  WACC 9.71% -> 9.80% (and first-period timing 1/12y)   -2.67  -> $165.46
+  Tax 21.3% -> 22%                                     -1.69  -> $163.77
+  EBIT margin path (FY28 25.5% -> 30% from FY33)      +11.28  -> $175.05
+  Growth path (FY28 10% instead of 8.5%)               +4.29  -> $179.34
+  Q4 FY27 stub from FCF guidance ($4.87B)              +4.48  -> $183.82
+  Bridge (strategic investments x90%)                  -0.36  -> $183.47
+  Reinvestment: g/RONIC -> capex minus D&A only       +36.44  -> $219.91
+
+One change at a time (from Emma base)
+  WACC 9.71% -> 9.80% (and first-period timing 1/12y)   -2.67
+  Tax 21.3% -> 22%                                     -1.71
+  EBIT margin path (FY28 25.5% -> 30% from FY33)      +11.56
+  Growth path (FY28 10% instead of 8.5%)               +4.07
+  Q4 FY27 stub from FCF guidance ($4.87B)              +4.48
+  Bridge (strategic investments x90%)                  -0.36
+  Reinvestment: g/RONIC -> capex minus D&A only       +32.98
+
+Reinvestment rule only
+  Emma inputs, blind reinvestment : $201.12
+  blind inputs, g/RONIC 25% then 15%: $183.47
+  blind inputs, g/RONIC 15% then 15%: $169.98
+  blind inputs, g/RONIC only FY33-37 : $203.42
+  blind terminal step FY37 19.80B -> FY38 16.38B = -17.2%
+
+MOS = (FV - P) / FV
+  Blended 40/30/30 (official, unchanged)   $ 153.77  @152.95 +0.53%   @152.53 +0.81%
+  Emma base                                $ 168.13  @152.95 +9.03%   @152.53 +9.28%
+  Blind base                               $ 219.91  @152.95 +30.45%   @152.53 +30.64%
+
+What-if only (not used): blind in place of Emma
+  Blended $174.48  MOS +12.3%   without Bear $190.59  MOS +19.7%
+  downward items only (WACC, tax, strategic) -4.71 on Emma: Blended $151.88  MOS -0.7%
+  blind WACC 9.80% for all three analysts : Blended $151.28  MOS -1.1%

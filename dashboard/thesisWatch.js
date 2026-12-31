@@ -4,7 +4,7 @@
 // อ้างอิง Bear Flip Triggers / Thesis Invalidation จาก reports/ ต้นฉบับของแต่ละ ticker
 // currentPrice / MOS / Conviction / Return ดึงสดจาก PORTFOLIO.positions ตอน render — ไม่ duplicate ตัวเลขไว้ที่นี่ (Single Source of Truth)
 
-const THESIS_WATCH_LAST_UPDATED = "2026-12-31"; // ทบทวน REGN + NOW + CRM ด้วยข้อมูลสด
+const THESIS_WATCH_LAST_UPDATED = "2027-01-01"; // 1 ม.ค.: ผลคำนวณปิดตาของ CRM · 31 ธ.ค.: ทบทวน REGN + NOW + CRM ด้วยข้อมูลสด
 
 const THESIS_WATCH = [
   {
@@ -43,9 +43,9 @@ const THESIS_WATCH = [
       { criteria: "FCF หลุดต่ำกว่า $8B", status: "NOT_MET", note: "FCF TTM $14.4B" },
       { criteria: "Cost of debt ยืนยัน >6.35% พร้อม beta ≥1.40", status: "NOT_MET", note: "Kd 6.21% เป็นค่าสมมติ ยังไม่ verify" },
     ],
-    verdict: "ทีมเสนอลด 1 จาก 3 หุ้น รอ CIO ตัดสิน · มูลค่ารวม $153.77 เท่ากับราคา $152.95 · ความมั่นใจเฉลี่ย 5.17/10 · หลักฐานก้ำกึ่ง: ราคา ≥$153.77 หรือคิดลดสิ้นปีได้ขายหมด หนี้ไม่นับค่าเช่าได้ถือ · การคำนวณซ้ำแบบปิดตา (VS2 1.7) ยังไม่ได้รัน",
+    verdict: "ทีมเสนอลด 1 จาก 3 หุ้น รอ CIO ตัดสิน · มูลค่ารวม $153.77 เท่ากับราคา $152.95 · ความมั่นใจเฉลี่ย 5.17/10 · หลักฐานก้ำกึ่ง: ราคา ≥$153.77 หรือคิดลดสิ้นปีได้ขายหมด หนี้ไม่นับค่าเช่าได้ถือ · การคำนวณซ้ำแบบปิดตา (VS2 1.7) รันแล้ว 1 ม.ค. 2027: ฐาน DCF ของ blind $219.9 สูงกว่า Emma 30.8% (ไม่ผ่าน ±10% · ต่างหลักที่วิธีคิดเงินลงทุน) ข้อเสนอไม่เปลี่ยน รอ CIO",
     nextCatalyst: "CIO ตัดสิน (ACT-0463) · งบ Q4 FY27 ปลาย ก.พ. 2027 (ยังไม่ยืนยันวันจากบริษัท)",
-    lastReviewDate: "2026-12-31",
+    lastReviewDate: "2027-01-01",
   },
   {
     ticker: "ADSK",
