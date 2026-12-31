@@ -16288,6 +16288,12 @@
           "action": "created",
           "by": "Opus",
           "detail": "Atlas re-call regime ภายใน 1 session หลังผล FOMC 27 ม.ค. 2027 (หรือก่อนถ้าเข้าเงื่อนไขก่อนกำหนดใน record 12-31)"
+        },
+        {
+          "date": "2026-12-31",
+          "action": "note",
+          "by": "Opus",
+          "detail": "CIO เลือก ก. 2026-12-31: re-call หลัง FOMC ใช้ตัววัดข้อ 3 ใหม่ = Fed ขึ้นไม่เกิน 25bp + VIX ปิด <20 + HY OAS <400bp ต่อเนื่อง 2 session เต็มหลังประกาศผล (ปิด 28–29 ม.ค.) → RISK-ON · ขึ้นเกิน 25bp → คง TC แล้วประเมินใหม่ · เช็คผล Fed 28 ม.ค. ตัดสินได้เมื่อข้อมูลปิด 29 ม.ค. ครบ (HY ของ FRED ออกช้า 1 วัน) · จนถึงวันประชุมคง TC (ไม่ใช้ trigger ทิศผ่อน ≤70%) · trigger ทิศระวังยังใช้"
         }
       ]
     },
@@ -16299,7 +16305,7 @@
       "owner": "CIO",
       "created": "2026-12-31",
       "due": "2027-01-27",
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "agent_notes/atlas/2026-12-31_regime.md § ข้อเสนอให้ CIO ตัดสิน",
@@ -16309,6 +16315,12 @@
           "action": "created",
           "by": "Opus",
           "detail": "CIO เลือกตัววัดเงื่อนไขข้อ 3 (Fed Stance) สำหรับ re-call หลัง FOMC 27 ม.ค.: ก/ข/ค ตาม record 2026-12-31"
+        },
+        {
+          "date": "2026-12-31",
+          "action": "done",
+          "by": "Opus",
+          "detail": "CIO เลือก ก. (2026-12-31 ในแชต) — ตัววัดข้อ 3 ล็อกไว้ใน agent_notes/atlas/2026-12-31_regime.md § ข้อเสนอให้ CIO ตัดสิน"
         }
       ]
     }

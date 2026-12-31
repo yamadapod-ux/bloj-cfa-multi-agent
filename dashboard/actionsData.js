@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-31T00:48:06.894Z",
+  "generatedAt": "2026-12-31T01:02:23.227Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -6457,7 +6457,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-31",
       "due": "2027-01-27",
       "daysUntilDue": 27,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "agent_notes/atlas/2026-12-31_regime.md § ข้อเสนอให้ CIO ตัดสิน"
