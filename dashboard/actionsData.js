@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-31T11:02:58.244Z",
+  "generatedAt": "2026-12-31T12:09:14.745Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -6461,6 +6461,20 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "agent_notes/atlas/2026-12-31_regime.md § ข้อเสนอให้ CIO ตัดสิน"
+    },
+    {
+      "id": "ACT-0462",
+      "type": "stop_loss",
+      "ticker": "NOW",
+      "title": "NOW: CIO ตัดสินขายหรือถือ 1 หุ้นสุดท้าย ก่อนงบ Q4 (26-27 ม.ค. 2027)",
+      "owner": "CIO",
+      "created": "2026-12-31",
+      "due": "2027-01-22",
+      "daysUntilDue": 22,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "reports/NOW_2026-05-11.md Update Log 2026-12-31: เสนอ SELL แบบก้ำกึ่ง (FV $79.59 เทียบ $81.02, conviction 3.92, Quinn เห็นต่าง) · ก่อนขายต้องรัน 1.7 blind ฉบับเต็มหรือ CIO ยกเว้นเป็นลายลักษณ์อักษร · ถ้าถือ ใช้ stop $71.50 และเงื่อนไขของ Bear"
     }
   ]
 };

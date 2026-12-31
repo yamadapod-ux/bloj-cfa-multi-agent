@@ -1,5 +1,39 @@
 # Simulated Portfolio — บลจ. CFA
 
+## 📊 Portfolio Review — 2026-12-31 (ฉบับแก้ไขโดย Opus — แทนฉบับ cron วันเดียวกันที่อยู่ท้ายไฟล์)
+
+> **ราคาปิด 30 ธ.ค. 2026** ทุกตัวจาก Yahoo chart API + CNBC quote API ตรงกัน 0.0% · S&P 500 7,331.44
+> **แก้ข้อมูลผิดจาก commit `c4d501f`:** หัวไฟล์บอกว่า re-mark ถึง 30 ธ.ค. แต่ราคารายตัวเป็น 24 ธ.ค. · alpha −6.89% ผิด (ที่ถูก +0.97%) · ระยะห่าง stop ของ NOW เก็บเป็น +13.70 ทำให้ dashboard และ `check-triggers.js` มองไม่เห็นว่าหลุด stop · ดอกเบี้ยเงินสดปรับจาก 3.80% เป็น 4.05% (EFFR 4.14% หลังเฟดขึ้น 9 ธ.ค.)
+
+| Ticker | หุ้น | ต้นทุน | ราคา | มูลค่า | กำไร | น้ำหนัก | ห่าง stop | FV | MOS |
+|---|---|---|---|---|---|---|---|---|---|
+| NOW | 1 | $89.47 | $81.02 | $81.02 | −9.44% | 0.81% | 🔴 −12.88% ($93.00) | **$79.59** (ใหม่) | **−1.8%** |
+| CRM | 3 | $181.00 | $152.95 | $458.85 | −15.50% | 4.59% | ⚠️ +5.63% ($144.80) | $345.77 (เก่า 111 วัน ใช้ไม่ได้) | +55.8%* |
+| REGN | 0.42 | $602.00 | $1,038.25 | $436.07 | +72.47% | 4.36% | +115.40% | $994.20 (รอวิเคราะห์เต็มทีม) | −4.4%* |
+| ADSK | 1.2 | $198.43 | $216.19 | $259.43 | +8.95% | 2.59% | +36.19% | $216.69 | +0.2% |
+| ALLY | 2.76 | $36.90 | $36.96 | $102.01 | +0.16% | 1.02% | +25.20% | $45.51 | +18.8% |
+
+\* ตัวเลข MOS ที่ยังใช้ตัดสินไม่ได้ ดูตารางถัดไป
+**รวม:** ลงทุน $1,337.37 · เงินสด $8,668.32 (86.63%) · **มูลค่าพอร์ต $10,005.69** · ผลตอบแทน **+0.06%** · S&P 500 −0.91% (ฐาน 7,398.93) · **Alpha +0.97%**
+
+### 🔍 Re-Analysis Trigger Check
+| Ticker | #1 งบใหม่ | #2 FV เก่า ≥90 วัน + MOS ลบ | #3 พลาดงบ ≥2 รอบ | #4 ราคาห่าง ≥30% | #5 เป้านักวิเคราะห์ห่าง ≥25% | ผล |
+|---|---|---|---|---|---|---|
+| NOW | — | — | — | — | — | วิเคราะห์เต็มทีมวันนี้ · 1.7 แบบ agent แทน Δ −3.7% (ฉบับเต็ม pending) |
+| **CRM** | **🔥 งบ 2 ธ.ค. ยังไม่ได้ใส่** | ไม่ (MOS บวก แต่ FV 111 วัน) | ไม่ (1 รอบ) | **🔥 −38.3%** ($247.72 → $152.95) | **🔥 −30.4%** (PT $240.59) | **3/5 → ต้องวิเคราะห์เต็มทีม** · รีวิววันที่ 21 และ 30 ธ.ค. เขียนว่า 0/5 ซึ่งผิด |
+| REGN | ไม่ (Q3 ใส่แล้ว) | ไม่ (61 วัน) | ไม่ | ไม่ (+11.9%) | ไม่ (+5.0%) | 0/5 แต่ **ค้างวิเคราะห์เต็มทีมตั้งแต่ 31 ต.ค.** (Emma FV +24.7%) |
+| ADSK | ไม่ | ไม่ (30 วัน) | ไม่ | ไม่ (−12.7%) | **🔥 +41.7%** (PT $306.95) | 1/5 → Emma ควรอธิบายช่องว่างรอบถัดไป |
+| ALLY | ไม่ | ไม่ (40 วัน) | ไม่ | ไม่ (+1.8%) | ไม่ (+1.6%) | 0/5 · งบ 22 ม.ค. 2027 |
+
+PT จาก stockanalysis.com/stocks/{ticker}/statistics/ (31 ธ.ค. 2026)
+
+### 🛑 Stop Loss
+**NOW** หลุดตั้งแต่ 17 พ.ย. · ทีมวิเคราะห์เต็มแล้ว **เสนอขาย 1 หุ้นก่อนงบ Q4 รอ CIO ยืนยัน** (`reports/NOW_2026-05-11.md`) · **CRM** ห่าง stop 5.6% ต้องดูใกล้ชิด
+
+**ไม่มีการซื้อขายในรอบนี้**
+
+---
+
 ## 📊 Portfolio Review — 2026-12-21 (Mode 3, cron)
 
 > Monday pre-market Bangkok run, no new US trading session has closed yet (NYSE opens 9:30am ET = ~21:30 Bangkok, well after this run). Dec 18 2026 close remains latest print, re-verified UNCHANGED via fresh WebSearch (NOW $79.49 fool.com/Yahoo Finance, both explicit "Last close 2026-12-18"; CRM $157.66 MarketWatch + FT + Yahoo Finance exact match; S&P 500 7,301.33/7,302.8 vexoda.com + portfolio-terminal.com, both reference the Dec 18 session as "latest"). A stray Robinhood options-chain-adjacent page showed $79.95/"as of Dec 20" — discarded as noise inconsistent with the weekend calendar, not corroborated by any primary source. All 5 OPEN positions carried forward unchanged at Dec 18 close (4th straight session unchanged).
@@ -4788,6 +4822,8 @@ Assessed ROUTINE (not written): CRM KeyBanc downgrade to Underweight / $145 PT (
 ---
 
 ## 📊 Portfolio Review — 2026-12-31 (Mode 3, cron)
+
+> ⛔ **มีฉบับแก้ไขแล้วที่หัวไฟล์** — ฉบับนี้คำนวณ alpha ผิดและไม่ได้อัปเดต `dashboard/portfolio.js`
 
 > Wednesday 2026-12-31 — final trading session of 2026. All 5 OPEN positions re-priced 2-source against explicit 2026-12-30 closes (NYSE/NASDAQ 4:00 PM EST): NOW $81.02 (+0.96% vs $80.25), CRM $152.95 (-2.14% vs $156.29), REGN $1,038.25 (-0.94% vs $1,048.05), ADSK $216.19 (-1.81% vs $220.18), ALLY $36.96 (-1.68% vs $37.59). S&P 500 -0.80% to 7,331.44 (AP News: "fell 61.96 points, or 0.8%, to 7,331.44"; Nasdaq close recap and Morningstar Data Talk both 7,331.44). 86% cash means the index selloff barely touches the book. Context: third straight down day, S&P on pace for its 4th consecutive December loss, December -0.2% (Investopedia), Nov payrolls -6,000 with Sep/Oct revised lower, Fed minutes reinforcing hike expectations, NVDA -2.5%, GOOGL -1.2%, META -2.3%, AAPL -1%, AMZN ~-1%. YTD S&P +7.1% (AP); from the 7,818.93 record close (2026-10-06) the index is -6.23% (Morningstar). VIX 16.82 close (Cboe, +8.17% on the day but still <20), 10Y-2Y +0.19, HY OAS 353bp (FRED 12-24) — Atlas's 2026-12-29 regime record (3/4 formula RISK-ON, judgment flip from TC) stands.
 

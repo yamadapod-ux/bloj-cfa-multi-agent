@@ -5028,40 +5028,40 @@ const REPORTS = [
   {
     "ticker": "NOW",
     "company": "ServiceNow Inc.",
-    "date": "2026-08-24",
-    "version": "v2 (Full Re-Analysis + TGR Correction, Round 2 QA PASS)",
+    "date": "2026-12-31",
+    "version": "v3 (Full Pipeline หลังหลุด stop, 2026-12-31)",
     "sector": "Enterprise Software / SaaS / Agentic AI Platform + Cybersecurity (post-Armis)",
-    "price": 128.48,
-    "recommendation": "HOLD — Maintain T1, No New Deployment (dashboard sync 2026-12-07: blendedFV ตรงกับ portfolio.js แล้ว — Emma lightweight re-verify 2026-10-31 เคยปรับ FV $125.65→$110.20 ไปแล้วแต่ยังไม่ sync เข้า data.js REPORTS)",
-    "blendedFV": 110.2,
-    "esgAdjFV": 119.37,
-    "targetBull": 183.38,
-    "targetBase": 125.65,
+    "price": 81.02,
+    "recommendation": "SELL (รอ CIO ยืนยัน)",
+    "blendedFV": 79.59,
+    "esgAdjFV": 75.61,
+    "targetBull": 148.76,
+    "targetBase": 79.59,
     "stopLoss": 93,
-    "convictionEmma": 5.5,
-    "convictionQuinn": 6,
-    "convictionBear": 6,
-    "convictionAvg": 5.83,
-    "mosPct": -2.2,
-    "mosPctEsgAdj": -7.09,
-    "pwEV": 131.87,
-    "pwEvBear": 114.69,
-    "beta": 0.93,
-    "sharpe1Y": 0.7,
-    "sharpe1YNote": "ไม่ได้ refresh ใน Full Re-Analysis รอบนี้ (2026-08-24) — ค่าจากรายงาน 2026-05-11 เดิม, นอกขอบเขต WACC/DCF/TGR-focused re-analysis รอบนี้",
-    "maxDrawdown": -0.583,
+    "convictionEmma": 4,
+    "convictionQuinn": 5,
+    "convictionBear": 2.75,
+    "convictionAvg": 3.92,
+    "mosPct": -1.8,
+    "mosPctEsgAdj": -7.2,
+    "pwEV": 86.29,
+    "pwEvBear": 70.45,
+    "beta": 1.02,
+    "sharpe1Y": -0.81,
+    "sharpe1YNote": "ผลตอบแทน 1 ปี −47.6%, ความผันผวน 64.7%",
+    "maxDrawdown": -0.677,
     "moat": "Wide",
     "esgRating": "Medium",
-    "esgScore": 6.3,
-    "macroRegime": "RISK-ON",
-    "morganQA": "PASS Round 2 (Data Quality 8.6/10) — Round 1 FAIL RULE_VIOLATION (Terminal Growth Rate 3.5% เกินเพดาน 3%)",
-    "sp500Reference": 7674.37,
-    "sp500ReferenceNote": "7,674.37 (2026-08-21 close) — ตามที่ระบุในรายงาน Full Re-Analysis",
+    "esgScore": 6.2,
+    "macroRegime": "TRANSITIONAL-CAUTIOUS (Atlas 2026-12-31)",
+    "morganQA": "Round 1 = FAIL (4 HIGH / 4 MEDIUM / 6 LOW) → Round 2 = PASS 31 ธ.ค. (0 HIGH / 2 MEDIUM / 6 LOW, 8.5/10; แก้ข้อความตามแล้ว) · agent_notes/morgan/2026-12-31_NOW_q",
+    "sp500Reference": 7331.44,
+    "sp500ReferenceNote": "S&P 500 ปิด 30 ธ.ค. 2026 (Yahoo + CNBC)",
     "bucket": "Growth",
-    "entryZone": "No new entry — T1 filled @ $89.47 (existing position, unrealized +43.6%); T2/T3 zones เดิม ($72-84 / $60-71) stale ไม่ relevant อีกต่อไป",
-    "positionSize": "5% cap (existing T1 เท่านั้น — ไม่เพิ่ม, conviction gate ไม่ผ่าน 5.83 < 6.5, Quarter-Kelly 2.76% ต่ำกว่า IPS floor 3%)",
-    "keyThesis": "Full Re-Analysis + TGR Correction (2026-08-24) แก้ methodology 4 ชั้น: (1) DCF NOPAT-based แทน reported-FCF ที่พองจาก SBC (2) Armis acquisition net-debt flip เข้า valuation (3) WACC verified (Beta 0.93/ERP 4.45% แทน unverified 1.10/5.5%) (4) Terminal Growth Rate ceiling correction (3.5%→3.0% ตาม Morgan QA). Blended FV $125.65, MOS พลิกลบ -2.20% เป็นครั้งแรก, Conviction 5.83/10 ต่ำกว่า Growth gate 6.5. Wide Moat + Multiple Percentile ยัง PASS แข็งแกร่ง แต่ไม่เหลือ MOS cushion ให้ Beta ผิดพลาดได้อีกแล้ว",
-    "topRisk": "Beta re-rate สูงกว่า 0.93 verified — Beta ขยับเพียง 0.93→1.05 พลิก Blended MOS จาก -2.2% เป็น ~-11.6% ทันที (ไม่เหลือ MOS cushion เลยหลัง TGR correction); รองลงมาคือ Armis integration/synergy non-realization (23x ARR premium, -42% stock reaction) และ peer premium compression",
+    "entryZone": "กลับมาซื้อเมื่อ ≤ $67.65 หรือหลังงบ Q4 ผ่านเงื่อนไขครบ",
+    "positionSize": "เสนอขายหุ้นสุดท้าย (0.8% ของพอร์ต)",
+    "keyThesis": "ธุรกิจยังโต +20.5% แต่ราคา $81 เท่ากับมูลค่าที่ทีมประเมิน ($79.59) ผลตอบแทนคาด 9.0%/ปี ไม่ชนะ S&P 500 และต้องให้แผนปี 2030 สำเร็จเกือบหมดถึงจะคุ้ม ทีมเสนอขายหุ้นสุดท้ายก่อนงบ Q4 เสียง 2 ต่อ 1 หลักฐานก้ำกึ่ง",
+    "topRisk": "งบ Q4 (26–27 ม.ค. 2027): guide ปี 2027 อาจออกต่ำกว่าที่ตลาดหวัง ครั้งก่อนหุ้นร่วง 27% ในวันเดียว",
     "reportFile": "../reports/NOW_2026-05-11.md",
     "businessSummary": {
       "oneLiner": "ServiceNow คือ platform enterprise workflow automation (ITSM/HR/Customer Service) ที่กำลังขยายสู่ Agentic AI และล่าสุดเข้าซื้อ Armis เพื่อขยายสู่ cybersecurity/asset-visibility",
@@ -5077,60 +5077,42 @@ const REPORTS = [
     },
     "thesisBullets": [
       {
-        "title": "Wide Moat Workflow Platform ยังแข็งแกร่ง",
-        "why": "Switching cost VERY HIGH (migration 2-4 ปี), renewal-proxy 97-98%, workflow data มหาศาลจาก Global 2000 ที่ competitors หาไม่ได้ — ไม่เปลี่ยนแปลงจากการ re-analysis หรือ TGR correction"
+        "title": "ราคาเท่ามูลค่าแล้ว",
+        "why": "Emma $81.41, Quinn $86.29, Bear $70.45 รวม $79.59 ไม่มีส่วนเผื่อความปลอดภัย"
       },
       {
-        "title": "Multiple Percentile Valuation ยัง PASS แข็งแกร่ง",
-        "why": "EV/Revenue 9.13x ต่ำกว่า own-stock 5Y floor (10.6x) = 0th percentile — multiple-based method ไม่ขึ้นกับ TGR/WACC เลย จึงไม่ถูกกระทบจาก TGR correction"
+        "title": "ต้นทุนบริการสูงขึ้นจริง",
+        "why": "gross margin แบบตัดรายการพิเศษลดจาก 80.9% เหลือ 77.3% ใน 1 ปี"
       },
       {
-        "title": "MOS พลิกลบเป็นครั้งแรก (-2.20%)",
-        "why": "TGR ceiling correction (3.5%→3.0% ตาม Morgan QA Round 1 FAIL) ลด Blended FV ~7% เพราะ Terminal Value เป็น 71% ของ Enterprise Value — thesis พื้นฐานไม่เปลี่ยน แต่ margin of safety หายไปสำหรับเงินใหม่"
+        "title": "ยอดจองล่วงหน้าชะลอ",
+        "why": "cRPO จาก +20.5% เหลือ guide +18.5% และครึ่งหนึ่งของส่วนที่ดีกว่าคาดใน Q3 มาจากการต่อสัญญาก่อนกำหนด"
       },
       {
-        "title": "Armis เปลี่ยนคำถามเชิง thesis-scope",
-        "why": "ไม่อยู่ใน 3 pillars เดิมเลย — ดีล cybersecurity ตัวที่ 4 ใน ~1 ปี จ่าย 23x ARR (สูงกว่า multiple ตัวเอง 2.5 เท่า) ยังตัดสินไม่ได้ว่าเป็น organic expansion หรือ capital-allocation opportunism จนกว่าจะเห็น execution track record 2-3 quarters"
-      },
-      {
-        "title": "Beta sensitivity สูงมาก ไม่เหลือ MOS cushion",
-        "why": "Beta 0.93 verified (4 sources cluster 0.927-0.97) แต่ขยับเพียงเป็น 1.05 พลิก Blended MOS จาก -2.2% เป็น ~-11.6% ทันที — ตัวแปรเดียวที่ไวที่สุดต่อ thesis ทั้งหมด"
+        "title": "ธุรกิจหลักยังแข็ง",
+        "why": "ลูกค้าต่อสัญญา 98% ลูกค้ารายใหญ่เพิ่ม 23% และไม่มีเงื่อนไข thesis ผิดข้อใดเกิดขึ้น"
       }
     ],
     "esgBreakdown": {
       "e": 8,
-      "s": 7,
+      "s": 6.5,
       "g": 4,
-      "overall": 6.3
+      "overall": 6.2
     },
-    "customerConcentration": {
-      "status": "DATA NOT AVAILABLE",
-      "note": "Atlas ไม่ได้ fetch Customer Concentration รอบนี้ (scope โฟกัสที่ Armis/WACC/net-debt/TGR) — รายงาน 2026-05-11 เดิมก็ไม่มี section นี้เช่นกัน — Morgan flag เป็น MEDIUM non-blocking ทั้ง Round 1 และ Round 2"
-    },
+    "customerConcentration": "ตัวแทนขายภาครัฐสหรัฐฯ รายเดียว = 12% ของรายได้ และ 20% ของลูกหนี้ (10-Q Q3 FY26)",
     "geographyRevenue": {
-      "status": "DATA NOT AVAILABLE",
-      "note": "Atlas ไม่ได้ fetch Geography Revenue Breakdown รอบนี้ (scope โฟกัสที่ Armis/WACC/net-debt/TGR) — รายงาน 2026-05-11 เดิมก็ไม่มี section นี้เช่นกัน — Morgan flag เป็น MEDIUM non-blocking ทั้ง Round 1 และ Round 2"
+      "unitedStates": "62.7 (North America)",
+      "international": 37.3,
+      "chinaExposure": "N/A"
     },
     "revenueSegments": [
       {
-        "label": "Now Platform (ITSM Core)",
-        "value": 57.5
+        "label": "Subscription",
+        "value": 97
       },
       {
-        "label": "HRSD / Employee Workflows",
-        "value": 17.5
-      },
-      {
-        "label": "CSM / Customer Workflows",
-        "value": 12.5
-      },
-      {
-        "label": "Creator / Citizen Development",
-        "value": 7.5
-      },
-      {
-        "label": "Other / Emerging (Security & Risk + Agentic AI)",
-        "value": 5
+        "label": "Professional services",
+        "value": 3
       }
     ],
     "revenueSegmentsNote": "Now Platform/HRSD/CSM/Creator = midpoint ของ range ที่ Emma ระบุใน Business Deep Dive (เช่น 55-60% → 57.5%); Security & Risk (Armis+Veza+SecOps) และ Agentic AI ระบุเป็น 'Emerging' ไม่มีตัวเลขแยกเปิดเผย — รวมเป็น residual 5% เพื่อให้ผลรวม 100% ไม่ใช่ตัวเลข verified แยกเป็นทางการ",
@@ -5140,24 +5122,71 @@ const REPORTS = [
       "ltvCac": "N/A — ไม่มี disclosure",
       "sbcPctRevenue": "16% ของ revenue (TTM) — SBC/share $2.12 สูงกว่า GAAP diluted EPS $1.60 ทั้งหมด"
     },
-    "competitorData": [],
-    "competitorDataNote": "รายงานมี Sector/Peer Comparison table เต็ม (P/E, EV/EBITDA, EV/Revenue, ROE, ROIC, Rev Growth, Gross Margin — ดู fullContent § 📊 Sector / Peer Comparison) แต่ไม่มี operating margin หรือ market cap แยกสำหรับ peers (ADBE/CRM/MSFT/WDAY) ในรายงานฉบับนี้ — ไม่ fabricate ตัวเลขสำหรับ scatter chart (ตาม Training Knowledge Ban) จึงเว้นว่างไว้ ให้ดู peer table เต็มใน full report แทน",
+    "competitorData": [
+      {
+        "ticker": "NOW",
+        "company": "ServiceNow",
+        "revenueGrowth": 21.8,
+        "operatingMargin": 12.8,
+        "marketCap": 84090
+      },
+      {
+        "ticker": "CRM",
+        "company": "Salesforce",
+        "revenueGrowth": 12.4,
+        "operatingMargin": 21.5,
+        "marketCap": 121750
+      },
+      {
+        "ticker": "WDAY",
+        "company": "Workday",
+        "revenueGrowth": 13,
+        "operatingMargin": 12.8,
+        "marketCap": 40110
+      },
+      {
+        "ticker": "ADBE",
+        "company": "Adobe",
+        "revenueGrowth": 12.1,
+        "operatingMargin": 35.4,
+        "marketCap": 78540
+      },
+      {
+        "ticker": "INTU",
+        "company": "Intuit",
+        "revenueGrowth": 12.8,
+        "operatingMargin": 29.8,
+        "marketCap": 72640
+      },
+      {
+        "ticker": "TEAM",
+        "company": "Atlassian",
+        "revenueGrowth": 26.6,
+        "operatingMargin": 7.6,
+        "marketCap": 32190
+      },
+      {
+        "ticker": "DDOG",
+        "company": "Datadog",
+        "revenueGrowth": 33.2,
+        "operatingMargin": 2.4,
+        "marketCap": 73090
+      }
+    ],
+    "competitorDataNote": "stockanalysis.com ดึง 31 ธ.ค. 2026 (TTM)",
     "bullFlipTriggers": [
-      "Agentic AI Revenue >= $500M ARR ใน FY2026",
-      "Organic Revenue CAGR >= 22% สองไตรมาสติดต่อกัน (ไม่รวม Armis contribution)",
-      "Beta cross-source consensus ยืนยันซ้ำที่ <=0.95 ใน quarterly refresh ถัดไป (Q3/Q4 FY26) — สำคัญยิ่งกว่าเดิมหลัง TGR correction",
-      "Armis cross-sell revenue ถูกเปิดเผยเป็นครั้งแรกและแสดง traction >= deal-implied run-rate",
-      "NRR ขึ้นสู่ 110%+"
+      "guide subscription ปี 2027 ≥ 17.5% (ไม่รวมค่าเงิน)",
+      "gross margin รวมแบบ non-GAAP กลับมา ≥ 77% และ guide ปี 2027 ไม่ลด",
+      "guide op margin ปี 2027 ≥ 32%",
+      "ราคา ≤ $67.65 (MOS 15%)"
     ],
     "bearFlipTriggers": [
-      "Organic (ex-Armis) Revenue Growth < 15% ใน 2 quarters ติดต่อกัน",
-      "Beta cross-source consensus ขยับขึ้นเป็น >=1.05 พร้อมกันหลาย source — trigger ทันทีให้ re-run WACC/FV (ตัวแปรที่ thesis ไวที่สุด)",
-      "Armis actual margin drag เกิน guided (Op margin dilution >100bps vs 75bps guided FY26, หรือ FCF margin dilution >250bps vs 200bps guided) หรือมี goodwill impairment disclosure",
-      "ประกาศดีล cybersecurity ตัวที่ 5 ภายใน 12 เดือนหลัง Armis close — ยืนยัน serial-M&A pattern",
-      "SBC >18% revenue หรือ Gross Margin <74%",
-      "Blended FV MOS ยังคงติดลบต่อเนื่องณ การ re-check ครั้งถัดไป โดยไม่มี catalyst เชิงบวกชดเชย — สัญญาณให้ปรึกษาก่อนพิจารณา trim position (ไม่ใช่ auto-SELL)"
+      "รายได้ไม่รวมดีลซื้อโต < 15% 2 ไตรมาสติด",
+      "SBC > 18% ของรายได้ หรือ gross margin < 74% (เข้าแล้ว 2 ไตรมาส)",
+      "อัตราต่อสัญญา < 98%",
+      "Salesforce Maestro ทำให้ลูกค้ารายใหญ่ย้ายออก"
     ],
-    "thesisInvalidation": "Revenue Growth < 10% ใน 1 quarter, หรือ Microsoft bundle ITSM ฟรีใน M365 Enterprise, หรือ CEO Bill McDermott ลาออก, หรือ Armis goodwill impairment >=30% ของ deal value ($2.3B+)"
+    "thesisInvalidation": "รายได้โต < 10% ในไตรมาสเดียว · Microsoft แจก ITSM ฟรีใน M365 · CEO McDermott ออก · ด้อยค่าความนิยม Armis ≥ $2.3B"
   },
   {
     "ticker": "INTU",

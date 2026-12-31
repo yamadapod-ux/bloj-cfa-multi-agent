@@ -4,7 +4,7 @@
 // อ้างอิง Bear Flip Triggers / Thesis Invalidation จาก reports/ ต้นฉบับของแต่ละ ticker
 // currentPrice / MOS / Conviction / Return ดึงสดจาก PORTFOLIO.positions ตอน render — ไม่ duplicate ตัวเลขไว้ที่นี่ (Single Source of Truth)
 
-const THESIS_WATCH_LAST_UPDATED = "2026-12-31"; // ทบทวน REGN ด้วยข้อมูลสด (แก้วันที่ Medicare negotiation + ผล fianlimab เฟส 3)
+const THESIS_WATCH_LAST_UPDATED = "2026-12-31"; // ทบทวน REGN + NOW ด้วยข้อมูลสด
 
 const THESIS_WATCH = [
   {
@@ -32,20 +32,20 @@ const THESIS_WATCH = [
     healthStatus: "WATCH",
     reportFile: "reports/NOW_2026-05-11.md",
     bearFlipTriggers: [
-      { trigger: "Revenue growth <15% YoY 2 ไตรมาสติด", status: "NOT_FIRED", note: "Subscription revenue ยังโต +23% YoY" },
-      { trigger: "IT budget freeze: hyperscaler customer ≥3 รายตัดสัญญาต่อ", status: "NOT_FIRED", note: "ไม่มีข้อมูลยืนยัน" },
-      { trigger: "Microsoft Copilot Studio ชนะดีล ITSM ใหญ่แทน NOW", status: "NOT_FIRED" },
-      { trigger: "SBC สูงกว่า 18% ของ revenue", status: "NOT_FIRED", note: "ไม่มีข้อมูลชัดเจน" },
-      { trigger: "Gross margin หลุดต่ำกว่า 74%", status: "WATCH", note: "⚠️ Gross margin ปัจจุบัน 74.77% — ใกล้ threshold มาก ควรจับตา" },
+      { trigger: "Revenue growth <15% YoY 2 ไตรมาสติด", status: "NOT_FIRED", note: "Q3 +20.5% · ไม่รวมดีลซื้อ ~18.75% · ยอดจองล่วงหน้า Q4 guide +18.5%" },
+      { trigger: "IT budget freeze: hyperscaler customer ≥3 รายตัดสัญญาต่อ", status: "WATCH", note: "แบบสำรวจ CIO ของ KeyBanc (16 ธ.ค.): 38% จะลดงบซอฟต์แวร์เดิม และ 35% ระบุ NOW · ยังไม่มีข่าวยกเลิกสัญญาจริง" },
+      { trigger: "Microsoft Copilot Studio ชนะดีล ITSM ใหญ่แทน NOW", status: "NOT_FIRED", note: "ไม่พบ · แต่ Salesforce เปิดตัว Maestro (2 ธ.ค.) ช่วยย้ายลูกค้าออกจาก ServiceNow" },
+      { trigger: "SBC สูงกว่า 18% ของ revenue", status: "NOT_FIRED", note: "Q3 = 15.4% (เพิ่มจาก 14.4%)" },
+      { trigger: "Gross margin หลุดต่ำกว่า 74%", status: "FIRED", note: "GAAP 70.7% ใน Q2 และ 70.5% ใน Q3 · ตัดรายการพิเศษแล้วยังลด 3.6pp ใน 1 ปี" },
     ],
     thesisInvalidation: [
       { criteria: "Revenue growth หลุดต่ำกว่า 10%", status: "NOT_MET", note: "ยังโต +23%" },
       { criteria: "Microsoft bundle ITSM ฟรีใน M365 Enterprise", status: "NOT_MET" },
       { criteria: "CEO Bill McDermott ลาออก", status: "NOT_MET", note: "ยังไม่ลาออก แต่เตือนเรื่อง headcount cut เพิ่มอีก ~700 ตำแหน่งก่อนสิ้นปี" },
     ],
-    verdict: "ไม่มี Bear Flip ยิง (fundamentals แข็งแกร่ง) — ปัญหาหลักคือ valuation ไม่ใช่ fundamentals: ราคาทะลุ Blended FV $121.45 แล้ว (MOS -2.82%, STRONG SELL territory ครั้งแรกในพอร์ต) DECISION 2026-08-09: HOLD ไม่ trim เพราะ weight เล็ก (2.45%) + FV อาจ stale (ไม่ re-verify มา ~3 เดือน) Gross margin 74.77% ใกล้ threshold 74% ควรจับตาเพิ่ม. **DECISION 2026-11-25 (CIO-ordered stop-loss breach review, portfolio/decisions.md): HOLD ต่อ — stop-loss ($93.00) breach 5 เซสชัน (11-18→11-23) แต่ narrows ชัดจาก -5.80%→-1.42%, 0/4 Thesis Invalidation, 1/5 Bear Flip (gross margin), position de minimis (0.9-1.4% weight) — ไม่คุ้มรัน full pipeline. Mandatory re-trigger: ถ้า stopDist กลับไปต่ำกว่า -5% อีก หรือยัง breach อยู่ตอน quarterly review 2026-12-31 → ต้อง full pipeline + Charlie consult ทันที ไม่มีข้อยกเว้นซ้ำ.**",
-    nextCatalyst: "ส่ง Emma/Charlie re-verify Blended FV รอบวิเคราะห์ถัดไป (ค้างมา ~3 เดือนแล้ว) + จับตา gross margin trend + ติดตาม stopDist ตาม re-trigger condition 2026-12-31",
-    lastReviewDate: "2026-11-25",
+    verdict: "ทีมเสนอขายหุ้นสุดท้ายก่อนงบ Q4 รอ CIO ยืนยัน · มูลค่ารวม $79.59 เท่ากับราคา $81.02 โดยประมาณ ความมั่นใจเฉลี่ย 3.92/10 ผลตอบแทนคาด 9.0%/ปี ไม่ชนะ S&P 500 · Quinn เห็นต่างว่าควรถือ และถ้าไม่นับคะแนน Bear จะไม่เข้าเกณฑ์ขาย จึงเป็นการตัดสินใจก้ำกึ่ง",
+    nextCatalyst: "CIO ยืนยันขายหรือถือ · งบ Q4 FY26 วันที่ 26–27 ม.ค. 2027 (ยังไม่ยืนยันจากบริษัท)",
+    lastReviewDate: "2026-12-31",
   },
   {
     ticker: "CRM",

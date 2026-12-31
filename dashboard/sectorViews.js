@@ -4,7 +4,7 @@
 // กฎการเขียน: ห้ามแก้/ลบ entry เดิม — push entry ใหม่เข้า array เท่านั้น (append-only)
 // เหตุผล: entry เก่าคือ audit trail ว่าทีมเคยคิดอะไรมาก่อน ณ วันไหน — การแก้ทับจะทำลายหลักฐานนั้น
 
-const SECTOR_VIEWS_LAST_UPDATED = "2026-09-11 10:30";
+const SECTOR_VIEWS_LAST_UPDATED = "2026-12-31";
 
 const SECTOR_VIEWS = [
   {
@@ -615,5 +615,57 @@ const SECTOR_VIEWS = [
     lastUpdated: "2026-12-08",
     author: "Atlas",
     trigger: "CIO ถามตรง (Sector Views Protocol ข้อ 1) ประกอบงานด่วน ALLY D5 question — ต้องการเห็นมุมมองระดับ sector วงจรสินเชื่อรถ/consumer finance ก่อน Max ตัดสิน",
+  },
+  {
+    "sector": "Software / AI",
+    "slug": "software-ai",
+    "stance": "CAUTIOUS",
+    "cyclePosition": "De-rating (ตลาดปรับลดตัวคูณทั้งกลุ่ม)",
+    "headline": "ตลาดกลัว AI แย่งงานซอฟต์แวร์จนกดราคาทั้งกลุ่ม ธุรกิจยังโต แต่ราคาถูกอย่างเดียวยังไม่พอให้ซื้อ",
+    "thesis": "หุ้นซอฟต์แวร์องค์กรรายใหญ่ร่วงพร้อมกันในปี 2026 แม้รายได้ยังโตเลขสองหลัก ความกลัวหลักคือ AI ทำงานแทนคนแล้วลูกค้าจ่ายค่าที่นั่งน้อยลง ตัวเลขที่วัดได้ยังไม่ยืนยันว่าลูกค้าหนี แต่เริ่มเห็นต้นทุนสูงขึ้นและยอดจองล่วงหน้าชะลอที่ ServiceNow ทีมจึงยังเลือกเป็นรายตัว ไม่ไล่ซื้อทั้งกลุ่มเพราะดูถูก และต้องคิดมูลค่าโดยนับหุ้นที่แจกพนักงานเป็นต้นทุนเต็ม",
+    "keyPoints": [
+      "ผลตอบแทน 1 ปี: INTU −59%, NOW −48%, ADBE −43%, CRM −43%, WDAY −23%, TEAM −22% ขณะที่กลุ่มโครงสร้างข้อมูลบวก (DDOG +47%, SNOW +38%)",
+      "ตัวคูณถูกลงมาก: median ของ CRM/WDAY/ADBE/INTU/TEAM/DDOG คือ Fwd P/E 12.6 เท่า และ EV/FCF 12.2 เท่า",
+      "รายได้ยังโต: median +12.9% ใน 12 เดือนล่าสุด ไม่ใช่กลุ่มที่ยอดขายหด",
+      "สัญญาณลบที่วัดได้: gross margin ของ NOW แบบตัดรายการพิเศษลดจาก 80.9% เหลือ 77.3% ใน 1 ปี และยอดจองล่วงหน้า (cRPO) ชะลอเหลือ +18.5%",
+      "ดอกเบี้ย 10 ปีที่ 5.07% กดมูลค่าหุ้นที่กำไรก้อนใหญ่อยู่ไกล"
+    ],
+    "metrics": [
+      {
+        "label": "Median Fwd P/E (6 บริษัท)",
+        "value": 12.6
+      },
+      {
+        "label": "Median revenue growth TTM (%)",
+        "value": 12.9
+      },
+      {
+        "label": "Median EV/FCF",
+        "value": 12.2
+      }
+    ],
+    "relatedTickers": [
+      "NOW",
+      "CRM",
+      "ADSK",
+      "ADBE"
+    ],
+    "sources": [
+      {
+        "title": "StockAnalysis — NOW statistics (และหน้าเดียวกันของ CRM, WDAY, ADBE, INTU, TEAM, DDOG, SNOW)",
+        "url": "https://stockanalysis.com/stocks/now/statistics/"
+      },
+      {
+        "title": "ServiceNow Q3 2026 press release (gross margin, cRPO guide)",
+        "url": "https://www.morningstar.com/news/business-wire/20261028353768/servicenow-reports-third-quarter-2026-financial-results"
+      },
+      {
+        "title": "FRED — 10-Year Treasury (DGS10)",
+        "url": "https://fred.stlouisfed.org/series/DGS10"
+      }
+    ],
+    "lastUpdated": "2026-12-31",
+    "author": "Atlas (Opus)",
+    "trigger": "วิเคราะห์ NOW เต็มทีม 2026-12-31"
   },
 ];
