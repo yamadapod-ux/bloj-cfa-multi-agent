@@ -3,7 +3,7 @@
 // WP-T2 (2026-12-03): fullContent ของแต่ละรายงานถูกย้ายไป dashboard/reports/<TICKER>.js แล้ว
 // โหลดแบบ dynamic <script> ตอนกดเปิดรายงาน (ดู loadFullReport() ใน index.html) — ห้ามเพิ่ม fullContent กลับเข้าไฟล์นี้
 
-const LAST_UPDATED = "2026-12-31";
+const LAST_UPDATED = "2027-01-01";
 
 const REPORTS = [
   {
@@ -6418,166 +6418,158 @@ const REPORTS = [
   {
     "ticker": "REGN",
     "company": "Regeneron Pharmaceuticals, Inc.",
-    "date": "2026-09-11",
-    "version": "v2 (Lightweight FV Re-Verify 2026-09-11 — Re-Analysis Trigger #1+#2+#4; STRONG SELL territory artifact RESOLVED)",
+    "date": "2027-01-01",
+    "version": "v3 (วิเคราะห์ใหม่เต็มทีม VS2 2027-01-01 — มูลค่า≈ราคา · เสนอขาย ตัดสินเปราะ · รอ CIO)",
     "sector": "Healthcare / Pharma-Biotech",
-    "price": 795,
-    "recommendation": "BUY — HOLD (TRIMMED 30%) — STRONG SELL artifact resolved 2026-09-11 (dashboard sync 2026-12-07: blendedFV ตรงกับ portfolio.js แล้ว — Emma full DCF re-run 2026-10-31 เคยปรับ FV $889→$994.20 ไปแล้วแต่ยังไม่ sync เข้า data.js REPORTS)",
-    "blendedFV": 994.2,
-    "targetBull": 945,
-    "targetBase": 737,
+    "price": 1026.73,
+    "recommendation": "SELL — เสนอขายทั้งหมด 0.42 หุ้น (รอ CIO ตัดสิน · ยังไม่มีการซื้อขาย)",
+    "blendedFV": 1003.76,
+    "targetBull": 1216,
+    "targetBase": 1004,
     "stopLoss": 482,
-    "convictionEmma": 7.5,
-    "convictionQuinn": 7,
-    "convictionBear": 7,
-    "convictionAvg": 7.5,
-    "mosPct": 11.8,
-    "pwEV": 787.5,
-    "beta": 0.7,
-    "sharpe1Y": 0.5,
-    "maxDrawdown": -0.38,
-    "moat": "Wide",
-    "esgRating": "Medium-High",
-    "esgScore": 6.4,
-    "keyThesis": "STRONG SELL flag (-4.5% to -6.5% MOS, seen 2026-08-09 through 09-04) confirmed as a stale-FV artifact, not real overvaluation. Q2 2026 EPS $14.29 vs $10.53 est (+36% surprise) had never been modeled into the old FV $792 (fvVerifiedDate 2026-06-03, 93-100 days stale). Full DCF re-run (Emma NOPAT-based FCFF): Blended FV $792 -> $889 (Emma $1,061x0.40 + Quinn $880x0.30 + Bear $670x0.30). MOS -4.5% -> +11.8% team / +33.5% Emma-alone. Bear Flip 0/5, Thesis Invalidation 0/3 -- thesis fully intact. Dupixent Q2 $6B (+38% cc), 9 approved indications, 1.5M+ patients. MOS +11.8% still below 15% Value gate so no add, but no reason to sell either. HOLD 0.42sh unchanged. See reports/REGN_2026-06-03.md Update Log 2026-09-11.",
-    "topRisk": "มูลค่าที่ใช้อยู่ยังไม่ได้วิเคราะห์ใหม่ทั้งทีม (ตัวเลข Quinn/Bear เก่า) + EYLEA เดิมถูก biosimilar แย่งตลาด (−41% ใน Q3) + สิทธิบัตร Dupixent ช่วงต้นทศวรรษ 2030",
-    "entryZone": "$575-625 (T1), $510-570 (T2), $460-510 (T3)",
-    "positionSize": "T1 4-5%, Max 8%",
+    "convictionEmma": 5.5,
+    "convictionQuinn": 5.5,
+    "convictionBear": 4.5,
+    "convictionAvg": 5.17,
+    "mosPct": -2.29,
+    "pwEV": 1093.9,
+    "beta": 0.49,
+    "sharpe1Y": 0.93,
+    "maxDrawdown": -0.597,
+    "moat": "Narrow",
+    "esgRating": "Low risk",
+    "esgScore": 6.3,
+    "keyThesis": "ธุรกิจยังดี (Q3 2026 รายได้ +36%, Dupixent ทั่วโลก +35%) แต่ราคา $1,026.73 สะท้อนกรณีฐานแล้ว: สิทธิบัตรหลักของ Dupixent หมด 2031 (สหรัฐ) และ 2032–33 (ยุโรป) มูลค่ารวม Emma/Quinn/Bear = $1,004 ได้ MOS −2.3% ผลตอบแทนคาด 5 ปี 6.9%/ปี (ไม่นับ Bear 8.0%) ต่ำกว่าที่ S&P 500 สะท้อนราว 9.6% (ส่วนหนึ่งมาจากโครงสร้างโมเดล) กำไรจากต้นทุน +70.6% และ conviction 5.17 → กติกาที่ล็อกไว้ก่อนให้ขาย แต่เปราะ เพราะถ้าไม่นับ Bear จะเป็นขายครึ่ง",
+    "topRisk": "หน้าผาสิทธิบัตร Dupixent 2031–33 ต้องพึ่งยาใหม่ที่ยังไม่สำเร็จมาทดแทน · ดีล MFN ทำให้ยาใหม่ทุกตัวได้ราคาต่ำลงในสหรัฐ (ยังไม่อยู่ในฐาน)",
+    "entryZone": "ซื้อใหม่ต้อง ≤ $853 (MOS ≥15%)",
+    "positionSize": "0.42 หุ้น — เสนอขายทั้งหมด (ตัดสินเปราะ) · รอ CIO",
     "businessSummary": {
-      "oneLiner": "Regeneron สร้าง Dupixent ซึ่งเป็น biologic ที่รักษา inflammatory diseases 8 indications รวมถึง COPD ที่เพิ่งได้รับอนุมัติ Sep 2024 — 37M US COPD patients = TAM ใหม่ขนาดมหึมา",
-      "analogy": "เหมือน Humira ในยุคของ AbbVie แต่ Dupixent มีข้อได้เปรียบด้าน mechanism ที่ broader และ safer profile — platform drug ไม่ใช่ single-indication",
+      "oneLiner": "Regeneron ทำยาชีววัตถุจากแพลตฟอร์มแอนติบอดีของตัวเอง ตัวหลักคือ Dupixent (ร่วมกับ Sanofi) ตามด้วย EYLEA/EYLEA HD และ Libtayo",
+      "analogy": "มีสินค้าขายดีตัวใหญ่ที่แบ่งกำไรกับพันธมิตร และมีวันหมดสิทธิบัตรรออยู่ ต้องหายาใหม่มาแทนก่อน 2031–33",
       "moneyFlow": [
-        "Dupixent (~70%) — IL-4/IL-13 dual blockade biologic ร่วมกับ Sanofi (REGN รับ ~50% profit); US+Global",
-        "Eylea (~18%) — VEGF inhibitor ophthalmic; declining ด้วย biosimilar แต่ Eylea HD (8mg) ช่วย offset",
-        "Other Products (~7%) — Kevzara, Praluent, Pozelimab, Inmazeb",
-        "Technology Licensing (~5%) — VelociGene/VelocImmune platform; milestone payments"
+        "รายได้ความร่วมมือ Sanofi (Dupixent/Kevzara) $6.50B จากรายได้รวม $13.01B ใน 9M26 (~50%)",
+        "ยอดขายยาสุทธิของบริษัทเอง (EYLEA/EYLEA HD สหรัฐ, Libtayo ทั่วโลก, Praluent ฯลฯ) $4.98B",
+        "ส่วนแบ่งกำไร EYLEA นอกสหรัฐจาก Bayer $0.68B"
       ],
-      "whyDifferent": "Dupixent เป็น rare 'platform drug' ที่มี 8 approved indications — COPD approval Sep 2024 เปิด TAM 37M patients ซึ่ง market ยังไม่ได้ให้มูลค่าอย่างเต็มที่ ขณะที่ P/E ต่ำสุดใน peer group"
+      "whyDifferent": "Dupixent ยังโต (Q3 2026 +35%) และเงินสดสุทธิราว $16.5B ช่วยซื้อเวลา แต่สิทธิบัตรหลักสหรัฐหมด 2031 จึงปรับ moat เป็น Narrow"
     },
     "thesisBullets": [
       {
-        "title": "Dupixent COPD = Missed Opportunity",
-        "why": "37M US COPD patients; penetration <5% หลัง 1+ ปีที่ approve = 3-5 ปีของ ramp curve ยังอยู่ข้างหน้า; peak COPD contribution $4-8B/yr ยังไม่ได้ price in"
+        "title": "Dupixent ยังโตแรง",
+        "why": "Q3'26 ยอดทั่วโลก +35% และกำไรส่วนแบ่งจาก Sanofi เป็นตัวหลักของบริษัท"
       },
       {
-        "title": "P/E 14-15x ต่ำผิดปกติสำหรับ Wide Moat",
-        "why": "ABBV P/E 16-17x, LLY 40-50x แต่ REGN Wide Moat + 19% growth + 85% gross margin ได้ P/E ต่ำสุดในกลุ่ม = Eylea discount over-punishes Dupixent quality"
+        "title": "หน้าผาสิทธิบัตร 2031–33",
+        "why": "สิทธิบัตรหลักสหรัฐหมด มี.ค. 2031 ยุโรป 2032–33 — DCF ของ Emma ให้หน้าผามีมูลค่าราว −$918 ต่อหุ้น"
       },
       {
-        "title": "FCF Fortress + Net Cash $11-13B",
-        "why": "FCF Yield ~7% + Net Cash มากกว่า Debt = buyback capacity + pipeline M&A optionality; ผู้ถือหุ้นได้ประโยชน์จาก capital return ระหว่างรอ pipeline"
-      },
-      {
-        "title": "R&D Platform Moat (VelociGene/VelocImmune)",
-        "why": "Proprietary antibody discovery platform ที่ผลิต best-in-class candidates ได้เร็ว = structural advantage ที่ยากจะลอกเลียน; moat source ที่ 2 รองจาก Dupixent"
-      },
-      {
-        "title": "No China/Tariff Risk",
-        "why": "US-based manufacturing (Tarrytown, NY) + revenue majority US = immune จาก US-China tariff headwinds ที่กระทบ portfolio names อื่นๆ"
+        "title": "มูลค่าเท่าราคาแล้ว",
+        "why": "มูลค่ารวม $1,004 เทียบราคา $1,026.73 — จะคุ้มต้องพึ่งยาใหม่ทดแทน"
       }
     ],
     "esgBreakdown": {
-      "e": 7,
-      "s": 5.5,
-      "g": 6.5,
-      "overall": 6.4
+      "e": 8,
+      "s": 6,
+      "g": 5,
+      "overall": 6.3
     },
     "revenueSegments": [
       {
-        "label": "Dupixent Collaboration",
-        "value": 68,
-        "revenue": "~$9.7B TTM (share)",
-        "growth": "+25-30% YoY",
-        "margin": "~70%"
+        "label": "รายได้ความร่วมมือ Sanofi (Dupixent/Kevzara)",
+        "value": 50,
+        "revenue": "$6.5B (9M26)",
+        "growth": "Dupixent +35% YoY (Q3)",
+        "margin": "ไม่ได้ยืนยัน"
       },
       {
-        "label": "Eylea (Original + HD)",
-        "value": 18,
-        "revenue": "~$2.6B TTM",
-        "growth": "-15% (Original) / +HD offset",
-        "margin": "~75%"
+        "label": "EYLEA + EYLEA HD (สหรัฐ)",
+        "value": 23,
+        "revenue": "$3.0B (9M26)",
+        "growth": "HD โต · 2mg ลด (Q3 −49% ทั่วโลก)",
+        "margin": "ไม่ได้ยืนยัน"
       },
       {
-        "label": "Other Products",
-        "value": 9,
-        "revenue": "~$1.3B",
-        "growth": "+5-10%",
-        "margin": "~65%"
+        "label": "Libtayo",
+        "value": 11,
+        "revenue": "$1.5B (9M26)",
+        "growth": "+51% YoY (Q3)",
+        "margin": "ไม่ได้ยืนยัน"
       },
       {
-        "label": "Tech Licensing + Other",
-        "value": 5,
-        "revenue": "~$0.7B",
-        "growth": "+Milestones",
-        "margin": "~90%"
+        "label": "ส่วนแบ่ง Bayer + อื่นๆ",
+        "value": 16,
+        "revenue": "$2.0B (9M26)",
+        "growth": "—",
+        "margin": "ไม่ได้ยืนยัน"
       }
     ],
     "geographyRevenue": {
-      "unitedStates": "~70%",
-      "international": "~30% (via Sanofi global commercialization — Dupixent)",
-      "china": "<2% (not a key market — minimal tariff risk)",
-      "europe": "~15% (via Sanofi EU distribution)"
+      "unitedStates": "ยอดขายยา Q3'26 สหรัฐ $6.91B (+34% YoY, รวมที่พันธมิตรบันทึก)",
+      "international": "นอกสหรัฐ $2.55B (+3% YoY)",
+      "china": "บริษัทไม่ได้แยกในเอกสารที่ดึงมา",
+      "europe": "บริษัทไม่ได้แยกในเอกสารที่ดึงมา"
     },
     "competitorData": [
       {
         "ticker": "REGN",
-        "revenueGrowth": 19,
-        "operatingMargin": 32,
-        "marketCap": 64,
-        "strengths": "Dupixent 8 indications, COPD TAM, R&D platform moat, No China risk",
-        "weaknesses": "Eylea biosimilar, Sanofi 50% dependency, Founder key-person",
+        "revenueGrowth": 18.6,
+        "operatingMargin": 30.4,
+        "marketCap": 103,
+        "strengths": "Dupixent ยังโต · แพลตฟอร์มแอนติบอดี · เงินสดสุทธิสูง",
+        "weaknesses": "หน้าผาสิทธิบัตร Dupixent 2031–33 · พึ่ง Sanofi ~50% · EYLEA โดน biosimilar",
         "threatLevel": "SUBJECT"
       },
       {
         "ticker": "AMGN",
-        "revenueGrowth": 10,
-        "operatingMargin": 35,
-        "marketCap": 140,
+        "revenueGrowth": 8.2,
+        "operatingMargin": 34.1,
+        "marketCap": 254,
         "strengths": "Diversified biologics, Biosimilar business, Rare disease portfolio",
         "weaknesses": "Lower growth vs REGN, legacy revenue issues",
         "threatLevel": "LOW"
       },
       {
         "ticker": "ABBV",
-        "revenueGrowth": 20,
-        "operatingMargin": 30,
-        "marketCap": 310,
+        "revenueGrowth": 10.7,
+        "operatingMargin": 36.6,
+        "marketCap": 514,
         "strengths": "Skyrizi/Rinvoq (replacing Humira), P/E inline, dividend",
         "weaknesses": "Humira cliff past peak, Rinvoq regulatory risk",
         "threatLevel": "LOW"
       },
       {
         "ticker": "BMY",
-        "revenueGrowth": 0,
-        "operatingMargin": 20,
-        "marketCap": 135,
+        "revenueGrowth": 4.2,
+        "operatingMargin": 32.4,
+        "marketCap": 113,
         "strengths": "Eliquis, Opdivo oncology franchise",
         "weaknesses": "Pipeline underperformance, revenue declining",
         "threatLevel": "LOW"
       }
     ],
     "customerConcentration": {
-      "sanofi": "~65-70% (Dupixent profit partner — key relationship)",
-      "usMedicaid": "~10-15%",
-      "usMedicare": "~10-15% (Dupixent ยังไม่เข้าเกณฑ์ต่อรองราคาก่อนปี 2029)",
-      "international": "~30% via Sanofi"
+      "sanofi": "~50% ของรายได้ 9M26 (รายได้ความร่วมมือ $6.5B จาก $13.0B) · flag >20%",
+      "wholesalers": "ลูกค้า 2 รายที่แต่ละรายเกิน 10% รวม 77% ของยอดขายยา gross ปี 2025",
+      "dupixentShare": "รายได้ความร่วมมือ Sanofi (ส่วนใหญ่คือกำไร Dupixent) 41% ของรายได้ FY2025",
+      "usMedicare": "Dupixent เข้าเกณฑ์ต่อรองราคาเร็วสุดรอบ 1 ก.พ. 2029"
     },
     "bullFlipTriggers": [
-      "Dupixent Q3 2026 Growth ≥ 30% YoY = COPD ramp confirmed, add T2",
-      "วิเคราะห์เต็มทีมใหม่ยืนยันมูลค่าสูงกว่าราคาอย่างน้อย 15% (Emma ได้ $1,323 เมื่อ 31 ต.ค. 2026 แต่ Quinn/Bear ยังไม่ได้ทำใหม่)",
-      "Fianlimab Phase 3 Positive (Melanoma) = $2-4B pipeline validated",
-      "Eylea HD Quarterly Revenue ≥ $800M = biosimilar defense confirmed",
-      "Stock ≤ $500 = MOS ≥ 50% even vs Bear DCF $560"
+      "Dupixent โต ≥30% YoY — ถึงแล้ว (Q3'26 +35%)",
+      "EYLEA HD สหรัฐ ≥$800M/ไตรมาส — ยังไม่ถึง ($699M Q3'26)",
+      "ราคา ≤$650 — ยังไม่ถึง",
+      "pipeline สำเร็จ (odronextamab · long-acting IL-13 · Factor XI)",
+      "คดี/สิทธิบัตรเลื่อน biosimilar Dupixent ออกไปหลัง 2033"
     ],
     "bearFlipTriggers": [
-      "Medicare เลือก Dupixent เข้าต่อรองราคา — เข้าเกณฑ์ได้เร็วสุดรอบที่ประกาศภายใน 1 ก.พ. 2029 (ยาชีววัตถุต้องได้ใบอนุญาตครบ 11 ปี)",
-      "Eylea Revenue Decline > 50% YoY for 2 consecutive quarters = transition failure",
-      "Dupixent COPD Penetration < 5% at 6 months = COPD narrative collapses",
-      "Sanofi Strategic Review or Profit Warning = collaboration risk",
-      "Fianlimab + Linvoseltamab Both Fail = pipeline optionality gone"
+      "Medicare เลือก Dupixent เข้าต่อรองราคา — เข้าเกณฑ์ได้เร็วสุดรอบ 1 ก.พ. 2029",
+      "EYLEA รายได้ลด >50% YoY 2 ไตรมาสติด (สหรัฐรวม Q3'26 −1%)",
+      "Dupixent COPD penetration <5% ที่ 6 เดือน — ประเมินไม่ได้ (บริษัทไม่เปิดเผย)",
+      "Sanofi ประกาศ strategic review หรือ profit warning (ตรงข้าม: ปรับเป้าขึ้น)",
+      "fianlimab และ linvoseltamab ล้มทั้งคู่ (ตอนนี้ 1 ใน 2: fianlimab 1L พลาด)"
     ],
-    "thesisInvalidation": "IRA cuts Dupixent 40%+ AND major pipeline drugs fail → DCF FV $350-400 = thesis wrong; OR CEO Schleifer departs without succession → 30-day re-analysis required",
-    "reportFile": "../reports/REGN_2026-06-03.md"
+    "thesisInvalidation": "IRA ลดราคา Dupixent ≥40% และ pipeline ใหญ่ล้ม 2 ตัว · JAK ได้ส่วนแบ่ง AD 40% ภายใน 2029 · CEO Schleifer ออกโดยไม่มีผู้สืบทอด — ยังไม่เกิด 0/3 (1 ม.ค. 2027) · ครึ่งหลังของข้อแรกเข้าได้ถ้านับ fianlimab 1L + itepekimab",
+    "reportFile": "../reports/REGN_2026-06-03.md",
+    "esgAdjFV": 1003.76
   },
   {
     "ticker": "ACN",

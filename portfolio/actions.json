@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 465,
+  "next_seq": 467,
   "items": [
     {
       "id": "ACT-0001",
@@ -16426,6 +16426,54 @@
           "action": "created",
           "by": "Opus (Max)",
           "detail": "เครื่องมือ: extract_fundamentals.js หยิบงวดเก่าโดยไม่เตือน และกติกา 2 จุดไม่ชัด/ขัดกัน (พบจากรอบ CRM กับ REGN)"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0465",
+      "type": "consultation",
+      "ticker": "REGN",
+      "title": "REGN: CIO ตัดสิน ขายทั้งหมด 0.42 หุ้น (เสนอ) / ขายครึ่ง / ถือ",
+      "owner": "CIO",
+      "created": "2027-01-01",
+      "due": "2027-01-08",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": "ไม่ขายเอง รอ CIO ตอบ",
+      "evidence": "reports/REGN_2026-06-03.md Update Log 2027-01-01 · ตัดสินเปราะ: ไม่นับ Bear = ขายครึ่ง",
+      "history": [
+        {
+          "date": "2027-01-01",
+          "action": "created",
+          "by": "Max × Charlie (Sonnet 5.6)",
+          "detail": "REGN: CIO ตัดสิน ขายทั้งหมด 0.42 หุ้น (เสนอ) / ขายครึ่ง / ถือ"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0466",
+      "type": "other",
+      "ticker": null,
+      "title": "dashboard/data.js LAST_UPDATED (2026-12-31) เก่ากว่าวันที่ล่าสุดของ REPORTS (2027-01-01) — Leo ต้องแก้",
+      "owner": "Leo",
+      "created": "2027-01-01",
+      "due": null,
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/data.js LAST_UPDATED=2026-12-31, max(REPORTS[].date)=2027-01-01",
+      "history": [
+        {
+          "date": "2027-01-01",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "dashboard/data.js LAST_UPDATED (2026-12-31) เก่ากว่าวันที่ล่าสุดของ REPORTS (2027-01-01) — Leo ต้องแก้"
+        },
+        {
+          "date": "2027-01-01",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "อัปเดต LAST_UPDATED เป็น 2027-01-01 หลัง sync REGN (Sonnet 5.6)"
         }
       ]
     }

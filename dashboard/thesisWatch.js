@@ -4,7 +4,7 @@
 // อ้างอิง Bear Flip Triggers / Thesis Invalidation จาก reports/ ต้นฉบับของแต่ละ ticker
 // currentPrice / MOS / Conviction / Return ดึงสดจาก PORTFOLIO.positions ตอน render — ไม่ duplicate ตัวเลขไว้ที่นี่ (Single Source of Truth)
 
-const THESIS_WATCH_LAST_UPDATED = "2027-01-01"; // 1 ม.ค.: ผลคำนวณปิดตาของ CRM · 31 ธ.ค.: ทบทวน REGN + NOW + CRM ด้วยข้อมูลสด
+const THESIS_WATCH_LAST_UPDATED = "2027-01-01"; // 1 ม.ค.: REGN วิเคราะห์เต็มทีม + ผลคำนวณปิดตาของ CRM · 31 ธ.ค.: ทบทวน REGN + NOW + CRM ด้วยข้อมูลสด
 
 const THESIS_WATCH = [
   {
@@ -12,20 +12,20 @@ const THESIS_WATCH = [
     healthStatus: "WATCH",
     reportFile: "reports/REGN_2026-06-03.md",
     bearFlipTriggers: [
-      { trigger: "Medicare เลือก Dupixent เข้ารายการต่อรองราคายา (IRA)", status: "NOT_FIRED", note: "แก้ข้อเท็จจริง 31 ธ.ค. 2026: ยาชีววัตถุต้องได้ใบอนุญาตครบ 11 ปี ณ วันประกาศรายชื่อ (KFF) · Dupixent ได้ใบอนุญาต 28 มี.ค. 2017 (openFDA BLA761055) จึงเข้ารายชื่อได้เร็วสุดรอบที่ประกาศภายใน 1 ก.พ. 2029 และราคาใหม่มีผลปี 2031 → ไม่ใช่ความเสี่ยงระยะสั้นอย่างที่เคยจดไว้" },
-      { trigger: "Eylea revenue ลดลง >50% YoY 2 ไตรมาส", status: "NOT_FIRED", note: "Q3 2026 ในสหรัฐ: EYLEA เดิม −41% แต่ EYLEA HD +62% ทำให้ทั้งกลุ่ม −1% (SEC 8-K 30 ต.ค. 2026)" },
-      { trigger: "Dupixent COPD penetration <5% ที่ 6 เดือน", status: "NOT_FIRED", note: "ยอดขาย Dupixent ทั่วโลก Q3 ~$6.5B (+35%) · บริษัทไม่เปิดเผยตัวเลขเฉพาะ COPD จึงวัดตรงๆ ไม่ได้" },
-      { trigger: "Sanofi ประกาศ strategic review หรือ profit warning", status: "NOT_FIRED", note: "ตรงข้าม: Sanofi ปรับเป้ายอดขายปี 2026 ขึ้นเป็น ~10% (30 ก.ค.) และเปลี่ยน CEO เป็น Belén Garijo แล้ว" },
-      { trigger: "Fianlimab และ Linvoseltamab pipeline ล้มเหลวทั้งคู่", status: "WATCH", note: "เกิดแล้วครึ่งเดียว: fianlimab + cemiplimab พลาดเป้าหลัก PFS ในเฟส 3 มะเร็งผิวหนัง (ประกาศ 15 พ.ค. 2026, p = 0.0627) ทีมจดผิดว่าไม่มีรายงานความล้มเหลว · linvoseltamab อนุมัติแล้วและเริ่มขาย ($19M ใน Q3)" },
+      { trigger: "Medicare เลือก Dupixent เข้ารายการต่อรองราคายา (IRA)", status: "NOT_FIRED", note: "เข้าเกณฑ์เร็วสุดรอบประกาศ 1 ก.พ. 2029" },
+      { trigger: "Eylea revenue ลดลง >50% YoY 2 ไตรมาส", status: "NOT_FIRED", note: "Q3 2026 สหรัฐ EYLEA+HD -1% YoY · เฉพาะ 2mg -41%" },
+      { trigger: "Dupixent COPD penetration <5% ที่ 6 เดือน", status: "NOT_FIRED", note: "ประเมินไม่ได้ (ไม่มีการเปิดเผย) · ยอด Dupixent ทั่วโลก Q3 +35%" },
+      { trigger: "Sanofi ประกาศ strategic review หรือ profit warning", status: "NOT_FIRED", note: "Sanofi ปรับเป้าขึ้น และขยายพันธมิตร 1 ต.ค. 2026" },
+      { trigger: "Fianlimab และ Linvoseltamab pipeline ล้มเหลวทั้งคู่", status: "WATCH", note: "fianlimab 1L พลาด (15 พ.ค. 2026) · linvoseltamab ขายแล้ว" }
     ],
     thesisInvalidation: [
-      { criteria: "IRA หั่นราคา Dupixent 40%+ พร้อม pipeline หลัก 2 ตัวล้มเหลว", status: "NOT_MET", note: "Dupixent ยังไม่เข้าเกณฑ์ต่อรองราคาก่อนปี 2029" },
-      { criteria: "JAK inhibitors ครองส่วนแบ่งตลาด AD 40% ภายในปี 2029", status: "NOT_MET", note: "long-horizon, ยังประเมินไม่ได้ตอนนี้" },
-      { criteria: "CEO Schleifer ลาออกโดยไม่มีแผนสืบทอด", status: "NOT_MET", note: "ค้น 31 ธ.ค. ไม่พบข่าวเปลี่ยน CEO" },
+      { criteria: "IRA หั่นราคา Dupixent 40%+ พร้อม pipeline หลัก 2 ตัวล้มเหลว", status: "NOT_MET", note: "ครึ่งหลังเข้าได้ถ้านับ fianlimab 1L + itepekimab · ครึ่งแรกยังไม่มีราคา IRA ก่อน 2029" },
+      { criteria: "JAK inhibitors ครองส่วนแบ่งตลาด AD 40% ภายในปี 2029", status: "NOT_MET", note: "ไม่มีสัญญาณ · ไม่มีข้อมูลส่วนแบ่งที่ยืนยันได้" },
+      { criteria: "CEO Schleifer ลาออกโดยไม่มีแผนสืบทอด", status: "NOT_MET", note: "ก.ย. 2026 ให้ PSU 10 ปีแก่ CEO/CSO" }
     ],
-    verdict: "ไม่มี trigger ยิงครบ และความเสี่ยงที่เคยเรียกว่าใหญ่สุด (Medicare เลือก Dupixent) มาจากการจดวันที่ผิด เร็วสุดคือปี 2029 · แต่ MOS −4.4% ที่ $1,038.25 ใช้ตัดสินขายหรือถือไม่ได้ เพราะมูลค่า $994.20 ยังใช้ตัวเลขตัวแทนเก่าของ Quinn กับ Bear ที่หักความเสี่ยง Medicare ไว้ด้วย · Emma แนะนำให้วิเคราะห์เต็มทีมตั้งแต่ 31 ต.ค. (มูลค่าของ Emma ขึ้น 24.7%) และยังไม่ได้ทำ",
-    nextCatalyst: "งบ Q4 2026 วันที่ 29 ม.ค. 2027 (CNBC) + วิเคราะห์เต็มทีมที่ค้างอยู่ · CMS ประกาศรายชื่อยารอบใหม่ภายใน 1 ก.พ. 2027 (Dupixent ไม่เข้าเกณฑ์รอบนี้)",
-    lastReviewDate: "2026-12-31",
+    verdict: "วิเคราะห์เต็มทีม 1 ม.ค. 2027: มูลค่ารวม $1,004 เทียบราคา $1,026.73 (MOS -2.3%) · เสนอขาย 0.42 หุ้น (ตัดสินเปราะ: ไม่นับ Bear = ขายครึ่ง) · รอ CIO ยังไม่ซื้อขาย",
+    nextCatalyst: "CIO ตัดสิน · งบ Q4 2026 วันที่ 29 ม.ค. 2027 · FDA odronextamab ก.พ. 2027",
+    lastReviewDate: "2027-01-01",
   },
   {
     ticker: "CRM",

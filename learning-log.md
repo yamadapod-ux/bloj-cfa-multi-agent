@@ -1163,3 +1163,8 @@ Batch Emma FV re-verify (commissioned 2026-09-01, 7/8 OPEN positions firing >=1 
 - RI is very sensitive to ω (Emma +24% at 0.95). Emma–Quinn gap +59% = ω-decay vs perpetual ROE → Open Item
 - CLAUDE.md inconsistency: Value BUY "Conv ≥ 6" (MOS table) vs "≥ 7.0" (Deployment Rule 1) → CIO to decide · charlie.md/bear.md still cite weights 40/35/25 (drift)
 - Re-verify after Q3 print 2026-10-22
+
+## 2027-01-01 — REGN วิเคราะห์ใหม่เต็มทีม (เสนอขาย รอ CIO)
+- เช็กสถานะยาใน pipeline กับ 10-Q ล่าสุดก่อนล็อก package: itepekimab ยกเลิกแล้วแต่ package เขียนว่ายังไม่ยื่น
+- แก้ฐานแล้วต้องคำนวณจุดคุ้มทุน/ตัวคูณใหม่ด้วย (0.77 เป็นค่าเก่า ค่าจริง 0.83) Morgan จับเป็น HIGH
+- "ขายหมด vs ขายครึ่ง" ที่ห่างกัน 2% = เปราะ ต้องโชว์ครบทั้งรวม/ไม่รวม Bear และกลางปี/สิ้นปี

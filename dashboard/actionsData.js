@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-31T22:03:27.434Z",
+  "generatedAt": "2026-12-31T22:34:25.575Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -6503,6 +6503,34 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "(1) data/fundamentals/CRM.json: D&A รายไตรมาสเป็นงวด 2012-04-30, CapexProductiveAssets เป็นงวด 2021-01-31 · REGN.json: จำนวนหุ้นเป็นงวด 2012-07-13, D&A และ capex รายไตรมาสเป็นงวด 2026-03-31 ทั้งที่งบล่าสุดคือ 2026-09-30 (2) VS2 ไม่ระบุว่าคิดลดกลางปีหรือสิ้นปี — ทำให้คำแนะนำ CRM พลิกได้ (3) .claude/agents/qa.md:251 เขียน Bear weight 25% ขัดกับ CLAUDE.md และ qa.md:261 ที่ใช้ 30% · ข้อ 2-3 เป็นไฟล์กติกา ต้องผ่าน .proposed และ CIO อนุมัติ"
+    },
+    {
+      "id": "ACT-0465",
+      "type": "consultation",
+      "ticker": "REGN",
+      "title": "REGN: CIO ตัดสิน ขายทั้งหมด 0.42 หุ้น (เสนอ) / ขายครึ่ง / ถือ",
+      "owner": "CIO",
+      "created": "2027-01-01",
+      "due": "2027-01-08",
+      "daysUntilDue": 7,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": "ไม่ขายเอง รอ CIO ตอบ",
+      "evidence": "reports/REGN_2026-06-03.md Update Log 2027-01-01 · ตัดสินเปราะ: ไม่นับ Bear = ขายครึ่ง"
+    },
+    {
+      "id": "ACT-0466",
+      "type": "other",
+      "ticker": null,
+      "title": "dashboard/data.js LAST_UPDATED (2026-12-31) เก่ากว่าวันที่ล่าสุดของ REPORTS (2027-01-01) — Leo ต้องแก้",
+      "owner": "Leo",
+      "created": "2027-01-01",
+      "due": "2027-01-08",
+      "daysUntilDue": 7,
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/data.js LAST_UPDATED=2026-12-31, max(REPORTS[].date)=2027-01-01"
     }
   ]
 };
