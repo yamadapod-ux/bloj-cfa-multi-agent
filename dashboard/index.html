@@ -24,6 +24,7 @@
   <script src="planProgress.js"></script>
   <script src="watchPrices.js"></script>
   <script src="readyToBuy.js"></script>
+  <script src="nextPlan.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* WP-DB2 สเปกหน้าตา: โทนเข้ม + ส้มแบรนด์เดิม ย้ายมาเป็นตัวแปร :root
@@ -167,6 +168,19 @@
     .ov-feed .ov-when { color: var(--text-3); font-size: .72rem; width: 46px; flex: none; font-family: 'JetBrains Mono',monospace; }
     .ov-buyzone-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .55rem 0; border-bottom: 1px solid var(--border); font-size: .85rem; min-width: 0; }
     .ov-buyzone-row:last-child { border-bottom: 0; }
+    .np-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem .75rem; flex-wrap: wrap; }
+    .np-title { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+    .np-date { font-size: .75rem; color: var(--text-3); }
+    .np-lead { font-size: .9rem; color: var(--text-2); line-height: 1.6; margin: .35rem 0 0; }
+    .np-h { font-size: .82rem; font-weight: 700; color: var(--accent); margin: 1.1rem 0 .15rem; }
+    .np-row { display: flex; gap: .75rem; padding: .6rem 0; border-bottom: 1px solid var(--border); font-size: .86rem; line-height: 1.55; min-width: 0; }
+    .np-row:last-child { border-bottom: 0; }
+    .np-key { flex: none; width: 76px; font-weight: 700; color: var(--text); }
+    .np-body { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--text); }
+    .np-sub { color: var(--text-2); font-size: .82rem; margin-top: .1rem; }
+    .np-row.past .np-key, .np-row.past .np-body { color: var(--text-3); }
+    .np-src { font-size: .75rem; color: var(--text-3); margin-top: .9rem; line-height: 1.6; }
+    .np-src a { color: var(--text-2); text-decoration: underline; }
     @media (max-width: 900px) { .ov-tiles { grid-template-columns: repeat(2, minmax(0,1fr)); } }
     @media (max-width: 640px) { .ov-tiles { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: .6rem; } .ov-grid2 { grid-template-columns: 1fr !important; } .ov-search { width: 100%; } }
 
@@ -691,6 +705,9 @@
 
   <!-- KPI tiles: Portfolio Value · Alpha vs S&P 500 · Cash · Market Regime -->
   <div class="ov-tiles" id="ov-tiles"></div>
+
+  <!-- แผนข้างหน้าของทีม (CIO สั่ง 2027-01-01) — ข้อมูลอยู่ใน dashboard/nextPlan.js -->
+  <div class="card oc-section" id="next-plan-card" style="display:none;"></div>
 
   <!-- Stock table: Holdings / Watchlist / Analyzed tabs (engine built in WP-DB2 ชั้นที่ 1) -->
   <div class="card oc-section">
@@ -2538,6 +2555,7 @@ function buildOverview() {
   buildDecisionsRequired();
   buildOverviewHeroSub();
   buildOverviewTiles();
+  buildNextPlan();
   syncStockTabCounts();
   buildStockTable();
   buildTeamActivity();
@@ -2550,6 +2568,43 @@ function buildOverviewHeroSub() {
   const el = document.getElementById('ov-hero-sub');
   if (!el) return;
   el.textContent = 'พอร์ตจำลอง $10,000 · เริ่ม 9 พ.ค. 2026 · ทีม AI 9 ตัวดูแล';
+}
+
+// แผนข้างหน้าของทีม (CIO สั่ง 2027-01-01) อ่านจาก nextPlan.js — เรื่องที่ปิดในสมุดงานค้างแล้วขึ้นว่า
+// "ตัดสินแล้ว" วันที่ผ่านไปแล้วขึ้นว่า "ผ่านแล้ว" และพ้น reviewBy แล้วขึ้นว่าแผนหมดอายุ ทั้งหมดคำนวณตอนเปิดหน้า
+function buildNextPlan() {
+  const el = document.getElementById('next-plan-card');
+  if (!el) return;
+  if (typeof NEXT_PLAN === 'undefined') { el.style.display = 'none'; return; }
+  const p = NEXT_PLAN;
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const ledger = (typeof ACTIONS_DATA !== 'undefined' && Array.isArray(ACTIONS_DATA.items)) ? ACTIONS_DATA.items : [];
+  const decided = id => { const a = id && ledger.find(i => i.id === id); return !!a && a.status !== 'open'; };
+  const cash = (typeof PORTFOLIO !== 'undefined' && PORTFOLIO.summary) ? ` ตอนนี้ถือเงินสด ${PORTFOLIO.summary.cashPct.toFixed(0)}% ของพอร์ต` : '';
+  const thDate = d => { const [y, m, dd] = d.split('-'); return `${+dd} ${['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][m - 1]} ${y}`; };
+  const row = (key, body, cls) => `<div class="np-row ${cls || ''}"><div class="np-key">${key}</div><div class="np-body">${body}</div></div>`;
+  const sec = (title, rows) => rows.length ? `<div class="np-h">${title}</div><div>${rows.join('')}</div>` : '';
+  const decisions = (p.decisions || []).map(d => decided(d.actionId)
+    ? row(escapeHTML(d.ticker), `<span class="pill m">ตัดสินแล้ว</span><div class="np-sub">${escapeHTML(d.action)}</div>`, 'past')
+    : row(escapeHTML(d.ticker), `<b>${escapeHTML(d.action)}</b><div class="np-sub">${escapeHTML(d.why)}</div>`));
+  const buys = (p.buys || []).map(b => {
+    const w = getWatchPrice(b.ticker);
+    return row(escapeHTML(b.ticker), `${w ? `ราคา <b>$${w.close.toFixed(2)}</b> · ` : ''}${escapeHTML(b.zone)}<div class="np-sub">${escapeHTML(b.blocker)}</div>`);
+  });
+  const triggers = (p.triggers || []).map(t => `<div class="np-row"><div class="np-body">ถ้า ${escapeHTML(t.when)}<div style="margin-top:.3rem;color:var(--${t.tone === 'g' ? 'pos' : t.tone === 'r' ? 'neg' : 'warn'});">→ ${escapeHTML(t.then)}</div></div></div>`);
+  const calendar = (p.calendar || []).map(c => c.date < today
+    ? row(escapeHTML(c.label), `${escapeHTML(c.text)} <span class="pill m">ผ่านแล้ว</span>`, 'past')
+    : row(escapeHTML(c.label), escapeHTML(c.text)));
+  const expired = p.reviewBy && today > p.reviewBy;
+  el.style.display = '';
+  el.innerHTML = `<div class="np-head"><div class="np-title">${escapeHTML(p.title)}</div><div class="np-date">ทำเมื่อ ${thDate(p.updated)}</div></div>
+    ${expired ? `<div style="margin-top:.5rem;"><span class="pill r">แผนนี้หมดอายุแล้ว รอทีมทำแผนใหม่</span></div>` : ''}
+    <p class="np-lead">${escapeHTML(p.lead)}${escapeHTML(cash)}</p>
+    ${sec('รอ CIO ตัดสินใจ', decisions)}
+    ${sec('ราคาถึงจุดซื้อแล้ว แต่ยังซื้อไม่ได้', buys)}
+    ${sec('ถ้าเกิดแบบนี้ จะทำแบบนี้', triggers)}
+    ${sec('วันสำคัญ (เวลาไทย)', calendar)}
+    <div class="np-src">พอร์ตจำลอง ไม่ใช่คำแนะนำการลงทุน${(p.sources || []).length ? ' · ที่มา: ' + p.sources.map(x => `<a href="${escapeHTML(x.url)}" target="_blank" rel="noopener">${escapeHTML(x.label)}</a>`).join(' · ') : ''}</div>`;
 }
 
 // WP-DB2: 4 KPI tiles (Portfolio Value / Alpha vs S&P 500 / Cash / Market Regime) reading the
