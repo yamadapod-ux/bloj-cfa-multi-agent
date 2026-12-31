@@ -4,7 +4,7 @@
 // อ้างอิง Bear Flip Triggers / Thesis Invalidation จาก reports/ ต้นฉบับของแต่ละ ticker
 // currentPrice / MOS / Conviction / Return ดึงสดจาก PORTFOLIO.positions ตอน render — ไม่ duplicate ตัวเลขไว้ที่นี่ (Single Source of Truth)
 
-const THESIS_WATCH_LAST_UPDATED = "2026-12-31"; // ทบทวน REGN + NOW ด้วยข้อมูลสด
+const THESIS_WATCH_LAST_UPDATED = "2026-12-31"; // ทบทวน REGN + NOW + CRM ด้วยข้อมูลสด
 
 const THESIS_WATCH = [
   {
@@ -52,19 +52,20 @@ const THESIS_WATCH = [
     healthStatus: "WATCH",
     reportFile: "reports/CRM_2026-05-29.md",
     bearFlipTriggers: [
-      { trigger: "Revenue growth <5% YoY 2 ไตรมาสติด", status: "NOT_FIRED", note: "Q1 FY27 +13% YoY" },
-      { trigger: "Agentforce ARR growth หลุดต่ำกว่า 50% YoY", status: "NOT_FIRED", note: "Agentforce ARR +205% YoY" },
-      { trigger: "ROIC หลุดต่ำกว่า 5%", status: "WATCH", note: "ROIC ปัจจุบัน 6.3% < WACC — จุดอ่อนที่ทีมเฝ้าระวังอยู่แล้ว แต่ยังไม่ถึง threshold 5%" },
-      { trigger: "NRR หลุดต่ำกว่า 100%", status: "NOT_FIRED", note: "ไม่มีข้อมูลยืนยันปัญหา" },
-      { trigger: "Microsoft แย่งส่วนแบ่งตลาด CRM ≥3% ภายใน 12 เดือน", status: "NOT_FIRED" },
+      { trigger: "Revenue growth <8% YoY 2 ไตรมาสติด", status: "NOT_FIRED", note: "Q3 FY27 +13.4% YoY (ไม่รวม Informatica ≈+8.8% และยังรวมดีลเล็กอื่นที่ปิดในปีนี้)" },
+      { trigger: "cRPO YoY <10% (นับแบบ nominal)", status: "WATCH", note: "Q3 +14% · บริษัท guide Q4 ≈+9% ถ้าออกตามนั้นจะติดเมื่อประกาศงบ (ปลาย ก.พ. 2027)" },
+      { trigger: "ROIC ต่ำกว่า WACC", status: "NOT_FIRED", note: "ROIC 10.9% vs WACC 9.71% ส่วนต่างบาง" },
+      { trigger: "Net debt/EBITDA >2.5x (รวม lease)", status: "FIRED", note: "2.67x (ใช้ D&A ตามงบกระแสเงินสด 2.54x · ไม่รวม lease 2.44x) เกินเส้นแบบบาง" },
+      { trigger: "Beta ≥1.35-1.40 โดยไม่ลดหนี้", status: "NOT_FIRED", note: "beta 5 ปี 1.27" },
     ],
     thesisInvalidation: [
       { criteria: "Revenue YoY ติดลบ", status: "NOT_MET" },
-      { criteria: "FCF หลุดต่ำกว่า $8B (จาก $14.4B)", status: "NOT_MET", note: "FCF ยังคง $14.4B" },
+      { criteria: "FCF หลุดต่ำกว่า $8B", status: "NOT_MET", note: "FCF TTM $14.4B" },
+      { criteria: "Cost of debt ยืนยัน >6.35% พร้อม beta ≥1.40", status: "NOT_MET", note: "Kd 6.21% เป็นค่าสมมติ ยังไม่ verify" },
     ],
-    verdict: "⚠️ Emma lightweight re-verify 2026-12-09 พบ FV collapse ใหญ่: ของเดิม $351.75 vs VS2-style re-run ใหม่ราว $178 (conviction 7.5→6.5) — ราคาร่วงจาก $183.38 (ตอน Emma ทำ) เหลือ $159.26 (ปิด 17 ธ.ค.) ด้วย MOS +53.95% บนหน้าเว็บยังมาจาก FV เดือน ก.ย. ห้ามใช้ตัดสินอะไร. Full pipeline escalation (ACT-0030, Atlas Stage 1 เสร็จ 11 ธ.ค.) ค้าง Stage 2 (Emma∥Quinn) มา 4 รอบ cron ติด — เลยกำหนด 11 วัน ณ 19 ธ.ค. กำลังทำต่อให้จบตามงานด่วน 2026-12-15 ข้อ 9",
-    nextCatalyst: "Full pipeline (ACT-0030) สรุปผล Emma∥Quinn→Bear→Charlie→Morgan QA — กำลังทำอยู่ (งานด่วน 2026-12-15 ข้อ 9)",
-    lastReviewDate: "2026-12-09",
+    verdict: "ทีมเสนอลด 1 จาก 3 หุ้น รอ CIO ตัดสิน · มูลค่ารวม $153.77 เท่ากับราคา $152.95 · ความมั่นใจเฉลี่ย 5.17/10 · หลักฐานก้ำกึ่ง: ราคา ≥$153.77 หรือคิดลดสิ้นปีได้ขายหมด หนี้ไม่นับค่าเช่าได้ถือ · การคำนวณซ้ำแบบปิดตา (VS2 1.7) ยังไม่ได้รัน",
+    nextCatalyst: "CIO ตัดสิน (ACT-0463) · งบ Q4 FY27 ปลาย ก.พ. 2027 (ยังไม่ยืนยันวันจากบริษัท)",
+    lastReviewDate: "2026-12-31",
   },
   {
     ticker: "ADSK",

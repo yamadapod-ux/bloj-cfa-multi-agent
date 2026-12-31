@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 463,
+  "next_seq": 464,
   "items": [
     {
       "id": "ACT-0001",
@@ -3384,7 +3384,7 @@
       "owner": "Emma",
       "created": "2026-12-27",
       "due": "2027-01-09",
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null,
@@ -3442,6 +3442,12 @@
           "action": "reopened",
           "by": "Opus",
           "detail": "Opus 2026-12-31: ปิดเป็น done แต่ CRM Stage 2 ยังมีแค่ agent_notes/emma/2026-12-20_CRM_model.py ไม่มี write-up .md (was: done)"
+        },
+        {
+          "date": "2026-12-31",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "2026-12-31: Emma formal write-up อยู่ที่ agent_notes/emma/2026-12-31_CRM.md (ฉบับ full pipeline แทนร่าง 12-20 · สคริปต์ scripts/crm_2026-12-31/)"
         }
       ]
     },
@@ -16360,6 +16366,27 @@
           "action": "note",
           "by": "Opus (Max)",
           "detail": "CIO อนุมัติขาย NOW 1 หุ้น 2026-12-31 พร้อมยกเว้น VS2 1.7 ฉบับเต็ม · ลงราคาปิด 31 ธ.ค. 2026 (ตลาดยังไม่เปิดตอนอนุมัติ) · ปิดรายการนี้เมื่อบันทึกการขายครบทุกไฟล์"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0463",
+      "type": "consultation",
+      "ticker": "CRM",
+      "title": "CRM: CIO ตัดสิน ลด 1 จาก 3 หุ้น (เสนอ) / ถือ / ขายหมด — และล็อกอิน Claude CLI เพื่อรัน VS2 1.7 blind",
+      "owner": "CIO",
+      "created": "2026-12-31",
+      "due": "2027-01-08",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "reports/CRM_2026-05-29.md Update Log 2026-12-31 · หลักฐานก้ำกึ่ง: คิดลดสิ้นปีได้ขายหมด · หนี้ไม่นับ lease ได้ถือ",
+      "history": [
+        {
+          "date": "2026-12-31",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "CRM: CIO ตัดสิน ลด 1 จาก 3 หุ้น (เสนอ) / ถือ / ขายหมด — และล็อกอิน Claude CLI เพื่อรัน VS2 1.7 blind"
         }
       ]
     }

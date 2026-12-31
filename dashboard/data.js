@@ -6102,145 +6102,178 @@ const REPORTS = [
   {
     "ticker": "CRM",
     "company": "Salesforce, Inc.",
-    "date": "2026-09-11",
+    "date": "2026-12-31",
     "sector": "Enterprise Software / Cloud CRM",
-    "price": 243,
-    "recommendation": "HOLD (Full Re-Analysis 2026-09-11 — FV re-verified, thesis intact, no trim/add)",
-    "blendedFV": 345.77,
-    "targetBull": 400,
-    "targetBase": 279,
-    "stopLoss": 146,
-    "convictionEmma": 7.5,
-    "convictionQuinn": 6.8,
-    "convictionBear": 6,
-    "convictionAvg": 6.8,
-    "mosPct": 29.72,
-    "pwEV": 370.75,
-    "beta": 1.2,
-    "sharpe1Y": 0.58,
-    "maxDrawdown": -0.43,
+    "price": 152.95,
+    "recommendation": "TRIM — เสนอลด 1 จาก 3 หุ้น (รอ CIO ตัดสิน · ยังไม่มีการซื้อขาย)",
+    "blendedFV": 153.77,
+    "targetBull": 227.03,
+    "targetBase": 153.77,
+    "stopLoss": 144.8,
+    "convictionEmma": 6,
+    "convictionQuinn": 5,
+    "convictionBear": 4.5,
+    "convictionAvg": 5.17,
+    "mosPct": 0.5,
+    "pwEV": 151.49,
+    "beta": 1.27,
+    "sharpe1Y": -0.98,
+    "maxDrawdown": -0.578,
     "moat": "Wide",
     "esgRating": "Medium",
     "esgScore": 6,
-    "keyThesis": "Full re-analysis 2026-09-11 (escalated from lightweight, Re-Analysis Trigger #1+#4). Blended FV $279(stale) -> $345.77 (Emma $365.13x0.40 + Quinn $370.75x0.30 + Bear $294.97x0.30, WACC ~9.8% converged independently). MOS +29.72% (Bear's own stress case alone still +21.4% -- no scenario found where MOS turns negative). Net debt swing to -$30.97B (Informatica deal + $25B ASR buyback, Atlas cross-verified real) had smaller FV impact than feared (-2.8%). ROIC 10.96% > WACC (EVA positive). BUT cRPO growth flat +14% both Q1+Q2 FY27 -- not accelerating with Agentforce ARR +205%, a genuine monetization-lag signal flagged for next review. Conviction 6.8/10 is below the 7.0 fresh-BUY gate but Bear Flip 0/5 + Thesis Invalidation 0/2 -- the gate governs new capital, not an existing position's exit. HOLD, no trim/add. See reports/CRM_2026-05-29.md Update Log 2026-09-11.",
-    "topRisk": "Beta staleness post-re-leverage (trailing beta 1.20 doesn't reflect new net-debt position; Hamada re-lever ~1.40 -> WACC stress 10.61%) -- re-verify next quarter. cRPO stagnant 2 straight quarters vs Agentforce ARR +205% = revenue-quality/monetization-lag concern. Street PT divergence still ~40% pre-correction (see data correction note). Cost of debt still an assumption, not a verified bond yield, across 3 sessions running.",
-    "entryZone": "170-195",
-    "positionSize": "8% (T1 4%, T2 2.5%, T3 1.5%)",
+    "keyThesis": "Full pipeline VS2 31 ธ.ค.: Blended FV $153.77 เท่าราคา $152.95 (MOS +0.5%) · ผลตอบแทนคาด ≈10.1%/ปี เทียบ S&P 9.68% · conviction 5.17 และ net debt/EBITDA เกินเส้น 2.5x → เสนอลด 1 หุ้น · หลักฐานก้ำกึ่ง: ราคา ≥$153.77 หรือคิดลดสิ้นปีได้ขายหมด หนี้ไม่นับ lease ได้ถือ · VS2 1.7 blind ยังไม่ได้รัน",
+    "topRisk": "AI อาจลดจำนวน seat และแย่งงบ IT · organic ≈9% ยังพึ่งดีลซื้อกิจการ · กู้ $25B ซื้อหุ้นคืน หนี้เกินเส้นเตือน · โอกาสแตะ stop $144.80 ใน 3 เดือน ≈74%",
+    "entryZone": "ซื้อใหม่ต้อง ≤ $130.70 (MOS ≥15%) — ต่ำกว่า stop จึงยังไม่มีแผนซื้อ",
+    "positionSize": "ถืออยู่ 3 หุ้น (4.59%) → เสนอเหลือ 2 หุ้น (≈3.1%)",
     "bucket": "Value",
     "bullFlipTriggers": [
-      "ROIC > 10% ใน 2 ไตรมาสติดต่อกัน (EVA กลับเป็นบวก)",
-      "Agentforce ARR ถึง $2.5B+ ใน FY2027",
-      "Revenue growth กลับมา 11%+ ใน 2 ไตรมาสติดต่อกัน",
-      "Microsoft ไม่ได้ gain CRM market share (IDC confirm stable)",
-      "Goodwill impairment ไม่เกิด + Slack/Tableau synergy improve"
+      "organic (ไม่นับดีลอายุ <12 เดือน) ≥10% สองไตรมาสติด",
+      "cRPO constant currency ≥11% ทั้ง Q4 FY27 และ Q1 FY28",
+      "net debt/EBITDA ≤2.0x",
+      "guide non-GAAP op margin ≥35% และ SBC ≤8.5%",
+      "Agentforce ARR ≥$3B บนนิยามที่ไม่เปลี่ยน"
     ],
     "bearFlipTriggers": [
-      "Revenue growth ต่ำกว่า 5% YoY ติดต่อ 2 ไตรมาส",
-      "Agentforce ARR growth rate ลดต่ำกว่า 50% YoY",
-      "ROIC ลดต่ำกว่า 5%",
-      "NRR ต่ำกว่า 100%",
-      "Microsoft ขโมย >= 3% CRM market share ใน 12 เดือน"
+      "รายได้โต <8% YoY สองไตรมาสติด (ไม่ติด: Q3 +13.4%)",
+      "cRPO YoY <10% แบบ nominal (ไม่ติด: +14% · guide Q4 ≈+9%)",
+      "ROIC < WACC (ไม่ติด: 10.9% vs 9.71%)",
+      "net debt/EBITDA รวม lease >2.5x (ติด: 2.67x · ตาม D&A งบกระแสเงินสด 2.54x)",
+      "beta ≥1.35–1.40 โดยไม่ลดหนี้ (ไม่ติด: 1.27)"
     ],
-    "thesisInvalidation": "Revenue YoY negative growth (RPO $72.4B ยังอยู่แต่ cancellation massive = moat ไม่มีจริง) หรือ FCF ลดต่ำกว่า $8B",
+    "thesisInvalidation": "รายได้ YoY ติดลบ · FCF <$8B · cost of debt ยืนยัน >6.35% พร้อม beta ≥1.40 — ยังไม่ติดสักข้อ",
     "reportFile": "../reports/CRM_2026-05-29.md",
     "businessSummary": {
-      "oneLiner": "Salesforce ขาย cloud software ให้บริษัทใช้จัดการความสัมพันธ์กับลูกค้า (CRM) — ผู้นำตลาดโลก 17-18% share",
-      "analogy": "เหมือน ระบบปฏิบัติการ ของทีม sales และ customer service บริษัทใหญ่ — ถ้าเปลี่ยนต้องใช้เวลา 2-3 ปี",
+      "oneLiner": "ขายซอฟต์แวร์จัดการลูกค้า (CRM) แบบสมาชิกให้องค์กร — อันดับ 1 ของตลาด ส่วนแบ่ง 20.0% ปี 2025 (IDC ตามที่บริษัทอ้าง)",
+      "analogy": "สมุดลูกค้าและผู้ช่วยฝ่ายขาย/บริการที่องค์กรเช่าใช้ทั้งบริษัท เปลี่ยนค่ายยากเพราะข้อมูลและขั้นตอนงานผูกไว้ข้างใน",
       "moneyFlow": [
-        "บริษัทสมัครใช้ Salesforce รายปี (subscription) ตามจำนวน users",
-        "Salesforce เก็บค่าต่ออายุทุกปีโดยอัตโนมัติ (retention rate >90%)",
-        "บริษัทที่ติดแล้วมักซื้อ module เพิ่ม (upsell) เช่น Marketing Cloud, Service Cloud",
-        "ล่าสุด: ขาย Agentforce AI agents ที่ทำงานแทน human — per-action pricing ใหม่"
+        "ค่าสมาชิกต่อผู้ใช้/แพ็กเกจ (subscription & support ≈95% ของรายได้)",
+        "ต่ออายุรายปีและขายเพิ่ม: ข้อมูล (Data 360, Informatica) และแพลตฟอร์ม",
+        "AI agent (Agentforce) คิดตามการใช้หรือเหมาต่อผู้ใช้",
+        "บริการติดตั้งและที่ปรึกษา (ส่วนน้อย)"
       ],
-      "whyDifferent": "Data lock-in + ecosystem 7,000+ apps บน AppExchange ทำให้ enterprise เปลี่ยนไปยากมาก — switching cost 18-36 เดือน + cost หลาย$10M",
-      "simpleRisk": "Microsoft กำลัง bundle CRM ฟรีใน Microsoft 365 ที่ลูกค้าจ่ายอยู่แล้ว"
+      "whyDifferent": "ข้อมูลลูกค้าและ workflow ผูกลึก การย้ายระบบแพงและเสี่ยง · RPO $65.3B",
+      "simpleRisk": "AI อาจทำให้ลูกค้าต้องการคนใช้ (seat) น้อยลง และย้ายงบ IT ไปที่อื่น"
     },
     "thesisBullets": [
       {
-        "title": "FCF yield 9.77% มองข้ามโดยตลาด",
-        "why": "Enterprise SaaS wide moat ปกติ trade ที่ FCF yield 3-5% — 9.77% แสดงว่าตลาด over-discount growth deceleration มากเกินจริง"
+        "title": "กระแสเงินสดแข็ง",
+        "why": "FCF TTM $14.4B (หัก SBC เหลือ $10.6B) · FCF yield 11.9% · guide FY27 FCF โตแค่ 4–5%"
       },
       {
-        "title": "Agentforce ARR $1.2B +205% YoY (Q1 FY27) - Accelerating",
-        "why": "New AI revenue layer บน CRM base — ถ้า Agentforce reach $3-5B ใน FY2028 เท่ากับ revenue engine ใหม่เพิ่มขึ้น 8-13% จากฐาน"
+        "title": "ราคาเท่ามูลค่า ไม่ใช่ของถูก",
+        "why": "Blended FV $153.77 vs ราคา $152.95 · บนฐานหัก SBC และต้นทุนการโต"
       },
       {
-        "title": "RPO $72.4B = 1.9x revenue — Visibility สูงมาก",
-        "why": "Contractual backlog ปกป้อง downside ถ้า economy ชะลอ — ลูกค้า commit แล้วหลายปีล่วงหน้า"
+        "title": "AI คือตัวชี้ขาด",
+        "why": "Agentforce ARR >$1.5B (Q2) โตเร็วแต่ ≈3% ของรายได้ · Q4 cRPO guide ชะลอเหลือ ≈+9%"
       },
       {
-        "title": "Forward P/E 13x = ถูกที่สุดใน enterprise SaaS",
-        "why": "52% discount vs sector median 27x — discount ขนาดนี้ผิดปกติสำหรับ Wide Moat company"
+        "title": "หนี้สูงขึ้นจากซื้อหุ้นคืน",
+        "why": "กู้ $25B · net debt/EBITDA 2.67x เกินเส้นเตือน 2.5x (แบบบาง)"
       }
     ],
     "esgBreakdown": {
       "e": 7,
-      "s": 6.5,
-      "g": 4.5,
+      "s": 6,
+      "g": 5,
       "overall": 6
     },
     "customerConcentration": {
-      "note": "ไม่มีลูกค้าเดี่ยวเกิน 10% (Salesforce 10-K disclosure)",
-      "base": "150,000+ องค์กรทั่วโลก กระจายดีมาก",
-      "fortune500": "90%+ ใช้ผลิตภัณฑ์ Salesforce อย่างน้อย 1 อย่าง"
+      "note": "ไม่มีลูกค้ารายใดเกิน 10% ของรายได้ FY2024–FY2026 (SEC 10-K FY2026)"
     },
     "geographyRevenue": {
-      "americas": "~65-67%",
-      "europe": "~20-22%",
-      "asiaPacific": "~12-13%",
-      "china": "<1% (ต่ำมาก — ไม่มีความเสี่ยง US-China)"
+      "americas": "65% (FY26)",
+      "europe": "24% (FY26)",
+      "asiaPacific": "10% (FY26)",
+      "china": "ไม่เปิดเผยแยก"
     },
     "competitorData": [
       {
         "ticker": "CRM",
         "company": "Salesforce",
-        "revenueGrowth": 10.5,
-        "operatingMargin": 15,
-        "marketCap": 169.6
+        "revenueGrowth": 12.4,
+        "operatingMargin": 21.5,
+        "marketCap": 121750
       },
       {
         "ticker": "MSFT",
         "company": "Microsoft",
-        "revenueGrowth": 14,
-        "operatingMargin": 45,
-        "marketCap": 3200
+        "operatingMargin": 47.1,
+        "marketCap": 3390000,
+        "strengths": "ขายพ่วงกับชุดงานเดิม ทุนหนา",
+        "weaknesses": "CRM ไม่ใช่แกนธุรกิจ",
+        "threatLevel": "HIGH"
       },
       {
         "ticker": "NOW",
         "company": "ServiceNow",
-        "revenueGrowth": 21,
-        "operatingMargin": 20,
-        "marketCap": 200
+        "revenueGrowth": 21.8,
+        "operatingMargin": 12.8,
+        "marketCap": 82880,
+        "strengths": "workflow โตเร็ว",
+        "weaknesses": "op margin ต่ำ มูลค่าแพงกว่า",
+        "threatLevel": "HIGH"
+      },
+      {
+        "ticker": "SAP",
+        "company": "SAP SE (EUR)",
+        "revenueGrowth": 7.9,
+        "operatingMargin": 29.1,
+        "marketCap": 237140,
+        "strengths": "ฐาน ERP องค์กรใหญ่",
+        "weaknesses": "โตช้า",
+        "threatLevel": "MEDIUM"
+      },
+      {
+        "ticker": "ADBE",
+        "company": "Adobe",
+        "revenueGrowth": 12.1,
+        "operatingMargin": 36,
+        "marketCap": 77960,
+        "strengths": "marketing/content margin สูง",
+        "weaknesses": "โดน AI disrupt เหมือนกัน",
+        "threatLevel": "MEDIUM"
       },
       {
         "ticker": "WDAY",
         "company": "Workday",
-        "revenueGrowth": 16,
-        "operatingMargin": 12,
-        "marketCap": 65
-      },
-      {
-        "ticker": "SAP",
-        "company": "SAP SE",
-        "revenueGrowth": 9,
-        "operatingMargin": 18,
-        "marketCap": 280
+        "revenueGrowth": 13,
+        "operatingMargin": 12.8,
+        "marketCap": 39690,
+        "strengths": "HCM/การเงิน ROIC สูง",
+        "weaknesses": "ทับซ้อน CRM น้อย",
+        "threatLevel": "LOW"
       }
     ],
     "revenueSegments": [
       {
         "label": "Americas",
-        "value": 66
+        "value": 65
       },
       {
         "label": "Europe",
-        "value": 21
+        "value": 24
       },
       {
         "label": "Asia Pacific",
-        "value": 13
+        "value": 10
       }
-    ]
+    ],
+    "version": "v3 (Full Pipeline VS2, 2026-12-31)",
+    "priceUpdated": "2026-12-30 close $152.95 (Yahoo Finance + CNBC + stockanalysis)",
+    "pwEvBear": 136.9,
+    "competitorDataNote": "stockanalysis.com ดึง 31 ธ.ค. 2026 (TTM · marketCap หน่วยล้าน)",
+    "revenueSegmentsNote": "ตามภูมิภาค FY26 (stockanalysis ยังไม่เทียบ 10-K)",
+    "unitEconomics": {
+      "ruleOf40": "44.3 (35.8 หลังหัก SBC)",
+      "nrr": "N/A — ไม่เปิดเผย",
+      "ltvCac": "N/A — ไม่เปิดเผย",
+      "sbcPctRevenue": "8.5% TTM (guide FY27 9.0%)"
+    },
+    "macroRegime": "TRANSITIONAL-CAUTIOUS (Atlas 2026-12-31)",
+    "sp500Reference": 7331.44,
+    "sp500ReferenceNote": "S&P 500 ปิด 30 ธ.ค. 2026 (Yahoo + CNBC)"
   },
   {
     "ticker": "RDDT",

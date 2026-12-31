@@ -1,0 +1,188 @@
+NOPAT FY27 basis 9.025 no-growth FV 89.54
+Disruption p=0.10 EV 79.4 eq 58.8 FV 72.81 MOS -110.1% TV% 44.5% | FV5 97.90 CAGR -8.54% ND5 20.6 sumFCFF5 36.3 dist 18.2 sh5 752.1 chk_gap -6.1%
+     rev [48.6, 49.6, 49.6, 49.1, 48.6, 48.5, 48.8, 49.5, 50.6, 52.1]
+     nopat [8.99, 8.4, 8.21, 7.94, 7.86, 7.85, 7.89, 8.0, 8.18, 8.43]
+     fcff [5.24, 7.0, 8.21, 7.94, 7.86, 7.85, 7.47, 6.95, 6.41, 5.82] tv 89.4
+Bear       p=0.25 EV 103.3 eq 82.7 FV 102.42 MOS -49.3% TV% 54.4% | FV5 148.80 CAGR -0.55% ND5 22.7 sumFCFF5 34.4 dist 18.2 sh5 752.1 chk_gap -6.3%
+     rev [49.6, 52.3, 54.6, 56.8, 58.8, 60.8, 62.8, 64.8, 66.8, 68.9]
+     nopat [9.54, 9.87, 10.1, 10.5, 10.87, 11.24, 11.61, 11.98, 12.35, 12.72]
+     fcff [5.09, 6.25, 7.07, 7.7, 8.33, 8.55, 8.75, 8.94, 9.11, 9.25] tv 142.1
+Base       p=0.45 EV 152.0 eq 131.3 FV 162.68 MOS +6.0% TV% 58.8% | FV5 250.53 CAGR +10.37% ND5 14.0 sumFCFF5 42.5 dist 18.2 sh5 752.1 chk_gap -7.2%
+     rev [50.5, 54.8, 59.2, 63.6, 68.1, 72.3, 76.2, 79.7, 82.7, 85.2]
+     nopat [10.11, 11.26, 12.48, 13.62, 14.67, 15.58, 16.42, 17.18, 17.83, 18.37]
+     fcff [6.47, 7.43, 8.49, 9.53, 10.56, 11.38, 12.2, 13.02, 13.85, 14.69] tv 225.6
+Bull       p=0.20 EV 203.9 eq 183.2 FV 227.03 MOS +32.6% TV% 61.4% | FV5 359.44 CAGR +18.64% ND5 5.8 sumFCFF5 50.1 dist 18.2 sh5 752.1 chk_gap -7.5%
+     rev [51.2, 56.8, 63.1, 69.7, 76.7, 83.3, 89.2, 94.4, 98.6, 101.5]
+     nopat [10.56, 12.29, 14.33, 16.21, 18.3, 19.87, 21.3, 22.54, 23.53, 24.24]
+     fcff [7.39, 8.43, 9.82, 11.34, 13.07, 14.53, 16.01, 17.51, 19.03, 20.6] tv 316.2
+P-W FV 151.49 MOS -0.96% upside -0.95%
+P-W FV5 231.62 price CAGR +8.65% total(IRR incl div) +9.64% vs S&P implied 9.68% vs Ke 11.44%
+  IRR Disruption -7.15%
+  IRR Bear +0.61%
+  IRR Base +11.33%
+  IRR Bull +19.48%
+dispersion of scenario FV sd 49.2 P(FV<price) 0.35
+FV5 no-buyback P-W 230.8
+
+== WACC x TGR (P-W FV) ==
+W\g [0.02, 0.025, 0.03, 0.035, 0.04]
+0.0864 [173.5, 179.9, 187.3, 196.1, 206.6]
+0.0903 [161.4, 166.7, 172.8, 179.9, 188.3]
+0.0937 [151.9, 156.4, 161.6, 167.5, 174.4]
+0.0971 [143.3, 147.1, 151.5, 156.5, 162.3]
+0.1006 [135.2, 138.5, 142.1, 146.3, 151.1]
+0.1040 [128.0, 130.8, 133.9, 137.5, 141.5]
+== WACC x TGR (Base FV) ==
+0.0864 [186.1, 193.2, 201.5, 211.3, 223.1]
+0.0903 [173.1, 179.0, 185.8, 193.7, 203.1]
+0.0937 [162.8, 167.9, 173.6, 180.2, 188.0]
+0.0971 [153.5, 157.8, 162.7, 168.2, 174.7]
+0.1006 [144.8, 148.5, 152.6, 157.2, 162.6]
+0.1040 [137.0, 140.2, 143.7, 147.6, 152.1]
+W=8.64 by scenario {'Disruption': 85.6, 'Bear': 127.3, 'Base': 201.5, 'Bull': 281.1}
+
+== growth (FY28-32 CAGR) x non-GAAP margin FY32+ (Base structure) ==
+g\M [0.32, 0.34, 0.36, 0.38, 0.4]
+0.04 [115.6, 125.9, 136.3, 146.6, 157.0]
+0.06 [126.6, 138.0, 149.3, 160.7, 172.1]
+0.08 [138.7, 151.2, 163.6, 176.1, 188.5]
+0.1 [151.8, 165.5, 179.2, 192.8, 206.5]
+0.12 [166.2, 181.1, 196.1, 211.1, 226.1]
+
+== market-implied at 152.95
+implied flat g FY28-32 (margin 36, RONIC base) 0.0652 FY37 rev 78.8
+  implied g at margin 0.343 0.0799
+  implied g at margin 0.33 0.0919
+implied FY32 non-GAAP margin w/ base growth 0.3449
+implied WACC base 0.1005 P-W 0.0966
+  flat-margin value at g 0.0 101.7
+  flat-margin value at g 0.02 111.5
+  flat-margin value at g 0.04 122.3
+downside-mix FV 94.0 upside-mix FV 182.5 market-implied downside weight 0.334
+
+== judgment-call sensitivities (P-W FV)
+  base lock                         151.49 +0.0%  MOS -1.0%
+  mid-year discount                 159.89 +5.5%  MOS +4.3%
+  Q4 FY27 stub FCFF                 153.28 +1.2%  MOS +0.2%
+  mid-year + stub                   161.68 +6.7%  MOS +5.4%
+  restructuring 0.9% deducted       145.66 -3.9%  MOS -5.0%
+  tax 23.84%                        149.56 -1.3%  MOS -2.3%
+  no strategic investments          137.51 -9.2%  MOS -11.2%
+  lease also deducted (-2.968)      147.82 -2.4%  MOS -3.5%
+  Braze cash paid, no rev           144.48 -4.6%  MOS -5.9%
+  shares 830 (FY avg)               147.30 -2.8%  MOS -3.8%
+RONIC sens (Base FV) explicit {0.12: 137.2, 0.15: 146.7, 0.2: 156.5, 0.25: 162.7, 0.35: 170.0, 0.5: 175.8, 10.0: 190.6}
+RONIC sens (Base FV) terminal {0.0971: 145.0, 0.12: 154.5, 0.15: 162.7, 0.2: 171.1, 0.3: 180.0}
+  weights P-W alt weights 15/30/40/15 140.77 MOS -8.7%
+  weights equal 25x4 141.23 MOS -8.3%
+  weights 0/30/50/20 157.47 MOS +2.9%
+  weights 10/20/45/25 157.73 MOS +3.0%
+reported (FCF-SBC) cross-check base 243.9 P-W 232.8
+
+== peer cross-check
+EV/Sales: 216.4 with inv 230.4
+EV/EBITDA: 289.7 with inv 303.6
+FwdPE x FY28E EPS 16.10: 249.4  P/FCF: 278.7  (FCF-SBC): 204.6
+  EV/Sales ex-NOW 3.9 189.7
+  EV/EBITDA ex-NOW 17.21 249.9
+  FwdPE ex-NOW 13.29 214.0
+CRM DCF P-W implied EV/Sales TTM 3.22 implied fwd P/E 9.4
+
+== barrier: P(touch 144.80) from 152.95 ; [continuous / daily-close]
+ sig 0.351 mu rf: 3M 76.3%/70.9%  6M 83.4%/79.5%  P(S12M<152.95) 52.6%
+ sig 0.351 mu Ke: 3M 74.1%/68.4%  6M 81.0%/76.7%  P(S12M<152.95) 45.3%
+ sig 0.422 mu rf: 3M 80.7%/75.4%  6M 86.7%/83.0%  P(S12M<152.95) 54.7%
+ sig 0.422 mu Ke: 3M 79.2%/73.5%  6M 85.1%/80.9%  P(S12M<152.95) 48.7%
+ sig 0.488 mu rf: 3M 83.7%/78.4%  6M 88.9%/85.3%  P(S12M<152.95) 56.5%
+ sig 0.488 mu Ke: 3M 82.5%/77.0%  6M 87.7%/83.7%  P(S12M<152.95) 51.3%
+ from 150.70 (12-31 intraday) sig .422 Ke daily: 0.789 0.849
+ bootstrap 2Y blocks mu rf: touch3M 75.3% touch6M 83.1% P(12M<152.95) 54.8% P(3M end<stop) 42.4%
+ bootstrap 2Y blocks mu Ke: touch3M 73.1% touch6M 80.7% P(12M<152.95) 48.3% P(3M end<stop) 39.4%
+ bootstrap 1Y blocks mu rf: touch3M 79.1% touch6M 85.7% P(12M<152.95) 56.6% P(3M end<stop) 45.5%
+ bootstrap 1Y blocks mu Ke: touch3M 77.9% touch6M 84.3% P(12M<152.95) 51.3% P(3M end<stop) 42.7%
+
+== WACC uncertainty from beta (information only)
+  beta 5Y 95%CI low: WACC 7.24%  P-W FV 261.5
+  beta 5Y 95%CI high: WACC 11.42%  P-W FV 113.2
+  Blume of 2Y daily 0.80: WACC 7.94%  P-W FV 218.9
+  Rf +12bp (12-31 intraday 10Y 5.18): P-W FV 148.2
+  fwd Jensen vs Ke 11.44 / CAPM(1.27) / CAPM(0.80): ['-1.80%', '-1.29%', '+0.88%']
+2Y MDD adj close -0.5781
+  P-W no reinvestment charge (RONIC->inf): 204.7; + mid-year 215.6
+  P-W RONIC 50% flat: 185.3; + mid-year 195.3
+  FY28 base: rev 50.49 NOPAT 10.11 (20.0%) reinvest 3.64 FCFF 6.47 (12.8% of rev) vs FCF-SBC 23.4%
+10Y=5.50%: WACC 10.12% P-W FV 140.6
+
+== price statistics
+obs 500 2024-12-31 2026-12-30 last px 152.9499969482422
+--- 1Y daily n=251
+ total CRM -0.4193 SPX 0.0631 ann -0.4205 vs 0.0634
+ vol 0.4883 spx vol 0.1587 Sharpe -0.983 Sortino -1.481 dd 0.3240
+ beta 0.468 se 0.193 corr 0.152 R2 0.023 t(beta=1) -2.76 Treynor -1.0064 Jensen -0.4771
+ t(mean=0) -0.88  t(mean CRM-SPX=0) -1.03
+--- 2Y daily n=500
+ total CRM -0.5351 SPX 0.2465 ann -0.3202 vs 0.1175
+ vol 0.4127 spx vol 0.1736 Sharpe -0.855 Sortino -1.247 dd 0.2830
+ beta 0.796 se 0.100 corr 0.335 R2 0.112 t(beta=1) -2.04 Treynor -0.4661 Jensen -0.4240
+ t(mean=0) -1.03  t(mean CRM-SPX=0) -1.55
+--- CY2025 daily n=250
+ total CRM -0.2025 SPX 0.1639 ann -0.2039 vs 0.1653
+ vol 0.3190 spx vol 0.1875 Sharpe -0.714 Sortino -0.973 dd 0.2341
+ beta 1.029 se 0.086 corr 0.605 R2 0.366 t(beta=1) 0.34 Treynor -0.2473 Jensen -0.3726
+ t(mean=0) -0.55  t(mean CRM-SPX=0) -1.36
+--- CY2026 daily n=250
+ total CRM -0.4170 SPX 0.0710 ann -0.4196 vs 0.0716
+ vol 0.4892 spx vol 0.1588 Sharpe -0.977 Sortino -1.472 dd 0.3247
+ beta 0.469 se 0.193 corr 0.152 R2 0.023 t(beta=1) -2.75 Treynor -1.0033 Jensen -0.4800
+ t(mean=0) -0.87  t(mean CRM-SPX=0) -1.03
+down-mkt beta 0.792 229
+up-mkt beta 0.692 271
+weekly n 104 beta 1.224 corr 0.486 vol 0.422
+weekly n 104 beta 1.224 corr 0.486 vol 0.422
+weekly n 52 beta 1.172 corr 0.377 vol 0.508
+monthly keys 2021-11-01 2026-11-01 61
+monthly n 60 beta 1.272 se 0.31 corr 0.474 vol 0.416 spxvol 0.155 Sharpe -0.103
+monthly n 60 beta 1.272 se 0.31 corr 0.474 vol 0.416 spxvol 0.155 Sharpe -0.103
+monthly n 36 beta 0.996 se 0.564 corr 0.29 vol 0.406 spxvol 0.118 Sharpe -0.137
+monthly n 24 beta 0.86 se 0.747 corr 0.238 vol 0.452 spxvol 0.125 Sharpe -0.477
+5Y monthly MDD -0.5451 5Y CAGR (Nov21->Dec30'26) -0.1115
+2Y daily MDD -0.5829 peak 2025-01-28 359.95 trough 2026-06-22 150.12 current DD from 2Y high -0.5751 high 359.95
+52w low close 150.12 2026-06-22 52w low intraday 146.32
+1Y hist VaR95 -0.0422 CVaR -0.0593 param VaR -0.0523
+1Y hist VaR99 -0.0696 CVaR -0.0841 param VaR -0.0733
+1Y overlapping 21d VaR95 -0.2363 CVaR -0.2625 worst -0.2868
+1Y overlapping 63d VaR95 -0.3330 CVaR -0.3523 worst -0.3652
+2Y hist VaR95 -0.0395 CVaR -0.0534 param VaR -0.0440
+2Y hist VaR99 -0.0609 CVaR -0.0766 param VaR -0.0617
+2Y overlapping 21d VaR95 -0.2064 CVaR -0.2393 worst -0.2868
+2Y overlapping 63d VaR95 -0.3044 CVaR -0.3354 worst -0.3652
+2Y skew 1.349 kurt 14.859 JB 3081.4
+lag1 autocorr 0.055 t 1.23
+ADF log price -1.379 ADF returns -9.123 (5% crit ~ -2.87)
+mom 12-1 -0.2671 2026-11-30 1Y price ret -0.4193
+since 09-11 CRM -0.3826 247.72000122070312 SPX -0.0425
+Dec window:
+   2026-11-25 197.21 188.2 +0.0204 spx -0.0025
+   2026-11-27 198.21 196.65 +0.0051 spx +0.0160
+   2026-11-30 193.56 193.54 -0.0235 spx +0.0065
+   2026-12-01 194.49 190.32 +0.0048 spx +0.0081
+   2026-12-02 192.37 191.0 -0.0109 spx -0.0004
+   2026-12-03 182.88 167.88 -0.0493 spx +0.0006
+   2026-12-04 180.23 178.97 -0.0145 spx -0.0147
+   2026-12-07 180.21 179.35 -0.0001 spx -0.0102
+   2026-12-08 183.38 180.6 +0.0176 spx +0.0048
+   2026-12-09 174.77 173.41 -0.0470 spx +0.0001
+   2026-12-10 169.42 166.85 -0.0306 spx -0.0291
+   2026-12-11 164.55 163.75 -0.0287 spx +0.0028
+   2026-12-14 164.5 164.09 -0.0003 spx -0.0115
+   2026-12-15 161.1 159.56 -0.0207 spx -0.0130
+   2026-12-16 156.77 153.53 -0.0269 spx +0.0117
+   2026-12-17 159.24 155.83 +0.0158 spx +0.0319
+   2026-12-18 157.66 156.46 -0.0099 spx +0.0146
+   2026-12-21 155.35 155.0 -0.0147 spx +0.0066
+   2026-12-22 154.69 152.72 -0.0042 spx -0.0042
+   2026-12-23 153.8 153.1 -0.0058 spx +0.0082
+   2026-12-24 156.67 154.45 +0.0187 spx +0.0071
+   2026-12-28 156.03 153.9 -0.0041 spx -0.0016
+   2026-12-29 156.29 154.75 +0.0017 spx -0.0034
+   2026-12-30 152.95 152.84 -0.0214 spx -0.0084

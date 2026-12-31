@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-31T12:14:19.004Z",
+  "generatedAt": "2026-12-31T16:31:01.934Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -871,7 +871,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-27",
       "due": "2027-01-09",
       "daysUntilDue": 9,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null
@@ -6475,6 +6475,20 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "reports/NOW_2026-05-11.md Update Log 2026-12-31: เสนอ SELL แบบก้ำกึ่ง (FV $79.59 เทียบ $81.02, conviction 3.92, Quinn เห็นต่าง) · ก่อนขายต้องรัน 1.7 blind ฉบับเต็มหรือ CIO ยกเว้นเป็นลายลักษณ์อักษร · ถ้าถือ ใช้ stop $71.50 และเงื่อนไขของ Bear"
+    },
+    {
+      "id": "ACT-0463",
+      "type": "consultation",
+      "ticker": "CRM",
+      "title": "CRM: CIO ตัดสิน ลด 1 จาก 3 หุ้น (เสนอ) / ถือ / ขายหมด — และล็อกอิน Claude CLI เพื่อรัน VS2 1.7 blind",
+      "owner": "CIO",
+      "created": "2026-12-31",
+      "due": "2027-01-08",
+      "daysUntilDue": 8,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "reports/CRM_2026-05-29.md Update Log 2026-12-31 · หลักฐานก้ำกึ่ง: คิดลดสิ้นปีได้ขายหมด · หนี้ไม่นับ lease ได้ถือ"
     }
   ]
 };

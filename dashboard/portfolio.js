@@ -48,6 +48,7 @@ const _prevLastUpdated_20261027 = "2026-10-27 (Portfolio Review Mode 3 — full 
 const PORTFOLIO = {
 
   dataIntegrityLog: [
+    { date: "2026-12-31", ticker: "CRM", issue: "Full VS2 pipeline (Re-Analysis Trigger #1+#4+#5): Blended FV $345.77 -> $153.77 (Emma $168.13 x0.40 + Quinn $151.49 x0.30 + Bear $136.90 x0.30), MOS +55.77% -> +0.53%, conviction 6.8 -> 5.17, Bear Flip #4 (net debt/EBITDA 2.67x > 2.5x, lease-inclusive) fired, 0 invalidation. Borderline: uniform end-year discounting gives MOS -3.3% (would mean sell all); ex-lease leverage 2.44x would not fire BF4 (would mean hold). VS2 1.7 blind re-derivation NOT run (Claude CLI not logged in).", action: "PROPOSED TRIM 1 of 3 shares -- awaiting CIO decision (ACT-0463). No trade." },
     { date: "2026-12-31", ticker: "NOW", issue: "Mandatory full pipeline after the stop breach was still open on 2026-12-31 (pre-commitment of 2026-11-25). Blended FV $110.20 -> $79.59 (Emma $81.41 x0.40 + Quinn $86.29 x0.30 + Bear $70.45 x0.30), MOS -1.8%, conviction 5.83 -> 3.92, 5-year expected return +9.0%/yr vs S&P 9.69%.", action: "SELL proposed (Max x Charlie reconciled), waiting for CIO confirmation. No trade executed. fvVerifiedDate set because the DCF was really re-run." },
     { date: "2026-12-31", ticker: "PORTFOLIO", issue: "Commit c4d501f (Hermes, free model) wrote a header saying all prices were re-marked to Dec 30, but position fields stayed at Dec 24, the S&P return was reported as +7.09% (correct: -0.91% from the 7,398.93 inception base) and alpha as -6.89% (correct: +0.97%). NOW stopDistancePct had been stored as +13.70 since Dec 24, so the dashboard hid its stop breach. Cash yield still used 3.80% after the Dec 9 hike.", action: "Re-marked all positions to the Dec 30 close from two live sources, recomputed summary/alpha/weights/MOS, stopDistancePct now = price/stop - 1 for every position (negative = breach), cash accrual 4.05%, history rows added for Dec 24 and Dec 30. No trades." },
     { date: "2026-12-21", ticker: "PORTFOLIO", issue: "Portfolio Review Mode 3 -- Monday pre-market Bangkok run, no new US trading session closed yet (NYSE opens 9:30am ET, after this run's 07:00 Bangkok time). Dec 18 2026 close remains latest confirmed print for all 5 OPEN positions + S&P 500 (re-verified via fresh WebSearch -- NOW $79.49, CRM $157.66, S&P 500 7,301.33, all multi-source confirming Dec 18 as the 'latest' session; a stray Robinhood options-chain page showing $79.95/'as of Dec 20' was discarded as inconsistent with the weekend calendar). 4th straight session unchanged.", action: "No trades. Cash accrual +$0.90 (3.8% Cash Yield Rule) -> $8,658.71. Total $10,010.82->$10,011.72 (+0.12%). Alpha +1.43%->+1.44%." },
@@ -484,21 +485,21 @@ _prevPriceSourceNote_20261008: "2026-10-08: Portfolio Review Mode 3 — full re-
     },
     {
       ticker: "CRM", company: "Salesforce, Inc.", sector: "Enterprise SaaS / CRM",
-      recommendation: "HOLD (Full Re-Analysis 2026-09-11 — FV re-verified, thesis intact)", conviction: 6.8,
+      recommendation: "เสนอลด 1 จาก 3 หุ้น — รอ CIO ตัดสิน (ยังไม่มีการซื้อขาย) · วิเคราะห์เต็มทีม VS2 2026-12-31", conviction: 5.17,
       tranches: [
         { tranche: "T1", entryDate: "2026-05-29", entryPrice: 181.00, shares: 3, costBasis: 543.00, note: "Value | FCF 9.77% | Agentforce +205% | RPO $72.4B | FV $279 (orig) → $345.77 (2026-09-11 re-verify) | Q1 FY27 beat confirmed" },
       ],
       totalShares: 3, avgEntryPrice: 181.00, totalCostBasis: 543.00,
       entryPrice: 181.00, shares: 3, costBasis: 543.00,
       currentPrice: 152.95, marketValue: 458.85, returnPct: -15.50, weightPct: 4.59,
-      blendedFV: 345.77, mosPct: 55.77, fvVerifiedDate: "2026-09-11",
+      blendedFV: 153.77, mosPct: 0.53, fvVerifiedDate: "2026-12-31", _prevBlendedFV_20260911: 345.77,
       stopLoss: 144.80, stopDistancePct: 5.63,
-      entryZone: "$175-190", tranche: "T1",
-      t2Zone: "NO ADD — conviction 6.8 < 7.0 fresh-buy gate (gate applies to new capital, not exit)",
-      thesis: "Wide Moat CRM. ✅ FULL RE-ANALYSIS COMPLETE 2026-09-11 (escalated from lightweight, Re-Analysis Trigger #1+#4 — Q2 FY27 earnings 2026-08-26 unmodeled + price +34% above fvVerifiedDate). Blended FV $279(stale)→$345.77 (Emma $365.13×0.40 + Quinn $370.75×0.30 + Bear $294.97×0.30, WACC converged independently at ~9.8% Emma/Quinn). MOS +29.72% (Bear's stress case alone still +21.4% — no scenario found where MOS turns negative). Key findings: net debt swing to -$30.97B (Informatica deal + $25B ASR buyback, Atlas cross-verified — real, not extraction error) reduced FV impact less than feared (-2.8% only); ROIC 10.96% > WACC (EVA positive); BUT cRPO growth flat +14% both Q1+Q2 FY27 — NOT accelerating with Agentforce ARR +205%, a genuine monetization-lag signal. Conviction 6.8/10 (Emma 7.5/Quinn 6.8/Bear 6.0) below 7.0 fresh-BUY gate but Bear Flip 0/5 + Thesis Invalidation 0/2 — gate governs new capital, not exit. ⚠️ DATA CORRECTION: 2026-09-09 news.js item citing a Wells Fargo/MS/KeyBanc/Guggenheim CRM downgrade wave was WRONG (stale/mis-dated source) — Atlas full-pipeline verify found opposite: MS PT actually $315 (not $185), Wells Fargo raised to $230, consensus 27 Buy/15 Hold/3 Sell avg PT $266.50. Risk flagged for next review: beta staleness post-re-leverage (trailing 1.20 vs Hamada re-lever ~1.40 → WACC stress 10.61%) — re-verify next quarter. 🔴 Citigroup cut PT $263→$198 (-24.7%) 2026-11-23, maintains Neutral — flagged for next FV cycle, Street median still ~$287 pending full consensus update. HOLD, no trim/add.",
+      entryZone: "ซื้อใหม่ต้อง ≤ $130.70 (MOS ≥15%)", tranche: "T1",
+      t2Zone: "NO ADD — ราคาเท่ามูลค่า (MOS +0.5%) · conviction 5.17 · regime TC",
+      thesis: "✅ FULL PIPELINE VS2 2026-12-31 (Re-Analysis Trigger #1+#4+#5): Blended FV $345.77 → $153.77 (Emma $168.13×0.40 + Quinn $151.49×0.30 + Bear $136.90×0.30), MOS +0.5%, conviction 5.17, Bear Flip 1 (net debt/EBITDA 2.67x > 2.5x), Thesis Invalidation 0 — เสนอ TRIM 1 จาก 3 หุ้น รอ CIO · ก้ำกึ่ง: ราคา ≥$153.77 หรือ WACC +3bps หรือคิดลดสิ้นปีทั้งทีม (MOS −3.3%) ได้ขายหมด · หนี้ไม่นับ lease ได้ถือ · VS2 1.7 blind ยังไม่ได้รัน (CLI ไม่ได้ล็อกอิน) · ดู reports/CRM_2026-05-29.md Update Log 2026-12-31 · ที่ FV ลดส่วนใหญ่มาจากวิธีประเมิน ไม่ใช่ธุรกิจพังลง",
       status: "OPEN", bucket: "Value", reportFile: "reports/CRM_2026-05-29.md",
       priceUpdated: "2026-12-30", priceSource: "$152.95 (Dec 30 2026 close -- Yahoo chart API + CNBC quote API, exact match)",
-      regime: "RISK-ON 4/4 (entry) | current Regime TRANSITIONAL-CAUTIOUS (Atlas re-call 2026-11-03)",
+      regime: "RISK-ON 4/4 (entry) | current Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-12-31)",
     },
     {
       ticker: "REGN", company: "Regeneron Pharmaceuticals, Inc.", sector: "Healthcare / Pharma-Biotech",

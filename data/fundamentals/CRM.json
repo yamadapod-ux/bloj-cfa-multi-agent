@@ -1,0 +1,351 @@
+{
+  "ticker": "CRM",
+  "cik": 1108524,
+  "entityName": "Salesforce, Inc.",
+  "extractedDate": "2026-12-31",
+  "sourceRawFile": "raw/cf_CRM.json",
+  "sourceNote": "SEC EDGAR companyfacts API (data.sec.gov/api/xbrl/companyfacts) -- extracted once per filing per WP-T3 part 2. Tag selected by newest end date per form/period (not the first tag found) and filtered by period length (annual 330-380 days, quarterly 80-100 days) per Fix from Checkpoint E items 7-9.",
+  "concepts": {
+    "Revenues": {
+      "label": "Revenue",
+      "triedTags": [
+        "Revenues",
+        "RevenueFromContractWithCustomerExcludingAssessedTax"
+      ],
+      "tagUsedAnnual": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "unit": "USD",
+      "annual": {
+        "value": 41525000000,
+        "periodEnd": "2026-01-31",
+        "periodStart": "2025-02-01",
+        "fiscalYear": 2025,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-03-02",
+        "accn": "0001108524-26-000060",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/"
+      },
+      "tagUsedQuarterly": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "quarterly": {
+        "value": 11630000000,
+        "periodEnd": "2026-10-31",
+        "periodStart": "2026-08-01",
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q3",
+        "form": "10-Q",
+        "filed": "2026-12-03",
+        "accn": "0001108524-26-000260",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
+      }
+    },
+    "OperatingIncomeLoss": {
+      "label": "Operating Income (EBIT)",
+      "triedTags": [
+        "OperatingIncomeLoss"
+      ],
+      "tagUsedAnnual": "OperatingIncomeLoss",
+      "unit": "USD",
+      "annual": {
+        "value": 8331000000,
+        "periodEnd": "2026-01-31",
+        "periodStart": "2025-02-01",
+        "fiscalYear": 2025,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-03-02",
+        "accn": "0001108524-26-000060",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/"
+      },
+      "tagUsedQuarterly": "OperatingIncomeLoss",
+      "quarterly": {
+        "value": 2657000000,
+        "periodEnd": "2026-10-31",
+        "periodStart": "2026-08-01",
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q3",
+        "form": "10-Q",
+        "filed": "2026-12-03",
+        "accn": "0001108524-26-000260",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
+      }
+    },
+    "NetIncomeLoss": {
+      "label": "Net Income",
+      "triedTags": [
+        "NetIncomeLoss"
+      ],
+      "tagUsedAnnual": "NetIncomeLoss",
+      "unit": "USD",
+      "annual": {
+        "value": 7457000000,
+        "periodEnd": "2026-01-31",
+        "periodStart": "2025-02-01",
+        "fiscalYear": 2025,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-03-02",
+        "accn": "0001108524-26-000060",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/"
+      },
+      "tagUsedQuarterly": "NetIncomeLoss",
+      "quarterly": {
+        "value": 2034000000,
+        "periodEnd": "2026-10-31",
+        "periodStart": "2026-08-01",
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q3",
+        "form": "10-Q",
+        "filed": "2026-12-03",
+        "accn": "0001108524-26-000260",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
+      }
+    },
+    "Capex": {
+      "label": "Capex (main PP&E)",
+      "triedTags": [
+        "PaymentsToAcquirePropertyPlantAndEquipment",
+        "PaymentsForCapitalImprovements"
+      ],
+      "tagUsedAnnual": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "unit": "USD",
+      "annual": {
+        "value": 594000000,
+        "periodEnd": "2026-01-31",
+        "periodStart": "2025-02-01",
+        "fiscalYear": 2025,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-03-02",
+        "accn": "0001108524-26-000060",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/"
+      },
+      "tagUsedQuarterly": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "quarterly": {
+        "value": 168000000,
+        "periodEnd": "2026-10-31",
+        "periodStart": "2026-08-01",
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q3",
+        "form": "10-Q",
+        "filed": "2026-12-03",
+        "accn": "0001108524-26-000260",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
+      }
+    },
+    "CapexOtherPPE": {
+      "label": "Capex -- Other PP&E (separate line, not summed with main Capex)",
+      "triedTags": [
+        "PaymentsToAcquireOtherPropertyPlantAndEquipment"
+      ],
+      "tagUsedAnnual": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
+      "unit": "USD",
+      "annual": {
+        "value": 0,
+        "periodEnd": "2018-01-31",
+        "periodStart": "2017-02-01",
+        "fiscalYear": 2018,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2018-03-09",
+        "accn": "0001108524-18-000011",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852418000011/"
+      },
+      "tagUsedQuarterly": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
+      "quarterly": {
+        "value": 0,
+        "periodEnd": "2016-10-31",
+        "periodStart": "2016-08-01",
+        "fiscalYear": 2017,
+        "fiscalPeriod": "Q3",
+        "form": "10-Q",
+        "filed": "2016-11-21",
+        "accn": "0001108524-16-000128",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852416000128/"
+      }
+    },
+    "CapexProductiveAssets": {
+      "label": "Capex -- Productive Assets (separate line, not summed with main Capex)",
+      "triedTags": [
+        "PaymentsToAcquireProductiveAssets"
+      ],
+      "tagUsedAnnual": "PaymentsToAcquireProductiveAssets",
+      "unit": "USD",
+      "annual": {
+        "value": 150000000,
+        "periodEnd": "2021-01-31",
+        "periodStart": "2020-02-01",
+        "fiscalYear": 2021,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2021-03-17",
+        "accn": "0001108524-22-000008",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852422000008/"
+      }
+    },
+    "CapexSoftwareDev": {
+      "label": "Capex -- Software Development (separate line, not summed with main Capex)",
+      "status": "DATA_NOT_AVAILABLE",
+      "triedTags": [
+        "PaymentsToDevelopSoftware"
+      ]
+    },
+    "DepreciationDepletionAndAmortization": {
+      "label": "D&A",
+      "triedTags": [
+        "DepreciationDepletionAndAmortization",
+        "DepreciationAmortizationAndAccretionNet"
+      ],
+      "tagUsedAnnual": "DepreciationDepletionAndAmortization",
+      "unit": "USD",
+      "annual": {
+        "value": 1200000000,
+        "periodEnd": "2026-01-31",
+        "periodStart": "2025-02-01",
+        "fiscalYear": 2025,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-03-02",
+        "accn": "0001108524-26-000060",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/"
+      },
+      "tagUsedQuarterly": "DepreciationDepletionAndAmortization",
+      "quarterly": {
+        "value": 22400000,
+        "periodEnd": "2012-04-30",
+        "periodStart": "2012-02-01",
+        "fiscalYear": 2012,
+        "fiscalPeriod": "Q1",
+        "form": "10-Q",
+        "filed": "2012-05-25",
+        "accn": "0001193125-12-249119",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000119312512249119/"
+      }
+    },
+    "CashAndCashEquivalentsAtCarryingValue": {
+      "label": "Cash & Equivalents",
+      "triedTags": [
+        "CashAndCashEquivalentsAtCarryingValue"
+      ],
+      "tagUsedAnnual": "CashAndCashEquivalentsAtCarryingValue",
+      "unit": "USD",
+      "annual": {
+        "value": 7327000000,
+        "periodEnd": "2026-01-31",
+        "periodStart": null,
+        "fiscalYear": 2025,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-03-02",
+        "accn": "0001108524-26-000060",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/"
+      },
+      "tagUsedQuarterly": "CashAndCashEquivalentsAtCarryingValue",
+      "quarterly": {
+        "value": 6624000000,
+        "periodEnd": "2026-10-31",
+        "periodStart": null,
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q3",
+        "form": "10-Q",
+        "filed": "2026-12-03",
+        "accn": "0001108524-26-000260",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
+      }
+    },
+    "LongTermDebtNoncurrent": {
+      "label": "Long-Term Debt",
+      "triedTags": [
+        "LongTermDebtNoncurrent",
+        "LongTermDebt"
+      ],
+      "tagUsedAnnual": "LongTermDebt",
+      "unit": "USD",
+      "annual": {
+        "value": 14439000000,
+        "periodEnd": "2026-01-31",
+        "periodStart": null,
+        "fiscalYear": 2025,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-03-02",
+        "accn": "0001108524-26-000060",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/"
+      },
+      "tagUsedQuarterly": "LongTermDebt",
+      "quarterly": {
+        "value": 39295000000,
+        "periodEnd": "2026-10-31",
+        "periodStart": null,
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q3",
+        "form": "10-Q",
+        "filed": "2026-12-03",
+        "accn": "0001108524-26-000260",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
+      }
+    },
+    "StockholdersEquity": {
+      "label": "Stockholders Equity",
+      "triedTags": [
+        "StockholdersEquity"
+      ],
+      "tagUsedAnnual": "StockholdersEquity",
+      "unit": "USD",
+      "annual": {
+        "value": 59142000000,
+        "periodEnd": "2026-01-31",
+        "periodStart": null,
+        "fiscalYear": 2025,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-03-02",
+        "accn": "0001108524-26-000060",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/"
+      },
+      "tagUsedQuarterly": "StockholdersEquity",
+      "quarterly": {
+        "value": 40963000000,
+        "periodEnd": "2026-10-31",
+        "periodStart": null,
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q3",
+        "form": "10-Q",
+        "filed": "2026-12-03",
+        "accn": "0001108524-26-000260",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
+      }
+    },
+    "CommonStockSharesOutstanding": {
+      "label": "Shares Outstanding (dei)",
+      "triedTags": [
+        "CommonStockSharesOutstanding",
+        "EntityCommonStockSharesOutstanding"
+      ],
+      "tagUsedAnnual": "EntityCommonStockSharesOutstanding",
+      "unit": "shares",
+      "annual": {
+        "value": 923000000,
+        "periodEnd": "2026-02-25",
+        "periodStart": null,
+        "fiscalYear": 2025,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-03-02",
+        "accn": "0001108524-26-000060",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/"
+      },
+      "tagUsedQuarterly": "EntityCommonStockSharesOutstanding",
+      "quarterly": {
+        "value": 796000000,
+        "periodEnd": "2026-11-27",
+        "periodStart": null,
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q3",
+        "form": "10-Q",
+        "filed": "2026-12-03",
+        "accn": "0001108524-26-000260",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/"
+      }
+    }
+  }
+}
