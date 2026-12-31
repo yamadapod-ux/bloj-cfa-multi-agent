@@ -2601,6 +2601,7 @@ function buildNextPlan() {
     ${expired ? `<div style="margin-top:.5rem;"><span class="pill r">แผนนี้หมดอายุแล้ว รอทีมทำแผนใหม่</span></div>` : ''}
     <p class="np-lead">${escapeHTML(p.lead)}${escapeHTML(cash)}</p>
     ${sec('รอ CIO ตัดสินใจ', decisions)}
+    ${p.decisionNote && (p.decisions || []).some(d => !decided(d.actionId)) ? `<div class="np-sub" style="margin-top:.5rem;">${escapeHTML(p.decisionNote)}</div>` : ''}
     ${sec('ราคาถึงจุดซื้อแล้ว แต่ยังซื้อไม่ได้', buys)}
     ${sec('ถ้าเกิดแบบนี้ จะทำแบบนี้', triggers)}
     ${sec('วันสำคัญ (เวลาไทย)', calendar)}
