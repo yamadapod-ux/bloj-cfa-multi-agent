@@ -472,7 +472,7 @@ _prevPriceSourceNote_20261008: "2026-10-08: Portfolio Review Mode 3 — full re-
   positions: [
     {
       ticker: "NOW", company: "ServiceNow Inc.", sector: "Software / AI Layer",
-      recommendation: "เสนอขาย 1 หุ้นที่เหลือ ก่อนงบ Q4 (26-27 ม.ค. 2027) — รอ CIO ยืนยัน · วิเคราะห์เต็มทีม 2026-12-31", conviction: 3.92,
+      recommendation: "ขาย 1 หุ้นที่เหลือ — CIO อนุมัติ 2026-12-31 รอลงราคาปิด 31 ธ.ค. 2026 · วิเคราะห์เต็มทีม 2026-12-31", conviction: 3.92,
       entryPrice: 89.47, shares: 1, costBasis: 89.47,
       currentPrice: 81.02, marketValue: 81.02, returnPct: -9.44, weightPct: 0.81,
       stopLoss: 93.00, stopDistancePct: -12.88, blendedFV: 79.59, fvVerifiedDate: "2026-12-31", mosPct: -1.80, _prevBlendedFV_20261031: 110.20, _prevBlendedFV_20260824: 125.65,

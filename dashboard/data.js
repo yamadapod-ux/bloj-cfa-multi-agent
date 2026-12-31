@@ -5032,7 +5032,7 @@ const REPORTS = [
     "version": "v3 (Full Pipeline หลังหลุด stop, 2026-12-31)",
     "sector": "Enterprise Software / SaaS / Agentic AI Platform + Cybersecurity (post-Armis)",
     "price": 81.02,
-    "recommendation": "SELL (รอ CIO ยืนยัน)",
+    "recommendation": "SELL (CIO อนุมัติแล้ว)",
     "blendedFV": 79.59,
     "esgAdjFV": 75.61,
     "targetBull": 148.76,
