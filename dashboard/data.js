@@ -3,7 +3,7 @@
 // WP-T2 (2026-12-03): fullContent ของแต่ละรายงานถูกย้ายไป dashboard/reports/<TICKER>.js แล้ว
 // โหลดแบบ dynamic <script> ตอนกดเปิดรายงาน (ดู loadFullReport() ใน index.html) — ห้ามเพิ่ม fullContent กลับเข้าไฟล์นี้
 
-const LAST_UPDATED = "2026-12-15";
+const LAST_UPDATED = "2026-12-31";
 
 const REPORTS = [
   {
@@ -6378,7 +6378,7 @@ const REPORTS = [
     "esgRating": "Medium-High",
     "esgScore": 6.4,
     "keyThesis": "STRONG SELL flag (-4.5% to -6.5% MOS, seen 2026-08-09 through 09-04) confirmed as a stale-FV artifact, not real overvaluation. Q2 2026 EPS $14.29 vs $10.53 est (+36% surprise) had never been modeled into the old FV $792 (fvVerifiedDate 2026-06-03, 93-100 days stale). Full DCF re-run (Emma NOPAT-based FCFF): Blended FV $792 -> $889 (Emma $1,061x0.40 + Quinn $880x0.30 + Bear $670x0.30). MOS -4.5% -> +11.8% team / +33.5% Emma-alone. Bear Flip 0/5, Thesis Invalidation 0/3 -- thesis fully intact. Dupixent Q2 $6B (+38% cc), 9 approved indications, 1.5M+ patients. MOS +11.8% still below 15% Value gate so no add, but no reason to sell either. HOLD 0.42sh unchanged. See reports/REGN_2026-06-03.md Update Log 2026-09-11.",
-    "topRisk": "IRA Medicare Drug Negotiation (Dupixent FY2027 prob 25-30%) + Eylea biosimilar Q3 2026 negative surprise",
+    "topRisk": "มูลค่าที่ใช้อยู่ยังไม่ได้วิเคราะห์ใหม่ทั้งทีม (ตัวเลข Quinn/Bear เก่า) + EYLEA เดิมถูก biosimilar แย่งตลาด (−41% ใน Q3) + สิทธิบัตร Dupixent ช่วงต้นทศวรรษ 2030",
     "entryZone": "$575-625 (T1), $510-570 (T2), $460-510 (T3)",
     "positionSize": "T1 4-5%, Max 8%",
     "businessSummary": {
@@ -6496,19 +6496,19 @@ const REPORTS = [
     ],
     "customerConcentration": {
       "sanofi": "~65-70% (Dupixent profit partner — key relationship)",
-      "usMedicaid": "~10-15% (IRA risk)",
-      "usMedicare": "~10-15% (IRA negotiation eligible)",
+      "usMedicaid": "~10-15%",
+      "usMedicare": "~10-15% (Dupixent ยังไม่เข้าเกณฑ์ต่อรองราคาก่อนปี 2029)",
       "international": "~30% via Sanofi"
     },
     "bullFlipTriggers": [
       "Dupixent Q3 2026 Growth ≥ 30% YoY = COPD ramp confirmed, add T2",
-      "IRA Exempts Dupixent from FY2027 Negotiation = largest risk removed, add T2/T3",
+      "วิเคราะห์เต็มทีมใหม่ยืนยันมูลค่าสูงกว่าราคาอย่างน้อย 15% (Emma ได้ $1,323 เมื่อ 31 ต.ค. 2026 แต่ Quinn/Bear ยังไม่ได้ทำใหม่)",
       "Fianlimab Phase 3 Positive (Melanoma) = $2-4B pipeline validated",
       "Eylea HD Quarterly Revenue ≥ $800M = biosimilar defense confirmed",
       "Stock ≤ $500 = MOS ≥ 50% even vs Bear DCF $560"
     ],
     "bearFlipTriggers": [
-      "IRA Selects Dupixent for FY2027 Negotiation (Q4 2026) = valuation reset -20-25%, review",
+      "Medicare เลือก Dupixent เข้าต่อรองราคา — เข้าเกณฑ์ได้เร็วสุดรอบที่ประกาศภายใน 1 ก.พ. 2029 (ยาชีววัตถุต้องได้ใบอนุญาตครบ 11 ปี)",
       "Eylea Revenue Decline > 50% YoY for 2 consecutive quarters = transition failure",
       "Dupixent COPD Penetration < 5% at 6 months = COPD narrative collapses",
       "Sanofi Strategic Review or Profit Warning = collaboration risk",
@@ -7877,39 +7877,38 @@ const REPORTS = [
   {
     "ticker": "DECK",
     "company": "Deckers Brands",
-    "date": "2026-09-25",
-    "version": "v2 (Full 5-subagent isolated pipeline rerun of 2026-09-24 v1 — Atlas/Emma/Quinn/Bear/Morgan each fresh context; Morgan ran 3 rounds, 2 real fail-and-fix cycles)",
+    "date": "2026-12-19",
+    "version": "v3 (Full VS2 Re-Analysis 2026-12-19, Morgan QA Round 2 PASS 2026-12-31)",
     "sector": "Consumer Discretionary / Footwear (HOKA + UGG)",
     "bucket": "Value",
-    "price": 78.59,
-    "recommendation": "HOLD/WAIT",
-    "blendedFV": 105.45,
-    "mosPct": 34.2,
-    "conviction": 6.67,
+    "price": 75.7,
+    "recommendation": "WAIT",
+    "blendedFV": 100.94,
+    "mosPct": 25,
+    "conviction": 6.17,
     "convictionEmma": 6,
-    "convictionQuinn": 7,
-    "convictionBear": 7,
-    "convictionAvg": 6.67,
-    "targetBull": 134.63,
-    "targetBase": 105.45,
-    "stopLoss": 65,
-    "pwEV": 98,
-    "beta": 1.15,
-    "sharpe1Y": -0.85,
-    "forwardSharpe": 0.473,
-    "maxDrawdown": -0.35,
+    "convictionQuinn": 6,
+    "convictionBear": 6.5,
+    "convictionAvg": 6.17,
+    "targetBull": 119.16,
+    "targetBase": 100.94,
+    "stopLoss": 60.8,
+    "pwEV": 99.15,
+    "beta": 1.09,
+    "sharpe1Y": -0.72,
+    "maxDrawdown": -0.396,
     "moat": "Narrow",
-    "esgRating": "Low Risk",
-    "esgScore": 12.24,
-    "macroRegime": "RISK-ON (3/4 majority, re-called 2026-09-25)",
-    "sp500Reference": null,
-    "sp500ReferenceNote": "Not independently re-verified this session — see agent_notes/atlas/2026-09-25_regime.md for regime-level indicators (VIX, curve, HY OAS, Fed stance)",
-    "revenueGrowthYoY": 5.7,
-    "revenueGrowthNote": "Q1 FY2027 revenue +5.7% YoY ($1.02B) — Value bucket (mature FCF-positive business, DCF/FCFF-based), not Growth bucket. Operating income fell 6.04% YoY ($165.3M→$155.3M) despite revenue growth; EPS still rose (+1.1%) only via buyback-driven share count reduction (-7.4%), not operating leverage.",
-    "entryZone": "N/A — HOLD/WAIT, no current deploy. Conviction gate fails despite MOS clearing easily.",
-    "positionSize": "0% — Conviction 6.67 < 7.0 Value bucket gate FAILS. MOS +34.2% passes easily but dual-gate rule requires BOTH to pass for Value bucket BUY.",
-    "keyThesis": "DECK screens genuinely cheap vs peers (P/E fwd 10.7x vs NKE 21.0x/SKX 14.4x; EV/EBITDA 7.08-7.3x vs NKE 11.3x/SKX 9.6x; ROE 42.6% highest in peer set) and Emma's 8-year FCFF DCF (WACC 9.72%, terminal growth 2.2%) reconciles to $134.63/share pure-DCF. But Bear (isolated subagent) surfaced real, NEW deterioration evidence not present in the 2026-09-24 v1 run: a fresh Piper Sandler downgrade to Underweight (PT $85, citing 'cracks in the HOKA TAM'), and On Running accelerating past HOKA in the run-specialty channel — corroborating that HOKA's growth deceleration may be structural competitive erosion, not just cyclical normalization. Same dual-gate-failure pattern as WPM/PGR/DXCM/ABBV/LKQ: MOS passes comfortably, Conviction (6.67) fails the 7.0 Value gate.",
-    "topRisk": "HOKA growth durability — Quinn's Sensitivity Matrix shows fair value ranging from $33 (WACC 11.5%/HOKA LT growth 2%) to $365+ (WACC 8.5%/growth 14%), highly convex to HOKA's long-term growth assumption specifically, more than to the discount rate. Emma's Terminal Value = 59% of DCF EV, above the 50% red-flag threshold — a 70bp terminal-growth haircut (2.2%→1.5%) alone moves fair value ~5%. Buyback-masked EPS growth (real operating income declining -6% YoY while EPS still rose via -7.4% share count reduction) means headline earnings beats may not reflect genuine operating improvement.",
+    "esgRating": "Low",
+    "esgScore": 6.7,
+    "macroRegime": "TRANSITIONAL-CAUTIOUS (Atlas 2026-12-31)",
+    "sp500Reference": 7301.33,
+    "sp500ReferenceNote": "S&P 500 ปิด 18 ธ.ค. 2026 (Yahoo + WTOP/AP) วันเดียวกับราคา DECK $75.70 ที่ใช้วิเคราะห์",
+    "revenueGrowthYoY": 3.5,
+    "revenueGrowthNote": "Q2 FY27 รายได้ $1,481M +3.5% YoY · guide ทั้งปี $5.70–5.725B (+4.2–4.6%)",
+    "entryZone": "≤ $85.80 (MOS ≥15%) — ราคาอยู่ในโซนแล้ว แต่ยังห้ามเปิดจนกว่า 2 เหตุการณ์จะรู้ผล",
+    "positionSize": "0% ตอนนี้ · หลังปลดล็อก: 1% ถ้า regime ยังเป็น TC, 4–5% ถ้าเป็น RISK-ON",
+    "keyThesis": "รองเท้า HOKA + UGG ราคาถูกกว่ามูลค่า 25% และ conviction 6.17 ผ่านเกณฑ์ครึ่งขนาด แต่ต้องรอ 2 เหตุการณ์ใหญ่ที่ยังไม่รู้ผลก่อน: งบไตรมาส holiday (27–28 ม.ค. 2027) และคำตัดสินภาษีนำเข้าจากเวียดนามของสหรัฐ (ไม่เกิน 11 มี.ค. 2027)",
+    "topRisk": "ภาษีนำเข้าเวียดนามสูงสุด 35% ถ้าไม่มีข้อยกเว้น มูลค่าลดเหลือราว $87–90 และ margin ครึ่งปีหลังหดราว 2.4pp",
     "reportFile": "../reports/DECK_2026-09-25_v2_full_pipeline.md",
     "businessSummary": {
       "oneLiner": "Deckers Brands เป็นเจ้าของแบรนด์รองเท้า HOKA (running/performance) และ UGG (lifestyle/casual) — สองแบรนด์ที่มีอัตรากำไรสูงและ brand loyalty แข็งแกร่ง",
@@ -7925,76 +7924,113 @@ const REPORTS = [
     },
     "thesisBullets": [
       {
-        "title": "Genuinely cheap vs peers on every key multiple",
-        "why": "P/E fwd 10.7x vs NKE 21.0x/SKX 14.4x; EV/EBITDA 7.08-7.3x vs NKE 11.3x/SKX 9.6x; ROE 42.6% highest in peer set — DECK is cheap despite superior, not inferior, business quality metrics"
+        "title": "ถูกกว่าคู่แข่งทั้งที่กำไรดีกว่า",
+        "why": "Fwd P/E 9.4x เทียบ Nike 27.8x, On 15.1x, Birkenstock 10.9x · ROIC 66.5% เทียบ median 20.4%"
       },
       {
-        "title": "UGG under-appreciated — generates more op-income $ than HOKA",
-        "why": "UGG $2.739B net sales/38.2% margin vs HOKA $2.587B/35.2% margin — market narrative over-indexes on HOKA growth story while UGG is the higher-margin, more mature cash generator"
+        "title": "งบดุลแข็งแรงมาก",
+        "why": "เงินสด $1.21B ไม่มีเงินกู้ (มีแต่ภาระเช่า) และซื้อหุ้นคืนปีละ ~$1B"
       },
       {
-        "title": "Full 8-year FCFF DCF reconciles to $134.63/share",
-        "why": "WACC 9.72% (CAPM build-up, beta 1.15, Rf 5.17%), terminal growth 2.2% (within CFA 1-3% band) — Sum PV explicit FCF $7.54B + PV terminal $11.05B = $145.71/share pure-DCF, blended 60/40 with $118 peer-relative"
+        "title": "มูลค่าไม่ต้องพึ่งการเติบโต",
+        "why": "แม้ไม่โตเลย Emma ยังได้ $80.60 ต่อหุ้น สูงกว่าราคาวันวิเคราะห์"
       },
       {
-        "title": "MOS clears easily at +34.2%",
-        "why": "Blended FV $105.45 vs price $78.59 — the MOS gate is not the binding constraint here"
+        "title": "จุดเปราะคือ margin ไม่ใช่ยอดขาย",
+        "why": "กำไรต่อยอดขายต้องหดถาวรราว 7pp ถึงจะทำให้ราคานี้ไม่ถูก"
       }
     ],
     "bearRisks": [
       {
-        "title": "NEW: Piper Sandler downgrade to Underweight, PT $85",
-        "why": "Cites 'cracks in the HOKA TAM', calls promotional activity 'unhealthy' — a fresh negative data point not present in the 2026-09-24 v1 analysis"
+        "title": "ภาษีเวียดนาม (Section 301)",
+        "why": "USTR เสนอสูงสุด 35% รับฟังความเห็น 25 ม.ค. ตัดสินไม่เกิน 11 มี.ค. 2027 กระทบกำไรต่อยอดขาย 1.9–3.6pp"
       },
       {
-        "title": "On Running accelerating past HOKA in run-specialty channel",
-        "why": "Directionally credible competitive-erosion evidence (specific +112%/+41% split flagged by Morgan QA as numerically unverified beyond 1 source, but the broader trend of HOKA losing run-specialty share to On/Nike/Topo is documented)"
+        "title": "HOKA ชะลอ",
+        "why": "โต +6.8% ใน Q2 FY27 ขณะที่ On ในอเมริกาโต +12.4%"
       },
       {
-        "title": "Buyback-masked EPS growth",
-        "why": "Q1 FY2027: operating income -6.04% YoY ($165.3M→$155.3M) while EPS still rose +1.1% ($0.93→$0.94) purely via -7.4% share count reduction from a $338M buyback, not genuine operating leverage"
-      },
-      {
-        "title": "Terminal Value = 59% of DCF EV — convex to HOKA growth durability",
-        "why": "Quinn's 5x5 sensitivity matrix ranges $33-$365+ depending primarily on HOKA long-term growth assumption; a 70bp terminal-growth haircut alone moves fair value ~5%"
+        "title": "งบ Q3 แกว่งแรง",
+        "why": "4 ใน 7 งบล่าสุดราคาขยับเกิน 10% ในวันเดียว"
       }
     ],
     "esgBreakdown": {
-      "e": 3.2,
-      "s": 5.77,
-      "g": 3.27,
-      "overall": 12.24
+      "e": 7,
+      "s": 6,
+      "g": 7,
+      "overall": 6.7
     },
-    "esgBreakdownNote": "Sustainalytics Overall ESG Risk Score 12.24 = Low Risk (scale runs 0-40+, Low Risk is <20). Historically a Sustainalytics 'Top-Rated ESG Company' per 2023 annual report. No FV adjustment warranted — ESG is a mild positive, not a thesis-moving factor either way for DECK.",
+    "esgBreakdownNote": "คะแนนของ Emma เต็ม 10 (Bear ให้ 5.8) · Sustainalytics 14.2 Low Risk · ไม่หักมูลค่าเพิ่มเพราะความเสี่ยงแรงงานและภาษีอยู่ใน scenario แล้ว",
     "competitorData": [
       {
         "ticker": "DECK",
         "company": "Deckers Brands",
-        "revenueGrowth": 5.7,
-        "operatingMargin": 20,
-        "marketCap": 11000
+        "revenueGrowth": 6.3,
+        "operatingMargin": 23.6,
+        "marketCap": 9800
       },
       {
         "ticker": "NKE",
-        "company": "Nike Inc.",
-        "revenueGrowth": null,
-        "operatingMargin": null,
-        "marketCap": null
+        "company": "Nike",
+        "revenueGrowth": -4.4,
+        "operatingMargin": 8.9,
+        "marketCap": 48230
       },
       {
-        "ticker": "SKX",
-        "company": "Skechers",
-        "revenueGrowth": null,
-        "operatingMargin": 10,
-        "marketCap": null
+        "ticker": "ONON",
+        "company": "On Holding",
+        "revenueGrowth": 16.7,
+        "operatingMargin": 15.3,
+        "marketCap": 9500
+      },
+      {
+        "ticker": "BIRK",
+        "company": "Birkenstock",
+        "revenueGrowth": 12,
+        "operatingMargin": 24.8,
+        "marketCap": 4310
+      },
+      {
+        "ticker": "CROX",
+        "company": "Crocs",
+        "revenueGrowth": 0.7,
+        "operatingMargin": 21.1,
+        "marketCap": 6250
       }
     ],
     "bullFlipTriggers": [
-      "HOKA growth re-accelerates above mid-teens for 2 consecutive quarters WITH margin expansion (not buyback-driven EPS)",
-      "FY27 operating margin guided back to 22%+ on genuine operating leverage",
-      "Tariff resolution removes the unhedged Vietnam-sourcing cost headwind"
+      "งบ Q3 FY27 ผ่านครบ: ยอดขาย ≥ $1,978M, HOKA ≥ +6%, UGG ≥ 0%, op margin ≥ 28%, guide ทั้งปีไม่ลด",
+      "USTR ตัดสินภาษีเพิ่มต่อรองเท้าไม่เกิน +7.5pp หรือยกเว้นรองเท้า",
+      "FY28 guide รายได้ ≥ +4% และ op margin ≥ 21%",
+      "ผู้บริหารซื้อหุ้น ≥ $1M หรือบริษัทซื้อคืน ≥ $250M ต่อไตรมาสที่ราคาต่ำกว่า $85"
     ],
-    "thesisInvalidation": "HOKA revenue growth deceleration proves structural (continued share loss to On Running/Nike in run-specialty channel over 2+ quarters) rather than cyclical/seasonal normalization"
+    "thesisInvalidation": "FY28 guide op margin ต่ำกว่า 19% หรือรายได้หด YoY · หรือ Q3 op margin < 26.5% และ Q4 < 12% ติดกัน",
+    "revenueSegments": [
+      {
+        "label": "UGG",
+        "value": 50
+      },
+      {
+        "label": "HOKA",
+        "value": 47
+      },
+      {
+        "label": "อื่นๆ",
+        "value": 3
+      }
+    ],
+    "geographyRevenue": {
+      "unitedStates": 56.5,
+      "international": 43.5,
+      "chinaExposure": "N/A"
+    },
+    "bearFlipTriggers": [
+      "Q3 op margin ต่ำกว่า 26.5%",
+      "HOKA โตต่ำกว่า +3% หรือ UGG หด ≥ 3%",
+      "USTR เก็บเพิ่ม ≥ +20pp โดยไม่มีทางบรรเทา",
+      "guide ทั้งปีต่ำกว่า $5,650M",
+      "สต็อกโตเร็วกว่ายอดขาย ≥ 10pp"
+    ]
   },
   {
     "ticker": "AMZN",

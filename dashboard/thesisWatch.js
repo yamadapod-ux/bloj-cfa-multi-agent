@@ -4,7 +4,7 @@
 // อ้างอิง Bear Flip Triggers / Thesis Invalidation จาก reports/ ต้นฉบับของแต่ละ ticker
 // currentPrice / MOS / Conviction / Return ดึงสดจาก PORTFOLIO.positions ตอน render — ไม่ duplicate ตัวเลขไว้ที่นี่ (Single Source of Truth)
 
-const THESIS_WATCH_LAST_UPDATED = "2026-12-19"; // งานด่วน 2026-12-15 ข้อ 6: ลบ ADBE (ขายหมด 15 ธ.ค., ปิด ACT-0043) + review REGN/CRM/ADSK เทียบ note ล่าสุดจริง (ไม่ใช่แค่เปลี่ยนวันที่)
+const THESIS_WATCH_LAST_UPDATED = "2026-12-31"; // ทบทวน REGN ด้วยข้อมูลสด (แก้วันที่ Medicare negotiation + ผล fianlimab เฟส 3)
 
 const THESIS_WATCH = [
   {
@@ -12,20 +12,20 @@ const THESIS_WATCH = [
     healthStatus: "WATCH",
     reportFile: "reports/REGN_2026-06-03.md",
     bearFlipTriggers: [
-      { trigger: "IRA เลือก Dupixent เข้า Medicare negotiation FY2027 (ประกาศ Q4 2026)", status: "WATCH", note: "⚠️ Binary overhang ตัวใหญ่สุดของ position — ยังไม่ประกาศผล ถ้าเลือก Dupixent = valuation reset -20-30% ทันที" },
-      { trigger: "Eylea revenue ลดลง >50% YoY 2 ไตรมาส", status: "NOT_FIRED", note: "ไม่มีข้อมูลบ่งชี้" },
-      { trigger: "Dupixent COPD penetration <5% ที่ 6 เดือน", status: "NOT_FIRED", note: "Dupixent +38% YoY โดยรวม (บวก)" },
-      { trigger: "Sanofi ประกาศ strategic review หรือ profit warning", status: "NOT_FIRED" },
-      { trigger: "Fianlimab และ Linvoseltamab pipeline ล้มเหลวทั้งคู่", status: "NOT_FIRED", note: "ไม่มีรายงานความล้มเหลว" },
+      { trigger: "Medicare เลือก Dupixent เข้ารายการต่อรองราคายา (IRA)", status: "NOT_FIRED", note: "แก้ข้อเท็จจริง 31 ธ.ค. 2026: ยาชีววัตถุต้องได้ใบอนุญาตครบ 11 ปี ณ วันประกาศรายชื่อ (KFF) · Dupixent ได้ใบอนุญาต 28 มี.ค. 2017 (openFDA BLA761055) จึงเข้ารายชื่อได้เร็วสุดรอบที่ประกาศภายใน 1 ก.พ. 2029 และราคาใหม่มีผลปี 2031 → ไม่ใช่ความเสี่ยงระยะสั้นอย่างที่เคยจดไว้" },
+      { trigger: "Eylea revenue ลดลง >50% YoY 2 ไตรมาส", status: "NOT_FIRED", note: "Q3 2026 ในสหรัฐ: EYLEA เดิม −41% แต่ EYLEA HD +62% ทำให้ทั้งกลุ่ม −1% (SEC 8-K 30 ต.ค. 2026)" },
+      { trigger: "Dupixent COPD penetration <5% ที่ 6 เดือน", status: "NOT_FIRED", note: "ยอดขาย Dupixent ทั่วโลก Q3 ~$6.5B (+35%) · บริษัทไม่เปิดเผยตัวเลขเฉพาะ COPD จึงวัดตรงๆ ไม่ได้" },
+      { trigger: "Sanofi ประกาศ strategic review หรือ profit warning", status: "NOT_FIRED", note: "ตรงข้าม: Sanofi ปรับเป้ายอดขายปี 2026 ขึ้นเป็น ~10% (30 ก.ค.) และเปลี่ยน CEO เป็น Belén Garijo แล้ว" },
+      { trigger: "Fianlimab และ Linvoseltamab pipeline ล้มเหลวทั้งคู่", status: "WATCH", note: "เกิดแล้วครึ่งเดียว: fianlimab + cemiplimab พลาดเป้าหลัก PFS ในเฟส 3 มะเร็งผิวหนัง (ประกาศ 15 พ.ค. 2026, p = 0.0627) ทีมจดผิดว่าไม่มีรายงานความล้มเหลว · linvoseltamab อนุมัติแล้วและเริ่มขาย ($19M ใน Q3)" },
     ],
     thesisInvalidation: [
-      { criteria: "IRA หั่นราคา Dupixent 40%+ พร้อม pipeline หลัก 2 ตัวล้มเหลว", status: "NOT_MET" },
+      { criteria: "IRA หั่นราคา Dupixent 40%+ พร้อม pipeline หลัก 2 ตัวล้มเหลว", status: "NOT_MET", note: "Dupixent ยังไม่เข้าเกณฑ์ต่อรองราคาก่อนปี 2029" },
       { criteria: "JAK inhibitors ครองส่วนแบ่งตลาด AD 40% ภายในปี 2029", status: "NOT_MET", note: "long-horizon, ยังประเมินไม่ได้ตอนนี้" },
-      { criteria: "CEO Schleifer ลาออกโดยไม่มีแผนสืบทอด", status: "NOT_MET" },
+      { criteria: "CEO Schleifer ลาออกโดยไม่มีแผนสืบทอด", status: "NOT_MET", note: "ค้น 31 ธ.ค. ไม่พบข่าวเปลี่ยน CEO" },
     ],
-    verdict: "ไม่มี trigger ไหนยิงจริง fundamentals ยังแข็งแกร่ง แต่ MOS หดเหลือใกล้ 0% ที่ fvVerifiedDate เดิม (2026-08-09). Emma lightweight re-verify 2026-10-31 (ยังไม่ escalate เป็น full pipeline): FV standalone $1,061→$1,323 (+24.7%) จาก Sanofi development-balance repayment ที่ชำระหมด (structural, ไม่ใช่ one-off) — ถ้าใช้ Blended เดิมที่ Quinn/Bear ยังไม่ปรับ MOS +6.7%, ถ้าขยับตามกันคาด +16.3%. Emma แนะนำ ESCALATE TO FULL PIPELINE (ยังไม่ได้ dispatch จริง ณ 2026-12-19) IRA Q4 2026 decision ยังเป็นความเสี่ยง binary ตัวใหญ่สุดที่ยังไม่คลี่คลาย",
-    nextCatalyst: "IRA Medicare negotiation announcement (Q4 2026) — ตัวชี้ขาดสำคัญสุดของทั้ง position + full pipeline escalation ที่ Emma แนะนำไว้ 10 ต.ค. ยังไม่ได้ dispatch",
-    lastReviewDate: "2026-10-31",
+    verdict: "ไม่มี trigger ยิงครบ และความเสี่ยงที่เคยเรียกว่าใหญ่สุด (Medicare เลือก Dupixent) มาจากการจดวันที่ผิด เร็วสุดคือปี 2029 · แต่ MOS −4.4% ที่ $1,038.25 ใช้ตัดสินขายหรือถือไม่ได้ เพราะมูลค่า $994.20 ยังใช้ตัวเลขตัวแทนเก่าของ Quinn กับ Bear ที่หักความเสี่ยง Medicare ไว้ด้วย · Emma แนะนำให้วิเคราะห์เต็มทีมตั้งแต่ 31 ต.ค. (มูลค่าของ Emma ขึ้น 24.7%) และยังไม่ได้ทำ",
+    nextCatalyst: "งบ Q4 2026 วันที่ 29 ม.ค. 2027 (CNBC) + วิเคราะห์เต็มทีมที่ค้างอยู่ · CMS ประกาศรายชื่อยารอบใหม่ภายใน 1 ก.พ. 2027 (Dupixent ไม่เข้าเกณฑ์รอบนี้)",
+    lastReviewDate: "2026-12-31",
   },
   {
     ticker: "NOW",

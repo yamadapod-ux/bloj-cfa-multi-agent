@@ -3072,7 +3072,7 @@
       "owner": "Charlie",
       "created": "2026-12-25",
       "due": "2026-12-31",
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "ACT-0027 (Charlie, 17 days overdue). Charlie's 2026-12-19 note selected DECK over LVS: DECK has full pipeline history (reports/DECK_2026-09-25_v2_full_pipeline.md, 8yr FCFF DCF) with MOS +34.2% passing Value gate but conviction 6.67<7.0 (Half tier under Tiered Sizing), vs LVS formal decision (2026-09-20) with MOS fragile (~1.75% no-rerate). Dispatched Atlas Stage 1 (macro brief + data package) on 2026-12-20 via claude -p. As of 2026-12-22 check: agent_notes/atlas/2026-12-2*_DECK*.md does NOT exist (only 2026-09-25_DECK.md + _data.md). No output on disk -- either not finished or result never written to disk. Do NOT re-dispatch blindly; verify for a real claude.exe process / in-flight scratch first.",
@@ -3112,6 +3112,12 @@
           "action": "reopened",
           "by": "Opus",
           "detail": "Opus 2026-12-31 (CIO อนุมัติเก็บกวาดหลังพัก Hermes): Hermes บน Solar Mini ฟรีปิดเป็น done ทั้งที่งานยังไม่เสร็จ · ไฟล์ DECK pipeline ยังไม่ได้ commit อยู่ใน worktree บลจ-CFA-deck-worktree (branch deck-pipeline-wt) · ยังเหลือ Morgan Round 2 แล้ว merge เข้า main (was: done)"
+        },
+        {
+          "date": "2026-12-31",
+          "action": "done",
+          "by": "Opus (Charlie)",
+          "detail": "DECK Full VS2 จบแล้ว: WAIT, Blended FV $100.94, conviction 6.17, Morgan QA Round 2 PASS 2026-12-31 (agent_notes/morgan/2026-12-31_DECK_qa_round2.md) · รายงาน reports/DECK_2026-09-25_v2_full_pipeline.md · ครั้งถัดไปหลังงบ Q3 FY27 (27-28 ม.ค. 2027)"
         }
       ]
     },
@@ -3123,7 +3129,7 @@
       "owner": "Morgan",
       "created": "2026-12-26",
       "due": null,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/thesisWatch.js THESIS_WATCH[ticker=REGN].lastReviewDate=2026-10-31, อายุ 56 วัน (วันนี้ 2026-12-26)",
@@ -3163,6 +3169,12 @@
           "action": "reopened",
           "by": "Opus",
           "detail": "Opus 2026-12-31: ปิดเป็น done โดยยังไม่มี Morgan review จริง (thesisWatch REGN lastReviewDate ยังเป็น 2026-10-31) · ACT-0457/0458/0460 คือตัวซ้ำของเรื่องเดียวกัน ที่เกิดเพราะ validate.js สร้างใหม่ทุกครั้งที่ตัวนี้ถูกปิด · ปิดได้เมื่อ Morgan review แล้วเท่านั้น (was: done)"
+        },
+        {
+          "date": "2026-12-31",
+          "action": "done",
+          "by": "Opus (Morgan)",
+          "detail": "ทบทวน REGN thesisWatch ด้วยข้อมูลสดแล้ว lastReviewDate=2026-12-31 · แก้ข้อเท็จจริง: Dupixent เข้าเกณฑ์ต่อรองราคา Medicare ได้เร็วสุดรอบประกาศ 1 ก.พ. 2029 ไม่ใช่ Q4 2026 · fianlimab พลาดเป้าเฟส 3 (15 พ.ค. 2026) · ดู Update Log ใน reports/REGN_2026-06-03.md"
         }
       ]
     },
