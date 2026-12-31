@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-31T22:34:25.575Z",
+  "generatedAt": "2026-12-31T22:40:37.953Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -6485,7 +6485,7 @@ const ACTIONS_DATA = {
       "created": "2026-12-31",
       "due": "2027-01-08",
       "daysUntilDue": 7,
-      "status": "open",
+      "status": "dropped",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "reports/CRM_2026-05-29.md Update Log 2026-12-31 · หลักฐานก้ำกึ่ง: คิดลดสิ้นปีได้ขายหมด · หนี้ไม่นับ lease ได้ถือ"
@@ -6531,6 +6531,20 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/data.js LAST_UPDATED=2026-12-31, max(REPORTS[].date)=2027-01-01"
+    },
+    {
+      "id": "ACT-0467",
+      "type": "consultation",
+      "ticker": "CRM",
+      "title": "CRM: CIO ตัดสิน ขาย 1 จาก 3 หุ้น (เสนอ) / ถือ / ขายหมด",
+      "owner": "CIO",
+      "created": "2027-01-01",
+      "due": "2027-01-08",
+      "daysUntilDue": 7,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": "ไม่ขายเอง รอ CIO ตอบ",
+      "evidence": "reports/CRM_2026-05-29.md Update Log 2027-01-01 · ก้ำกึ่ง: เปลี่ยนวิธีคิดข้อเดียว คำตอบเป็นถือหรือขายหมดก็ได้ · แทน ACT-0463"
     }
   ]
 };

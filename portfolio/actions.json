@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 467,
+  "next_seq": 468,
   "items": [
     {
       "id": "ACT-0001",
@@ -16383,7 +16383,7 @@
       "owner": "CIO",
       "created": "2026-12-31",
       "due": "2027-01-08",
-      "status": "open",
+      "status": "dropped",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "reports/CRM_2026-05-29.md Update Log 2026-12-31 · หลักฐานก้ำกึ่ง: คิดลดสิ้นปีได้ขายหมด · หนี้ไม่นับ lease ได้ถือ",
@@ -16405,6 +16405,12 @@
           "action": "note",
           "by": "Charlie (Sonnet 5.6)",
           "detail": "1 ม.ค. 2027: VS2 1.7 blind รันแล้ว — ฐาน DCF $219.9 vs Emma $168.13 (+30.8%, ไม่ผ่าน ±10%) ต้นเหตุหลัก = วิธีคิดเงินลงทุนเพื่อโต (คิดแบบ Emma ได้ $183.5) · Blended คง $153.77 · MOS +0.5% ที่ $152.95 / +0.8% ที่ปิด 31 ธ.ค. $152.53 · ข้อเสนอ: ลด 1 จาก 3 หุ้น (ไม่เปลี่ยน) · รอ CIO ตัดสิน"
+        },
+        {
+          "date": "2027-01-01",
+          "action": "dropped",
+          "by": "Opus (Max)",
+          "detail": "แทนด้วย ACT-0467 (เรื่องเดียวกัน ยังรอ CIO ตัดสิน) เพราะหัวข้อเดิมขอให้ล็อกอิน CLI ซึ่งทำแล้ว และไม่ได้เขียนว่าถ้าไม่ตอบจะไม่ขายเอง"
         }
       ]
     },
@@ -16474,6 +16480,27 @@
           "action": "done",
           "by": "Hermes",
           "detail": "อัปเดต LAST_UPDATED เป็น 2027-01-01 หลัง sync REGN (Sonnet 5.6)"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0467",
+      "type": "consultation",
+      "ticker": "CRM",
+      "title": "CRM: CIO ตัดสิน ขาย 1 จาก 3 หุ้น (เสนอ) / ถือ / ขายหมด",
+      "owner": "CIO",
+      "created": "2027-01-01",
+      "due": "2027-01-08",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": "ไม่ขายเอง รอ CIO ตอบ",
+      "evidence": "reports/CRM_2026-05-29.md Update Log 2027-01-01 · ก้ำกึ่ง: เปลี่ยนวิธีคิดข้อเดียว คำตอบเป็นถือหรือขายหมดก็ได้ · แทน ACT-0463",
+      "history": [
+        {
+          "date": "2027-01-01",
+          "action": "created",
+          "by": "Opus (Max)",
+          "detail": "CRM: CIO ตัดสิน ขาย 1 จาก 3 หุ้น (เสนอ) / ถือ / ขายหมด"
         }
       ]
     }
