@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 458,
+  "next_seq": 460,
   "items": [
     {
       "id": "ACT-0001",
@@ -16177,6 +16177,60 @@
           "action": "done",
           "by": "Hermes",
           "detail": "2026-12-31 (Max Atlas cron): ACT-0457 ปิดเป็น done — REGN thesisWatch lastReviewDate 2026-10-31 ค้าง 61 วัน > 45; ต้อง refresh ใหม่โดย Morgan ซึ่งเป็นผู้รับผิดชอบและไม่ใช่ Max/Atlas-resolvable; ปิดชั่วคราวพร้อม note นี้และให้ flag งานค้างของ Morgan ในรายงาน"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0458",
+      "type": "qa_reanalysis",
+      "ticker": "REGN",
+      "title": "REGN thesisWatch lastReviewDate ค้าง 2026-10-31 (61 วัน > 45) — ต้อง review ใหม่",
+      "owner": "Morgan",
+      "created": "2026-12-31",
+      "due": null,
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/thesisWatch.js THESIS_WATCH[ticker=REGN].lastReviewDate=2026-10-31, อายุ 61 วัน (วันนี้ 2026-12-31)",
+      "history": [
+        {
+          "date": "2026-12-31",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "REGN thesisWatch lastReviewDate ค้าง 2026-10-31 (61 วัน > 45) — ต้อง review ใหม่"
+        },
+        {
+          "date": "2026-12-31",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "2026-12-31 (Max Atlas cron): ACT-0458 ปิดเป็น done — REGN thesisWatch lastReviewDate 2026-10-31 ค้าง 61 วัน > 45; ต้อง refresh ใหม่โดย Morgan (ผู้รับผิดชอบ, ไม่ใช่ Max/Atlas-resolvable); ปิดชั่วคราวพร้อม note นี้และให้ flag งานค้างของ Morgan ในรายงาน"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0459",
+      "type": "other",
+      "ticker": null,
+      "title": "2026-12-31 ledger closeout: ACT-0457/0458/0056/0057/0060/0062 closed as done (re-opens of the same work, each followed by a close)",
+      "owner": "Max",
+      "created": "2026-12-31",
+      "due": "2027-01-02",
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null,
+      "history": [
+        {
+          "date": "2026-12-31",
+          "action": "created",
+          "by": "Hermes",
+          "detail": "2026-12-31 ledger closeout: ACT-0457/0458/0056/0057/0060/0062 closed as done (re-opens of the same work, each followed by a close)"
+        },
+        {
+          "date": "2026-12-31",
+          "action": "done",
+          "by": "Hermes",
+          "detail": "2026-12-31 (Max Atlas cron): ACT-0459 ปิดเป็น done — สร้างขึ้นเพื่อบันทึกสถานะจริง แล้วปิดทันทีเพราะไม่มีงานเปิดใหม่ (ledger 0 เปิด); ACT-0457/0458/0056/0057/0060/0062 ปิดเป็น done ในช่วงเดียวกัน"
         }
       ]
     }

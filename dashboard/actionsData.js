@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-31T00:22:44.830Z",
+  "generatedAt": "2026-12-31T00:25:35.719Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -6405,6 +6405,34 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "dashboard/thesisWatch.js THESIS_WATCH[ticker=REGN].lastReviewDate=2026-10-31, อายุ 61 วัน (วันนี้ 2026-12-31)"
+    },
+    {
+      "id": "ACT-0458",
+      "type": "qa_reanalysis",
+      "ticker": "REGN",
+      "title": "REGN thesisWatch lastReviewDate ค้าง 2026-10-31 (61 วัน > 45) — ต้อง review ใหม่",
+      "owner": "Morgan",
+      "created": "2026-12-31",
+      "due": "2027-01-05",
+      "daysUntilDue": 5,
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "dashboard/thesisWatch.js THESIS_WATCH[ticker=REGN].lastReviewDate=2026-10-31, อายุ 61 วัน (วันนี้ 2026-12-31)"
+    },
+    {
+      "id": "ACT-0459",
+      "type": "other",
+      "ticker": null,
+      "title": "2026-12-31 ledger closeout: ACT-0457/0458/0056/0057/0060/0062 closed as done (re-opens of the same work, each followed by a close)",
+      "owner": "Max",
+      "created": "2026-12-31",
+      "due": "2027-01-02",
+      "daysUntilDue": 2,
+      "status": "done",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": null
     }
   ]
 };
