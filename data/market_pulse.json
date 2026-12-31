@@ -1,16 +1,50 @@
 {
-  "status": "DATA_NOT_AVAILABLE",
-  "generatedAt": "2026-12-29T00:02:25.535Z",
+  "status": "OK",
+  "generatedAt": "2026-12-31T00:00:28.808Z",
   "marketOpen": true,
-  "note": "ตลาดยังเปิดอยู่ (curmktstatus=REG_MKT) และวันที่ของ 2 แหล่งไม่ตรงกัน — yahoo prev-close date=2026-12-24, cnbc last_time=2026-12-28T16:36:52.000-0500 (คาดวันปิดก่อนหน้า=2026-12-25)",
-  "raw": {
-    "yahooSpxDate": "2026-12-24",
-    "cnbcLastTime": "2026-12-28T16:36:52.000-0500",
-    "expectedPrevClose": "2026-12-25"
+  "sp500": {
+    "close": 7393.4,
+    "date": "2026-12-29",
+    "pctChangeDay": -0.34,
+    "referenceHigh": {
+      "value": 7844.52,
+      "date": "2026-10-06",
+      "source": "cnbc .SPX yrhiprice"
+    },
+    "closeBasis": "ตลาดยังเปิดอยู่ตอนดึงข้อมูล — ใช้ค่าปิดที่สมบูรณ์แท่งก่อนหน้าแทนราคาระหว่างวัน",
+    "sources": [
+      {
+        "name": "yahoo-chart-api",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=5d&interval=1d",
+        "close": 7393.4,
+        "date": "2026-12-29"
+      },
+      {
+        "name": "cnbc-quote-api",
+        "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=.SPX",
+        "close": 7393.4,
+        "previousDayClosing": 7393.4,
+        "marketStatus": "REG_MKT"
+      }
+    ]
   },
-  "referenceHighCarryForward": {
-    "value": 7844.52,
-    "date": "2026-10-06",
-    "source": "cnbc .SPX yrhiprice"
+  "vix": {
+    "close": 15.55,
+    "date": "2026-12-29",
+    "pctChangeDay": 0.78,
+    "sources": [
+      {
+        "name": "yahoo-chart-api",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?range=5d&interval=1d",
+        "close": 15.55,
+        "date": "2026-12-29"
+      },
+      {
+        "name": "cnbc-quote-api",
+        "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=.VIX",
+        "close": 15.55,
+        "marketStatus": "REG_MKT"
+      }
+    ]
   }
 }

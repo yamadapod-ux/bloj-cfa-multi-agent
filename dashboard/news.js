@@ -6,11 +6,20 @@
 // dashboard/news_archive/YYYY-MM.js (โหลดแบบ dynamic script ตอนกด "ดูข่าวเก่ากว่านี้")
 // รัน scripts/split_news.js เป็นระยะเพื่อย้ายข่าวเก่าออกจากไฟล์นี้ต่อไป
 
-const NEWS_LAST_UPDATED = "2026-12-21 07:00";
+const NEWS_LAST_UPDATED = "2026-12-29 07:00";
 
 const NEWS_ARCHIVED_MONTHS = ["2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"];
 
 const NEWS = [
+  {
+    "date": "2026-12-29",
+    "category": "REGULATORY",
+    "headline": "🔴 Alphabet (GOOGL, Big 10 watchlist only) — hacker breached Google's systems and stole code from two Gemini AI models; GOOGL -1.59%, the biggest drag on the Dow, as the S&P 500 posted its first 50/200-day death cross since April 2025",
+    "summary": "Reuters/AP/NataPulse (2026-12-29): a hacker stole copies of code from two of Google's widely available Gemini AI models, the biggest single drag on the Dow (GOOGL -1.59%). The same session produced the S&P 500's first 50/200-day death cross since April 2025 (index -0.34% to 7,393.40), a 10Y yield at 5.04%, and continued AI-de-rating breadth: NVDA -1.28%, AVGO -1.57%, META -1.03%, MSFT -0.53%, TSLA -0.44%, with JPM -0.07% and LLY +0.34% holding near flat. The Gemini breach is a Big 10 watchlist item only -- Alphabet is not an OPEN position and not in the buy_list -- so this is logged for the watchlist and the AI-software narrative, not as a position event. Sources: Reuters via thestate.com (2026-12-29, 'a hacker stole copies of code from two of its widely available Gemini AI models'), NataPulse (2026-12-29, 'Alphabet led losses among megacaps after a hacker breached Google's systems and stole copies of code from its Gemini models'), Investopedia (2026-12-29, GOOGL -1.6%).",
+    "impact": "NEGATIVE",
+    "tickers": ["GOOGL"],
+    "url": "https://www.reuters.com/technology/"
+  },
   {
     "date": "2026-12-20",
     "category": "REGULATORY",
