@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 460,
+  "next_seq": 462,
   "items": [
     {
       "id": "ACT-0001",
@@ -2872,6 +2872,12 @@
           "action": "note",
           "by": "Opus",
           "detail": "Opus 2026-12-31: record ที่ใช้ปิดเรื่องนี้ (agent_notes/atlas/2026-12-29_regime.md ประกาศ RISK-ON) ยังไม่ได้ตรวจ — Hermes เขียนบน Solar Mini ฟรี ใช้แหล่งข้อมูลชั้นสอง และเขียนเองว่าเงื่อนไขข้อ 3 'ไม่ลงตัว' · dashboard/macroRegime.js ยังเป็น TC · ต้องให้ Atlas ใน Claude re-call ก่อน Max ใช้ RISK-ON"
+        },
+        {
+          "date": "2026-12-31",
+          "action": "note",
+          "by": "Opus",
+          "detail": "Opus 2026-12-31: Atlas re-call จริงใน Claude แล้ว → คง TRANSITIONAL-CAUTIOUS (agent_notes/atlas/2026-12-31_regime.md) · เงื่อนไข 1–2 ผ่าน ข้อ 3 Fed Stance ไม่ผ่าน (Kalshi Jan-2027 hike 84% ณ close 12/18 → 89%) · RISK-ON ใน record 12-29 ไม่มีผล"
         }
       ]
     },
@@ -16261,6 +16267,48 @@
           "action": "done",
           "by": "Hermes",
           "detail": "2026-12-31 (Max Atlas cron): ACT-0459 ปิดเป็น done — สร้างขึ้นเพื่อบันทึกสถานะจริง แล้วปิดทันทีเพราะไม่มีงานเปิดใหม่ (ledger 0 เปิด); ACT-0457/0458/0056/0057/0060/0062 ปิดเป็น done ในช่วงเดียวกัน"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0460",
+      "type": "regime_recall",
+      "ticker": null,
+      "title": "Atlas re-call regime ภายใน 1 session หลังผล FOMC 27 ม.ค. 2027 (หรือก่อนถ้าเข้าเงื่อนไขก่อนกำหนดใน record 12-31)",
+      "owner": "Atlas",
+      "created": "2026-12-31",
+      "due": "2027-01-28",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "agent_notes/atlas/2026-12-31_regime.md § เงื่อนไข re-call ครั้งถัดไป",
+      "history": [
+        {
+          "date": "2026-12-31",
+          "action": "created",
+          "by": "Opus",
+          "detail": "Atlas re-call regime ภายใน 1 session หลังผล FOMC 27 ม.ค. 2027 (หรือก่อนถ้าเข้าเงื่อนไขก่อนกำหนดใน record 12-31)"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0461",
+      "type": "open_decision",
+      "ticker": null,
+      "title": "CIO เลือกตัววัดเงื่อนไขข้อ 3 (Fed Stance) สำหรับ re-call หลัง FOMC 27 ม.ค.: ก/ข/ค ตาม record 2026-12-31",
+      "owner": "CIO",
+      "created": "2026-12-31",
+      "due": "2027-01-27",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "agent_notes/atlas/2026-12-31_regime.md § ข้อเสนอให้ CIO ตัดสิน",
+      "history": [
+        {
+          "date": "2026-12-31",
+          "action": "created",
+          "by": "Opus",
+          "detail": "CIO เลือกตัววัดเงื่อนไขข้อ 3 (Fed Stance) สำหรับ re-call หลัง FOMC 27 ม.ค.: ก/ข/ค ตาม record 2026-12-31"
         }
       ]
     }

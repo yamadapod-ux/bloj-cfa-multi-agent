@@ -8,7 +8,7 @@
 // WP6 (2026-12-05): ห้ามพิมพ์ MACRO_LAST_UPDATED มือแล้ว — รัน `node scripts/sync_last_updated.js`
 // (คำนวณจาก max(MACRO_REGIME_HISTORY[].date) อัตโนมัติ) หลัง Atlas เพิ่ม regime record ใหม่แทน
 
-const MACRO_LAST_UPDATED = "2026-12-19";
+const MACRO_LAST_UPDATED = "2026-12-31";
 
 // เรียงตามลำดับเวลา (เก่า -> ใหม่) — dashboard จะ sort ใหม่ (ใหม่ -> เก่า) เอง
 const MACRO_REGIME_HISTORY = [
@@ -540,5 +540,19 @@ const MACRO_REGIME_HISTORY = [
         override: "Judgment override, CIO-directed 2026-12-21: รอ Atlas re-call ตามเงื่อนไขที่ Atlas ตั้งเอง ยังไม่ใช้ RISK-ON ตามสูตร. เหตุผล: (1) VIX <20 เพียง 1 session หลัง 25.40 ไม่ใช่ regime ที่ยืนยัน (2) HY headroom 29bp เท่านั้น (3) Fed stance ชี้ hawkish ชัด (4) S&P ยัง -6.9% จาก high + monthly losing streak ยาวสุดตั้งแต่ 2011 (5) ทิศ override เป็น conservative ไม่ใช่ loosening. หมายเหตุ: ไฟล์นี้เป็นหลัก — worktree version 6.2KB คัดลอกมาซ้ำ คำตัดสินตรงกัน.",
         note: "Re-call ตาม ACT-0044/C4 — majority formula 3/4 RISK-ON แต่ Atlas ใช้ judgment override คง TC. เงื่อนไขที่ Atlas ตั้งให้ re-call เป็น RISK-ON: VIX ปิด <20 ต่อเนื่อง >=2 session ถัดไป + HY OAS <400bp + Fed Stance ไม่แย่ลง. ผู้ตัดสินสุดท้ายคือ Charlie/CIO.",
         source: "agent_notes/atlas/2026-12-19_regime.md",
+      },
+      {
+        date: "2026-12-31",
+        indicators: {
+          vix: { value: "16.82 (12/30 close, Yahoo only; verified 15.55 on 12/29)", classification: "RISK-ON" },
+          yieldCurve: { value: "+23 bps (10Y 5.06% / 2Y 4.83%, 12/30)", classification: "RISK-ON" },
+          hySpread: { value: "351 bps (12/29, FRED BAMLH0A0HYM2)", classification: "RISK-ON" },
+          fedStance: { value: "4.00-4.25%; Jan-2027 hike ~89% priced (Kalshi); Dec FOMC minutes: almost all see further hikes likely appropriate", classification: "RISK-OFF" },
+        },
+        vote: "3/4 RISK-ON (VIX, curve, HY) vs 1/4 RISK-OFF (Fed) — majority = RISK-ON",
+        regime: "TRANSITIONAL-CAUTIOUS",
+        override: "Judgment override maintained: เงื่อนไขของ record 12-19 ผ่าน 2 จาก 3 ข้อ (VIX <20 ผ่าน, HY <400bp ผ่าน, Fed Stance ไม่แย่ลง ไม่ผ่าน: Kalshi Jan hike ~70% -> ~89%) และ CIO ตัดสิน 2026-12-21 ให้รอจนครบ. หมายเหตุ: baseline ~70% ต่ำกว่าราคา Kalshi จริง ณ 12/18 (~84%) แต่เทียบ baseline ไหนก็แย่ลง ผลไม่เปลี่ยน.",
+        note: "แทน record 2026-12-29 ที่ไม่ได้ verify (ไม่เคยเข้า history array). Re-call ครั้งถัดไป: ภายใน 1 session หลัง FOMC 27 ม.ค. 2027 หรือก่อนหน้าถ้า Jan hike <=70% / VIX >20 / HY >=400bp / curve <0 / S&P -10% จาก high.",
+        source: "agent_notes/atlas/2026-12-31_regime.md",
       },
     ];

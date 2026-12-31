@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2026-12-31T00:36:22.177Z",
+  "generatedAt": "2026-12-31T00:48:06.894Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -6433,6 +6433,34 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": null
+    },
+    {
+      "id": "ACT-0460",
+      "type": "regime_recall",
+      "ticker": null,
+      "title": "Atlas re-call regime ภายใน 1 session หลังผล FOMC 27 ม.ค. 2027 (หรือก่อนถ้าเข้าเงื่อนไขก่อนกำหนดใน record 12-31)",
+      "owner": "Atlas",
+      "created": "2026-12-31",
+      "due": "2027-01-28",
+      "daysUntilDue": 28,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "agent_notes/atlas/2026-12-31_regime.md § เงื่อนไข re-call ครั้งถัดไป"
+    },
+    {
+      "id": "ACT-0461",
+      "type": "open_decision",
+      "ticker": null,
+      "title": "CIO เลือกตัววัดเงื่อนไขข้อ 3 (Fed Stance) สำหรับ re-call หลัง FOMC 27 ม.ค.: ก/ข/ค ตาม record 2026-12-31",
+      "owner": "CIO",
+      "created": "2026-12-31",
+      "due": "2027-01-27",
+      "daysUntilDue": 27,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "agent_notes/atlas/2026-12-31_regime.md § ข้อเสนอให้ CIO ตัดสิน"
     }
   ]
 };
