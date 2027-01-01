@@ -125,7 +125,7 @@ model: haiku
     // ใส่บริษัทที่วิเคราะห์ก่อน แล้วตามด้วย peers 3–5 ราย
     { ticker: "[TICKER]", company: "[Company]", revenueGrowth: 0, operatingMargin: 0, marketCap: 0 },
     { ticker: "[Peer1]", company: "[Company]", revenueGrowth: 0, operatingMargin: 0, marketCap: 0 },
-    // revenueGrowth = YoY % | operatingMargin = % | marketCap = $B
+    // revenueGrowth = YoY % | operatingMargin = % | marketCap = $M (เช่น $166B = 166000, $2.5B = 2500)
     // ใช้ตัวเลขจาก Atlas Data Package Section G (Peer Comparison)
   ],
   revenueSegments: [

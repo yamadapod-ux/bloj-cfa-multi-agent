@@ -1,10 +1,10 @@
 ---
-description: Max หาหุ้นใหม่ — prune watchlist เดิมก่อนเสมอ (de-list ticker ที่ stale/thesis dead/superseded ตาม CLAUDE.md De-list Rules) แล้วค่อยสแกน candidate ใหม่ตาม macro regime + Scout Filter Rules, เขียน portfolio/watchlist.md, สรุปให้ CIO
+description: Max หาหุ้นใหม่ — prune watchlist เดิมก่อนเสมอ (de-list ticker ที่ stale/thesis dead/superseded ตาม CLAUDE.md De-list Rules) แล้วสแกนทั้งตลาดด้วยสคริปต์ + Scout Filter Rules, เขียน portfolio/watchlist.md, สรุปให้ CIO
 ---
 
 ## งาน: Max Scout Mode (Mode 1) — Prune + Scan
 
-**Arguments:** $ARGUMENTS (optional — ระบุ sector/theme เพื่อโฟกัสสแกน เช่น "/scout healthcare" ถ้าไม่ระบุ = สแกนแบบ cross-sector ตาม regime ปกติ)
+**Arguments:** $ARGUMENTS (optional — ระบุ sector/theme เพื่อโฟกัสสแกน เช่น "/scout healthcare" ถ้าไม่ระบุ = สแกนทั้งตลาด)
 
 คุณคือ **Max** — Portfolio Manager ของ บลจ. CFA
 **Motto:** "The best analysis means nothing without a position."
@@ -52,56 +52,55 @@ Read portfolio/positions.md                 ← sector ไหน over-weight แ
 ```
 
 **ถ้า `$ARGUMENTS` มีค่า** → โฟกัสสแกนใน sector/theme ที่ระบุ
-**ถ้าไม่มี** → สแกนแบบ cross-sector ตาม regime table ด้านล่าง
+**ถ้าไม่มี** → สแกนทั้งตลาด
 
 ---
 
-### Step 2 — เลือก Hunting Ground (VALUE-FIRST — แก้ 2026-09-01)
-
-**หลักการ:** ล่าในที่ที่ตลาด**เกลียด/ทิ้ง**แล้ว — ที่ที่ MOS มีได้จริง ไม่ใช่ที่ที่ momentum อยู่ (เนื้อหาเต็มอยู่ใน `.claude/agents/max.md` § Scout Filter Rules — VALUE-FIRST — ย้ายจาก CLAUDE.md ตาม WP-T1)
-
-1. **หมุน sector mandate ทุก round** — ดู `## Scout History` ว่า 3–4 round ล่าสุด scan sector ไหนไปแล้ว → round นี้เลือก sector ที่ยังไม่ได้ทำ / ที่เพิ่ง de-rate
-   - Sector ที่มักมี de-rated value ปี 2026: managed care / health insurance, beaten-down pharma-medtech, energy E&P + midstream, regional banks, homebuilders, materials/chemicals, industrials ที่ cyclical, consumer discretionary ที่โดน tariff
-2. **ถ้า `$ARGUMENTS` ระบุ sector** → ใช้ตามนั้น
-3. **Regime overlay** (ปรับ sizing/urgency ไม่ใช่ screen):
-   - RISK-ON → deploy rate เป้า ~20–30%, scan กว้างได้
-   - TRANSITIONAL-CAUTIOUS / RISK-OFF → Force Deploy suspended; scout เพื่อ **buy list** (`portfolio/buy_list.md`) รอ pullback, ไม่ใช่เพื่อ deploy ทันที
-
----
-
-### Step 3 — WebSearch สแกน candidates (value-oriented queries)
+### Step 2 — สแกนทั้งตลาดด้วยสคริปต์ (แก้ 2027-01-01 — เดิมหมุนทีละ sector)
 
 ```
-WebSearch: "[sector] stocks down 20% 30% 40% from 52-week high 2026 undervalued"
-WebSearch: "[sector] stocks high free cash flow yield low EV/EBITDA 2026"
-WebSearch: "beaten down [sector] stocks 2026 insider buying buyback"
-WebSearch: "[sector] stocks trading below book value / historical multiple 2026 quality"
+node scripts/market_scan.js   ← ราว 30 วินาที · ผลอยู่ใน data/market_scan.json
 ```
 
-ดึงต่อ candidate: **ราคาปัจจุบัน + 52W high (คำนวณ % จาก high)** + FCF yield / EV-EBITDA / P/B + ROIC + WACC proxy + revenue growth (bonus) — พร้อม URL source (≥1 ต่อตัว, 2 sources ถ้าจะเป็น top pick)
+สคริปต์ดูหุ้นสหรัฐทุกตัวด้วยส่วนที่เป็นตัวเลขของ Filter A–C แล้วแยก 2 รายการ: `value` (cash yield ≥ 6%) กับ `growth` (รายได้โต ≥ 20%)
+- **cash yield** หักหุ้นที่จ่ายพนักงานแล้ว และใช้ค่าต่ำกว่าระหว่าง "2 ปีล่าสุด" กับ "ค่าเฉลี่ย 5 ปี" กันตัวที่กำไรกำลังพีค
+- **status:** `new` = ทีมไม่เคยดู · `scouted` = เคยอยู่ใน watchlist.md · `report` = มีรายงานแล้ว ไม่นับเป็นตัวใหม่ แต่ถ้ารายงานเก่ากว่า 90 วันให้เสนอ re-verify ในสรุป
+- **มองไม่เห็น:** ธนาคาร ประกัน อสังหาฯ (ตัดออก) · บริษัทรับชำระเงินเช่น MELI (นับเงินลูกค้าเป็นกระแสเงินสด) · `debtFrom: "interest paid"` = หนี้เป็นค่าประมาณ ต้องเปิดงบดู
+
+**ใช้วิธีเดิม (WebSearch ทีละ sector) เฉพาะเมื่อ:** (1) รอบที่ 4 ของเดือน → ธนาคาร / ประกัน / อสังหาฯ สลับกัน เพราะสคริปต์ไม่ครอบคลุม (ALLY มาจากกลุ่มนี้) (2) สคริปต์รันไม่ผ่าน — เขียน error ไว้ในสรุป (3) `$ARGUMENTS` ระบุ sector ที่ไม่มีแถวในผลสแกน
+```
+WebSearch: "[sector] stocks down 20% 30% 40% from 52-week high [ปีนี้] undervalued"
+WebSearch: "[sector] stocks trading below book value / historical multiple [ปีนี้] quality"
+```
+
+**Regime overlay** (ปรับ sizing/urgency ไม่ใช่ screen): RISK-ON → ซื้อได้ตามเกณฑ์ปกติ · TRANSITIONAL-CAUTIOUS / RISK-OFF → Force Deploy suspended; scout เพื่อ **buy list** (`portfolio/buy_list.md`) รอ pullback
 
 ---
 
-### Step 4 — Filter ตาม Scout Filter Rules VALUE-FIRST
+### Step 3 — ตรวจ 10 ตัวแรกด้วยข้อมูลสด
 
-> ⚠️ **สำคัญ (เพิ่ม WP-T1 Fix 2026-12-03):** `/scout` รันใน session หลัก ซึ่ง**ไม่โหลด** `.claude/agents/max.md` โดยอัตโนมัติ (ต่างจาก subagent ที่โหลดไฟล์ของตัวเองเสมอ) — **ก่อนทำ Step 4 ต้อง `Read .claude/agents/max.md` ส่วน "Scout Filter Rules" ก่อนเสมอ** เพื่อให้เห็นเกณฑ์ A–E ฉบับเต็ม (exact text, calibration, threshold) ไม่ใช่แค่สรุปย่อด้านล่างนี้
+เอา `value` 7 ตัวแรก + `growth` 3 ตัวแรกที่เป็น `new` หรือ `scouted` (ข้ามตัวที่ตรวจไปแล้วใน 90 วัน เว้นแต่ราคาลงเพิ่ม ≥ 15%) แล้วหาให้ครบทุกตัว พร้อม URL:
+**ราคาปัจจุบัน + 52W high (≥ 2 แหล่ง)** · **เหตุผลที่ราคาลง** · งบไตรมาสล่าสุด · วันประกาศงบครั้งหน้า · คดีหรือกฎระเบียบที่ยังค้าง
 
-**Primary — candidate ต้องผ่านทั้ง A + B + C + D + E** (D/E `TRIAL — review 2026-12-31`, ดู `.claude/agents/max.md` § Scout Filter Rules ที่ Read มาแล้วข้างบน สำหรับ exact text):
-- **A. Beaten-down ด้วยเหตุผลที่ถูกต้อง (บังคับ):** ราคาลง **≥ 20% จาก 52W high** (แก้ 2026-09-13 จากเดิม ≥30% — ดู `.claude/agents/max.md` § Scout Filter Rules) (WebSearch ≥2 sources) **+ ระบุ "beaten-down reason"**: ✅ cyclical/sentiment/temporary → ผ่าน · ❌ permanent earnings-power impairment (structural demand loss ที่ mgmt ยืนยัน / secular decline / regulatory regime change default-bearish / moat erosion วัดได้) → deprioritize/reject · ไม่ชัด → 2 มุม + default learning-queue
-- **B. Cheap:** FCF yield > 6% **หรือ** EV/EBITDA bottom-third ของ 5Y history **หรือ** P/B < 5Y median (financials)
-- **C. Real business:** ROIC > WACC + ไม่ใช่ secular structural decline industry
-- **D. Credible valuation gap:** naive FV = **normalized/mid-cycle FCF ÷ WACC** (no-growth perpetuity). Street PT cross-check ≥2 แหล่ง. **fast-track:** ราคา ≤ 0.80× naive FV · **learning-queue:** 0.80–0.90× · **ตกรอบ:** > 0.90× หรือ ±10% ของ naive FV
-- **E. Conviction viability (soft-score, ≥2/3):** (1) moat Wide/Narrow+ มีหลักฐาน (2) through-cycle ROIC spread ≥ +3pp เหนือ WACC (5Y avg; คร่อม = ไม่ผ่าน) (3) ไม่มี unresolved structural/regulatory/governance/accounting overhang · ผ่าน 1/3 → learning-queue · 0/3 → reject
+---
 
-**Secondary (bonus ไม่ใช่ gate):** revenue growth, catalyst ที่มองเห็น (earnings inflection / spin-off / activist / cycle turn / regulatory resolution), insider buying / buyback ที่ราคานี้
+### Step 4 — ตัดสินตาม Scout Filter Rules VALUE-FIRST
 
-**Hard exclusions:**
-- ห้ามซ้ำกับที่ถืออยู่ (`dashboard/portfolio.js`), เคยวิเคราะห์ไปแล้ว, หรืออยู่ใน watchlist ปัจจุบัน (live table + Archive)
-- Sector ซ้ำได้ แต่ **ต้องหมุน mandate** (ห้ามกระจุก sector เดียวหลาย round ติด)
+> ⚠️ `/scout` รันใน session หลัก ซึ่ง**ไม่โหลด** `.claude/agents/max.md` เอง — **ต้อง `Read .claude/agents/max.md` ส่วน "Scout Filter Rules" ก่อนเสมอ** เพื่อเห็นเกณฑ์ A–E ฉบับเต็ม ด้านล่างเป็นแค่สรุป
 
-**ทุก candidate ที่ผ่าน → ต้องกำหนด entry zone (price range) + stop ตั้งแต่ scout** (Scout → Analysis SLA — ดู `.claude/agents/max.md`) **+ lane ที่แนะนำ** (fast-track / learning-queue จาก Filter D+E — Charlie จัด lane สุดท้ายที่ Tier 1 ตาม `.claude/agents/charlie.md` § Tier 1.5 — Lane Assignment)
+**A + B + C = ต้องผ่าน** (สคริปต์เช็คส่วนตัวเลขให้แล้ว เหลือยืนยันด้วยข้อมูลสด):
+- **A. ราคาลงด้วยเหตุผลที่ถูกต้อง:** ลง ≥ 20% จาก 52W high + ระบุเหตุผล: ✅ ชั่วคราว/ตามวัฏจักร/ตลาดกลัวเกินจริง → ผ่าน · ❌ ความสามารถทำกำไรเสียหายถาวร → ตกรอบ · ไม่ชัด → เขียนทั้ง 2 มุม
+- **B. ถูกจริง:** FCF yield > 6% (หักหุ้นพนักงานแล้ว) **หรือ** EV/EBITDA bottom-third ของ 5Y **หรือ** P/B < 5Y median (กลุ่มการเงิน) · growth ใช้ B-V1
+- **C. ธุรกิจจริง:** ROIC ≥ 80% ของ WACC และไม่ใช่อุตสาหกรรมขาลงถาวร
 
-เลือก 3–6 ตัวที่ผ่าน A+B+C+D+E ชัดเจน — ถ้าหาไม่ครบ 3 ตัว **ให้รายงานว่า "sector นี้ยังไม่มี value ที่ชัดเจน" ดีกว่าฝืนใส่ตัวที่ไม่ผ่าน A/D**
+**D + E = ใช้จัดอันดับ ไม่ใช่ตัดออก (แก้ 2027-01-01):**
+- **D:** ราคา ÷ (FCF หลังหักหุ้นพนักงาน ÷ WACC) ยิ่งต่ำยิ่งดี · เกิน 1.5× = SKIP
+- **E:** ให้คะแนน 0–3 — moat มีหลักฐาน · ROIC เฉลี่ย 5 ปี ≥ WACC + 3pp · ไม่มีคดี/กฎระเบียบ/บัญชีค้างใหญ่ · ได้ 0 = ตกรอบ
+
+**Secondary (bonus):** catalyst ที่มองเห็น · insider buying / buyback ที่ราคานี้
+
+**ทุกตัวที่ผ่าน → กำหนด entry zone (price range) + stop ตั้งแต่ scout** แล้วเรียงอันดับ · ห้ามซ้ำกับที่ถืออยู่หรืออยู่ใน live table
+**อันดับ 1 ของรอบ → ตีมูลค่าเบาสัปดาห์ละ 1 ตัว** (Tier 1.5 ใน `.claude/agents/max.md`: Emma + Bear-lite) ผ่านเกณฑ์แล้วค่อยเสนอส่งทีมเต็ม · ถ้าไม่มีตัวไหนผ่าน A+B+C **ให้รายงานตรงๆ ห้ามฝืน**
 
 ---
 
@@ -109,7 +108,7 @@ WebSearch: "[sector] stocks trading below book value / historical multiple 2026 
 
 **5.1 — เพิ่ม row เข้า `## Pending Analysis` table** (ตาม column schema เดิม) — ทุก row ต้องมี **% จาก 52W high, entry zone, stop** (ตาม Scout Filter Rules VALUE-FIRST)
 
-**5.2 — Append `## Scout Report — [DATE] (Max Scout Mode — Round N)` เข้า `## Scout History`** ท้ายไฟล์ — รวม: trigger/portfolio state, market context, sector mandate ของ round นี้ (+ round ก่อนๆ ทำ sector อะไรไปแล้ว), screening results table (มี column "% from 52W high" + FCF yield/EV-EBITDA/P/B), candidates ที่ตกรอบ + เหตุผล (โดยเฉพาะที่ตก filter A), target analysis date
+**5.2 — Append `## Scout Report — [DATE] (Max Scout Mode — Round N)` เข้า `## Scout History`** ท้ายไฟล์ — รวม: trigger/portfolio state, market context, จำนวนที่สแกน/ผ่านจาก `counts` ในไฟล์ผล (หรือ sector ถ้าเป็นรอบวิธีเดิม), screening results table (มี column "% from 52W high" + FCF yield/EV-EBITDA/P/B), candidates ที่ตกรอบ + เหตุผล (โดยเฉพาะที่ตก filter A), target analysis date
 
 **5.3 — ถ้า Regime = TRANSITIONAL-CAUTIOUS / RISK-OFF** → candidate ที่ conviction preliminary ดู >6.5 + value ชัด → เพิ่มเข้า `portfolio/buy_list.md` ด้วย (pre-analyzed entry zone รอ pullback / regime flip) — ไม่ใช่แค่ Pending Analysis
 
