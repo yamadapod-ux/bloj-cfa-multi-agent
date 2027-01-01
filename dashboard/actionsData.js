@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2027-01-01T04:53:47.195Z",
+  "generatedAt": "2027-01-01T06:41:21.327Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -6499,7 +6499,7 @@ const ACTIONS_DATA = {
       "created": "2027-01-01",
       "due": "2027-01-08",
       "daysUntilDue": 7,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "(1) data/fundamentals/CRM.json: D&A รายไตรมาสเป็นงวด 2012-04-30, CapexProductiveAssets เป็นงวด 2021-01-31 · REGN.json: จำนวนหุ้นเป็นงวด 2012-07-13, D&A และ capex รายไตรมาสเป็นงวด 2026-03-31 ทั้งที่งบล่าสุดคือ 2026-09-30 (2) VS2 ไม่ระบุว่าคิดลดกลางปีหรือสิ้นปี — ทำให้คำแนะนำ CRM พลิกได้ (3) .claude/agents/qa.md:251 เขียน Bear weight 25% ขัดกับ CLAUDE.md และ qa.md:261 ที่ใช้ 30% · ข้อ 2-3 เป็นไฟล์กติกา ต้องผ่าน .proposed และ CIO อนุมัติ"
