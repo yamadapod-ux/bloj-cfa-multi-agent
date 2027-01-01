@@ -3,8 +3,19 @@
   "cik": 1373715,
   "entityName": "SERVICENOW, INC.",
   "extractedDate": "2026-12-31",
+  "generatedDate": "2027-01-01",
+  "newestFiling": {
+    "form": "10-Q",
+    "filed": "2026-10-28",
+    "accn": "0001373715-26-000096"
+  },
   "sourceRawFile": "raw/cf_NOW.json",
-  "sourceNote": "SEC EDGAR companyfacts API (data.sec.gov/api/xbrl/companyfacts) -- extracted once per filing per WP-T3 part 2. Tag selected by newest end date per form/period (not the first tag found) and filtered by period length (annual 330-380 days, quarterly 80-100 days) per Fix from Checkpoint E items 7-9.",
+  "sourceNote": "SEC EDGAR companyfacts API (data.sec.gov/api/xbrl/companyfacts) -- extracted once per filing per WP-T3 part 2. Tag selected by newest end date per form/period (not the first tag found) and filtered by period length (annual 330-380 days, quarterly 80-100 days) per Fix from Checkpoint E items 7-9. Since 2027-01-01: `extractedDate` is the day the raw file was downloaded; read `warnings` first; stale* fields are old periods, never current; `ttm` and `derived` values are computed from the filings named in the same entry.",
+  "latestPeriods": {
+    "annual": "2025-12-31",
+    "quarterly": "2026-09-30"
+  },
+  "warnings": [],
   "concepts": {
     "Revenues": {
       "label": "Revenue",
@@ -36,6 +47,15 @@
         "filed": "2026-10-28",
         "accn": "0001373715-26-000096",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/"
+      },
+      "ttm": {
+        "value": 15431000000,
+        "periodEnd": "2026-09-30",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "fiscalYear": 13278000000,
+        "yearToDate": 11863000000,
+        "yearToDatePriorYear": 9710000000,
+        "basis": "fiscal year to 2025-12-31 + year-to-date - same period a year earlier (both in the newest 10-Q)"
       }
     },
     "OperatingIncomeLoss": {
@@ -67,6 +87,15 @@
         "filed": "2026-10-28",
         "accn": "0001373715-26-000096",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/"
+      },
+      "ttm": {
+        "value": 1493000000,
+        "periodEnd": "2026-09-30",
+        "tag": "OperatingIncomeLoss",
+        "fiscalYear": 1824000000,
+        "yearToDate": 1050000000,
+        "yearToDatePriorYear": 1381000000,
+        "basis": "fiscal year to 2025-12-31 + year-to-date - same period a year earlier (both in the newest 10-Q)"
       }
     },
     "NetIncomeLoss": {
@@ -98,6 +127,15 @@
         "filed": "2026-10-28",
         "accn": "0001373715-26-000096",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/"
+      },
+      "ttm": {
+        "value": 1445000000,
+        "periodEnd": "2026-09-30",
+        "tag": "NetIncomeLoss",
+        "fiscalYear": 1748000000,
+        "yearToDate": 1044000000,
+        "yearToDatePriorYear": 1347000000,
+        "basis": "fiscal year to 2025-12-31 + year-to-date - same period a year earlier (both in the newest 10-Q)"
       }
     },
     "Capex": {
@@ -121,15 +159,25 @@
       },
       "tagUsedQuarterly": "PaymentsToAcquirePropertyPlantAndEquipment",
       "quarterly": {
-        "value": 141000000,
-        "periodEnd": "2026-03-31",
-        "periodStart": "2026-01-01",
+        "value": 91000000,
+        "periodEnd": "2026-09-30",
+        "periodStart": "2026-06-30",
         "fiscalYear": 2026,
-        "fiscalPeriod": "Q1",
+        "fiscalPeriod": "Q3",
         "form": "10-Q",
-        "filed": "2026-04-23",
-        "accn": "0001373715-26-000056",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000056/"
+        "filed": "2026-10-28",
+        "accn": "0001373715-26-000096",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/",
+        "derived": "year-to-date 346000000 (2026-01-01 to 2026-09-30) minus 255000000 (to 2026-06-30)"
+      },
+      "ttm": {
+        "value": 584000000,
+        "periodEnd": "2026-09-30",
+        "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+        "fiscalYear": 868000000,
+        "yearToDate": 346000000,
+        "yearToDatePriorYear": 630000000,
+        "basis": "fiscal year to 2025-12-31 + year-to-date - same period a year earlier (both in the newest 10-Q)"
       }
     },
     "CapexOtherPPE": {
@@ -174,15 +222,25 @@
       },
       "tagUsedQuarterly": "DepreciationDepletionAndAmortization",
       "quarterly": {
-        "value": 258000000,
-        "periodEnd": "2026-03-31",
-        "periodStart": "2026-01-01",
+        "value": 390000000,
+        "periodEnd": "2026-09-30",
+        "periodStart": "2026-06-30",
         "fiscalYear": 2026,
-        "fiscalPeriod": "Q1",
+        "fiscalPeriod": "Q3",
         "form": "10-Q",
-        "filed": "2026-04-23",
-        "accn": "0001373715-26-000056",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000056/"
+        "filed": "2026-10-28",
+        "accn": "0001373715-26-000096",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/",
+        "derived": "year-to-date 1055000000 (2026-01-01 to 2026-09-30) minus 665000000 (to 2026-06-30)"
+      },
+      "ttm": {
+        "value": 1267000000,
+        "periodEnd": "2026-09-30",
+        "tag": "DepreciationDepletionAndAmortization",
+        "fiscalYear": 738000000,
+        "yearToDate": 1055000000,
+        "yearToDatePriorYear": 526000000,
+        "basis": "fiscal year to 2025-12-31 + year-to-date - same period a year earlier (both in the newest 10-Q)"
       }
     },
     "CashAndCashEquivalentsAtCarryingValue": {
@@ -291,6 +349,38 @@
         "value": 1038000000,
         "periodEnd": "2026-09-30",
         "periodStart": null,
+        "fiscalYear": 2026,
+        "fiscalPeriod": "Q3",
+        "form": "10-Q",
+        "filed": "2026-10-28",
+        "accn": "0001373715-26-000096",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/"
+      }
+    },
+    "SharesDilutedWeighted": {
+      "label": "Diluted Shares (weighted average of the period)",
+      "triedTags": [
+        "WeightedAverageNumberOfDilutedSharesOutstanding",
+        "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+      ],
+      "tagUsedAnnual": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "unit": "shares",
+      "annual": {
+        "value": 1046691000,
+        "periodEnd": "2025-12-31",
+        "periodStart": "2025-01-01",
+        "fiscalYear": 2025,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-01-29",
+        "accn": "0001373715-26-000007",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/"
+      },
+      "tagUsedQuarterly": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "quarterly": {
+        "value": 1043011000,
+        "periodEnd": "2026-09-30",
+        "periodStart": "2026-07-01",
         "fiscalYear": 2026,
         "fiscalPeriod": "Q3",
         "form": "10-Q",

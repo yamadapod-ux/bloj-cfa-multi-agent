@@ -2,9 +2,20 @@
   "ticker": "ADP",
   "cik": 8670,
   "entityName": "AUTOMATIC DATA PROCESSING, INC.",
-  "extractedDate": "2026-12-06",
+  "extractedDate": "2026-11-15",
+  "generatedDate": "2027-01-01",
+  "newestFiling": {
+    "form": "10-Q",
+    "filed": "2026-10-30",
+    "accn": "0000008670-26-000044"
+  },
   "sourceRawFile": "raw/scout/2026-10-31_quality_compounders/cf_ADP.json",
-  "sourceNote": "SEC EDGAR companyfacts API (data.sec.gov/api/xbrl/companyfacts) -- extracted once per filing per WP-T3 part 2. Tag selected by newest end date per form/period (not the first tag found) and filtered by period length (annual 330-380 days, quarterly 80-100 days) per Fix from Checkpoint E items 7-9.",
+  "sourceNote": "SEC EDGAR companyfacts API (data.sec.gov/api/xbrl/companyfacts) -- extracted once per filing per WP-T3 part 2. Tag selected by newest end date per form/period (not the first tag found) and filtered by period length (annual 330-380 days, quarterly 80-100 days) per Fix from Checkpoint E items 7-9. Since 2027-01-01: `extractedDate` is the day the raw file was downloaded; read `warnings` first; stale* fields are old periods, never current; `ttm` and `derived` values are computed from the filings named in the same entry.",
+  "latestPeriods": {
+    "annual": "2026-06-30",
+    "quarterly": "2026-09-30"
+  },
+  "warnings": [],
   "concepts": {
     "Revenues": {
       "label": "Revenue",
@@ -12,7 +23,7 @@
         "Revenues",
         "RevenueFromContractWithCustomerExcludingAssessedTax"
       ],
-      "tagUsedAnnual": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "tagUsedAnnual": "Revenues",
       "unit": "USD",
       "annual": {
         "value": 21947400000,
@@ -36,6 +47,15 @@
         "filed": "2026-10-30",
         "accn": "0000008670-26-000044",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/"
+      },
+      "ttm": {
+        "value": 22262900000,
+        "periodEnd": "2026-09-30",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "fiscalYear": 21947400000,
+        "yearToDate": 5490700000,
+        "yearToDatePriorYear": 5175200000,
+        "basis": "fiscal year to 2026-06-30 + year-to-date - same period a year earlier (both in the newest 10-Q)"
       }
     },
     "OperatingIncomeLoss": {
@@ -74,6 +94,15 @@
         "filed": "2026-10-30",
         "accn": "0000008670-26-000044",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/"
+      },
+      "ttm": {
+        "value": 4525700000,
+        "periodEnd": "2026-09-30",
+        "tag": "NetIncomeLoss",
+        "fiscalYear": 4413500000,
+        "yearToDate": 1125200000,
+        "yearToDatePriorYear": 1013000000,
+        "basis": "fiscal year to 2026-06-30 + year-to-date - same period a year earlier (both in the newest 10-Q)"
       }
     },
     "Capex": {
@@ -113,6 +142,15 @@
         "filed": "2026-10-30",
         "accn": "0000008670-26-000044",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/"
+      },
+      "ttm": {
+        "value": 202600000,
+        "periodEnd": "2026-09-30",
+        "tag": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
+        "fiscalYear": 196600000,
+        "yearToDate": 52700000,
+        "yearToDatePriorYear": 46700000,
+        "basis": "fiscal year to 2026-06-30 + year-to-date - same period a year earlier (both in the newest 10-Q)"
       }
     },
     "CapexProductiveAssets": {
@@ -159,6 +197,15 @@
         "filed": "2026-10-30",
         "accn": "0000008670-26-000044",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/"
+      },
+      "ttm": {
+        "value": 594200000,
+        "periodEnd": "2026-09-30",
+        "tag": "DepreciationDepletionAndAmortization",
+        "fiscalYear": 585900000,
+        "yearToDate": 155000000,
+        "yearToDatePriorYear": 146700000,
+        "basis": "fiscal year to 2026-06-30 + year-to-date - same period a year earlier (both in the newest 10-Q)"
       }
     },
     "CashAndCashEquivalentsAtCarryingValue": {
@@ -287,6 +334,38 @@
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/"
       }
     },
+    "SharesDilutedWeighted": {
+      "label": "Diluted Shares (weighted average of the period)",
+      "triedTags": [
+        "WeightedAverageNumberOfDilutedSharesOutstanding",
+        "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+      ],
+      "tagUsedAnnual": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "unit": "shares",
+      "annual": {
+        "value": 403300000,
+        "periodEnd": "2026-06-30",
+        "periodStart": "2025-07-01",
+        "fiscalYear": 2026,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-08-05",
+        "accn": "0000008670-26-000030",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/"
+      },
+      "tagUsedQuarterly": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "quarterly": {
+        "value": 397600000,
+        "periodEnd": "2026-09-30",
+        "periodStart": "2026-07-01",
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q1",
+        "form": "10-Q",
+        "filed": "2026-10-30",
+        "accn": "0000008670-26-000044",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/"
+      }
+    },
     "PretaxIncomeFallback": {
       "label": "Pre-tax Income (fallback when no Operating Income -- not exactly EBIT, interest is mixed in)",
       "triedTags": [
@@ -317,6 +396,15 @@
         "filed": "2026-10-30",
         "accn": "0000008670-26-000044",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/"
+      },
+      "ttm": {
+        "value": 5877700000,
+        "periodEnd": "2026-09-30",
+        "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+        "fiscalYear": 5730300000,
+        "yearToDate": 1454900000,
+        "yearToDatePriorYear": 1307500000,
+        "basis": "fiscal year to 2026-06-30 + year-to-date - same period a year earlier (both in the newest 10-Q)"
       }
     },
     "InterestExpenseFallback": {
@@ -349,6 +437,15 @@
         "filed": "2026-10-30",
         "accn": "0000008670-26-000044",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/"
+      },
+      "ttm": {
+        "value": 472000000,
+        "periodEnd": "2026-09-30",
+        "tag": "InterestExpense",
+        "fiscalYear": 459300000,
+        "yearToDate": 148100000,
+        "yearToDatePriorYear": 135400000,
+        "basis": "fiscal year to 2026-06-30 + year-to-date - same period a year earlier (both in the newest 10-Q)"
       }
     }
   }

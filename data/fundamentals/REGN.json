@@ -3,8 +3,22 @@
   "cik": 872589,
   "entityName": "REGENERON PHARMACEUTICALS, INC.",
   "extractedDate": "2026-12-31",
+  "generatedDate": "2027-01-01",
+  "newestFiling": {
+    "form": "10-Q",
+    "filed": "2026-10-30",
+    "accn": "0000872589-26-000034"
+  },
   "sourceRawFile": "raw/regn/cf_REGN.json",
-  "sourceNote": "SEC EDGAR companyfacts API (data.sec.gov/api/xbrl/companyfacts) -- extracted once per filing per WP-T3 part 2. Tag selected by newest end date per form/period (not the first tag found) and filtered by period length (annual 330-380 days, quarterly 80-100 days) per Fix from Checkpoint E items 7-9.",
+  "sourceNote": "SEC EDGAR companyfacts API (data.sec.gov/api/xbrl/companyfacts) -- extracted once per filing per WP-T3 part 2. Tag selected by newest end date per form/period (not the first tag found) and filtered by period length (annual 330-380 days, quarterly 80-100 days) per Fix from Checkpoint E items 7-9. Since 2027-01-01: `extractedDate` is the day the raw file was downloaded; read `warnings` first; stale* fields are old periods, never current; `ttm` and `derived` values are computed from the filings named in the same entry.",
+  "latestPeriods": {
+    "annual": "2025-12-31",
+    "quarterly": "2026-09-30"
+  },
+  "warnings": [
+    "CommonStockSharesOutstanding: staleAnnual -- tag EntityCommonStockSharesOutstanding was last used for 2012-02-10, the company has since filed 2025-12-31. Find this number in the newest filing.",
+    "CommonStockSharesOutstanding: staleQuarterly -- tag EntityCommonStockSharesOutstanding was last used for 2012-07-13, the company has since filed 2026-09-30. Find this number in the newest filing."
+  ],
   "concepts": {
     "Revenues": {
       "label": "Revenue",
@@ -36,6 +50,15 @@
         "filed": "2026-10-30",
         "accn": "0000872589-26-000034",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/"
+      },
+      "ttm": {
+        "value": 16896200000,
+        "periodEnd": "2026-09-30",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "fiscalYear": 14342900000,
+        "yearToDate": 13011900000,
+        "yearToDatePriorYear": 10458600000,
+        "basis": "fiscal year to 2025-12-31 + year-to-date - same period a year earlier (both in the newest 10-Q)"
       }
     },
     "OperatingIncomeLoss": {
@@ -67,6 +90,15 @@
         "filed": "2026-10-30",
         "accn": "0000872589-26-000034",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/"
+      },
+      "ttm": {
+        "value": 4864500000,
+        "periodEnd": "2026-09-30",
+        "tag": "OperatingIncomeLoss",
+        "fiscalYear": 3577900000,
+        "yearToDate": 3984600000,
+        "yearToDatePriorYear": 2698000000,
+        "basis": "fiscal year to 2025-12-31 + year-to-date - same period a year earlier (both in the newest 10-Q)"
       }
     },
     "NetIncomeLoss": {
@@ -98,6 +130,15 @@
         "filed": "2026-10-30",
         "accn": "0000872589-26-000034",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/"
+      },
+      "ttm": {
+        "value": 4817400000,
+        "periodEnd": "2026-09-30",
+        "tag": "NetIncomeLoss",
+        "fiscalYear": 4504900000,
+        "yearToDate": 3972800000,
+        "yearToDatePriorYear": 3660300000,
+        "basis": "fiscal year to 2025-12-31 + year-to-date - same period a year earlier (both in the newest 10-Q)"
       }
     },
     "Capex": {
@@ -135,15 +176,25 @@
       },
       "tagUsedQuarterly": "PaymentsToAcquireProductiveAssets",
       "quarterly": {
-        "value": 230600000,
-        "periodEnd": "2026-03-31",
-        "periodStart": "2026-01-01",
+        "value": 300200000,
+        "periodEnd": "2026-09-30",
+        "periodStart": "2026-06-30",
         "fiscalYear": 2026,
-        "fiscalPeriod": "Q1",
+        "fiscalPeriod": "Q3",
         "form": "10-Q",
-        "filed": "2026-04-29",
-        "accn": "0000872589-26-000016",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000016/"
+        "filed": "2026-10-30",
+        "accn": "0000872589-26-000034",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/",
+        "derived": "year-to-date 771000000 (2026-01-01 to 2026-09-30) minus 470800000 (to 2026-06-30)"
+      },
+      "ttm": {
+        "value": 1019700000,
+        "periodEnd": "2026-09-30",
+        "tag": "PaymentsToAcquireProductiveAssets",
+        "fiscalYear": 898400000,
+        "yearToDate": 771000000,
+        "yearToDatePriorYear": 649700000,
+        "basis": "fiscal year to 2025-12-31 + year-to-date - same period a year earlier (both in the newest 10-Q)"
       }
     },
     "CapexSoftwareDev": {
@@ -174,15 +225,25 @@
       },
       "tagUsedQuarterly": "DepreciationDepletionAndAmortization",
       "quarterly": {
-        "value": 123200000,
-        "periodEnd": "2026-03-31",
-        "periodStart": "2026-01-01",
+        "value": 121000000,
+        "periodEnd": "2026-09-30",
+        "periodStart": "2026-06-30",
         "fiscalYear": 2026,
-        "fiscalPeriod": "Q1",
+        "fiscalPeriod": "Q3",
         "form": "10-Q",
-        "filed": "2026-04-29",
-        "accn": "0000872589-26-000016",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000016/"
+        "filed": "2026-10-30",
+        "accn": "0000872589-26-000034",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/",
+        "derived": "year-to-date 367900000 (2026-01-01 to 2026-09-30) minus 246900000 (to 2026-06-30)"
+      },
+      "ttm": {
+        "value": 512900000,
+        "periodEnd": "2026-09-30",
+        "tag": "DepreciationDepletionAndAmortization",
+        "fiscalYear": 543700000,
+        "yearToDate": 367900000,
+        "yearToDatePriorYear": 398700000,
+        "basis": "fiscal year to 2025-12-31 + year-to-date - same period a year earlier (both in the newest 10-Q)"
       }
     },
     "CashAndCashEquivalentsAtCarryingValue": {
@@ -281,34 +342,54 @@
     },
     "CommonStockSharesOutstanding": {
       "label": "Shares Outstanding (dei)",
+      "status": "STALE",
       "triedTags": [
         "CommonStockSharesOutstanding",
         "EntityCommonStockSharesOutstanding"
       ],
-      "tagUsedAnnual": "EntityCommonStockSharesOutstanding",
-      "unit": "shares",
-      "annual": {
+      "staleAnnual": {
         "value": 91779465,
         "periodEnd": "2012-02-10",
-        "periodStart": null,
-        "fiscalYear": 2011,
-        "fiscalPeriod": "FY",
-        "form": "10-K",
-        "filed": "2012-02-21",
-        "accn": "0001206774-12-000709",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/872589/000120677412000709/"
+        "tag": "EntityCommonStockSharesOutstanding",
+        "note": "OLD PERIOD -- do not use as current"
       },
-      "tagUsedQuarterly": "EntityCommonStockSharesOutstanding",
-      "quarterly": {
+      "staleQuarterly": {
         "value": 93955110,
         "periodEnd": "2012-07-13",
-        "periodStart": null,
-        "fiscalYear": 2012,
-        "fiscalPeriod": "Q2",
+        "tag": "EntityCommonStockSharesOutstanding",
+        "note": "OLD PERIOD -- do not use as current"
+      }
+    },
+    "SharesDilutedWeighted": {
+      "label": "Diluted Shares (weighted average of the period)",
+      "triedTags": [
+        "WeightedAverageNumberOfDilutedSharesOutstanding",
+        "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"
+      ],
+      "tagUsedAnnual": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "unit": "shares",
+      "annual": {
+        "value": 108600000,
+        "periodEnd": "2025-12-31",
+        "periodStart": "2025-01-01",
+        "fiscalYear": 2025,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-02-04",
+        "accn": "0000872589-26-000008",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000008/"
+      },
+      "tagUsedQuarterly": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "quarterly": {
+        "value": 105600000,
+        "periodEnd": "2026-09-30",
+        "periodStart": "2026-07-01",
+        "fiscalYear": 2026,
+        "fiscalPeriod": "Q3",
         "form": "10-Q",
-        "filed": "2012-07-25",
-        "accn": "0001206774-12-003062",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/872589/000120677412003062/"
+        "filed": "2026-10-30",
+        "accn": "0000872589-26-000034",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/"
       }
     }
   }
