@@ -165,7 +165,7 @@
     .ov-feed { list-style: none; margin: .5rem 0 0; padding: 0; }
     .ov-feed li { display: flex; gap: .75rem; padding: .6rem 0; border-bottom: 1px solid var(--border); font-size: .85rem; min-width: 0; overflow-wrap: anywhere; }
     .ov-feed li:last-child { border-bottom: 0; }
-    .ov-feed .ov-when { color: var(--text-3); font-size: .72rem; width: 46px; flex: none; font-family: 'JetBrains Mono',monospace; }
+    .ov-feed .ov-when { color: var(--text-3); font-size: .72rem; width: 46px; flex: none; font-family: 'JetBrains Mono',monospace; white-space:nowrap; }
     .ov-buyzone-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .55rem 0; border-bottom: 1px solid var(--border); font-size: .85rem; min-width: 0; }
     .ov-buyzone-row:last-child { border-bottom: 0; }
     .np-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem .75rem; flex-wrap: wrap; }
@@ -576,7 +576,7 @@
       .stat-grid { gap: .6rem; }
       .cycle-legend { grid-template-columns: 1fr; }
       .frm-content { padding: .85rem; border-radius: 8px; }
-      #reports-grid, #watchlist-grid { grid-template-columns: 1fr !important; }
+      #reports-grid, #watchlist-grid, #watchlist-old-grid { grid-template-columns: 1fr !important; }
     }
     /* ═══ MOBILE FIX (Opus 2026-11-30 · CIO: "หน้าจอ mobile ยังแสดงผลแปลกๆ") ═══
        ต้นเหตุหลัก: ที่ ≤768px .card ได้ overflow-wrap:anywhere ตารางข้างในรับค่าไปด้วย ตารางเลยบีบทุกคอลัมน์เหลือ 1 ตัวอักษร
@@ -952,6 +952,10 @@
     <h1 class="page-title">Watchlist <span class="script">— awaiting entry</span></h1>
   </div>
   <div id="watchlist-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;"></div>
+  <details id="watchlist-old" style="margin-top:1.5rem;">
+    <summary id="watchlist-old-label" style="cursor:pointer;color:#B8A88A;font-size:.82rem;"></summary>
+    <div id="watchlist-old-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-top:1rem;"></div>
+  </details>
 </div>
 
 <!-- ══════════════════════════════════════════ -->
@@ -964,7 +968,7 @@
       <h1 class="page-title">Simulated <span class="script">Trading</span></h1>
       <div class="page-sub">Managed by Max · Starting Capital $10,000 (Simulated)</div>
     </div>
-    <div style="font-size:.72rem;color:#8C7F63;"><span class="port-upd" id="port-upd">Updated: <span id="port-updated"></span></span> <button class="port-upd-more" onclick="togglePortUpd(this)">อ่านเพิ่ม</button></div>
+    <div style="font-size:.72rem;color:#8C7F63;"><span class="port-upd" id="port-upd">Updated: <span id="port-updated"></span></span> <button class="port-upd-more" onclick="togglePortUpd(this)">อ่านเพิ่ม</button><div style="margin-top:.2rem;">ราคาปิดตลาดสหรัฐฯ · อัปเดตเช้าวันอังคาร–เสาร์ · วันที่ตลาดปิด ตัวเลขจะไม่ขยับ</div></div>
   </div>
 
   <!-- SUMMARY STAT CARDS -->
@@ -2197,7 +2201,7 @@ function buildReportsStats() {
     { label: 'HOLD/WAIT', value: (SUMMARY.byRating.HOLD + SUMMARY.byRating.WAIT), sub: 'recommendations', color: '#E0A040' },
     { label: 'AVOID', value: SUMMARY.byRating.AVOID, sub: 'recommendations', color: '#E2725A' },
     { label: 'Avg Conviction', value: SUMMARY.avgConviction + '/10', sub: 'team average', color: convColor(parseFloat(SUMMARY.avgConviction)) },
-    { label: 'Watchlist', value: (typeof PORTFOLIO !== 'undefined' && PORTFOLIO.watchlist) ? PORTFOLIO.watchlist.length : 0, sub: 'awaiting entry', color: '#E0824E' },
+    { label: 'Watchlist', value: (typeof NEXT_PLAN !== 'undefined' && NEXT_PLAN.buys) ? NEXT_PLAN.buys.length : 0, sub: 'awaiting entry', color: '#E0824E' },
   ];
   grid.innerHTML = stats.map(s => `
     <div class="stat-card">
@@ -2342,7 +2346,7 @@ function buildOverviewTable() {
       <td style="color:#B8A88A;font-size:.78rem;">${r.sector.split('/')[0]}</td>
       <td style="font-family:'JetBrains Mono','Prompt',sans-serif;">$${r.price.toFixed(2)}</td>
       <td style="font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;">$${r.blendedFV.toFixed(2)}</td>
-      <td class="${deltaClass(gap)}" style="font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;">${fmtPct(gap)}%</td>
+      <td class="${deltaClass(gap)}" style="font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;">${fmtPct(gap)}</td>
       <td><span class="badge badge-${rec}" title="${escapeHTML(r.recommendation)}">${rec}</span></td>
       <td>
         <div style="display:flex;align-items:center;gap:6px;">
@@ -2664,24 +2668,32 @@ function syncStockTabCounts() {
   });
 }
 
-// WP-DB2: Team Activity feed — real data only (performanceHistory notes, latest regime call),
-// no internal codes (rule 3). No script generates a dedicated activity log yet (WP-DB1 §5 asked
-// for one eventually) so this reads the same files the rest of Overview already reads.
+// WP-DB2: Team Activity feed — real data only, no internal codes (rule 3).
+// แก้ 2027-01-01 (CIO ทักว่าเว็บดูไม่อัปเดต): เดิมอ่านแค่ regime กับรอบอัปเดตราคา งานวิเคราะห์และการซื้อขาย
+// จึงไม่เคยขึ้น — ตอนนี้รวม REPORTS + tradeLog + regime + รอบอัปเดตราคาล่าสุด เรียงวันใหม่ก่อน
+function thaiDay(d, withYear) {
+  const [y, m, dd] = String(d || '').slice(0, 10).split('-');
+  const mon = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][m - 1];
+  return mon ? `${+dd} ${mon}${withYear ? ' ' + y : ''}` : '—';
+}
 function teamActivityItems() {
   const items = [];
-  if (typeof MACRO_REGIME_HISTORY !== 'undefined' && MACRO_REGIME_HISTORY.length > 0) {
-    const latest = MACRO_REGIME_HISTORY[MACRO_REGIME_HISTORY.length - 1];
-    items.push({ when: (latest.date || '').slice(5) || '—', text: `Atlas ประกาศ regime: ${latest.regime}` });
+  const add = (date, rank, text) => { if (/^\d{4}-\d{2}-\d{2}/.test(date || '')) items.push({ date: date.slice(0, 10), rank, text }); };
+  const usd = v => '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  if (typeof PORTFOLIO !== 'undefined') {
+    (PORTFOLIO.tradeLog || []).forEach(t => add(t.date, 0, `Max ${t.action === 'BUY' ? 'ซื้อ' : 'ขาย'} ${t.ticker} ${t.shares} หุ้น ที่ ${usd(t.price)}`));
+    const mark = (PORTFOLIO.performanceHistory || [])[0];
+    if (mark) add(mark.date, 3, 'Max อัปเดตราคาพอร์ตตามราคาปิดตลาดสหรัฐฯ');
   }
-  if (typeof PORTFOLIO !== 'undefined' && Array.isArray(PORTFOLIO.performanceHistory)) {
-    PORTFOLIO.performanceHistory.slice(0, 4).forEach(h => {
-      let note = (h.note || '').replace(/Portfolio Review Mode 3\s*[-–—]*\s*/i, '');
-      note = note.split(/\. /)[0];
-      if (note.length > 100) note = note.slice(0, 99) + '…';
-      items.push({ when: (h.date || '').slice(5) || '—', text: `Max อัปเดตราคาพอร์ต — ${note}` });
-    });
+  if (typeof REPORTS !== 'undefined') REPORTS.forEach(r => add(r.date, 1, r.fvScope === 'emma'
+    ? `Emma ประเมินมูลค่า ${r.ticker} เบื้องต้นได้ ${usd(r.blendedFV)} ต่อหุ้น`
+    : `ทีมวิเคราะห์ ${r.ticker} ประเมินมูลค่าได้ ${usd(r.blendedFV)} ต่อหุ้น`));
+  if (typeof MACRO_REGIME_HISTORY !== 'undefined' && MACRO_REGIME_HISTORY.length) {
+    const latest = MACRO_REGIME_HISTORY.slice().sort((x, y) => y.date.localeCompare(x.date))[0];
+    add(latest.date, 2, `Atlas ประกาศภาวะตลาด: ${latest.regime}`);
   }
-  return items.slice(0, 5);
+  return items.sort((x, y) => y.date.localeCompare(x.date) || x.rank - y.rank).slice(0, 6)
+    .map(i => ({ when: thaiDay(i.date), text: i.text }));
 }
 function buildTeamActivity() {
   const el = document.getElementById('ov-team-activity');
@@ -3239,7 +3251,7 @@ function buildReports() {
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.75rem;">
         <div><div style="font-size:.7rem;color:#B8A88A;">Price</div><div style="font-weight:600;font-size:.9rem;font-family:'JetBrains Mono','Prompt',sans-serif;">$${r.price.toFixed(2)}</div></div>
         <div><div style="font-size:.7rem;color:#B8A88A;">${fvLabel(r)}</div><div style="font-weight:600;font-size:.9rem;font-family:'JetBrains Mono','Prompt',sans-serif;" class="${deltaClass(gap)}">$${r.blendedFV.toFixed(2)}</div></div>
-        <div><div style="font-size:.7rem;color:#B8A88A;">Gap</div><div style="font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;" class="${deltaClass(gap)}">${fmtPct(gap)}%</div></div>
+        <div><div style="font-size:.7rem;color:#B8A88A;">Gap</div><div style="font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;" class="${deltaClass(gap)}">${fmtPct(gap)}</div></div>
         <div><div style="font-size:.7rem;color:#B8A88A;">Entry Zone</div><div style="font-weight:600;color:#E0824E;font-size:.82rem;font-family:'JetBrains Mono','Prompt',sans-serif;">${r.entryZone}</div></div>
       </div>
 
@@ -3299,7 +3311,7 @@ function buildTrack() {
       <td style="font-weight:700;color:#E0824E;">${r.ticker}</td>
       <td style="font-family:'JetBrains Mono','Prompt',sans-serif;">$${r.price.toFixed(2)}</td>
       <td style="font-family:'JetBrains Mono','Prompt',sans-serif;">$${r.blendedFV.toFixed(2)}</td>
-      <td class="${deltaClass(gap)}" style="font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;">${fmtPct(gap)}%</td>
+      <td class="${deltaClass(gap)}" style="font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;">${fmtPct(gap)}</td>
       <td><span class="badge badge-${r.recommendation}">${r.recommendation}</span></td>
       <td style="color:${convColor(r.convictionAvg)};font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;">${r.convictionAvg}/10</td>
       <td style="color:#E2725A;font-family:'JetBrains Mono','Prompt',sans-serif;">${r.stopLoss != null ? '$' + r.stopLoss.toFixed(2) : '—'}</td>
@@ -3312,12 +3324,33 @@ function buildTrack() {
 function buildWatchlist() {
   const watchlist = (typeof PORTFOLIO !== 'undefined' && PORTFOLIO.watchlist && PORTFOLIO.watchlist.length > 0)
     ? PORTFOLIO.watchlist : [];
-  const grid = document.getElementById('watchlist-grid');
-  if (watchlist.length === 0) {
-    grid.innerHTML = `<div class="port-empty"><div class="icon">👀</div><div class="title">Watchlist Empty</div><div class="sub">Max will update after new analysis</div></div>`;
-    return;
-  }
-  grid.innerHTML = watchlist.map(w => {
+  // แก้ 2027-01-01: ตัวที่ทีมรอซื้อจริงอยู่ใน NEXT_PLAN.buys (ราคาล่าสุดจาก watchPrices.js) จึงขึ้นก่อน
+  // การ์ดเก่าใน PORTFOLIO.watchlist ตัวเลขค้างตั้งแต่ พ.ค.–ส.ค. 2026 ยังเก็บครบ แต่พับไว้จนกว่าจะทบทวน
+  const buys = (typeof NEXT_PLAN !== 'undefined' && NEXT_PLAN.buys) ? NEXT_PLAN.buys : [];
+  const cell = (label, value, color) => `<div style="text-align:center;background:#332C24;border:1px solid #4A4032;border-radius:5px;padding:.3rem .2rem;">
+          <div style="font-size:.63rem;color:#B8A88A;margin-bottom:.1rem;">${label}</div>
+          <div style="font-size:.8rem;font-weight:700;color:${color};">${value}</div>
+        </div>`;
+  document.getElementById('watchlist-grid').innerHTML = buys.length ? buys.map(b => {
+    const r = (typeof REPORTS !== 'undefined') ? REPORTS.find(x => x.ticker === b.ticker) : null;
+    const w = getWatchPrice(b.ticker);
+    return `<div class="card"${r ? ` style="cursor:pointer;" onclick="openDetail('${b.ticker}')"` : ''}>
+      <div style="font-size:1.2rem;font-weight:700;color:#E0824E;">${escapeHTML(b.ticker)}</div>
+      <div style="font-size:.78rem;color:#B8A88A;margin-bottom:.6rem;">${r ? escapeHTML(r.company) : ''}</div>
+      <div style="background:#332C24;border-radius:8px;padding:.6rem;margin-bottom:.6rem;font-size:.95rem;font-weight:700;color:#E0824E;">🎯 ${escapeHTML(b.zone)}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.35rem;margin-bottom:.6rem;">
+        ${cell(w ? `ราคาปิด ${thaiDay(w.date)}` : 'ราคาล่าสุด', w ? '$' + w.close.toFixed(2) : 'ไม่มี', '#F0E6D2')}
+        ${r ? cell(`${fvLabel(r)} · ${thaiDay(r.date, true)}`, '$' + r.blendedFV.toFixed(2), '#E0824E') : ''}
+      </div>
+      <div style="font-size:.74rem;color:#B8A88A;line-height:1.6;">${escapeHTML(b.blocker)}</div>
+    </div>`;
+  }).join('') : `<div class="port-empty"><div class="icon">👀</div><div class="title">Watchlist Empty</div><div class="sub">ยังไม่มีตัวที่ทีมรอซื้อ</div></div>`;
+
+  const oldBox = document.getElementById('watchlist-old');
+  if (watchlist.length === 0) { oldBox.style.display = 'none'; return; }
+  const days = watchlist.map(w => w.priceUpdated).filter(Boolean).sort();
+  document.getElementById('watchlist-old-label').textContent = `รายชื่อเก่า ${watchlist.length} ตัว · ตัวเลขค้างอยู่ที่ ${thaiDay(days[0], true)} ถึง ${thaiDay(days[days.length - 1], true)} ยังไม่ได้ทบทวน (กดเพื่อดู)`;
+  document.getElementById('watchlist-old-grid').innerHTML = watchlist.map(w => {
     const isAlert = (w.status || '').includes('ALERT');
     const isPending = (w.rating || '').includes('Pending');
     const convDisplay = w.conviction != null ? w.conviction.toFixed(1) : null;
@@ -3555,7 +3588,7 @@ function buildPortfolio() {
       const stopPct = (((pos.currentPrice - pos.stopLoss) / pos.currentPrice) * 100).toFixed(1);
       return `<tr onclick="openDetail('${pos.ticker}')" style="cursor:pointer;">
         <td style="font-weight:700;color:#E0824E;">${pos.ticker}</td>
-        <td style="color:#C7B99C;font-size:.8rem;">${pos.company}</td>
+        <td style="color:#C7B99C;font-size:.8rem;">${pos.company}${pendingOrderTag(pos.ticker)}</td>
         <td style="color:#B8A88A;font-size:.8rem;">${posOpenDate(pos, P)}</td>
         <td style="text-align:right;font-family:'JetBrains Mono','Prompt',sans-serif;">$${pos.entryPrice.toFixed(2)}</td>
         <td style="text-align:right;font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;">$${pos.currentPrice.toFixed(2)}</td>
@@ -3575,6 +3608,16 @@ function buildPortfolio() {
     }).join('') + '</tbody>';
   }
 
+}
+
+// ออเดอร์ที่ CIO อนุมัติแล้วแต่รอราคาปิด (NEXT_PLAN.decisions[].pending) — ป้ายหายเองเมื่องาน
+// fillActionId ใน portfolio/actions.json ถูกปิด ไม่ต้องลบมือ
+function pendingOrderTag(ticker) {
+  if (typeof NEXT_PLAN === 'undefined' || typeof ACTIONS_DATA === 'undefined') return '';
+  const d = (NEXT_PLAN.decisions || []).find(x => x.ticker === ticker && x.pending && x.fillActionId);
+  const a = d && (ACTIONS_DATA.items || []).find(i => i.id === d.fillActionId);
+  return a && a.status === 'open'
+    ? `<div style="font-size:.7rem;color:#E0A040;margin-top:.25rem;line-height:1.4;">${escapeHTML(d.pending)}</div>` : '';
 }
 
 function buildTradeLog() {
@@ -4250,12 +4293,20 @@ function buildCrashPlaybook() {
   const money = v => '$' + Number(v).toLocaleString('en-US', { maximumFractionDigits: 0 });
   const deployable = floorPct => sum ? Math.max(0, sum.currentCash - sum.totalValue * floorPct / 100) : null;
   const riskOnDeploy = deployable(10);
+  // regime + ระยะจากจุดสูงสุด คำนวณสดทุกครั้ง (แก้ 2027-01-01: เดิมพิมพ์ค่าของ 27 ต.ค. 2026 ค้างไว้)
+  const lastRegime = (typeof MACRO_REGIME_HISTORY !== 'undefined' && MACRO_REGIME_HISTORY.length)
+    ? MACRO_REGIME_HISTORY.slice().sort((x, y) => y.date.localeCompare(x.date))[0] : null;
+  const fromHigh = (sum && sum.sp500Current && cp.referenceHigh) ? (sum.sp500Current / cp.referenceHigh.value - 1) * 100 : null;
+  const regimeLine = (lastRegime ? `ภาวะตลาดล่าสุด: ${lastRegime.regime} (${thaiDay(lastRegime.date, true)})` : 'ยังไม่มีบันทึกภาวะตลาด ให้ถือว่าเป็นโหมดระวัง')
+    + (fromHigh == null ? '' : fromHigh < 0
+      ? ` · S&P 500 ต่ำกว่าจุดสูงสุดเดิม ${Math.abs(fromHigh).toFixed(1)}% (ระดับ 1 เริ่มที่ 10%)`
+      : ' · S&P 500 อยู่ที่หรือเหนือจุดสูงสุดเดิม');
 
   // ── Summary stat grid (cash ดึงสดจาก PORTFOLIO.summary) ──
   document.getElementById('crash-stat-grid').innerHTML = [
     { label: 'Cash ตอนนี้', value: sum ? money(sum.currentCash) : '—', sub: sum ? `${sum.cashPct}% ของพอร์ต ${money(sum.totalValue)}` : 'portfolio.js ไม่โหลด', color: '#E0824E' },
     { label: 'Deploy ได้ (RISK-ON floor 10%)', value: riskOnDeploy !== null ? money(riskOnDeploy) : '—', sub: 'cash เหนือ floor — เพดาน ไม่ใช่เป้า', color: '#6FCB78' },
-    { label: 'Regime record', value: 'RISK-ON 3/4', sub: '2026-10-27 · ต้อง re-call ก่อนใช้', color: '#E0A040' },
+    { label: 'Regime record', value: !lastRegime ? '—' : lastRegime.regime === 'RISK-ON' ? 'Risk-on' : lastRegime.regime === 'RISK-OFF' ? 'Risk-off' : 'Caution', sub: lastRegime ? thaiDay(lastRegime.date, true) : 'ยังไม่มีบันทึก', color: '#E0A040' },
     { label: 'พร้อม deploy ตอนนี้', value: cp.readyToDeploy, sub: 'ชื่อที่ผ่าน VS2 pipeline + Morgan PASS', color: '#E2725A' },
   ].map(s => `
     <div class="stat-card">
@@ -4273,7 +4324,7 @@ function buildCrashPlaybook() {
   const warning = `
     <div class="thesis-card health-WATCH">
       <div class="thesis-card-header"><span class="thesis-ticker">ก่อนใช้ playbook</span><span class="thesis-health-badge thesis-health-WATCH">Regime check</span></div>
-      <div class="thesis-verdict">${cp.regimeWarning}</div>
+      <div class="thesis-verdict">${regimeLine}</div>
       <div class="thesis-catalyst-box"><b>สถานะ:</b> ${cp.readyNote}</div>
     </div>`;
 
@@ -4345,7 +4396,7 @@ function buildCrashPlaybook() {
       ${list(cp.guardrails)}
       ${cp.openDecision ? `<div class="thesis-catalyst-box"><b>Open Decision (CIO):</b> ${cp.openDecision}</div>` : ''}
       ${(cp.resolvedDecisions || []).map(d => `<div class="thesis-catalyst-box"><b>${d.id} — RESOLVED (${d.date}):</b> ${d.decision}</div>`).join('')}
-      <div class="thesis-meta-row"><span>As of: ${cp.asOf}</span><span>Updated: ${CRASH_PLAYBOOK_LAST_UPDATED}</span><span>Regime: ${cp.regimeRecord}</span></div>
+      <div class="thesis-meta-row"><span>As of: ${cp.asOf}</span><span>Updated: ${CRASH_PLAYBOOK_LAST_UPDATED}</span><span>Regime: ${lastRegime ? lastRegime.regime + ' (' + lastRegime.date + ')' : '—'}</span></div>
     </div>`;
 
   document.getElementById('crash-playbook-body').innerHTML =
@@ -4473,7 +4524,7 @@ function buildMethodology() {
 
   const PHILOSOPHY = [
     ['กลยุทธ์', 'Aggressive Growth — เน้นหุ้นเติบโตสูง ยอมรับความผันผวนได้มากกว่าพอร์ตทั่วไป'],
-    ['ระยะเวลาลงทุน', '3–5 ปี — ไม่ใช่ trading รายวัน ตัดสินใจบนพื้นฐานระยะยาว'],
+    ['ระยะเวลาลงทุน', '5 ปีขึ้นไป — ไม่ใช่ trading รายวัน ตัดสินใจบนพื้นฐานระยะยาว'],
     ['ตลาด', 'หุ้นสหรัฐฯ (NYSE / NASDAQ) เท่านั้น'],
     ['ดัชนีอ้างอิง', 'S&P 500 — ทุกผลตอบแทนต้องเทียบกับดัชนีนี้เสมอ'],
   ];
@@ -4496,14 +4547,14 @@ function buildMethodology() {
   ];
 
   const BUCKETS = [
-    ['Value (~40% ของพอร์ต)', 'DCF + Margin of Safety + Economic Moat', 'MOS ≥ 15% และ Conviction ≥ 7.0 → ลงทุนได้', 'บริษัทโตเต็มที่แล้ว กระแสเงินสดเป็นบวกสม่ำเสมอ'],
-    ['Growth (~60% ของพอร์ต)', 'EV/Revenue + อัตราเติบโตรายได้', 'Conviction ≥ 6.5 + รายได้โต >20% + ผ่านเกณฑ์ Growth MOS', 'ธุรกิจ AI, เทคโนโลยี, thematic play ที่กำลังโต'],
+    ['Value (~40% ของพอร์ต)', 'DCF + Margin of Safety + Economic Moat', 'MOS ≥ 15% แล้วซื้อตาม Conviction: 7.0 ขึ้นไป = เต็มขนาด · 6.0–6.9 = ครึ่งหนึ่ง · 5.0–5.9 = 1% ของพอร์ต · ต่ำกว่า 5.0 = ไม่ซื้อ', 'บริษัทโตเต็มที่แล้ว กระแสเงินสดเป็นบวกสม่ำเสมอ'],
+    ['Growth (~60% ของพอร์ต)', 'EV/Revenue + อัตราเติบโตรายได้', 'รายได้โต >20% + ผ่านเกณฑ์ Growth MOS แล้วซื้อตาม Conviction: 6.5 ขึ้นไป = เต็มขนาด · 5.5–6.4 = ครึ่งหนึ่ง · 4.5–5.4 = 1% ของพอร์ต · ต่ำกว่า 4.5 = ไม่ซื้อ', 'ธุรกิจ AI, เทคโนโลยี, thematic play ที่กำลังโต'],
   ];
 
   const REGIME_TABLE = [
     ['RISK-ON', '10%', '1.0x (ปกติ)', 'ใช้งานได้ปกติ'],
-    ['TRANSITIONAL-CAUTIOUS', '25%', '0.75x (ลดขนาด)', 'ระงับ — ห้ามเปิดสถานะใหม่'],
-    ['RISK-OFF', '35%', '0.5x (ลดขนาดมาก)', 'ระงับ + ห้ามเปิดสถานะใหม่'],
+    ['TRANSITIONAL-CAUTIOUS', '25%', '0.75x (ลดขนาด)', 'ระงับ — เปิดหุ้นใหม่ได้ตัวละ 1% (3% เฉพาะ 3 อันดับแรกของ Crash Playbook)'],
+    ['RISK-OFF', '35%', '0.5x (ลดขนาดมาก)', 'ระงับ — เปิดหุ้นใหม่ได้ตัวละ 1% (3% เฉพาะ 3 อันดับแรกของ Crash Playbook)'],
   ];
 
   const REGIME_INDICATORS = [
@@ -4593,15 +4644,15 @@ function buildMethodology() {
   ];
 
   const VS2_LAYERS = [
-    ['ชั้น 1 — กฎพื้นฐาน (ทุกหุ้น)', 'WACC ชุดเดียวทั้งทีมและเทียบกับแหล่งภายนอก · บวกเงินลงทุนในบริษัทอื่น (เช่นหุ้น Anthropic ของ AMZN) · DCF มีช่วงชะลอการเติบโต ไม่กระโดด · หนี้/lease/จำนวนหุ้นชุดเดียว'],
+    ['ชั้น 1 — กฎพื้นฐาน (ทุกหุ้น)', 'WACC ชุดเดียวทั้งทีมและเทียบกับแหล่งภายนอก · บวกเงินลงทุนในบริษัทอื่น (เช่นหุ้น Anthropic ของ AMZN) · DCF มีช่วงชะลอการเติบโต ไม่กระโดด · หนี้/lease/จำนวนหุ้นชุดเดียว · คิดลดกลางปีเหมือนกันทั้งสามคน · การเติบโตต้องมีเงินลงทุนรองรับ'],
     ['มูลค่าปีที่ 5', 'ทุกหุ้นแสดง FV วันนี้ + FV อีก 5 ปี + ผลตอบแทนคาดต่อปีถ้าซื้อวันนี้ เทียบ S&P 500 — เพราะกองทุนถือ 5 ปีขึ้นไป'],
-    ['ชั้น 2 — สูตรหุ้นลงทุนหนัก (ทดลองถึง 31 ธ.ค. 2026)', 'ใช้เมื่อมูลค่ากว่า 70% มาจากปีท้ายๆ → ผสม DCF กับ multiples'],
+    ['ชั้น 2 — สูตรหุ้นลงทุนหนัก (ทดลองถึง 30 มิ.ย. 2027)', 'ใช้เมื่อมูลค่ากว่า 70% มาจากปีท้ายๆ → ผสม DCF กับ multiples'],
     ['ชั้น 3 — กฎเฉพาะกลุ่ม AI/Infra', 'MOS ≥25%, เข้าซื้อครั้งแรก ≤4%'],
   ];
 
   const QA_GATES = [
     ['Data Integrity', 'ราคาหุ้น/ตัวเลขการเงิน ตรงกันจาก ≥2 แหล่ง, คำนวณถูกต้อง (market cap = shares × price ±10%), ไม่มีข้อมูลเก่าเกิน 30 วันโดยไม่แจ้ง'],
-    ['Rule Compliance', 'คำแนะนำ (ซื้อ/ถือ/หลีกเลี่ยง) ตรงตามเกณฑ์ MOS และ Conviction ที่กำหนดไว้ล่วงหน้า, ขนาดสถานะไม่เกิน 10% ไม่ต่ำกว่า 3%, stop loss อยู่ในกรอบ -20%'],
+    ['Rule Compliance', 'คำแนะนำ (ซื้อ/ถือ/หลีกเลี่ยง) ตรงตามเกณฑ์ MOS และ Conviction ที่กำหนดไว้ล่วงหน้า, ขนาดสถานะไม่เกิน 10% ไม่ต่ำกว่า 3% (ยกเว้นสถานะ 1% ตามกฎ), stop loss อยู่ในกรอบ -20%'],
     ['Source Annotation', 'ทุกตัวเลขในรายงานต้องมี URL หรือแหล่งอ้างอิงกำกับ ห้ามมีตัวเลขลอยๆ ที่ไม่รู้ที่มา ห้ามใช้คำว่า "ประมาณ" โดยไม่ระบุช่วงตัวเลข'],
   ];
 

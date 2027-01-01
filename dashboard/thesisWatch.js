@@ -4,7 +4,7 @@
 // อ้างอิง Bear Flip Triggers / Thesis Invalidation จาก reports/ ต้นฉบับของแต่ละ ticker
 // currentPrice / MOS / Conviction / Return ดึงสดจาก PORTFOLIO.positions ตอน render — ไม่ duplicate ตัวเลขไว้ที่นี่ (Single Source of Truth)
 
-const THESIS_WATCH_LAST_UPDATED = "2027-01-01"; // 1 ม.ค.: REGN วิเคราะห์เต็มทีม + ผลคำนวณปิดตาของ CRM · 31 ธ.ค.: ทบทวน REGN + NOW + CRM ด้วยข้อมูลสด
+const THESIS_WATCH_LAST_UPDATED = "2027-01-01"; // 1 ม.ค.: REGN วิเคราะห์เต็มทีม + ผลคำนวณปิดตาของ CRM + เพิ่ม ALLY ที่ตกหล่น · 31 ธ.ค.: ทบทวน REGN + NOW + CRM ด้วยข้อมูลสด
 
 const THESIS_WATCH = [
   {
@@ -67,5 +67,20 @@ const THESIS_WATCH = [
     verdict: "Full pipeline เสร็จ 2026-12-01 (ACT-0024, Morgan QA PASS 8.2/10): Blended FV $216.69 (Emma $215.72×40% + Quinn $242.56×30% + Bear $192.12×30%), MOS −13.97%, conviction เฉลี่ยลด 7.0→5.67/10. 0/5 Bear Flip, 0/5 Thesis Invalidation ยิง — เป็น sizing/valuation correction ไม่ใช่ thesis break. TRIM 50% EXECUTED 2026-12-02 (SOLD 1.2 ของ 2.4sh @ $247.66, realized +24.81%) ตาม Tiered Position Sizing (conviction 5.67 = Growth Half-tier) ไม่ใช่ full-tier เดิม",
     nextCatalyst: "Q4 FY2027 earnings — จับตา RPO trend (ชะลอ temporary หรือ structural ต่อ) และ Forma/Revit transition progress",
     lastReviewDate: "2026-12-02",
+  },
+  {
+    ticker: "ALLY",
+    healthStatus: "INTACT",
+    reportFile: "reports/ALLY_2026-11-21.md",
+    bearFlipTriggers: [
+      { trigger: "หนี้เสียสินเชื่อรถ (retail auto NCO) >2.2% 2 ไตรมาสติด", status: "NOT_FIRED", note: "Q3 2026 = 1.89%" },
+      { trigger: "เงินกองทุน CET1 ต่ำกว่า 9% จนหยุดซื้อหุ้นคืน", status: "NOT_FIRED", note: "Q3 2026 = 10.2%" },
+    ],
+    thesisInvalidation: [
+      { criteria: "ROE ต่ำกว่า 7.8% ต่อเนื่องถึง Q4 2027", status: "NOT_MET", note: "ROE 12 เดือนล่าสุด 9.90% (ณ 21 พ.ย. 2026)" },
+    ],
+    verdict: "ซื้อ 1% ของพอร์ตเมื่อ 10 ธ.ค. 2026 ที่ $36.90 หลังผลประชุม Fed ผ่านเกณฑ์ที่ Bear ตั้งไว้ครบ 4 ข้อ · มูลค่ารวม $45.51 · ตัวเลขในรายการนี้มาจากงบ Q3 2026 จะเช็คใหม่ทั้งหมดหลังงบ Q4",
+    nextCatalyst: "งบ Q4 2026 วันที่ 22 ม.ค. 2027 แล้วทีมประเมินมูลค่าใหม่ 23 ม.ค.",
+    lastReviewDate: "2026-12-10",
   },
 ];
