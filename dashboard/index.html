@@ -3439,7 +3439,9 @@ function buildPortfolio() {
   const _pu = (typeof PORTFOLIO_LAST_UPDATED !== 'undefined' && PORTFOLIO_LAST_UPDATED)
     ? String(PORTFOLIO_LAST_UPDATED) : '';
   const _puDate = (_pu.match(/^\d{4}-\d{2}-\d{2}/) || [''])[0] || '—';
-  document.getElementById('port-updated').textContent = _puDate;
+  // มีซื้อขายหลังวันที่ของราคา (พอร์ตจำลองลงที่ราคาปิดล่าสุดทันที) ให้บอกด้วย
+  const _lastTrade = (P.tradeLog || []).map(t => t.date).sort().pop() || '';
+  document.getElementById('port-updated').textContent = _puDate + (_lastTrade > _puDate ? ` · ซื้อขายล่าสุด ${_lastTrade}` : '');
   document.getElementById('port-updated').title = _pu;
 
   // ── Summary stats ──

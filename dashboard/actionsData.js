@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2027-01-01T06:41:21.327Z",
+  "generatedAt": "2027-01-01T07:26:23.474Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -6555,7 +6555,7 @@ const ACTIONS_DATA = {
       "created": "2027-01-01",
       "due": "2027-01-05",
       "daysUntilDue": 4,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": "ลงที่ราคาปิด 4 ม.ค. 2027 เสมอ แม้ลงรายการช้า",
       "evidence": "portfolio/deployment_log.md ORDER 2027-01-01 · แทนการรอตัดสินของ ACT-0467 และ ACT-0465 · ใช้ราคาปิดจาก 2 แหล่งที่ตรงกัน"

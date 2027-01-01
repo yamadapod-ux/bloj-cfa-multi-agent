@@ -4,29 +4,9 @@
 // อ้างอิง Bear Flip Triggers / Thesis Invalidation จาก reports/ ต้นฉบับของแต่ละ ticker
 // currentPrice / MOS / Conviction / Return ดึงสดจาก PORTFOLIO.positions ตอน render — ไม่ duplicate ตัวเลขไว้ที่นี่ (Single Source of Truth)
 
-const THESIS_WATCH_LAST_UPDATED = "2027-01-01"; // 1 ม.ค.: REGN วิเคราะห์เต็มทีม + ผลคำนวณปิดตาของ CRM + เพิ่ม ALLY ที่ตกหล่น · 31 ธ.ค.: ทบทวน REGN + NOW + CRM ด้วยข้อมูลสด
+const THESIS_WATCH_LAST_UPDATED = "2027-01-01"; // 1 ม.ค.: ขาย REGN หมดแล้ว (เอาออก) · CRM เหลือ 2 หุ้น + ผลคำนวณปิดตา · เพิ่ม ALLY ที่ตกหล่น · 31 ธ.ค.: ทบทวน REGN + NOW + CRM ด้วยข้อมูลสด
 
 const THESIS_WATCH = [
-  {
-    ticker: "REGN",
-    healthStatus: "WATCH",
-    reportFile: "reports/REGN_2026-06-03.md",
-    bearFlipTriggers: [
-      { trigger: "Medicare เลือก Dupixent เข้ารายการต่อรองราคายา (IRA)", status: "NOT_FIRED", note: "เข้าเกณฑ์เร็วสุดรอบประกาศ 1 ก.พ. 2029" },
-      { trigger: "Eylea revenue ลดลง >50% YoY 2 ไตรมาส", status: "NOT_FIRED", note: "Q3 2026 สหรัฐ EYLEA+HD -1% YoY · เฉพาะ 2mg -41%" },
-      { trigger: "Dupixent COPD penetration <5% ที่ 6 เดือน", status: "NOT_FIRED", note: "ประเมินไม่ได้ (ไม่มีการเปิดเผย) · ยอด Dupixent ทั่วโลก Q3 +35%" },
-      { trigger: "Sanofi ประกาศ strategic review หรือ profit warning", status: "NOT_FIRED", note: "Sanofi ปรับเป้าขึ้น และขยายพันธมิตร 1 ต.ค. 2026" },
-      { trigger: "Fianlimab และ Linvoseltamab pipeline ล้มเหลวทั้งคู่", status: "WATCH", note: "fianlimab 1L พลาด (15 พ.ค. 2026) · linvoseltamab ขายแล้ว" }
-    ],
-    thesisInvalidation: [
-      { criteria: "IRA หั่นราคา Dupixent 40%+ พร้อม pipeline หลัก 2 ตัวล้มเหลว", status: "NOT_MET", note: "ครึ่งหลังเข้าได้ถ้านับ fianlimab 1L + itepekimab · ครึ่งแรกยังไม่มีราคา IRA ก่อน 2029" },
-      { criteria: "JAK inhibitors ครองส่วนแบ่งตลาด AD 40% ภายในปี 2029", status: "NOT_MET", note: "ไม่มีสัญญาณ · ไม่มีข้อมูลส่วนแบ่งที่ยืนยันได้" },
-      { criteria: "CEO Schleifer ลาออกโดยไม่มีแผนสืบทอด", status: "NOT_MET", note: "ก.ย. 2026 ให้ PSU 10 ปีแก่ CEO/CSO" }
-    ],
-    verdict: "วิเคราะห์เต็มทีม 1 ม.ค. 2027: มูลค่ารวม $1,004 เทียบราคา $1,026.73 (MOS -2.3%) · CIO อนุมัติขายทั้งหมด 0.42 หุ้น รอลงราคาปิด 4 ม.ค. (ตัดสินเปราะ: ไม่นับ Bear = ขายครึ่ง)",
-    nextCatalyst: "ลงการขายทั้งหมดที่ราคาปิด 4 ม.ค. 2027",
-    lastReviewDate: "2027-01-01",
-  },
   {
     ticker: "CRM",
     healthStatus: "WATCH",
@@ -43,8 +23,8 @@ const THESIS_WATCH = [
       { criteria: "FCF หลุดต่ำกว่า $8B", status: "NOT_MET", note: "FCF TTM $14.4B" },
       { criteria: "Cost of debt ยืนยัน >6.35% พร้อม beta ≥1.40", status: "NOT_MET", note: "Kd 6.21% เป็นค่าสมมติ ยังไม่ verify" },
     ],
-    verdict: "CIO อนุมัติขาย 1 จาก 3 หุ้น รอลงราคาปิด 4 ม.ค. · มูลค่ารวม $153.77 เท่ากับราคา $152.95 · ความมั่นใจเฉลี่ย 5.17/10 · หลักฐานก้ำกึ่ง: ราคา ≥$153.77 หรือคิดลดสิ้นปีได้ขายหมด หนี้ไม่นับค่าเช่าได้ถือ · การคำนวณซ้ำแบบปิดตา (VS2 1.7) รันแล้ว 1 ม.ค. 2027: ฐาน DCF ของ blind $219.9 สูงกว่า Emma 30.8% (ไม่ผ่าน ±10% · ต่างหลักที่วิธีคิดเงินลงทุน) ข้อเสนอไม่เปลี่ยน",
-    nextCatalyst: "ลงการขาย 1 หุ้นที่ราคาปิด 4 ม.ค. 2027 · งบ Q4 FY27 ปลาย ก.พ. 2027 (ยังไม่ยืนยันวันจากบริษัท)",
+    verdict: "ขายแล้ว 1 จาก 3 หุ้น ที่ $152.53 (1 ม.ค. 2027) ถือต่อ 2 หุ้น · มูลค่ารวม $153.77 เท่ากับราคา $152.95 · ความมั่นใจเฉลี่ย 5.17/10 · หลักฐานก้ำกึ่ง: ราคา ≥$153.77 หรือคิดลดสิ้นปีได้ขายหมด หนี้ไม่นับค่าเช่าได้ถือ · การคำนวณซ้ำแบบปิดตา (VS2 1.7) รันแล้ว 1 ม.ค. 2027: ฐาน DCF ของ blind $219.9 สูงกว่า Emma 30.8% (ไม่ผ่าน ±10% · ต่างหลักที่วิธีคิดเงินลงทุน) ข้อเสนอไม่เปลี่ยน",
+    nextCatalyst: "งบ Q4 FY27 ปลาย ก.พ. 2027 (ยังไม่ยืนยันวันจากบริษัท)",
     lastReviewDate: "2027-01-01",
   },
   {
