@@ -120,6 +120,7 @@
     .badge-AVOID { background: #3A241E; color: #E2795F; border: 1px solid #B85B45; }
     .badge-WATCH { background: #362B18; color: #E8B454; border: 1px solid #B8863A; }
     .badge-SELL { background: #3A241E; color: #E2795F; border: 1px solid #B85B45; }
+    .badge-TRIM { background: #362B18; color: #E8B454; border: 1px solid #B8863A; }
 
     /* WP-DB2 pivot: Research Library */
     .rl-filterbar { padding: 1rem 1.25rem; margin: 1rem 0; }
@@ -231,7 +232,7 @@
 
     /* ESG SCORE */
     .esg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
-    .esg-Low { background: #6FCB78; }
+    .esg-Low, .esg-Low-Medium, .esg-Good { background: #6FCB78; }
     .esg-Medium { background: #E0A040; }
     .esg-Medium-High { background: #E0A040; }
     .esg-High { background: #E2725A; }
@@ -1474,17 +1475,35 @@ document.addEventListener('click', e => {
   if (b) renderDetailTab(b.dataset.t);
 });
 
+// มูลค่าตลาดของคู่แข่ง: หน่วยปกติใน data.js คือล้านดอลลาร์ ($M) — รายงานที่เก็บเป็นพันล้าน ($B)
+// ติดธง competitorCapUnit: 'B' ไว้ที่ตัวรายงาน คืนค่าเป็น $M เสมอ (ไม่มีข้อมูล = null)
+function competitorCapM(r, d) {
+  const v = d.marketCap;
+  if (typeof v !== 'number' || !(v > 0)) return null;
+  return r.competitorCapUnit === 'B' ? v * 1000 : v;
+}
+function fmtMarketCap(m) {
+  if (m == null) return 'ไม่มีข้อมูล';
+  if (m >= 999500) return '$' + (m / 1e6).toFixed(2) + 'T';
+  if (m >= 1000) return '$' + (m / 1000).toFixed(m >= 99950 ? 0 : 1) + 'B';
+  return '$' + Math.round(m) + 'M';
+}
+
 function initCompetitorChart(r) {
   const canvas = document.getElementById('dp-chart-competitor');
   if (!canvas) return;
   const data = r.competitorData;
   const hiIdx = data.findIndex(d => d.ticker === r.ticker);
+  // ขนาดวงเทียบกับบริษัทใหญ่สุดในกลุ่มเดียวกัน (พื้นที่วงตามมูลค่า) — ไม่ขึ้นกับหน่วยที่เก็บ
+  const caps = data.map(d => competitorCapM(r, d));
+  const maxCap = Math.max(0, ...caps.filter(c => c != null));
+  const signed = v => (v > 0 ? '+' : '') + v;
   dpCompetitorChart = new Chart(canvas, {
     type: 'bubble',
     data: {
       datasets: data.map((d, i) => ({
         label: d.ticker,
-        data: [{ x: d.revenueGrowth, y: d.operatingMargin, r: Math.min(Math.max(Math.sqrt((d.marketCap || 1) / 15), 5), 22) }],
+        data: [{ x: d.revenueGrowth, y: d.operatingMargin, r: caps[i] == null ? 5 : Math.max(5, 22 * Math.sqrt(caps[i] / maxCap)) }],
         backgroundColor: i === hiIdx ? 'rgba(224,130,78,0.75)' : 'rgba(107,93,70,0.55)',
         borderColor: i === hiIdx ? '#E0824E' : '#8C7F63',
         borderWidth: i === hiIdx ? 2 : 1,
@@ -1498,7 +1517,8 @@ function initCompetitorChart(r) {
       },
       plugins: {
         legend: { display: false },
-        tooltip: { callbacks: { label: ctx => { const d = data[ctx.datasetIndex]; return `${d.ticker}: Rev +${d.revenueGrowth}% | Margin ${d.operatingMargin}% | $${d.marketCap}B`; } } }
+        // สองบรรทัด: บรรทัดเดียวล้นขอบการ์ดบนจอมือถือ
+        tooltip: { callbacks: { label: ctx => { const d = data[ctx.datasetIndex]; return [`${d.ticker}: Rev ${signed(d.revenueGrowth)}% | Margin ${d.operatingMargin}%`, `มูลค่าตลาด ${fmtMarketCap(caps[ctx.datasetIndex])}`]; } } }
       }
     }
   });
@@ -1794,6 +1814,26 @@ function buildTabSummary(r) {
   `;
 }
 
+// ── ESG: คะแนนในข้อมูลคือ "ยิ่งสูงยิ่งดี" (เสี่ยงน้อย) ส่วน esgRating คือระดับความเสี่ยง (Low = ดี) ──
+// เกณฑ์ 6.7 / 5 เลือกให้ตรงกับ esgRating ของคะแนนรวมแต่ละหุ้นมากที่สุด (ยังมีบางตัวไม่ตรง)
+const ESG_LOW = { label: 'เสี่ยงต่ำ', color: '#6FCB78' };
+const ESG_MID = { label: 'เสี่ยงกลาง', color: '#E0A040' };
+const ESG_HIGH = { label: 'เสี่ยงสูง', color: '#E2725A' };
+function esgScoreLevel(score) {
+  if (typeof score !== 'number') return { label: 'ไม่มีข้อมูล', color: '#8C7F63' };
+  return score >= 6.7 ? ESG_LOW : score >= 5 ? ESG_MID : ESG_HIGH;
+}
+// คะแนนรวมใช้ระดับที่ทีมให้ไว้ (esgRating) ก่อน จะได้ไม่ขัดกับช่อง "ความเสี่ยง ESG" ในหน้าเดียวกัน
+function esgOverallLevel(rating, score) {
+  const s = String(rating || '').toLowerCase();
+  if (s.startsWith('low-medium')) return { label: 'เสี่ยงค่อนข้างต่ำ', color: ESG_LOW.color };
+  if (s.startsWith('low') || s.startsWith('good')) return ESG_LOW;
+  if (s.startsWith('medium-high')) return { label: 'เสี่ยงค่อนข้างสูง', color: ESG_MID.color };
+  if (s.startsWith('medium')) return ESG_MID;
+  if (s.startsWith('high')) return ESG_HIGH;
+  return esgScoreLevel(score);
+}
+
 // ── Tab: มูลค่า — FV ของแต่ละคน (40/30/30), conviction, risk metrics, ESG ──
 function buildTabValuation(r) {
   const gap = parseFloat(pct(r.price, r.blendedFV));
@@ -1838,7 +1878,7 @@ function buildTabValuation(r) {
           ['Sharpe (1Y)', r.sharpe1Y != null ? r.sharpe1Y.toFixed(2) : '—'],
           ['Max Drawdown', (r.maxDrawdown*100).toFixed(0)+'%'],
           ['Moat', `<span class="moat-${r.moat}">${r.moat}</span>`],
-          ['ESG Rating', `<span class="esg-dot esg-${r.esgRating}"></span>${r.esgRating}`],
+          ['ความเสี่ยง ESG', `<span class="esg-dot esg-${r.esgRating}"></span>${r.esgRating}`],
           ['Position Size', r.positionSize ? escapeHTML(stripInternalCodes(r.positionSize)) : '—'],
         ].map(([l,v]) => `<div><div style="font-size:.7rem;color:#B8A88A;">${l}</div><div style="font-weight:600;font-size:.85rem;">${v}</div></div>`).join('')}
       </div>
@@ -1846,22 +1886,23 @@ function buildTabValuation(r) {
 
     ${r.esgBreakdown ? `
     <div class="card-sm" style="margin-bottom:1rem;">
-      <div class="section-title">ESG Risk Breakdown</div>
+      <div class="section-title">คะแนน ESG (ยิ่งสูง ยิ่งเสี่ยงน้อย)</div>
       <div style="display:grid;gap:.4rem;">
-        ${[['E — Environmental', r.esgBreakdown.e], ['S — Social', r.esgBreakdown.s], ['G — Governance', r.esgBreakdown.g]].map(([label, score]) => {
-          const ecFill = score <= 3 ? '#6FCB78' : score <= 6 ? '#E0A040' : '#E2725A';
-          const ecText = score <= 3 ? '#6FCB78' : score <= 6 ? '#E0A040' : '#E2725A';
-          const en = score <= 3 ? 'Low' : score <= 6 ? 'Medium' : 'High';
+        ${[['E — Environmental', r.esgBreakdown.e ?? r.esgBreakdown.environmental], ['S — Social', r.esgBreakdown.s ?? r.esgBreakdown.social], ['G — Governance', r.esgBreakdown.g ?? r.esgBreakdown.governance]].map(([label, score]) => {
+          const lv = esgScoreLevel(score);
           return `<div style="display:flex;align-items:center;gap:.5rem;">
             <span style="font-size:.7rem;color:#B8A88A;width:110px;flex-shrink:0;">${label}</span>
-            <div class="conv-bar" style="flex:1;"><div class="conv-fill" style="width:${score*10}%;background:${ecFill};"></div></div>
-            <span style="font-size:.7rem;font-weight:600;color:${ecText};width:65px;text-align:right;">${score}/10 ${en}</span>
+            <div class="conv-bar" style="flex:1;"><div class="conv-fill" style="width:${(score || 0) * 10}%;background:${lv.color};"></div></div>
+            <span style="font-size:.7rem;font-weight:600;color:${lv.color};min-width:96px;text-align:right;white-space:nowrap;">${typeof score === 'number' ? score + '/10 ' : ''}${lv.label}</span>
           </div>`;
         }).join('')}
-        ${r.esgBreakdown.overall != null ? `<div style="border-top:1px solid #4A4032;padding-top:.4rem;margin-top:.15rem;display:flex;justify-content:space-between;font-size:.73rem;">
-          <span style="color:#B8A88A;">Overall ESG Risk Score</span>
-          <span style="color:#E0A040;font-weight:600;">${r.esgBreakdown.overall}/10</span>
-        </div>` : ''}
+        ${r.esgBreakdown.overall != null ? (() => {
+          const lv = esgOverallLevel(r.esgRating, r.esgBreakdown.overall);
+          return `<div style="border-top:1px solid #4A4032;padding-top:.4rem;margin-top:.15rem;display:flex;justify-content:space-between;gap:.5rem;font-size:.73rem;">
+          <span style="color:#B8A88A;">คะแนน ESG รวม</span>
+          <span style="color:${lv.color};font-weight:600;white-space:nowrap;">${r.esgBreakdown.overall}/10 ${lv.label}</span>
+        </div>`;
+        })() : ''}
       </div>
     </div>` : ''}
   `;
@@ -2347,7 +2388,7 @@ function buildOverviewTable() {
       <td style="font-family:'JetBrains Mono','Prompt',sans-serif;">$${r.price.toFixed(2)}</td>
       <td style="font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;">$${r.blendedFV.toFixed(2)}</td>
       <td class="${deltaClass(gap)}" style="font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;">${fmtPct(gap)}</td>
-      <td><span class="badge badge-${rec}" title="${escapeHTML(r.recommendation)}">${rec}</span></td>
+      <td><span class="badge badge-${rec}" title="${escapeHTML(r.recommendation)}">${escapeHTML(recLabel(r.recommendation, r.ticker))}</span></td>
       <td>
         <div style="display:flex;align-items:center;gap:6px;">
           <div class="conv-bar" style="width:60px;"><div class="conv-fill" style="width:${r.convictionAvg*10}%;background:${convColor(r.convictionAvg)};"></div></div>
@@ -2733,26 +2774,48 @@ function regimeSizeNote(item) {
   if (rank > -1 && rank < 3) return `3% (D1/D6 — priority top-3, Morgan PASS) — regime ${regime}`;
   return `1% (D5 — ผ่าน MOS gate แต่ไม่ติด top-3) — regime ${regime}`;
 }
+// ตัวที่ถืออยู่แล้วต้องไม่ขึ้นว่า "พร้อมซื้อ" — บอกว่าถือเท่าไร และซื้อเพิ่มได้เมื่อไร (ตามกฎ D5/D1 เดิม ไม่ได้เปลี่ยนกฎ)
+function openPosition(ticker) {
+  if (typeof PORTFOLIO === 'undefined' || !Array.isArray(PORTFOLIO.positions)) return null;
+  return PORTFOLIO.positions.find(p => p.ticker === ticker && String(p.status || '').startsWith('OPEN')) || null;
+}
+function heldBlock(r) {
+  const w = r.held.weightPct;
+  const size = w == null ? '' : ` ราว ${w >= 0.95 ? Math.round(w) : w.toFixed(1)}% ของพอร์ต`;
+  let html = `<div style="font-size:.76rem;color:var(--warn);font-weight:600;">ถืออยู่แล้ว${size}</div>`;
+  if (!r.held.regimeException) return html; // เงื่อนไขซื้อเพิ่มด้านล่างใช้เฉพาะไม้ข้อยกเว้น regime (D5)
+  const target = r.tier === 'Full' ? '8–10%' : '4–5%';
+  const when = currentRegimeLabel() === 'RISK-ON'
+    ? [`ตอนนี้ตลาดเป็น Risk-on เพิ่มได้ถึงราว ${target}`]
+    : [`ตลาดกลับเป็น Risk-on: เพิ่มได้ถึงราว ${target}`].concat(w != null && w >= 2.5 ? [] : // ทาง D1 มีไว้เติมให้ครบ 3% เท่านั้น
+       [`หรือ S&amp;P 500 ลงจากจุดสูงสุด 10% และ ${r.ticker} ยังติด 3 อันดับแรกของแผนรับตลาดร่วง: รวมไม่เกิน 3%`]);
+  html += `<div style="font-size:.72rem;color:var(--text-2);margin-top:2px;">ซื้อเพิ่มได้เมื่อ</div>
+    <ul style="margin:.15rem 0 .2rem;padding-left:1.1rem;font-size:.72rem;color:var(--text-2);line-height:1.5;list-style:disc;">${when.map(t => `<li>${t}</li>`).join('')}</ul>
+    <div style="font-size:.68rem;color:var(--text-3);">ก่อนซื้อต้องตรวจซ้ำทุกครั้ง${r.entryPriceMax ? ` · โซนซื้อ: ไม่เกิน $${r.entryPriceMax}` : ''}</div>`;
+  return html;
+}
 function closestToBuyRows() {
   const readyRows = (typeof READY_TO_BUY !== 'undefined' ? READY_TO_BUY : []).map(item => {
-    const w = getWatchPrice(item.ticker);
-    const price = w ? w.close : null;
+    const held = openPosition(item.ticker);
+    const w = held ? { close: held.currentPrice, date: held.priceUpdated } : getWatchPrice(item.ticker);
+    const price = w && w.close != null ? w.close : null;
     const distToEntry = (price != null) ? ((price - item.entryPriceMax) / item.entryPriceMax * 100) : null;
     return {
-      ticker: item.ticker, company: '', price, priceDate: w ? w.date : null, distToEntry,
-      ready: true, sizeNote: regimeSizeNote(item), morganStatus: item.morganStatus,
+      ticker: item.ticker, company: '', price, priceDate: w ? w.date : null, distToEntry, held, tier: item.convictionTier,
+      ready: true, sizeNote: held ? '' : regimeSizeNote(item), morganStatus: item.morganStatus,
       blindStatus: item.blindStatus, binaryCatalyst: item.binaryCatalyst, entryPriceMax: item.entryPriceMax,
     };
   });
   const reportRows = (typeof REPORTS === 'undefined') ? [] : REPORTS
     .filter(r => shortRec(r.recommendation, r.ticker) === 'BUY' && !needsReverify(r.date) && !readyRows.some(rr => rr.ticker === r.ticker))
     .map(r => {
-      const w = getWatchPrice(r.ticker);
-      if (!w) return null; // ไม่มีราคาล่าสุด -> ไม่เอาไปจัดอันดับ
+      const held = openPosition(r.ticker);
+      const w = held ? { close: held.currentPrice, date: held.priceUpdated } : getWatchPrice(r.ticker);
+      if (!w || w.close == null) return null; // ไม่มีราคาล่าสุด -> ไม่เอาไปจัดอันดับ
       const z = parseEntryZone(r.entryZone);
       const price = w.close;
       const distToEntry = z ? (price > z.high ? ((price - z.high) / z.high * 100) : (price < z.low ? ((price - z.low) / z.low * 100) : 0)) : null;
-      return { ticker: r.ticker, company: r.company || '', price, priceDate: w.date, distToEntry, ready: false };
+      return { ticker: r.ticker, company: r.company || '', price, priceDate: w.date, distToEntry, ready: false, held };
     }).filter(r => r && r.distToEntry != null);
   return readyRows.concat(reportRows).sort((a, b) => Math.abs(a.distToEntry || 0) - Math.abs(b.distToEntry || 0)).slice(0, 5);
 }
@@ -2763,15 +2826,16 @@ function buildClosestToBuy() {
     el.innerHTML = '<div class="muted-empty">ตอนนี้ไม่มีตัวที่พร้อมซื้อ — ราคาเกินโซนซื้อทุกตัว หรือยังไม่ผ่านกระบวนการ QA ครบ (Morgan · MOS · 1.7 Blind)</div>';
     return;
   }
-  el.innerHTML = rows.map(r => `<div class="ov-buyzone-row">
-    <div><span class="st-ticker">${r.ticker}</span><span class="st-company" style="display:block;">${escapeHTML(r.company)}</span>
-      ${r.ready ? `<div style="font-size:.68rem;color:var(--pos);margin-top:2px;">พร้อมซื้อ (buy_list.md) · ขนาด: ${escapeHTML(r.sizeNote)}</div>
+  el.innerHTML = rows.map(r => `<div class="ov-buyzone-row" style="flex-wrap:wrap;">
+    <div style="min-width:0;"><span class="st-ticker">${r.ticker}</span><span class="st-company" style="display:block;">${escapeHTML(r.company)}</span>
+      ${r.ready && !r.held ? `<div style="font-size:.68rem;color:var(--pos);margin-top:2px;">พร้อมซื้อ (buy_list.md) · ขนาด: ${escapeHTML(r.sizeNote)}</div>
         <div style="font-size:.66rem;color:var(--text-3);">Morgan: ${escapeHTML(r.morganStatus || '—')} · 1.7 Blind: ${escapeHTML((r.blindStatus || '—').split('—')[0].trim())}</div>` : ''}
     </div>
-    <div style="text-align:right;">
+    <div style="text-align:right;margin-left:auto;">
       <div style="font-family:'JetBrains Mono',monospace;">${r.price != null ? '$' + r.price.toFixed(2) : 'ไม่มีราคาล่าสุด'}</div>
-      <div style="color:var(--text-3);font-size:.72rem;">${r.distToEntry == null ? '' : (r.distToEntry <= 0 ? 'ถึงโซนแล้ว' : 'ต้องลงอีก ' + r.distToEntry.toFixed(1) + '%')}${r.priceDate ? ' · ราคา ' + r.priceDate : ''}</div>
+      <div style="color:var(--text-3);font-size:.72rem;">${r.distToEntry == null ? '' : (r.distToEntry <= 0 ? (r.held ? 'ราคาอยู่ในโซนซื้อ' : 'ถึงโซนแล้ว') : 'ต้องลงอีก ' + r.distToEntry.toFixed(1) + '%')}${r.priceDate ? ' · ราคา ' + r.priceDate : ''}</div>
     </div>
+    ${r.held ? `<div style="flex-basis:100%;">${heldBlock(r)}</div>` : ''}
   </div>`).join('');
 }
 
@@ -2970,9 +3034,19 @@ function setStockTab(tab, btn) {
 // เพราะช่วงที่ 2 ไม่มี known-status word เลย (statusesFound ยังมีแค่ 1 ชนิดคือ TRIM)
 // FV ที่ยังเป็นของ Emma คนเดียว (data.js: fvScope 'emma') ห้ามขึ้นว่า Blended
 const fvLabel = r => r.fvScope === 'emma' ? 'FV (Emma)' : 'Blended FV';
-function shortRec(rec, ticker) {
+// recInfo: code = รหัสสั้นสำหรับกรอง/นับ/สีป้าย · label = ข้อความที่โชว์บนป้าย (ห้ามตัดคำกลางคัน)
+function recInfo(rec, ticker) {
   const known = { AVOID: 'AVOID', BUY: 'BUY', WAIT: 'WAIT', HOLD: 'HOLD', TRIM: 'TRIM', TRIMMED: 'TRIM', SELL: 'SELL' };
-  const text = rec || '';
+  const text = (rec || '').trim();
+  if (!text) return { code: '—', label: '—' };
+  // คำแนะนำใน portfolio.js บางตัวเป็นภาษาไทยหรือขึ้นต้นด้วยรหัสกฎ ("D5 ...") — ต้นข้อความคือสถานะ ที่เหลือคือคำอธิบาย
+  if (/^ขาย/.test(text)) {
+    const part = text.match(/^ขาย\s*(\d+)\s*จาก\s*(\d+)/);
+    if (/^ขาย\s*(ทั้งหมด|หมด)/.test(text) || (part && +part[1] >= +part[2])) return { code: 'SELL', label: 'ขายทั้งหมด' };
+    if (part || /^ขาย\s*(บางส่วน|ครึ่ง)/.test(text)) return { code: 'TRIM', label: 'ขายบางส่วน' };
+    return { code: 'SELL', label: 'ขาย' };
+  }
+  if (/^(ถือ|D\d+\b|REGIME-EXCEPTION)/.test(text)) return { code: 'HOLD', label: 'ถือ' };
   const segments = text.split(/\s+[—–]\s+/).filter(Boolean);
   const statusesFound = new Set();
   segments.forEach(seg => {
@@ -2985,15 +3059,20 @@ function shortRec(rec, ticker) {
   if (statusesFound.size > 1) {
     if (ticker && typeof PORTFOLIO !== 'undefined' && Array.isArray(PORTFOLIO.positions)) {
       const pos = PORTFOLIO.positions.find(p => p.ticker === ticker);
-      if (pos && pos.recommendation && pos.recommendation !== rec) return shortRec(pos.recommendation, null);
+      if (pos && pos.recommendation && pos.recommendation !== rec) return recInfo(pos.recommendation, null);
     }
-    return 'HOLD'; // สถานะไม่ชัด (ข้อความมีหลาย rating ปนกัน) -> ถือเป็น HOLD ตามกฎ
+    return { code: 'HOLD', label: 'HOLD' }; // สถานะไม่ชัด (ข้อความมีหลาย rating ปนกัน) -> ถือเป็น HOLD ตามกฎ
   }
-  const first = (rec || '').trim().split(/\s+/)[0] || '';
-  const r = first.toUpperCase().replace(/[^A-Z]/g, '');
-  if (known[r]) return known[r];
-  return r.slice(0, 8) || (rec || '—').slice(0, 8) || '—';
+  const word = text.split(/\s+/)[0].toUpperCase().replace(/[^A-Z\/-]/g, '');
+  const r = word.replace(/[\/-]/g, '');
+  if (r === 'TRIMMED') return { code: 'TRIM', label: 'ขายบางส่วนแล้ว' };
+  if (known[r]) return { code: known[r], label: known[r] };
+  if (r) return { code: r.slice(0, 8), label: word }; // SOLD, WATCH, HOLD/WAIT — รหัสเหมือนเดิม แต่โชว์ทั้งคำ
+  const head = text.split(/\s*[—–·(]\s*/)[0];
+  return { code: 'OTHER', label: head.length <= 18 ? head : 'ดูรายละเอียด' };
 }
+const shortRec = (rec, ticker) => recInfo(rec, ticker).code;
+const recLabel = (rec, ticker) => recInfo(rec, ticker).label;
 
 // Fix จาก Checkpoint T1 ข้อ 6: ใช้สูตรเดียว (FV-ราคา)/FV ทุกหน้าที่แสดง MOS/ถูก-แพงกว่า FV
 // (เดิมหารด้วยราคาแทน FV ทำให้หน้ารายละเอียดหุ้นได้ตัวเลขต่างจาก Overview/portfolio.js ที่เก็บ
@@ -3011,7 +3090,7 @@ function buildStockRows() {
     return PORTFOLIO.positions.map(p => ({
       ticker: p.ticker, company: p.company || '', price: p.currentPrice, fv: p.blendedFV,
       mos: p.mosPct != null ? p.mosPct : stockMos(p.currentPrice, p.blendedFV),
-      rec: shortRec(p.recommendation, p.ticker), conviction: p.conviction, date: p.fvVerifiedDate || p.priceUpdated || '—',
+      rec: shortRec(p.recommendation, p.ticker), recLabel: recLabel(p.recommendation, p.ticker), conviction: p.conviction, date: p.fvVerifiedDate || p.priceUpdated || '—',
       returnPct: p.returnPct, stopDistancePct: p.stopDistancePct,
     }));
   }
@@ -3033,7 +3112,7 @@ function buildStockRows() {
   if (typeof REPORTS === 'undefined') return [];
   return REPORTS.map(r => ({
     ticker: r.ticker, company: r.company || '', price: r.price, fv: r.blendedFV,
-    mos: stockMos(r.price, r.blendedFV), rec: shortRec(r.recommendation, r.ticker), conviction: r.convictionAvg, date: r.date,
+    mos: stockMos(r.price, r.blendedFV), rec: shortRec(r.recommendation, r.ticker), recLabel: recLabel(r.recommendation, r.ticker), conviction: r.convictionAvg, date: r.date,
   }));
 }
 
@@ -3144,7 +3223,7 @@ function buildResearchLibrary() {
         <td style="font-family:'JetBrains Mono',monospace;">$${(dp.price || 0).toFixed(2)}<div style="color:var(--text-3);font-size:.68rem;font-family:inherit;">${dp.isLive ? 'updated ' + dp.date : 'at analysis'}</div></td>
         <td style="font-family:'JetBrains Mono',monospace;">$${(r.blendedFV || 0).toFixed(2)}</td>
         <td class="${mos >= 0 ? 'delta-pos' : 'delta-neg'}">${mos != null ? fmtPct(mos.toFixed(1)) : '—'}</td>
-        <td><span class="badge badge-${rec}">${rec}</span></td>
+        <td><span class="badge badge-${rec}">${escapeHTML(recLabel(r.recommendation, r.ticker))}</span></td>
         <td style="color:${convColor(r.convictionAvg)};">${r.convictionAvg != null ? r.convictionAvg.toFixed(1) : '—'}/10</td>
         <td style="color:var(--text-3);font-size:.78rem;">${escapeHTML((r.sector || '').split('/')[0])}</td>
         <td style="color:var(--text-3);font-size:.78rem;">${r.date || '—'}</td>
@@ -3159,7 +3238,7 @@ function buildResearchLibrary() {
     const rec = shortRec(r.recommendation, r.ticker);
     const mosLabel = mos == null ? '' : (mos >= 0 ? `<span class="badge badge-BUY">ถูกกว่า ${Math.round(mos)}%</span>` : `<span class="badge badge-AVOID">แพงกว่า ${Math.round(-mos)}%</span>`);
     return `<div class="rl-card" onclick="openDetail('${r.ticker}')">
-      <div class="rl-head"><div><span class="st-ticker">${r.ticker}</span><div class="st-company" style="margin-top:2px;">${escapeHTML(r.company || '')}</div></div><span class="badge badge-${rec}">${rec}</span></div>
+      <div class="rl-head"><div><span class="st-ticker">${r.ticker}</span><div class="st-company" style="margin-top:2px;">${escapeHTML(r.company || '')}</div></div><span class="badge badge-${rec}">${escapeHTML(recLabel(r.recommendation, r.ticker))}</span></div>
       <div class="rl-headline">${escapeHTML(rlHeadline(r))}</div>
       <div class="rl-nums">
         <div><div style="color:var(--text-3);font-size:.7rem;">Price <span style="opacity:.7;">(${dp.isLive ? dp.date : 'at analysis'})</span></div><div class="rl-num-val">$${(dp.price || 0).toFixed(2)}</div></div>
@@ -3196,7 +3275,7 @@ function buildStockTable() {
       `<td style="font-family:'JetBrains Mono','Prompt',sans-serif;">${noWatchPrice ? '<span style="color:#8C7F63;font-size:.78rem;">ไม่มีราคาล่าสุด</span>' : (r.price != null ? '$' + r.price.toFixed(2) + (stockTab === 'buylist' && r.priceDate ? `<div style="color:#8C7F63;font-size:.68rem;font-family:inherit;">${r.priceDate}</div>` : '') : '—')}</td>`,
       `<td style="font-family:'JetBrains Mono','Prompt',sans-serif;">${r.fv != null ? '$' + r.fv.toFixed(2) : '—'}</td>`,
       `<td class="${mosCls}" style="font-weight:600;">${r.mos != null ? fmtPct(r.mos.toFixed(1)) : '—'}</td>`,
-      `<td><span class="badge badge-${r.rec}">${r.rec}</span></td>`,
+      `<td><span class="badge badge-${r.rec}">${escapeHTML(r.recLabel || r.rec)}</span></td>`,
       `<td style="color:${r.conviction != null ? convColor(r.conviction) : '#8C7F63'};font-weight:600;">${r.conviction != null ? r.conviction + '/10' : '—'}</td>`,
       `<td style="color:#8C7F63;font-size:.78rem;">${r.date || '—'}</td>`,
     ];
@@ -4454,7 +4533,7 @@ const GLOSSARY_TERMS = [
   { term: 'TGR (Terminal Growth Rate)', cat: 'VALUATION', def: 'อัตราการเติบโตระยะยาว (หลังจากช่วงคาดการณ์ปกติ) ที่ใช้ในโมเดล DCF — สมมติฐานนี้กระทบมูลค่าประเมินมากถ้าตั้งสูงเกินจริง' },
   { term: 'EV/EBITDA, EV/Revenue', cat: 'VALUATION', def: 'อัตราส่วนมูลค่ากิจการ (Enterprise Value) เทียบกับกำไรก่อนหักดอกเบี้ย/ภาษี/ค่าเสื่อม หรือเทียบกับรายได้ — ใช้เปรียบเทียบว่าหุ้นแพง/ถูกกว่าคู่แข่งในอุตสาหกรรมเดียวกันแค่ไหน' },
   { term: 'Moat (Wide / Narrow / None)', cat: 'VALUATION', def: '"คูเมือง" เชิงธุรกิจ — ความได้เปรียบที่ป้องกันคู่แข่งเข้ามาแย่งส่วนแบ่งตลาดได้ยาก เช่น แบรนด์แข็งแกร่ง, ต้นทุนต่ำกว่าคู่แข่ง, effect เครือข่าย ยิ่งกว้าง (Wide) ยิ่งป้องกันได้นาน' },
-  { term: 'ESG (Environmental, Social, Governance)', cat: 'VALUATION', def: 'ความเสี่ยงด้านสิ่งแวดล้อม สังคม และธรรมาภิบาลของบริษัท — คะแนนสูงแปลว่ามีความเสี่ยงด้านนี้มาก อาจกระทบมูลค่าในระยะยาว' },
+  { term: 'ESG (Environmental, Social, Governance)', cat: 'VALUATION', def: 'ความเสี่ยงด้านสิ่งแวดล้อม สังคม และธรรมาภิบาลของบริษัท — คะแนน ESG บนเว็บนี้ยิ่งสูงยิ่งดี (เสี่ยงน้อย) คะแนนต่ำแปลว่าเสี่ยงมาก อาจกระทบมูลค่าในระยะยาว' },
   { term: 'Beta', cat: 'VALUATION', def: 'ความผันผวนของหุ้นเทียบกับตลาดโดยรวม — Beta > 1 แปลว่าหุ้นแกว่งแรงกว่าตลาด (เสี่ยงกว่า), Beta < 1 แปลว่าแกว่งน้อยกว่า' },
   { term: 'Sharpe Ratio', cat: 'VALUATION', def: 'ผลตอบแทนที่ได้ต่อหน่วยความเสี่ยงที่รับ — ยิ่งสูงยิ่งดี แปลว่าได้ผลตอบแทนคุ้มกับความเสี่ยงที่แบกรับ' },
   { term: 'Kelly (Criterion / Fraction)', cat: 'VALUATION', def: 'สูตรคณิตศาสตร์คำนวณสัดส่วนเงินลงทุนที่เหมาะสมที่สุด จากความน่าจะเป็นชนะ/แพ้และขนาดกำไร/ขาดทุนที่คาดไว้' },

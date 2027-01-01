@@ -1701,6 +1701,7 @@ const REPORTS = [
       "other": "~22.12%"
     },
     "revenueSegments": [],
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "MU",
@@ -2310,6 +2311,7 @@ const REPORTS = [
     "customerConcentration": {
       "note": "DATA NOT AVAILABLE — SEC EDGAR fetch failed (403 Forbidden); ไม่มีข้อมูล top customer % ในเซสชันนี้ — ทีมยอมรับเป็น open gap ไม่ใช่ blocker ต่อ HOLD/WAIT recommendation"
     },
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "NET",
@@ -2445,6 +2447,7 @@ const REPORTS = [
     "customerConcentration": {
       "note": "DATA NOT AVAILABLE — โดยธรรมชาติธุรกิจ exchange/clearing มี customer base กระจาย (broker-dealers/clearing members จำนวนมาก) ไม่ใช่ single-customer-concentration risk แบบ industrial/tech ทั่วไป"
     },
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "ICE",
@@ -2579,6 +2582,7 @@ const REPORTS = [
     "geographyRevenue": {
       "note": "N/A — not available in Atlas Data Package, requires SEC 10-K follow-up"
     },
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "ETN",
@@ -2720,6 +2724,7 @@ const REPORTS = [
       "verified": false,
       "note": "Unverified third-party analyst estimate — ไม่ใช่ company-disclosed (SEC 10-K fetch blocked 403). Flag เป็น governance/disclosure gap ใน ESG Governance score ด้วย"
     },
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "VRT",
@@ -2878,6 +2883,7 @@ const REPORTS = [
         "value": 12.1
       }
     ],
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "ABBV",
@@ -3462,6 +3468,7 @@ const REPORTS = [
         "margin": "~45%"
       }
     ],
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "NVDA",
@@ -3762,6 +3769,7 @@ const REPORTS = [
         "margin": "~58%"
       }
     ],
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "AVGO",
@@ -3929,6 +3937,7 @@ const REPORTS = [
         "margin": "~30%"
       }
     ],
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "AMD",
@@ -4080,6 +4089,7 @@ const REPORTS = [
         "margin": "~45%"
       }
     ],
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "MRVL",
@@ -4264,6 +4274,7 @@ const REPORTS = [
         "margin": "~60%"
       }
     ],
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "V",
@@ -4456,6 +4467,7 @@ const REPORTS = [
       }
     ],
     "revenueSegmentsNote": "Q3 FY2026 segment annualized run-rate weight [Atlas Data Package Section B] — Handset YoY -20% (confirmed Apple loss), Automotive YoY +61% (record), IoT +9%, Licensing steady",
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "QCOM",
@@ -4717,6 +4729,7 @@ const REPORTS = [
         "margin": "~22%"
       }
     ],
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "GEV",
@@ -4895,6 +4908,7 @@ const REPORTS = [
         "margin": "~6%"
       }
     ],
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "NOK",
@@ -5707,6 +5721,7 @@ const REPORTS = [
     ],
     "thesisInvalidation": "DOJ forces structural separation of Chrome/Android OR Cloud growth <30% for 2 consecutive quarters",
     "reportFile": "../reports/GOOGL_2026-05-21.md",
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "GOOGL",
@@ -5854,6 +5869,7 @@ const REPORTS = [
         "value": 15
       }
     ],
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "ALAB",
@@ -5981,6 +5997,7 @@ const REPORTS = [
         "value": 15
       }
     ],
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "FPS",
@@ -6426,6 +6443,7 @@ const REPORTS = [
         "value": 5
       }
     ],
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "RDDT",
@@ -6593,6 +6611,7 @@ const REPORTS = [
       "china": "บริษัทไม่ได้แยกในเอกสารที่ดึงมา",
       "europe": "บริษัทไม่ได้แยกในเอกสารที่ดึงมา"
     },
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "REGN",
@@ -7004,6 +7023,7 @@ const REPORTS = [
         "value": 47
       }
     ],
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "MCO",
@@ -8289,6 +8309,7 @@ const REPORTS = [
       }
     ],
     "revenueSegmentsNote": "TTM to Q2 2026 from 10-K FY2025 + 10-Q Q2 2026 (R54/R55); growth = Q2'26 YoY",
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "AMZN",
@@ -8469,6 +8490,7 @@ const REPORTS = [
       "Europe": 0,
       "Other": 0
     },
+    "competitorCapUnit": "B",
     "competitorData": [
       {
         "ticker": "SLM",
