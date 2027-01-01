@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2027-01-01T03:37:15.434Z",
+  "generatedAt": "2027-01-01T04:01:20.303Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -6559,6 +6559,20 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": "ลงที่ราคาปิด 4 ม.ค. 2027 เสมอ แม้ลงรายการช้า",
       "evidence": "portfolio/deployment_log.md ORDER 2027-01-01 · แทนการรอตัดสินของ ACT-0467 และ ACT-0465 · ใช้ราคาปิดจาก 2 แหล่งที่ตรงกัน"
+    },
+    {
+      "id": "ACT-0469",
+      "type": "qa_reanalysis",
+      "ticker": "INTU",
+      "title": "INTU: ให้ทีมวิเคราะห์เต็มหลังงบ Q2 FY27 (คาดปลาย ก.พ. บริษัทยังไม่ยืนยันวัน)",
+      "owner": "Charlie",
+      "created": "2027-01-01",
+      "due": "2027-03-03",
+      "daysUntilDue": 61,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": "ไม่ซื้อ รอผลวิเคราะห์เต็ม",
+      "evidence": "reports/INTU_2026-05-16.md Update Log 2027-01-01 · Emma คนเดียว FV $362.35 MOS +24.1% · ตรวจซ้ำแยก $328 MOS +16.2% · ผ่านเกณฑ์ขั้นแรก ยังไม่มี Quinn, Bear, Morgan"
     }
   ]
 };

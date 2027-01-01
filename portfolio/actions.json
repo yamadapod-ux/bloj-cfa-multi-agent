@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 469,
+  "next_seq": 470,
   "items": [
     {
       "id": "ACT-0001",
@@ -16552,6 +16552,27 @@
           "action": "note",
           "by": "Opus",
           "detail": "ตั้งงาน cfa-fill-act0468 (Sonnet 5.6) ให้ลงรายการ 5 ม.ค. 2027 04:40 เวลาไทย แทน cron ในแชตที่ยกเลิกแล้ว · ใช้ราคาปิด 4 ม.ค. เท่านั้น"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0469",
+      "type": "qa_reanalysis",
+      "ticker": "INTU",
+      "title": "INTU: ให้ทีมวิเคราะห์เต็มหลังงบ Q2 FY27 (คาดปลาย ก.พ. บริษัทยังไม่ยืนยันวัน)",
+      "owner": "Charlie",
+      "created": "2027-01-01",
+      "due": "2027-03-03",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": "ไม่ซื้อ รอผลวิเคราะห์เต็ม",
+      "evidence": "reports/INTU_2026-05-16.md Update Log 2027-01-01 · Emma คนเดียว FV $362.35 MOS +24.1% · ตรวจซ้ำแยก $328 MOS +16.2% · ผ่านเกณฑ์ขั้นแรก ยังไม่มี Quinn, Bear, Morgan",
+      "history": [
+        {
+          "date": "2027-01-01",
+          "action": "created",
+          "by": "Opus",
+          "detail": "INTU: ให้ทีมวิเคราะห์เต็มหลังงบ Q2 FY27 (คาดปลาย ก.พ. บริษัทยังไม่ยืนยันวัน)"
         }
       ]
     }

@@ -1678,7 +1678,7 @@ function buildStockCards(r) {
   // ถ้า pos ใกล้ 0%/100% ครึ่งหนึ่งของข้อความล้นออกนอกการ์ด บน labelPos จึง clamp ไว้ 10–90%
   // (จุดวงกลมราคายังใช้ pos ตรงของมันเหมือนเดิม ไม่กระทบตำแหน่งจริง)
   const labelPos = x => Math.min(90, Math.max(10, parseFloat(pos(x)))).toFixed(1);
-  const convItems = [['Emma', r.convictionEmma], ['Quinn', r.convictionQuinn], ['Bear', r.convictionBear]];
+  const convItems = [['Emma', r.convictionEmma], ['Quinn', r.convictionQuinn], ['Bear', r.convictionBear]].filter(([, v]) => v != null);
   return `
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;" class="stk-cards-grid">
     <div class="card-sm">
@@ -1692,8 +1692,8 @@ function buildStockCards(r) {
         ${bull != null ? `<div style="position:absolute;top:0;left:${labelPos(bull)}%;transform:translateX(-50%);font-size:.66rem;color:#6FCB78;white-space:nowrap;">Bull $${bull.toFixed(0)}</div>` : ''}
         <div style="position:absolute;top:13px;left:${pos(price)}%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#F0E6D2;border:2px solid #E0824E;" title="ราคาตอนนี้"></div>
       </div>
-      <div style="font-size:.66rem;color:#8C7F63;margin-top:.5rem;">● ราคาตอนนี้ (${dp.isLive ? 'updated ' + dp.date : 'at analysis ' + r.date}) · Fair Value = ค่าถ่วงน้ำหนักของ 3 นักวิเคราะห์</div>
-      <p style="font-size:.8rem;color:#C7B99C;margin-top:.7rem;">${mos == null ? '' : (mos >= 0 ? `ราคาตอนนี้ถูกกว่ามูลค่าที่ประเมิน ${Math.round(mos)}% ทีมจึงมองว่ายังถูก` : `ราคาตอนนี้แพงกว่ามูลค่าที่ประเมิน ${Math.round(-mos)}% ทีมจึงมองว่าแพงเกินไป`)}</p>
+      <div style="font-size:.66rem;color:#8C7F63;margin-top:.5rem;">● ราคาตอนนี้ (${dp.isLive ? 'updated ' + dp.date : 'at analysis ' + r.date}) · Fair Value = ${r.fvScope === 'emma' ? 'เลขของ Emma คนเดียว' : 'ค่าถ่วงน้ำหนักของ 3 นักวิเคราะห์'}</div>
+      <p style="font-size:.8rem;color:#C7B99C;margin-top:.7rem;">${mos == null ? '' : (mos >= 0 ? `ราคาตอนนี้ถูกกว่ามูลค่าที่ประเมิน ${Math.round(mos)}% ${r.fvScope === 'emma' ? 'แต่ทีมที่เหลือยังไม่ได้ตรวจ' : 'ทีมจึงมองว่ายังถูก'}` : `ราคาตอนนี้แพงกว่ามูลค่าที่ประเมิน ${Math.round(-mos)}% ทีมจึงมองว่าแพงเกินไป`)}</p>
     </div>
     <div class="card-sm">
       <div class="section-title">Team Conviction</div>
@@ -1748,7 +1748,7 @@ function buildTabSummary(r) {
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
         ${[
           ['Current Price', '$' + r.price.toFixed(2), ''],
-          ['Blended FV', '$' + r.blendedFV.toFixed(2), gapClass],
+          [fvLabel(r), '$' + r.blendedFV.toFixed(2), gapClass],
           ['Price Gap vs FV', fmtPct(gap), gapClass],
           ['Stop Loss', r.stopLoss != null ? '$' + r.stopLoss.toFixed(2) : '—', 'delta-neg'],
         ].map(([l,v,c]) => `<div><div style="font-size:.7rem;color:#B8A88A;">${l}</div><div style="font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;" class="${c}">${v}</div></div>`).join('')}
@@ -1799,14 +1799,14 @@ function buildTabValuation(r) {
     { label: 'Quinn', val: r.convictionQuinn },
     { label: 'Bear', val: r.convictionBear },
     { label: 'Average', val: r.convictionAvg },
-  ];
+  ].filter(c => c.val != null);
   return `
     <div class="card-sm" style="margin-bottom:1rem;">
-      <div class="section-title">Valuation (Blended 40/30/30)</div>
+      <div class="section-title">Valuation (${r.fvScope === 'emma' ? 'Emma คนเดียว' : 'Blended 40/30/30'})</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
         ${[
           ['Current Price', '$' + r.price.toFixed(2), ''],
-          ['Blended FV', '$' + r.blendedFV.toFixed(2), gapClass],
+          [fvLabel(r), '$' + r.blendedFV.toFixed(2), gapClass],
           ['Target (Base)', r.targetBase != null ? '$' + r.targetBase.toFixed(2) : '—', 'delta-pos'],
           ['Stop Loss', r.stopLoss != null ? '$' + r.stopLoss.toFixed(2) : '—', 'delta-neg'],
           ['P-W EV', r.pwEV != null ? '$' + r.pwEV.toFixed(2) : '—', ''],
@@ -2956,6 +2956,8 @@ function setStockTab(tab, btn) {
 // (ตัวนั้นมีสถานะเดียว ไม่ใช่ไทม์ไลน์) แทน ถ้ายังไม่ชัดอีก (หรือไม่มี OPEN position) ให้ถือเป็น HOLD
 // หมายเหตุ: ประโยคบรรยายธรรมดาแบบ ADSK ("TRIM (Morgan PASS) — รอ Max Consultation ...") ไม่โดนกฎนี้
 // เพราะช่วงที่ 2 ไม่มี known-status word เลย (statusesFound ยังมีแค่ 1 ชนิดคือ TRIM)
+// FV ที่ยังเป็นของ Emma คนเดียว (data.js: fvScope 'emma') ห้ามขึ้นว่า Blended
+const fvLabel = r => r.fvScope === 'emma' ? 'FV (Emma)' : 'Blended FV';
 function shortRec(rec, ticker) {
   const known = { AVOID: 'AVOID', BUY: 'BUY', WAIT: 'WAIT', HOLD: 'HOLD', TRIM: 'TRIM', TRIMMED: 'TRIM', SELL: 'SELL' };
   const text = rec || '';
@@ -3236,7 +3238,7 @@ function buildReports() {
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.75rem;">
         <div><div style="font-size:.7rem;color:#B8A88A;">Price</div><div style="font-weight:600;font-size:.9rem;font-family:'JetBrains Mono','Prompt',sans-serif;">$${r.price.toFixed(2)}</div></div>
-        <div><div style="font-size:.7rem;color:#B8A88A;">Blended FV</div><div style="font-weight:600;font-size:.9rem;font-family:'JetBrains Mono','Prompt',sans-serif;" class="${deltaClass(gap)}">$${r.blendedFV.toFixed(2)}</div></div>
+        <div><div style="font-size:.7rem;color:#B8A88A;">${fvLabel(r)}</div><div style="font-weight:600;font-size:.9rem;font-family:'JetBrains Mono','Prompt',sans-serif;" class="${deltaClass(gap)}">$${r.blendedFV.toFixed(2)}</div></div>
         <div><div style="font-size:.7rem;color:#B8A88A;">Gap</div><div style="font-weight:600;font-family:'JetBrains Mono','Prompt',sans-serif;" class="${deltaClass(gap)}">${fmtPct(gap)}%</div></div>
         <div><div style="font-size:.7rem;color:#B8A88A;">Entry Zone</div><div style="font-weight:600;color:#E0824E;font-size:.82rem;font-family:'JetBrains Mono','Prompt',sans-serif;">${r.entryZone}</div></div>
       </div>

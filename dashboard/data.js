@@ -5191,76 +5191,160 @@ const REPORTS = [
   {
     "ticker": "INTU",
     "company": "Intuit Inc.",
-    "date": "2026-05-16",
+    "date": "2027-01-01",
+    "version": "v2 (Emma คนเดียว VS2 lightweight, 2027-01-01 — ยังไม่มี Quinn, Bear, Morgan)",
+    "fvScope": "emma",
+    "fvVerifiedDate": "2027-01-01",
     "sector": "Technology / Financial Software",
-    "price": 445,
-    "recommendation": "BUY",
-    "blendedFV": 559,
-    "esgAdjFV": 534,
-    "targetBull": 750,
-    "targetBase": 559,
-    "stopLoss": 348,
-    "convictionEmma": 8,
-    "convictionQuinn": 7,
-    "convictionBear": 7,
-    "convictionAvg": 7.2,
-    "pwEV": 567,
-    "beta": 1.15,
-    "sharpe1Y": 0.85,
-    "maxDrawdown": -0.56,
+    "bucket": "Value",
+    "price": 274.99,
+    "recommendation": "WAIT — ผ่านเกณฑ์ขั้นแรก ยังไม่ซื้อ · Emma ประเมินคนเดียว รอทีมวิเคราะห์เต็ม",
+    "blendedFV": 362.35,
+    "blendedFVNote": "ตัวเลขของ Emma คนเดียว ไม่ใช่ Blended 40/30/30 · ตรวจซ้ำแยกได้ $328 (MOS +16.2%) · WACC 9.24% → $412, 10.81% → $324",
+    "mosPct": 24.1,
+    "targetBull": 398.8,
+    "targetBase": 362.35,
+    "stopLoss": null,
+    "conviction": 5.5,
+    "convictionEmma": 5.5,
+    "convictionQuinn": null,
+    "convictionBear": null,
+    "convictionAvg": 5.5,
+    "pwEV": null,
+    "beta": 0.97,
+    "sharpe1Y": null,
+    "maxDrawdown": -0.623,
     "moat": "Wide",
-    "esgRating": "Low-Medium",
-    "esgScore": 6.5,
-    "macroRegime": "TRANSITIONAL-CAUTIOUS",
-    "sp500Reference": 5635,
-    "keyThesis": "Financial Software Operating System ของ SMB อเมริกา — QuickBooks + TurboTax Wide Moat ลงมา -35% จาก high; Blended FV $559 = MOS +25.6%; Conviction avg 7.2 ผ่าน IPS Gate; AI + Anthropic = structural tailwind",
-    "topRisk": "IRS Direct File ขยายสู่ 40+ states (structural threat ต่อ TurboTax); Earnings May 20 binary event ±8%; Credit Karma flat 3 ปีติด; Bear P-W EV $494 = floor",
-    "entryZone": "$430–460 (T1 Pre-Earnings 3%) / $395–430 (T2 Post-Miss 2.5%) / $450–480 (T3 On Beat 1.5%)",
-    "positionSize": "7% max (Conviction 7.2 >= 7.0 IPS Gate → Deploy T1; staged สำหรับ earnings risk)",
-    "businessModel": {
-      "oneLiner": "Intuit ขาย accounting software (QuickBooks) ให้ SMB และ tax filing software (TurboTax) ให้ผู้บริโภค — subscription recurring revenue",
-      "analogy": "เหมือนเจ้าของทั้ง 'cash register' ของธุรกิจขนาดเล็กและ 'tax accountant' ของคนอเมริกา — ทั้งคู่ใช้ข้อมูลลูกค้าเดิม",
-      "moneyFlow": [
-        "QuickBooks Online: $450/yr x 10.1M subscribers = core annuity",
-        "QuickBooks Payroll: $75-125/employee/mo x 1.9M employers",
-        "TurboTax Live: $169-419/filing x 2.5M filers — fastest growing",
-        "Credit Karma: Lead gen fees $50-500/approved product x 130M members"
-      ],
-      "whyDifferent": "100M+ financial profiles (income, credit, tax, payroll, payments) = data moat ที่ไม่มีใครสร้างได้; QuickBooks switching cost 200-400 ชั่วโมง migration; TurboTax prior-year data lock-in 87% retention",
-      "simpleRisk": "IRS Direct File กำลังขยาย — ถ้าถึง 10M returns = 25%+ TurboTax market threatened; Credit Karma เผชิญ flat revenue 3 ปีต่อเนื่อง"
+    "esgRating": "Medium",
+    "esgScore": 6.3,
+    "esgBreakdown": {
+      "e": 8,
+      "s": 5,
+      "g": 6,
+      "overall": 6.3
     },
-    "catalysts": [
+    "esgBreakdownNote": "คะแนนของ Emma เต็ม 10 (สูง = ดี) · S ต่ำเพราะถือข้อมูลการเงินลูกค้า เคยมีข้อพิพาทเรื่องโฆษณา \"ฟรี\" และปลดพนักงาน",
+    "macroRegime": "TRANSITIONAL-CAUTIOUS (Atlas 2026-12-31)",
+    "sp500Reference": 7265.61,
+    "sp500ReferenceNote": "S&P 500 ปิด 31 ธ.ค. 2026 (Yahoo + CNBC) วันเดียวกับราคาที่ใช้ประเมิน",
+    "revenueGrowthYoY": 12.1,
+    "revenueGrowthNote": "ไตรมาส 1 ปีงบ 2027 รายได้ $4,354M +12.1% YoY · เป้าทั้งปี $23.08–23.37B (+8–9%)",
+    "keyThesis": "Emma ประเมินมูลค่าได้ $362 ถูกกว่าราคา $275 อยู่ 24% ตรวจซ้ำแบบระวังกว่าได้ $328 (16%) ผ่านเส้น 15% ทั้งคู่แต่เผื่อไม่หนา · ธุรกิจ QuickBooks ยังโต +15% แต่ AI เริ่มดึงผู้ใช้จาก Credit Karma · รองบไตรมาส 2 ปลาย ก.พ. แล้วให้ทีมวิเคราะห์เต็มก่อนคิดซื้อ",
+    "topRisk": "AI ดึงลูกค้า: Credit Karma ถูกลดเป้าแล้ว และผู้ใช้ TurboTax ลด 2% ถ้าลามถึง QuickBooks มูลค่าเหลือราว $218 ต่ำกว่าราคาตอนนี้ 21%",
+    "entryZone": "≤ $308 (MOS ≥15%, เลขของ Emma คนเดียว) — ราคาถึงแล้ว แต่ยังห้ามเปิดจนกว่าทีมวิเคราะห์เต็มและรู้ผลงบไตรมาส 2",
+    "positionSize": "0% ตอนนี้ · ถ้าทีมยืนยัน conviction 5.5 จะเปิดได้ 1% (Starter)",
+    "businessSummary": {
+      "oneLiner": "Intuit ขายโปรแกรมบัญชี QuickBooks ให้ธุรกิจเล็ก โปรแกรมยื่นภาษี TurboTax ให้คนทั่วไป และแอปการเงิน Credit Karma",
+      "analogy": "เหมือนเป็นทั้งนักบัญชีของร้านเล็กๆ และคนช่วยยื่นภาษีของคนอเมริกัน แล้วเก็บค่าสมาชิกกับค่าบริการทุกปี",
+      "moneyFlow": [
+        "QuickBooks และบริการธุรกิจ 60%: ค่าสมาชิก ระบบเงินเดือน รับชำระเงิน และปล่อยกู้",
+        "TurboTax 25%: โปรแกรมและผู้เชี่ยวชาญช่วยยื่นภาษี รายได้กระจุกช่วง ก.พ.–เม.ย.",
+        "Credit Karma 12%: ค่าแนะนำบัตร สินเชื่อ และประกัน",
+        "ProTax 3%: โปรแกรมสำหรับสำนักงานบัญชี"
+      ],
+      "whyDifferent": "ร้านที่ลงบัญชีไว้ใน QuickBooks ย้ายออกยาก เพราะข้อมูลหลายปีและระบบเงินเดือนผูกอยู่ด้วยกัน",
+      "simpleRisk": "AI ทำให้คนหาข้อมูลการเงินและยื่นภาษีเองได้ง่ายขึ้น Credit Karma โดนแล้ว คำถามคือ TurboTax กับ QuickBooks จะโดนด้วยไหม"
+    },
+    "thesisBullets": [
       {
-        "date": "2026-05-20",
-        "event": "Q3 FY2026 Earnings — binary event ±8% implied move",
-        "magnitude": "VERY HIGH"
+        "title": "ธุรกิจหลักยังโตเลขสองหลัก",
+        "why": "QuickBooks และบริการธุรกิจโต +15% ในไตรมาสล่าสุด และเป็น 60% ของรายได้"
       },
       {
-        "date": "Aug 2026",
-        "event": "Q4 FY2026 + Full Year + QuickBooks subscriber count",
-        "magnitude": "HIGH"
+        "title": "ราคาสะท้อนข่าวร้ายไปมาก",
+        "why": "Forward P/E 11.6 เท่า โดยกำไรที่ใช้หักค่าหุ้นพนักงานแล้ว และราคานี้เท่ากับเชื่อว่ารายได้จะโตแค่ 1–2% ต่อปี"
       },
       {
-        "date": "Apr 2027",
-        "event": "IRS Direct File FY2027 annual count — thesis check",
-        "magnitude": "HIGH"
+        "title": "ซื้อหุ้นคืนหนัก",
+        "why": "ปีงบ 2026 ซื้อคืน $5.4B และจะใช้เงินสด $3.31B จากการขาย Mailchimp ซื้อคืนเพิ่ม"
       }
     ],
+    "bearRisks": [
+      {
+        "title": "AI เริ่มกระทบ Credit Karma แล้ว",
+        "why": "บริษัทลดเป้าการโตทั้งปีจาก 11–13% เหลือ 3–7% เพราะดอกเบี้ยสูงและผู้บริโภคหันไปใช้ AI"
+      },
+      {
+        "title": "TurboTax เสียลูกค้า",
+        "why": "ผู้ใช้ลดจาก 39.9 ล้านเหลือ 39.0 ล้านราย และบริษัทบอกว่ารายได้ต่อรายจะลดลงในปีงบ 2027"
+      },
+      {
+        "title": "QuickBooks โตจากราคามากกว่าจำนวนลูกค้า",
+        "why": "ลูกค้าที่จ่ายเงิน +3% แต่รายได้ต่อราย +15%"
+      },
+      {
+        "title": "ผลประเมินไวต่อสมมติฐาน",
+        "why": "ถ้าอัตรากำไรไม่ขยายและ QuickBooks โตช้าลง 2 จุดพร้อมกัน ส่วนเผื่อเหลือ 13.5% ต่ำกว่าเกณฑ์"
+      }
+    ],
+    "revenueSegments": [
+      {
+        "label": "QuickBooks และบริการธุรกิจ (รวม Mailchimp)",
+        "value": 60
+      },
+      {
+        "label": "TurboTax",
+        "value": 24.7
+      },
+      {
+        "label": "Credit Karma",
+        "value": 12.3
+      },
+      {
+        "label": "ProTax",
+        "value": 3
+      }
+    ],
+    "geographyRevenue": {
+      "unitedStates": 92,
+      "international": 8,
+      "chinaExposure": "N/A"
+    },
+    "competitorData": [
+      {
+        "ticker": "INTU",
+        "company": "Intuit",
+        "revenueGrowth": 12.8,
+        "operatingMargin": 29.8,
+        "marketCap": 72450
+      },
+      {
+        "ticker": "ADBE",
+        "company": "Adobe",
+        "revenueGrowth": 12.1,
+        "operatingMargin": 35.4,
+        "marketCap": 78700
+      },
+      {
+        "ticker": "HRB",
+        "company": "H&R Block",
+        "revenueGrowth": 5.2,
+        "operatingMargin": 22.5,
+        "marketCap": 5690
+      },
+      {
+        "ticker": "ADP",
+        "company": "Automatic Data Processing",
+        "revenueGrowth": 6.5,
+        "operatingMargin": 26.7,
+        "marketCap": 125440
+      }
+    ],
+    "competitorDataNote": "stockanalysis.com ดึง 1 ม.ค. 2027 (TTM)",
     "bullFlipTriggers": [
-      "Q3 FY2026 Revenue > $8.8B AND EPS > $13.00",
-      "QuickBooks Online subscriber growth > 15%",
-      "IRS Direct File budget/political limitations confirmed",
-      "Credit Karma mortgage volume recovery",
-      "ราคาลงต่ำกว่า $400 (MOS > 35%)"
+      "งบไตรมาส 2–3: จำนวนผู้ใช้ TurboTax ไม่ลดลงอีก",
+      "Credit Karma โตได้ตามเป้า 3–7% หรือดีกว่า",
+      "ธุรกิจสำหรับกิจการโต ≥13% และจำนวนลูกค้าที่จ่ายเงินโตเร็วกว่า 3%",
+      "ทีมวิเคราะห์เต็มแล้ว MOS ยัง ≥15% และ conviction ≥5.0"
     ],
     "bearFlipTriggers": [
-      "TurboTax unit decline > 5% สองปีติดกัน",
-      "QuickBooks subscriber growth < 8%",
-      "Credit Karma goodwill impairment $4B+",
-      "AI tax prep competitor crosses 10M users",
-      "IRS Direct File reaches 10M returns"
+      "จำนวนผู้ใช้ TurboTax ลดเกิน 5%",
+      "Credit Karma รายได้หดตัว",
+      "ธุรกิจสำหรับกิจการโตต่ำกว่า 10%",
+      "กำไรจากการดำเนินงานปีงบ 2027 ต่ำกว่าเป้า 34.9% ของรายได้",
+      "IRS Direct File กลับมาเปิดให้ใช้"
     ],
-    "thesisInvalidation": "IRS Direct File handles Schedule C + investments comprehensively หรือ QuickBooks subscriber base negative YoY หรือ data breach 10M+ profiles",
+    "thesisInvalidation": "ฐานลูกค้า QuickBooks ลดลงเทียบปีก่อน หรือ IRS Direct File กลับมารองรับภาษีธุรกิจส่วนตัวและการลงทุน หรือข้อมูลลูกค้ารั่วเกิน 10 ล้านราย",
     "reportFile": "../reports/INTU_2026-05-16.md"
   },
   {
