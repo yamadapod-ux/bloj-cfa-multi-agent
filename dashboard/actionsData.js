@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2027-01-01T03:09:24.746Z",
+  "generatedAt": "2027-01-01T03:22:19.930Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -6513,7 +6513,7 @@ const ACTIONS_DATA = {
       "created": "2027-01-01",
       "due": "2027-01-08",
       "daysUntilDue": 7,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": "ไม่ขายเอง รอ CIO ตอบ",
       "evidence": "reports/REGN_2026-06-03.md Update Log 2027-01-01 · ตัดสินเปราะ: ไม่นับ Bear = ขายครึ่ง"
@@ -6541,10 +6541,24 @@ const ACTIONS_DATA = {
       "created": "2027-01-01",
       "due": "2027-01-08",
       "daysUntilDue": 7,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": "ไม่ขายเอง รอ CIO ตอบ",
       "evidence": "reports/CRM_2026-05-29.md Update Log 2027-01-01 · ก้ำกึ่ง: เปลี่ยนวิธีคิดข้อเดียว คำตอบเป็นถือหรือขายหมดก็ได้ · แทน ACT-0463"
+    },
+    {
+      "id": "ACT-0468",
+      "type": "other",
+      "ticker": null,
+      "title": "ลงการขาย CRM 1 หุ้น และ REGN 0.42 หุ้น ที่ราคาปิด 4 ม.ค. 2027 (CIO อนุมัติแล้ว)",
+      "owner": "Opus",
+      "created": "2027-01-01",
+      "due": "2027-01-05",
+      "daysUntilDue": 4,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": "ลงที่ราคาปิด 4 ม.ค. 2027 เสมอ แม้ลงรายการช้า",
+      "evidence": "portfolio/deployment_log.md ORDER 2027-01-01 · แทนการรอตัดสินของ ACT-0467 และ ACT-0465 · ใช้ราคาปิดจาก 2 แหล่งที่ตรงกัน"
     }
   ]
 };

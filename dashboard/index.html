@@ -2584,6 +2584,7 @@ function buildNextPlan() {
   const thDate = d => { const [y, m, dd] = d.split('-'); return `${+dd} ${['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][m - 1]} ${y}`; };
   const row = (key, body, cls) => `<div class="np-row ${cls || ''}"><div class="np-key">${key}</div><div class="np-body">${body}</div></div>`;
   const sec = (title, rows) => rows.length ? `<div class="np-h">${title}</div><div>${rows.join('')}</div>` : '';
+  const waiting = (p.decisions || []).some(d => !decided(d.actionId));
   const decisions = (p.decisions || []).map(d => decided(d.actionId)
     ? row(escapeHTML(d.ticker), `<span class="pill m">ตัดสินแล้ว</span><div class="np-sub">${escapeHTML(d.action)}</div>`, 'past')
     : row(escapeHTML(d.ticker), `<b>${escapeHTML(d.action)}</b><div class="np-sub">${escapeHTML(d.why)}</div>`));
@@ -2600,8 +2601,8 @@ function buildNextPlan() {
   el.innerHTML = `<div class="np-head"><div class="np-title">${escapeHTML(p.title)}</div><div class="np-date">ทำเมื่อ ${thDate(p.updated)}</div></div>
     ${expired ? `<div style="margin-top:.5rem;"><span class="pill r">แผนนี้หมดอายุแล้ว รอทีมทำแผนใหม่</span></div>` : ''}
     <p class="np-lead">${escapeHTML(p.lead)}${escapeHTML(cash)}</p>
-    ${sec('รอ CIO ตัดสินใจ', decisions)}
-    ${p.decisionNote && (p.decisions || []).some(d => !decided(d.actionId)) ? `<div class="np-sub" style="margin-top:.5rem;">${escapeHTML(p.decisionNote)}</div>` : ''}
+    ${sec(waiting ? 'รอ CIO ตัดสินใจ' : 'CIO ตัดสินใจแล้ว', decisions)}
+    ${p.decisionNote ? `<div class="np-sub" style="margin-top:.5rem;">${escapeHTML(p.decisionNote)}</div>` : ''}
     ${sec('ราคาถึงจุดซื้อแล้ว แต่ยังซื้อไม่ได้', buys)}
     ${sec('ถ้าเกิดแบบนี้ จะทำแบบนี้', triggers)}
     ${sec('วันสำคัญ (เวลาไทย)', calendar)}

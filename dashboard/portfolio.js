@@ -479,7 +479,7 @@ _prevPriceSourceNote_20261008: "2026-10-08: Portfolio Review Mode 3 — full re-
   positions: [
     {
       ticker: "CRM", company: "Salesforce, Inc.", sector: "Enterprise SaaS / CRM",
-      recommendation: "เสนอลด 1 จาก 3 หุ้น — รอ CIO ตัดสิน (ยังไม่มีการซื้อขาย) · วิเคราะห์เต็มทีม VS2 2026-12-31", conviction: 5.17,
+      recommendation: "ขาย 1 จาก 3 หุ้น — CIO อนุมัติ 2027-01-01 รอลงราคาปิด 4 ม.ค. 2027 · วิเคราะห์เต็มทีม VS2 2026-12-31", conviction: 5.17,
       tranches: [
         { tranche: "T1", entryDate: "2026-05-29", entryPrice: 181.00, shares: 3, costBasis: 543.00, note: "Value | FCF 9.77% | Agentforce +205% | RPO $72.4B | FV $279 (orig) → $345.77 (2026-09-11 re-verify) | Q1 FY27 beat confirmed" },
       ],
@@ -490,14 +490,14 @@ _prevPriceSourceNote_20261008: "2026-10-08: Portfolio Review Mode 3 — full re-
       stopLoss: 144.80, stopDistancePct: 5.34,
       entryZone: "ซื้อใหม่ต้อง ≤ $130.70 (MOS ≥15%)", tranche: "T1",
       t2Zone: "NO ADD — ราคาเท่ามูลค่า (MOS +0.5%) · conviction 5.17 · regime TC",
-      thesis: "✅ FULL PIPELINE VS2 2026-12-31 (Re-Analysis Trigger #1+#4+#5): Blended FV $345.77 → $153.77 (Emma $168.13×0.40 + Quinn $151.49×0.30 + Bear $136.90×0.30), MOS +0.5%, conviction 5.17, Bear Flip 1 (net debt/EBITDA 2.67x > 2.5x), Thesis Invalidation 0 — เสนอ TRIM 1 จาก 3 หุ้น รอ CIO · ก้ำกึ่ง: ราคา ≥$153.77 หรือ WACC +3bps หรือคิดลดสิ้นปีทั้งทีม (MOS −3.3%) ได้ขายหมด · หนี้ไม่นับ lease ได้ถือ · VS2 1.7 blind รันแล้ว 1 ม.ค. 2027: ฐาน DCF $219.9 สูงกว่า Emma 30.8% (ต่างที่วิธีคิดเงินลงทุน) ข้อเสนอไม่เปลี่ยน · ดู reports/CRM_2026-05-29.md Update Log 2026-12-31 + 2027-01-01 (หัวข้อ 1.7) · ที่ FV ลดส่วนใหญ่มาจากวิธีประเมิน ไม่ใช่ธุรกิจพังลง",
+      thesis: "✅ FULL PIPELINE VS2 2026-12-31 (Re-Analysis Trigger #1+#4+#5): Blended FV $345.77 → $153.77 (Emma $168.13×0.40 + Quinn $151.49×0.30 + Bear $136.90×0.30), MOS +0.5%, conviction 5.17, Bear Flip 1 (net debt/EBITDA 2.67x > 2.5x), Thesis Invalidation 0 — TRIM 1 จาก 3 หุ้น CIO อนุมัติ 2027-01-01 · ก้ำกึ่ง: ราคา ≥$153.77 หรือ WACC +3bps หรือคิดลดสิ้นปีทั้งทีม (MOS −3.3%) ได้ขายหมด · หนี้ไม่นับ lease ได้ถือ · VS2 1.7 blind รันแล้ว 1 ม.ค. 2027: ฐาน DCF $219.9 สูงกว่า Emma 30.8% (ต่างที่วิธีคิดเงินลงทุน) ข้อเสนอไม่เปลี่ยน · ดู reports/CRM_2026-05-29.md Update Log 2026-12-31 + 2027-01-01 (หัวข้อ 1.7) · ที่ FV ลดส่วนใหญ่มาจากวิธีประเมิน ไม่ใช่ธุรกิจพังลง",
       status: "OPEN", bucket: "Value", reportFile: "reports/CRM_2026-05-29.md",
       priceUpdated: "2026-12-31", priceSource: "$152.53 (Dec 31 2026 close -- Yahoo chart API + CNBC quote API, exact match)",
       regime: "RISK-ON 4/4 (entry) | current Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-12-31)",
     },
     {
       ticker: "REGN", company: "Regeneron Pharmaceuticals, Inc.", sector: "Healthcare / Pharma-Biotech",
-      recommendation: "เสนอขาย ทั้งหมด 0.42 หุ้น (ตัดสินเปราะ · ไม่นับ Bear = ขายครึ่ง) — รอ CIO ตัดสิน ยังไม่มีการซื้อขาย · วิเคราะห์เต็มทีม VS2 2027-01-01", conviction: 5.17,
+      recommendation: "ขายทั้งหมด 0.42 หุ้น (ตัดสินเปราะ · ไม่นับ Bear = ขายครึ่ง) — CIO อนุมัติ 2027-01-01 รอลงราคาปิด 4 ม.ค. 2027 · วิเคราะห์เต็มทีม VS2 2027-01-01", conviction: 5.17,
       tranches: [
         { tranche: "T1", entryDate: "2026-06-03", entryPrice: 602.00, shares: 0.6, costBasis: 361.20, note: "Value | MOS +31.6% | Conv 7.2 | TRIMMED 30% 2026-08-23 @ $834.04 — remaining 0.42sh" },
       ],
@@ -506,8 +506,8 @@ _prevPriceSourceNote_20261008: "2026-10-08: Portfolio Review Mode 3 — full re-
       currentPrice: 1026.73, marketValue: 431.23, returnPct: 70.55, weightPct: 4.31,
       stopLoss: 482.00, stopDistancePct: 113.02, blendedFV: 1003.76, mosPct: -2.29, fvVerifiedDate: "2027-01-01", _prevBlendedFV_20261031: 994.20, /* mosPct @ $1,026.73 ปิด 31 ธ.ค. 2026 */ _prevBlendedFV_20260911: 889.00,
       entryZone: "ซื้อใหม่ต้อง ≤ $853 (MOS ≥15%)", tranche: "T1",
-      t2Zone: "NO ADD — เสนอขาย รอ CIO · conviction 5.17 · regime TC",
-      thesis: "✅ FULL PIPELINE VS2 2027-01-01 (ตาม escalation ของ Emma 31 ต.ค.): Blended $994.20 → $1,003.76 (Emma $1,019.1×0.40 + Quinn $1,093.9×0.30 + Bear $893.16×0.30), MOS −2.3% ที่ $1,026.73 · ไม่นับ Bear $1,051 (+2.3%) · ฐานที่ล็อก (กลางปี) แตก 1:1 คือรวม Bear ขายทั้งหมด ไม่นับ Bear ขายครึ่ง · ทดสอบคิดลดสิ้นปี $971 / $1,017 ขายทั้งหมดทั้งคู่ · เสนอ CIO ขาย 0.42 หุ้น (ยังไม่ซื้อขาย) · 1.7 blind ดูรายงาน · ก่อนหน้า: Dupixent multi-indication growth + oncology pipeline. Wide Moat Healthcare. TRIMMED 30% 2026-08-23 (STRONG SELL Exit Rule, MOS -5.31% deepening, CIO confirmed). ✅ STRONG SELL TERRITORY ARTIFACT RESOLVED 2026-09-11 — Emma lightweight FV re-verify (Re-Analysis Trigger #1+#2+#4) confirmed FV $792 was stale/too-low: real full DCF re-run with Q2 2026 actuals (EPS $14.29 vs $10.53 est, +36% surprise; Dupixent Q2 $6B +38% cc, 9 approved indications) → Blended FV $792 → $889 (Emma $1,061×0.40 + Quinn $880×0.30 + Bear $670×0.30, ESG-adj ~$827). MOS -4.5% → +11.8% (team) / +33.5% (Emma alone) — negative MOS was a stale-FV artifact, not real overvaluation. Bear Flip 0/5, Thesis Invalidation 0/3 — thesis fully intact. MOS +11.8% still < 15% Value gate → no add, but no sell pressure either. HOLD 0.42sh.",
+      t2Zone: "NO ADD — CIO อนุมัติขายทั้งหมด · conviction 5.17 · regime TC",
+      thesis: "✅ FULL PIPELINE VS2 2027-01-01 (ตาม escalation ของ Emma 31 ต.ค.): Blended $994.20 → $1,003.76 (Emma $1,019.1×0.40 + Quinn $1,093.9×0.30 + Bear $893.16×0.30), MOS −2.3% ที่ $1,026.73 · ไม่นับ Bear $1,051 (+2.3%) · ฐานที่ล็อก (กลางปี) แตก 1:1 คือรวม Bear ขายทั้งหมด ไม่นับ Bear ขายครึ่ง · ทดสอบคิดลดสิ้นปี $971 / $1,017 ขายทั้งหมดทั้งคู่ · CIO อนุมัติขาย 0.42 หุ้น 2027-01-01 (รอลงราคาปิด 4 ม.ค.) · 1.7 blind ดูรายงาน · ก่อนหน้า: Dupixent multi-indication growth + oncology pipeline. Wide Moat Healthcare. TRIMMED 30% 2026-08-23 (STRONG SELL Exit Rule, MOS -5.31% deepening, CIO confirmed). ✅ STRONG SELL TERRITORY ARTIFACT RESOLVED 2026-09-11 — Emma lightweight FV re-verify (Re-Analysis Trigger #1+#2+#4) confirmed FV $792 was stale/too-low: real full DCF re-run with Q2 2026 actuals (EPS $14.29 vs $10.53 est, +36% surprise; Dupixent Q2 $6B +38% cc, 9 approved indications) → Blended FV $792 → $889 (Emma $1,061×0.40 + Quinn $880×0.30 + Bear $670×0.30, ESG-adj ~$827). MOS -4.5% → +11.8% (team) / +33.5% (Emma alone) — negative MOS was a stale-FV artifact, not real overvaluation. Bear Flip 0/5, Thesis Invalidation 0/3 — thesis fully intact. MOS +11.8% still < 15% Value gate → no add, but no sell pressure either. HOLD 0.42sh.",
       status: "OPEN — TRIMMED 30%", bucket: "Value", reportFile: "reports/REGN_2026-06-03.md",
       priceUpdated: "2026-12-31", priceSource: "$1,026.73 (Dec 31 2026 close -- Yahoo chart API + CNBC quote API, exact match)",
       regime: "RISK-ON 4/4 (entry) | current Regime TRANSITIONAL-CAUTIOUS (Atlas 2026-12-31)",

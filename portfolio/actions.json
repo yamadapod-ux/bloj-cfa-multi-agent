@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 468,
+  "next_seq": 469,
   "items": [
     {
       "id": "ACT-0001",
@@ -16443,7 +16443,7 @@
       "owner": "CIO",
       "created": "2027-01-01",
       "due": "2027-01-08",
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": "ไม่ขายเอง รอ CIO ตอบ",
       "evidence": "reports/REGN_2026-06-03.md Update Log 2027-01-01 · ตัดสินเปราะ: ไม่นับ Bear = ขายครึ่ง",
@@ -16453,6 +16453,12 @@
           "action": "created",
           "by": "Max × Charlie (Sonnet 5.6)",
           "detail": "REGN: CIO ตัดสิน ขายทั้งหมด 0.42 หุ้น (เสนอ) / ขายครึ่ง / ถือ"
+        },
+        {
+          "date": "2027-01-01",
+          "action": "done",
+          "by": "Opus (Max)",
+          "detail": "CIO อนุมัติขายทั้งหมด 0.42 หุ้น 1 ม.ค. 2027 · ลงราคาปิด 4 ม.ค. 2027 ติดตามที่ ACT-0468 · บันทึกคำสั่ง: portfolio/deployment_log.md ORDER 2027-01-01"
         }
       ]
     },
@@ -16491,7 +16497,7 @@
       "owner": "CIO",
       "created": "2027-01-01",
       "due": "2027-01-08",
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": "ไม่ขายเอง รอ CIO ตอบ",
       "evidence": "reports/CRM_2026-05-29.md Update Log 2027-01-01 · ก้ำกึ่ง: เปลี่ยนวิธีคิดข้อเดียว คำตอบเป็นถือหรือขายหมดก็ได้ · แทน ACT-0463",
@@ -16507,6 +16513,33 @@
           "action": "note",
           "by": "Opus (Max)",
           "detail": "ตรวจซ้ำ 1 ม.ค. 2027 หลังดอกเบี้ยขึ้น: ใช้ Rf 5.20% (ปิด 31 ธ.ค. — Yahoo https://query1.finance.yahoo.com/v8/finance/chart/%5ETNX?range=5d&interval=1d + CNBC https://www.cnbc.com/quotes/US10Y) แทน 5.06% → WACC 9.84% → Emma $164.21 / Quinn $147.84 / Bear $133.71 → Blended $150.15 · MOS −1.6% ที่ $152.53 = เข้าข้อขายทั้งหมด · ไม่นับ Bear $157.20 (+3.0%) = ลด · จุดพลิก WACC 9.75% (+4.4bps) · ข้อเสนอจากข้อมูลที่ล็อกยังเป็นขาย 1 จาก 3 · CIO เลือกว่าจะยึดข้อมูลที่ล็อกหรือข้อมูลวันสั่ง ตามที่รายงานเขียนไว้"
+        },
+        {
+          "date": "2027-01-01",
+          "action": "done",
+          "by": "Opus (Max)",
+          "detail": "CIO อนุมัติขาย 1 จาก 3 หุ้น 1 ม.ค. 2027 โดยทราบผลตรวจซ้ำที่ดอกเบี้ย 5.20% และผล 1.7 แล้ว · ลงราคาปิด 4 ม.ค. 2027 ติดตามที่ ACT-0468 · บันทึกคำสั่ง: portfolio/deployment_log.md ORDER 2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0468",
+      "type": "other",
+      "ticker": null,
+      "title": "ลงการขาย CRM 1 หุ้น และ REGN 0.42 หุ้น ที่ราคาปิด 4 ม.ค. 2027 (CIO อนุมัติแล้ว)",
+      "owner": "Opus",
+      "created": "2027-01-01",
+      "due": "2027-01-05",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": "ลงที่ราคาปิด 4 ม.ค. 2027 เสมอ แม้ลงรายการช้า",
+      "evidence": "portfolio/deployment_log.md ORDER 2027-01-01 · แทนการรอตัดสินของ ACT-0467 และ ACT-0465 · ใช้ราคาปิดจาก 2 แหล่งที่ตรงกัน",
+      "history": [
+        {
+          "date": "2027-01-01",
+          "action": "created",
+          "by": "Opus (Max)",
+          "detail": "ลงการขาย CRM 1 หุ้น และ REGN 0.42 หุ้น ที่ราคาปิด 4 ม.ค. 2027 (CIO อนุมัติแล้ว)"
         }
       ]
     }
