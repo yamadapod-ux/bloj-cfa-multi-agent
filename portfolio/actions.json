@@ -16501,6 +16501,12 @@
           "action": "created",
           "by": "Opus (Max)",
           "detail": "CRM: CIO ตัดสิน ขาย 1 จาก 3 หุ้น (เสนอ) / ถือ / ขายหมด"
+        },
+        {
+          "date": "2027-01-01",
+          "action": "note",
+          "by": "Opus (Max)",
+          "detail": "ตรวจซ้ำ 1 ม.ค. 2027 หลังดอกเบี้ยขึ้น: ใช้ Rf 5.20% (ปิด 31 ธ.ค. — Yahoo https://query1.finance.yahoo.com/v8/finance/chart/%5ETNX?range=5d&interval=1d + CNBC https://www.cnbc.com/quotes/US10Y) แทน 5.06% → WACC 9.84% → Emma $164.21 / Quinn $147.84 / Bear $133.71 → Blended $150.15 · MOS −1.6% ที่ $152.53 = เข้าข้อขายทั้งหมด · ไม่นับ Bear $157.20 (+3.0%) = ลด · จุดพลิก WACC 9.75% (+4.4bps) · ข้อเสนอจากข้อมูลที่ล็อกยังเป็นขาย 1 จาก 3 · CIO เลือกว่าจะยึดข้อมูลที่ล็อกหรือข้อมูลวันสั่ง ตามที่รายงานเขียนไว้"
         }
       ]
     }
