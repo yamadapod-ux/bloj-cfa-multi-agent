@@ -1,5 +1,30 @@
 # Simulated Portfolio — บลจ. CFA
 
+## 📊 Portfolio Review — 2027-01-01 (Daily update ตั้งเวลา · ราคาปิด 31 ธ.ค. 2026)
+
+> CRM / REGN / ADSK / ALLY / S&P 500 จาก [Yahoo chart API](https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=5d&interval=1d) + [CNBC quote API](https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=CRM%7CREGN%7CADSK%7CALLY%7C.SPX&requestMethod=itv&output=json) ตรงกันทุกตัว · ไม่มีการซื้อขายในรอบนี้
+
+| Ticker | หุ้น | ต้นทุน | ราคา | มูลค่า | กำไร | น้ำหนัก | ห่าง stop | FV | MOS |
+|---|---|---|---|---|---|---|---|---|---|
+| REGN | 0.42 | $602.00 | $1,026.73 | $431.23 | +70.55% | 4.31% | +113.02% | $1,003.76 | −2.29% (เสนอขาย รอ CIO) |
+| ADSK | 1.2 | $198.43 | $218.45 | $262.14 | +10.09% | 2.62% | +37.62% | $216.69 | −0.81% |
+| ALLY | 2.76 | $36.90 | $36.83 | $101.65 | −0.19% | 1.02% | +24.76% | $45.51 | +19.07% |
+| CRM | 3 | $181.00 | $152.53 | $457.59 | −15.73% | 4.57% | ⚠️ +5.34% ($144.80) | $153.77 | +0.81% (เสนอลด 1 หุ้น รอ CIO) |
+
+**รวม:** ลงทุน $1,252.61 · เงินสด $8,750.92 (87.48%) · **มูลค่าพอร์ต $10,003.53** · ผลตอบแทน **+0.04%** · S&P 500 7,265.61 = −1.80% (ฐาน 7,398.93) · **Alpha +1.84%**
+
+เงินสด: ดอกเบี้ย 1 วันที่ 4.05% ([EFFR 4.14%](https://fred.stlouisfed.org/graph/fredgraph.csv?id=EFFR) − 9bps) = +$0.97 · คิดถึง 1 ม.ค. 2027 แล้ว
+
+### 🔍 Re-Analysis Trigger Check
+| Ticker | #1 งบใหม่ | #2 FV ≥90 วัน + MOS ลบ | #3 พลาดงบ ≥2 รอบ | #4 ราคาห่าง ≥30% | #5 เป้า analyst ห่าง ≥25% | ผล |
+|---|---|---|---|---|---|---|
+| CRM | ไม่ (งบ 2 ธ.ค. อยู่ใน FV 31 ธ.ค.) | ไม่ | ไม่ | ไม่ (~0%) | **เข้า** +56.5% ([PT $240.59](https://stockanalysis.com/stocks/crm/statistics/)) | เพิ่งวิเคราะห์เต็มทีม 31 ธ.ค. · รอ CIO (ACT-0467) ไม่วิเคราะห์ซ้ำ |
+| REGN | ไม่ (งบถัดไป 29 ม.ค.) | ไม่ | ไม่ | ไม่ (~0%) | ไม่ +4.0% ([PT $1,043.98](https://stockanalysis.com/stocks/regn/statistics/)) | ไม่ trigger · รอ CIO (ACT-0465) |
+| ADSK | ไม่ (งบ 24 พ.ย. อยู่ใน FV 1 ธ.ค.) | ไม่ (31 วัน) | ไม่ | ไม่ (−11.8% จาก $247.66) | **เข้า** +41.7% ([PT $306.95](https://stockanalysis.com/stocks/adsk/statistics/)) | 1/5 · รอ CIO สั่ง re-verify |
+| ALLY | ไม่ (งบถัดไป 22 ม.ค.) | ไม่ (41 วัน) | ไม่ | ไม่ (+1.4% จาก $36.32) | ไม่ +1.6% ([PT $46.24](https://stockanalysis.com/stocks/ally/statistics/)) | 0/5 |
+
+---
+
 ## 📊 Portfolio Review — 2026-12-31 (ฉบับแก้ไขโดย Opus — แทนฉบับ cron วันเดียวกันที่อยู่ท้ายไฟล์)
 
 > **ราคาปิด 30 ธ.ค. 2026** ทุกตัวจาก Yahoo chart API + CNBC quote API ตรงกัน 0.0% · S&P 500 7,331.44

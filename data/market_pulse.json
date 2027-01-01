@@ -1,11 +1,11 @@
 {
   "status": "OK",
-  "generatedAt": "2026-12-31T04:51:32.046Z",
+  "generatedAt": "2027-01-01T03:01:53.109Z",
   "marketOpen": false,
   "sp500": {
-    "close": 7331.44,
-    "date": "2026-12-30",
-    "pctChangeDay": -0.84,
+    "close": 7265.61,
+    "date": "2026-12-31",
+    "pctChangeDay": -0.9,
     "referenceHigh": {
       "value": 7844.52,
       "date": "2026-10-06",
@@ -13,9 +13,9 @@
     },
     "closeBasis": "ค่าปิดล่าสุด (ตามช่วงเวลาซื้อขายของ Yahoo ไม่มีแท่งที่ยังไม่ปิด)",
     "yahooSession": {
-      "date": "2026-12-30",
-      "start": "2026-12-30T14:30:00.000Z",
-      "end": "2026-12-30T21:00:00.000Z",
+      "date": "2026-12-31",
+      "start": "2026-12-31T14:30:00.000Z",
+      "end": "2026-12-31T21:00:00.000Z",
       "ended": true,
       "excludedBarDates": []
     },
@@ -23,29 +23,29 @@
       {
         "name": "yahoo-chart-api",
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=5d&interval=1d",
-        "close": 7331.44,
-        "date": "2026-12-30"
+        "close": 7265.61,
+        "date": "2026-12-31"
       },
       {
         "name": "cnbc-quote-api",
         "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=.SPX",
-        "close": 7331.44,
+        "close": 7265.61,
         "comparedField": "last",
-        "lastTime": "2026-12-30T16:31:57.000-0500",
-        "previousDayClosing": 7393.4,
+        "lastTime": "2026-12-31T16:30:26.000-0500",
+        "previousDayClosing": 7331.44,
         "marketStatus": "REG_MKT"
       }
     ]
   },
   "vix": {
-    "close": 16.82,
-    "date": "2026-12-30",
-    "pctChangeDay": 8.17,
+    "close": 17.69,
+    "date": "2026-12-31",
+    "pctChangeDay": 5.17,
     "closeBasis": "ค่าปิดล่าสุด (ตามช่วงเวลาซื้อขายของ Yahoo ไม่มีแท่งที่ยังไม่ปิด)",
     "yahooSession": {
-      "date": "2026-12-30",
-      "start": "2026-12-30T08:00:00.000Z",
-      "end": "2026-12-30T21:15:00.000Z",
+      "date": "2026-12-31",
+      "start": "2026-12-31T08:00:00.000Z",
+      "end": "2026-12-31T21:15:00.000Z",
       "ended": true,
       "excludedBarDates": []
     },
@@ -53,15 +53,15 @@
       {
         "name": "yahoo-chart-api",
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?range=5d&interval=1d",
-        "close": 16.82,
-        "date": "2026-12-30"
+        "close": 17.69,
+        "date": "2026-12-31"
       },
       {
         "name": "cnbc-quote-api",
         "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=.VIX",
-        "close": 16.82,
+        "close": 17.69,
         "comparedField": "last",
-        "lastTime": "2026-12-30T16:15:01.000-0500",
+        "lastTime": "2026-12-31T16:15:01.000-0500",
         "marketStatus": "REG_MKT"
       }
     ]
