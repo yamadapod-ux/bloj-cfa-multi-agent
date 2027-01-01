@@ -295,7 +295,7 @@ Calibration Error per Analyst:
 
 ---
 
-## 🧪 Method-Level Calibration (`TRIAL` — log-only, ดู CLAUDE.md Quarterly Output ข้อ 7)
+## 🧪 Method-Level Calibration (`TRIAL` — review 2027-12-31, log-only, ดูข้อ 7 ด้านล่าง)
 | กลุ่มวิธี | # Analyses | FV drift (FV re-verify ถัดไป vs FV เดิม) | % FV ตกนอก Street PT range (ทิศ) | Realized vs FV (6mo / 12mo) |
 |---|---|---|---|---|
 | DCF ล้วน | | | | |
@@ -363,20 +363,21 @@ Calibration Error per Analyst:
    - Trades ที่ Bear challenge หนัก (≥2 bear flips triggered) → outcome
    - Force Deploy trades → outcome
 5. **Tier Verdict:** Pass / Good (ตาม 3-Tier Return Target — ห้าม judge ด้วย Stretch)
-6. **Funnel Health — 3-stage (แก้ 2026-09-06 `TRIAL — review 2026-12-31`; เดิม single deploy-rate เพิ่ม 2026-09-01):**
+6. **Funnel Health — 3-stage (แก้ 2027-01-01 หลังครบกำหนดทดลอง · ทบทวนถัดไป 2027-06-30):**
 
    | Stage | นิยาม | Baseline คาดหวัง (RISK-ON) |
    |-------|-------|---------------------------|
-   | **Scout → Fast-track rate** | # fast-track ÷ # candidates ที่ผ่าน A+B+C | ~15–30% (ต่ำกว่านี้ต่อเนื่อง = universe ยังผิด หรือ Filter D/E เข้มเกิน) |
+   | **สแกน → ตีมูลค่าเบา** | # ตัวที่ตีมูลค่าเบา ÷ จำนวนสัปดาห์ | ~1 ตัว/สัปดาห์ (0 ติดกัน 3 สัปดาห์ = กระบวนการสะดุด ให้ flag) |
+   | **ตีมูลค่าเบา → Fast-track rate** | # ที่เข้าเงื่อนไข Fast-track ÷ # ตีมูลค่าเบา | ยังไม่มีข้อมูล — เก็บไตรมาสแรกเป็น baseline |
    | **Fast-track → Deploy rate** | # DEPLOYED ÷ # fast-track full analyses | ~40–60% (metric ที่สะท้อน gate calibration จริง — fast-track = ทีมเชื่อว่าน่าจะผ่าน) |
    | **Learning-queue realized outcome** | 6-month price move ของ Tier 1.5 names (แยก track, **ไม่อยู่ใน deploy-rate denominator**) | informational — ป้อน rolling-8Q gate review |
 
    - **Overall conversion** (scout → deploy) ยัง track ต่อเป็น context แต่**ไม่ใช่ judge metric หลักอีกต่อไป** (Filter D/E ตั้งใจตัด universe ก่อนถึง pipeline)
    - **Near-miss log (คงเดิม):** ทุก analysis ที่ conviction 6.0–6.4 (Growth) หรือ 6.5–6.9 (Value) **พร้อม MOS ผ่าน** → Vera บันทึกแยก + track 6-month realized outcome สำหรับ rolling-8Q review
    - **Funnel Diagnostic Trigger (แก้):** **Fast-track → Deploy rate < 20%** ใน RISK-ON **ติดกัน 2 ไตรมาส** (เดิมใช้ overall deploy rate < 10%) → mandatory diagnostic: (a) ตลาดแพงจริง? [S&P fwd P/E percentile] (b) scout screen คัดผิด? [% ของ fast-track ที่ราคาอยู่ใน 20% ของ 52W high] (c) gate ตึงเกิน? [near-miss + learning-queue realized outcomes] → flag ให้ Charlie + CIO พร้อมข้อมูล 3 ข้อนี้
-   - **Trial review 2026-12-31:** Vera + Charlie ทบทวน (a) fast-track → deploy rate (b) learning-queue names ที่ "น่าจะ fast-track" กี่ตัว (c) false-negative จริงกี่ตัว → ตัดสิน lock / modify / revert Filter D/E
+   - **ทบทวนถัดไป 2027-06-30:** Vera + Charlie ดู (a) ตีมูลค่าเบากี่ตัว ถึงทีมเต็มกี่ตัว ซื้อกี่ตัว (b) ตัวที่ตกแล้วราคาขึ้นมากมีกี่ตัว (c) สคริปต์สแกนพลาดตัวที่ควรเจอไหม → ปรับหรือยกเลิก
 
-7. **Method-Level Calibration (`TRIAL` — review 2026-12-31, log-only):**
+7. **Method-Level Calibration (`TRIAL` — review 2027-12-31, log-only):**
 
    | กลุ่มวิธี | # Analyses | FV drift (FV re-verify ถัดไป vs FV เดิม) | % ที่ FV ตกนอก Street PT range (ทิศไหน) | Realized price vs FV (6mo / 12mo) |
    |---|---|---|---|---|

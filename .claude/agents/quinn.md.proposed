@@ -302,7 +302,7 @@ Matrix แต่ละ cell = fair value per share ที่ตัวแปร�
 
 **Morgan reject type:** ข้อ 1–2 ไม่ผ่าน = `SANITY_FAIL` · ข้อ 3–5 ไม่ผ่าน = `RULE_VIOLATION` — ดู Morgan QA Protocol § Cross-agent Consistency สำหรับ checklist
 
-### Market-Implied Sanity Check (`TRIAL` — เพิ่ม 2026-10-08, review 2026-12-31, ไม่ใช่ Return-side rule)
+### Market-Implied Sanity Check (เพิ่ม 2026-10-08, ใช้ถาวรตั้งแต่ 2027-01-01, ไม่ใช่ Return-side rule)
 
 **ที่มา:** AMZN v3.2 — Blended FV $125.66 vs ราคา ~$256 (MOS −51%) — CIO ตั้งคำถามว่า gap ขนาดนี้คือ "ตลาดแพงจริง" หรือ "โมเดล conservative เกินจริง" และไม่มีกฎใดบังคับให้แยกสองกรณี · ไม่แตะ MOS threshold / conviction gate / 40-30-30 — เป็นขั้น "ต้องอธิบายให้ผ่าน" ก่อน Morgan QA PASS เท่านั้น (โครงเดียวกับ Multi-Segment ข้อ 5)
 
@@ -324,7 +324,7 @@ Matrix แต่ละ cell = fair value per share ที่ตัวแปร�
 
 **Morgan:** เข้า trigger แต่ไม่มีตาราง / ช่วงที่เป็นไปได้ไม่มี source / ตีความขัดกับตาราง = `RULE_VIOLATION`
 
-**Vera (trial review 2026-12-31):** นับจำนวนครั้งที่ trigger, กี่ครั้งที่ "โมเดลเปราะ" vs "ตลาด mispriced", และมีกรณีใดที่ตารางนำไปสู่การแก้ assumption จริง
+**Vera (นับต่อในรายงานไตรมาส):** นับจำนวนครั้งที่ trigger, กี่ครั้งที่ "โมเดลเปราะ" vs "ตลาด mispriced", และมีกรณีใดที่ตารางนำไปสู่การแก้ assumption จริง
 
 ### มาตรฐานประเมินมูลค่า ฉบับ 2 (`VS2`) (บังคับ — เพิ่ม 2026-10-08, ไม่ใช่ Return-side rule)
 
@@ -351,6 +351,9 @@ Matrix แต่ละ cell = fair value per share ที่ตัวแปร�
 - Capex path ต้องมี source (guidance / backlog / consensus) สำหรับปีที่ 1–2 · ปีหลังจากนั้นระบุเหตุผลการ normalize
 - **Fade:** ถ้าการเติบโตปีสุดท้ายของ explicit period > TGR + 3pp → ต้องเพิ่มช่วง fade ลดลงเชิงเส้นสู่ TGR (ไม่เกิน 10 ปีเพิ่ม) · reinvestment ในช่วง fade = g ÷ RONIC (ห้ามโตฟรี)
 - Terminal: ระบุ terminal RONIC ชัดเจน · reinvestment rate ปีสุดท้าย = TGR ÷ terminal RONIC · terminal RONIC < WACC ต้องสอดคล้องกับ Bear Discount Classification
+- **กระแสเงินสดที่ใช้คิด terminal (ย้ำ 2027-01-01):** = NOPAT ปีถัดไป × (1 − TGR ÷ terminal RONIC) จึงไม่มีทางเกิน NOPAT · ห้ามใช้ FCFF ปีสุดท้าย × (1+g) ตรงๆ เพราะถ้า D&A มากกว่า capex จะเท่ากับให้บริษัทโตตลอดไปโดยไม่ลงทุน (พบใน ADSK 2026-11-30: FCFF ปีที่ 10 = 108% ของ NOPAT ทำให้มูลค่าสูงไปราว 9–16%)
+- **จังหวะคิดลด (เพิ่ม 2027-01-01):** คิดลดกลางปีเป็นค่าตั้งต้นทั้ง Emma / Quinn / Bear (ปีที่ n ใช้ n − 0.5 · TV แบบโตคงที่ใช้ตัวคูณเดียวกับปีสุดท้าย · TV แบบ multiple ใช้ n) · นับเวลาจากวันที่ตีมูลค่า ปีบัญชีที่ยังไม่จบนับเฉพาะส่วนที่เหลือ (stub)
+- **เงินลงทุนเพื่อโต (เพิ่ม 2027-01-01):** Atlas ล็อก 1 ใน 2 วิธีให้ทั้ง 3 คนใช้เหมือนกัน — (ก) ธุรกิจลงทุนน้อย: หัก g ÷ RONIC ของ NOPAT ทุกช่วง (ใช้แทนสูตร capex/D&A บรรทัดแรก) (ข) ธุรกิจลงทุนหนัก (capex ÷ รายได้ ≥ 15%): capex path ตรงในช่วง explicit แล้ว g ÷ RONIC ในช่วง fade และ terminal · RONIC ช่วง explicit ต้องแสดงประวัติ 5 ปีทั้งแบบนับและไม่นับเงินซื้อกิจการ: ใช้แบบไม่นับได้ถ้าประมาณการไม่พึ่งการซื้อกิจการเพิ่ม (เงินที่จ่ายไปแล้วอยู่ใน net debt แล้ว) ถ้าพึ่งต้องใช้แบบนับ · Bear ใช้ RONIC ต่ำกว่าได้ใน scenario แต่ต้องบอกผลต่อ FV
 - **Lease:** ระบุว่า lease ถูกนับใน FCF หรือใน net debt — ห้ามหายและห้ามนับซ้ำ
 - **Net debt + share count:** วันที่เดียวกับงบล่าสุด, diluted shares แหล่งเดียว ใช้ทั้งทีม
 
@@ -363,29 +366,30 @@ Matrix แต่ละ cell = fair value per share ที่ตัวแปร�
 - **ผลตอบแทนคาดต่อปี** = (Blended FV₅ ÷ ราคาวันนี้)^(1/5) − 1 — แสดงคู่กับ expected return ของ S&P 500 (มี source)
 - แสดงใน Score Dashboard + buy_list · **เป็นข้อมูลประกอบ ไม่ใช่ gate** — gate ยังเป็น MOS บน FV วันนี้ (Return-side lock จนกว่า rolling 8Q alpha trigger)
 
-**1.5 ล็อกจุดดุลยพินิจล่วงหน้า (Pre-registration) (`TRIAL` — review 2026-12-31)**
+**1.5 ล็อกจุดดุลยพินิจล่วงหน้า (Pre-registration) (ใช้ถาวรตั้งแต่ 2027-01-01)**
 - Atlas ล็อกค่าของจุดดุลยพินิจต่อไปนี้ใน Data Package **ก่อน** Emma/Quinn/Bear เห็นตัวเลข valuation ใดๆ:
   - WACC: รายชื่อแหล่งภายนอกที่จะนับ · เกณฑ์ `stale-rate` · วิธีเลือกเมื่อ beta 2 วิธีห่าง >150bps
   - Peer list (ตามเกณฑ์ B-V1 peer-selection guideline)
   - ประเภทธุรกิจ (ตามตาราง "วิธีคำนวณตามประเภทหุ้น")
   - ความยาว explicit forecast + มี fade หรือไม่
+  - จังหวะคิดลด + ส่วนของปีที่ยังไม่จบ · วิธีคิดเงินลงทุนเพื่อโต (ก/ข) + RONIC ช่วง explicit และ terminal (รายละเอียดใน `.claude/agents/emma.md` § VS2 1.3)
 - เปลี่ยนค่าที่ล็อกได้ **แต่** report ต้องบันทึก: เปลี่ยนอะไร · เปลี่ยนก่อนหรือหลังเห็นผล · FV ก่อน/หลังเปลี่ยน
 - เหตุผล: AMZN v3.4 — judgment call (เช่น stale-rate 75bps, ตัดแหล่ง WACC ภายนอก 4/6) ถูกเลือกหลังรู้ทิศทางผล · การล็อกล่วงหน้าแก้ที่ต้นเหตุ แทนการ flag หลังผลออก
 - **Morgan:** จุดดุลยพินิจที่ไม่ได้ล็อกล่วงหน้า และไม่ได้บันทึกการเปลี่ยน = `RULE_VIOLATION`
 
-**1.6 ตาราง Judgment-Call Sensitivity (`TRIAL` — review 2026-12-31)**
+**1.6 ตาราง Judgment-Call Sensitivity (ใช้ถาวรตั้งแต่ 2027-01-01)**
 Emma ทำทุกรายงาน — เปลี่ยนทีละจุด (ตัวอื่นคงเดิม):
 
 | # | Judgment call | ค่าที่ใช้ | ทางเลือกที่สมเหตุสมผลอีกทาง | FV ถ้าเลือกทางนั้น | Δ% ของ Blended FV | Source รองรับค่าที่ใช้ |
 |---|---|---|---|---|---|---|
 
-- ขั้นต่ำ: ทุกจุดที่ล็อกไว้ใน 1.5 + จุดอื่นที่ Emma เห็นว่ากระทบ
+- ขั้นต่ำ: ทุกจุดที่ล็อกไว้ใน 1.5 + จุดอื่นที่ Emma เห็นว่ากระทบ · **แถวบังคับ 2 แถว (เพิ่ม 2027-01-01):** คิดลดสิ้นปี และวิธีคิดเงินลงทุนเพื่อโตอีกวิธี — ถ้าคำตอบซื้อ/ขายพลิกในแถวใด ต้องเขียนไว้ในสรุปบนสุดของรายงาน
 - จุดใดกระทบ **>15% ของ Blended FV** → ค่าที่ใช้ต้องมี source ≥2 รองรับ + ระบุใน ⚙️ Behind the Scenes
 - ต่างจาก Market-Implied Sanity Check: อันนั้นถาม "ต้องขยับแค่ไหนถึงปิด gap กับราคาตลาด" · อันนี้ถาม "ทางเลือกที่สมเหตุสมผลเท่ากันทำให้ FV แกว่งแค่ไหน" — ใช้คู่กัน
 - **ไม่ใช่ gate** — ไม่เปลี่ยน recommendation อัตโนมัติ
 - **Morgan:** ไม่มีตาราง / จุดกระทบ >15% มี source <2 = `RULE_VIOLATION`
 
-**1.7 Blind Re-derivation (`TRIAL` — review 2026-12-31)**
+**1.7 Blind Re-derivation (ใช้ถาวรตั้งแต่ 2027-01-01)**
 - **Trigger (เฉพาะ):** (ก) ก่อน Max execute BUY จริง (ข) หุ้นที่ถืออยู่ซึ่ง re-verify แล้ว MOS พลิกเครื่องหมาย (ค) CIO สั่ง — **ไม่ทำ** กับ learning-queue / SKIP
 - รันเป็น **process `claude -p` แยก ใน temp dir นอก repo** ผ่าน `scripts/blind/run_blind.sh` (ไม่มี tool · ไม่โหลด CLAUDE.md/memory — subagent ปกติเห็น CLAUDE.md เสมอจึงใช้ไม่ได้) โดยส่ง **raw data ทั้งหมดใน prompt** (งบการเงิน, Rf, ERP, raw beta, Damodaran industry betas ≥5 แถว, ราคา, shares) — **ห้าม**ใส่ WACC/peer list ที่ Atlas ตัดสินแล้ว, report เดิม, brief, Street PT หรือตัวเลขที่ทีม/CIO เคยพูด · prompt ต้องบันทึกเป็นไฟล์และผ่าน Morgan ตรวจก่อนรัน · Quinn ตรวจเลขคณิตซ้ำ (ห้ามแก้ assumption)
 - Instance ใหม่คำนวณ WACC + FV เองทั้งหมด (เหตุผล: bias อาจฝังอยู่ใน Data Package ตั้งแต่ขั้น Atlas — blind ที่ใช้ Data Package เดิมจึงไม่ช่วย)
@@ -393,7 +397,7 @@ Emma ทำทุกรายงาน — เปลี่ยนทีละจ�
 - ต้นทุน ~1 Emma run (~30–50K token) ต่อเคส
 - **Max:** trigger (ก) เข้าแต่ยังไม่มีผล 1.7 → ห้าม execute
 
-#### ชั้น 2 — สูตรหุ้นลงทุนหนัก (FCF ติดลบ/ต่ำ) (`TRIAL` — review 2026-12-31)
+#### ชั้น 2 — สูตรหุ้นลงทุนหนัก (FCF ติดลบ/ต่ำ) (`TRIAL` — review 2027-06-30 · ยังไม่เคยเข้าเงื่อนไข ถ้าถึงวันนั้นยังไม่เคยใช้ให้ตัดทิ้ง)
 
 **ใช้เมื่อ:** PV ของ terminal value > 70% ของ EV ใน Emma DCF base case (คำนวณอัตโนมัติ ไม่ต้องเลือก) — ไม่ขึ้นกับ lane
 **ใช้กับ:** Emma FV เท่านั้น (Quinn/Bear คงเป็น DCF/scenario ของตัวเอง)
@@ -419,7 +423,7 @@ Lane AI/Infra Build-out ใช้กฎเดิมของ lane ต่อ (MOS
 - ถ้า MOS พลิกลบเพราะเปลี่ยนจาก v1 → VS2 (ไม่ใช่ข้อมูลธุรกิจใหม่) → ใช้ precedent compliance-fix (watch item, ไม่ trigger Max Consultation ทันที — แต่ถ้ายังลบรอบถัดไป = STRONG SELL จริง)
 
 **Morgan:** ข้อใดในชั้น 1 ไม่ครบ = `RULE_VIOLATION` · non-operating asset ≥5% market cap ไม่ถูกนับ = `DATA_ERROR` · ชั้น 2 ควร trigger แต่ไม่ทำ / peer เลือกหลังเห็นผล / ไม่ reconcile ก่อนถ่วง = `RULE_VIOLATION`
-**Vera (2026-12-31):** เทียบ FV v1 vs VS2 ทุกตัวที่ทำแล้ว · ชั้น 2 trigger กี่ครั้ง · FV vs Street PT และราคาจริง → ตัดสิน lock/ปรับ/ยกเลิกชั้น 2
+**Vera (นับต่อในรายงานไตรมาส):** เทียบ FV v1 vs VS2 ทุกตัวที่ทำแล้ว · ชั้น 2 trigger กี่ครั้ง · FV vs Street PT และราคาจริง → ตัดสิน lock/ปรับ/ยกเลิกชั้น 2
 
 #### วิธีคำนวณตามประเภทหุ้น (Atlas จัดประเภทใน Data Package — ก่อน Emma เห็นข้อมูล, ห้ามเปลี่ยนระหว่าง pipeline)
 
@@ -441,7 +445,7 @@ Lane AI/Infra Build-out ใช้กฎเดิมของ lane ต่อ (MOS
 - วิธีหลักกับตัวตรวจ (cross-check) ห่าง ≥25% → reconciliation table ทดสอบทั้งสองทิศ **ก่อน**สรุปผล (หลักเดียวกับ Multi-Segment ข้อ 3) — ตัวตรวจต้องรายงานเป็นตัวเลขทุกรายงาน ไม่ใช่แค่ระบุชื่อวิธี
 - **Morgan:** ไม่มีการจัดประเภท / ใช้วิธีหลักไม่ตรงประเภทโดยไม่อธิบาย = `RULE_VIOLATION`
 
-**เกณฑ์จัดประเภท + เหตุผลของวิธี (`TRIAL` — review 2026-12-31)**
+**เกณฑ์จัดประเภท + เหตุผลของวิธี (ใช้ถาวรตั้งแต่ 2027-01-01)**
 Atlas จัดประเภทด้วย GICS ก่อน แล้วใช้เกณฑ์ตัวเลขเมื่อ GICS แยกไม่ออก — บันทึกตัวเลข + URL ใน Data Package
 
 | ประเภท | ตัวกรองแรก | เกณฑ์ตัวเลข | ทำไมวิธีหลักเหมาะ |

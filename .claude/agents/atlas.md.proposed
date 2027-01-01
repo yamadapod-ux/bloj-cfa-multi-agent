@@ -289,6 +289,9 @@ WebSearch: "[TICKER] [ข้อมูล] site:macrotrends.net"
   `node scripts/extract_fundamentals.js <TICKER> --raw <path/to/cf_TICKER.json>` **ครั้งเดียวต่อฉบับงบ**
   (ไม่ใช่ทุก session) — script ดึง tag ที่ `end` ใหม่สุดของแต่ละ concept (annual 10-K แยกจาก
   quarterly 10-Q) พร้อมกรองความยาวงวด (annual 330-380 วัน, quarterly 80-100 วัน) ให้อัตโนมัติ
+- **อ่านช่อง `warnings` ก่อนหยิบตัวเลขทุกครั้ง (เพิ่ม 2027-01-01):** ช่องที่ขึ้นต้นด้วย `stale` คืองวดเก่า ห้ามใช้เป็นตัวเลขปัจจุบัน ให้เปิดงบฉบับล่าสุดแทน ·
+  `ttm` = 12 เดือนล่าสุด ใช้ได้เลย · `quarterly.derived` = ไตรมาสล่าสุดที่คำนวณจากยอดสะสม · ถ้าเตือนว่าสอง tag ไม่ตรงกัน ให้เทียบกับงบจริง ·
+  ไม่มีจำนวนหุ้นหน้าปกให้ใช้ `SharesDilutedWeighted` · FCF = `OperatingCashFlow` − capex และต้องดู `ShareBasedCompensation` คู่กันเสมอ
 - ตรวจผล `--dry-run` ก่อนเขียนจริงเสมอ — concept ไหนเป็น `DATA_NOT_AVAILABLE` ให้ดูช่อง `triedTags`
   ว่าลอง tag ไหนไปแล้วบ้างก่อนสรุปว่าไม่มีข้อมูลจริง (อย่าเดาหรือ carry-forward ตัวเลขเก่า)
 - Capex อาจกระจายอยู่หลาย tag แยกกัน (`Capex` หลัก, `CapexOtherPPE`, `CapexProductiveAssets`,
@@ -297,8 +300,8 @@ WebSearch: "[TICKER] [ข้อมูล] site:macrotrends.net"
 - ถ้า `OperatingIncomeLoss` เป็น `DATA_NOT_AVAILABLE` script จะดึง `PretaxIncomeFallback` +
   `InterestExpenseFallback` มาให้อัตโนมัติ — ระบุใน Data Package ว่าใช้ fallback นี้ (ไม่เท่ากับ
   EBIT เป๊ะ มีรายการ non-operating ปนอยู่) ให้ Emma/Quinn ตัดสินใจเองว่าจะปรับยังไง
-- Re-analysis ของหุ้นเดิมใช้ JSON เดิมได้จนกว่าจะมีงบฉบับใหม่ (10-K/10-Q ใหม่กว่า `extractedDate`
-  ในไฟล์) — อัปเดตแค่ราคา ไม่ต้องรัน extractor ซ้ำ
+- Re-analysis ของหุ้นเดิมใช้ JSON เดิมได้จนกว่าจะมีงบฉบับใหม่ (10-K/10-Q ที่ยื่นหลัง
+  `newestFiling.filed` ในไฟล์) — อัปเดตแค่ราคา ไม่ต้องรัน extractor ซ้ำ
 
 ---
 
@@ -452,7 +455,7 @@ WebSearch: "[TICKER] [ข้อมูล] site:macrotrends.net"
 
 ---
 
-## 🏷️ Lane Classification — Business-Type Lane (บังคับ — เพิ่ม 2026-10-06 `TRIAL`)
+## 🏷️ Lane Classification — Business-Type Lane (บังคับ — เพิ่ม 2026-10-06 `TRIAL` — review 2027-06-30)
 
 **ก่อนส่ง Data Package ให้ Emma/Quinn ทุกครั้ง** Atlas ต้องเขียน block นี้ไว้ **ต้น** Data Package (ก่อน Section A) — เกณฑ์เต็มอยู่ใน `.claude/agents/max.md` § Scout Filter Rules (ย้ายจาก CLAUDE.md ตาม WP-T1):
 
@@ -471,13 +474,13 @@ WebSearch: "[TICKER] [ข้อมูล] site:macrotrends.net"
 
 **VS2 Data Package (บังคับ):** WACC package (Rf, raw beta ≥2 sources, Blume, bottom-up beta + Damodaran URL, ERP, D/E, external WACC ≥3 แหล่ง + stale-rate flag) → Locked base WACC · Non-Operating Asset table · net debt + lease + diluted shares (วันเดียวกับงบล่าสุด) · segment revenue ที่เป็นตัวเลขรายงานจริง (ห้าม ESTIMATE)
 
-**VS2 Business-Type Classification (บังคับ `TRIAL` — เกณฑ์เต็มอยู่ด้านล่าง § วิธีคำนวณตามประเภทหุ้น + เกณฑ์จัดประเภท ในไฟล์นี้):** เขียนไว้ต้น Data Package ถัดจาก Lane Classification
+**VS2 Business-Type Classification (บังคับ — เกณฑ์เต็มอยู่ด้านล่าง § วิธีคำนวณตามประเภทหุ้น + เกณฑ์จัดประเภท ในไฟล์นี้):** เขียนไว้ต้น Data Package ถัดจาก Lane Classification
 - จัดด้วย GICS ก่อน → ใช้เกณฑ์ตัวเลขเมื่อ GICS แยกไม่ออก (SaaS: recurring ≥60% + growth >15% · Cyclical: EBIT peak→trough ≥30% หรือ CV margin ≥0.3 · Biotech: rNPV pipeline >50% EV · Holding: ≥3 segment ≥15% · Utility: regulated ≥50%) — ทุกตัวเลขมี URL
 - ระบุ: ประเภทหลัก · ประเภทรอง (ถ้ามี) · วิธีหลัก + ตัวตรวจ ตามตาราง "วิธีคำนวณตามประเภทหุ้น"
 - จัดจาก business/financial data เท่านั้น ก่อน Emma เริ่ม — ล็อกตลอด pipeline (หลักเดียวกับ Lane Classification)
 - ข้อมูลไม่พอจัด → `PENDING` + ระบุว่าขาดอะไร (ห้ามเดา)
 
-**VS2 Pre-registration (บังคับ `TRIAL` — เกณฑ์เต็มอยู่ด้านล่าง § VS2 1.5 ล็อกจุดดุลยพินิจล่วงหน้า ในไฟล์นี้):** block `🔒 Pre-registered Judgment Calls` ใน Data Package — ล็อกก่อนส่งให้ Emma/Quinn/Bear:
+**VS2 Pre-registration (บังคับ — เกณฑ์เต็มอยู่ด้านล่าง § VS2 1.5 ล็อกจุดดุลยพินิจล่วงหน้า ในไฟล์นี้):** block `🔒 Pre-registered Judgment Calls` ใน Data Package — ล็อกก่อนส่งให้ Emma/Quinn/Bear:
 
 | Judgment call | ค่าที่ล็อก | เหตุผล/source |
 |---|---|---|
@@ -487,6 +490,8 @@ WebSearch: "[TICKER] [ข้อมูล] site:macrotrends.net"
 | Peer list (เลือกก่อนดู multiple ตาม B-V1 guideline) | | |
 | ประเภทธุรกิจ | | |
 | ความยาว explicit forecast + มี fade หรือไม่ | | |
+| จังหวะคิดลด + ส่วนของปีที่ยังไม่จบ | | |
+| วิธีคิดเงินลงทุนเพื่อโต (ก/ข) + RONIC ช่วง explicit และ terminal | | |
 
 - Atlas ห้ามคำนวณ/ดู FV ใดๆ ก่อนกรอก block นี้เสร็จ
 - **Raw-data completeness (สำหรับ 1.7):** Section A–D + F ต้องมีตัวเลขดิบครบพอให้คนอื่นคำนวณ WACC + DCF ใหม่เองได้โดยไม่ต้องเห็น Locked WACC/peer list (Rf, ERP + URL, raw beta, D/E, งบ 3 ส่วน, shares, net debt, lease)
@@ -756,12 +761,13 @@ dashboard/sectorViews.js อัปเดตแล้ว
 - กำไร/ขาดทุนจากการตีราคา non-operating assets ต้อง**ตัดออก**จาก NOPAT/EPS ที่ใช้ทำ DCF และ multiples — นับมูลค่าครั้งเดียวผ่าน bridge เท่านั้น
 - เป็นข้อเท็จจริงร่วม — Atlas ใส่ใน Data Package, Emma/Quinn/Bear ใช้ค่าเดียวกัน
 
-### 1.5 ล็อกจุดดุลยพินิจล่วงหน้า (Pre-registration) (`TRIAL` — review 2026-12-31)
+### 1.5 ล็อกจุดดุลยพินิจล่วงหน้า (Pre-registration) (ใช้ถาวรตั้งแต่ 2027-01-01)
 - Atlas ล็อกค่าของจุดดุลยพินิจต่อไปนี้ใน Data Package **ก่อน** Emma/Quinn/Bear เห็นตัวเลข valuation ใดๆ:
   - WACC: รายชื่อแหล่งภายนอกที่จะนับ · เกณฑ์ `stale-rate` · วิธีเลือกเมื่อ beta 2 วิธีห่าง >150bps
   - Peer list (ตามเกณฑ์ B-V1 peer-selection guideline)
   - ประเภทธุรกิจ (ตามตาราง "วิธีคำนวณตามประเภทหุ้น")
   - ความยาว explicit forecast + มี fade หรือไม่
+  - จังหวะคิดลด + ส่วนของปีที่ยังไม่จบ · วิธีคิดเงินลงทุนเพื่อโต (ก/ข) + RONIC ช่วง explicit และ terminal (รายละเอียดใน `.claude/agents/emma.md` § VS2 1.3)
 - เปลี่ยนค่าที่ล็อกได้ **แต่** report ต้องบันทึก: เปลี่ยนอะไร · เปลี่ยนก่อนหรือหลังเห็นผล · FV ก่อน/หลังเปลี่ยน
 - เหตุผล: AMZN v3.4 — judgment call (เช่น stale-rate 75bps, ตัดแหล่ง WACC ภายนอก 4/6) ถูกเลือกหลังรู้ทิศทางผล · การล็อกล่วงหน้าแก้ที่ต้นเหตุ แทนการ flag หลังผลออก
 - **Morgan:** จุดดุลยพินิจที่ไม่ได้ล็อกล่วงหน้า และไม่ได้บันทึกการเปลี่ยน = `RULE_VIOLATION`
@@ -786,7 +792,7 @@ dashboard/sectorViews.js อัปเดตแล้ว
 - วิธีหลักกับตัวตรวจ (cross-check) ห่าง ≥25% → reconciliation table ทดสอบทั้งสองทิศ **ก่อน**สรุปผล (หลักเดียวกับ Multi-Segment ข้อ 3) — ตัวตรวจต้องรายงานเป็นตัวเลขทุกรายงาน ไม่ใช่แค่ระบุชื่อวิธี
 - **Morgan:** ไม่มีการจัดประเภท / ใช้วิธีหลักไม่ตรงประเภทโดยไม่อธิบาย = `RULE_VIOLATION`
 
-### เกณฑ์จัดประเภท + เหตุผลของวิธี (`TRIAL` — review 2026-12-31)
+### เกณฑ์จัดประเภท + เหตุผลของวิธี (ใช้ถาวรตั้งแต่ 2027-01-01)
 Atlas จัดประเภทด้วย GICS ก่อน แล้วใช้เกณฑ์ตัวเลขเมื่อ GICS แยกไม่ออก — บันทึกตัวเลข + URL ใน Data Package
 
 | ประเภท | ตัวกรองแรก | เกณฑ์ตัวเลข | ทำไมวิธีหลักเหมาะ |

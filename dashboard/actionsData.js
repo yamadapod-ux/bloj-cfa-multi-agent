@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2027-01-01T04:36:07.384Z",
+  "generatedAt": "2027-01-01T04:53:47.195Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -6573,6 +6573,20 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": "ไม่ซื้อ รอผลวิเคราะห์เต็ม",
       "evidence": "reports/INTU_2026-05-16.md Update Log 2027-01-01 · Emma คนเดียว FV $362.35 MOS +24.1% · ตรวจซ้ำแยก $328 MOS +16.2% · ผ่านเกณฑ์ขั้นแรก ยังไม่มี Quinn, Bear, Morgan"
+    },
+    {
+      "id": "ACT-0470",
+      "type": "qa_reanalysis",
+      "ticker": "ADSK",
+      "title": "ADSK: มูลค่า $216.69 น่าจะสูงไป โมเดล 30 พ.ย. ให้โตตลอดไปโดยไม่ลงทุน ต้องตีมูลค่าใหม่ตาม VS2 1.3",
+      "owner": "Emma",
+      "created": "2027-01-01",
+      "due": "2027-01-08",
+      "daysUntilDue": 7,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": "ถือต่อ ไม่ซื้อเพิ่ม แล้วตีมูลค่าใหม่พร้อมงบปลาย ก.พ.",
+      "evidence": "agent_notes/charlie/2027-01-01_trial_review.md ข้อ 3"
     }
   ]
 };

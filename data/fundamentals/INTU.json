@@ -217,8 +217,91 @@
       "status": "DATA_NOT_AVAILABLE",
       "triedTags": [
         "DepreciationDepletionAndAmortization",
-        "DepreciationAmortizationAndAccretionNet"
+        "DepreciationAmortizationAndAccretionNet",
+        "DepreciationAndAmortization"
       ]
+    },
+    "OperatingCashFlow": {
+      "label": "Operating Cash Flow",
+      "triedTags": [
+        "NetCashProvidedByUsedInOperatingActivities",
+        "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+      ],
+      "tagUsedAnnual": "NetCashProvidedByUsedInOperatingActivities",
+      "unit": "USD",
+      "annual": {
+        "value": 8838000000,
+        "periodEnd": "2026-07-31",
+        "periodStart": "2025-08-01",
+        "fiscalYear": 2026,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-09-09",
+        "accn": "0000896878-26-000037",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000037/"
+      },
+      "tagUsedQuarterly": "NetCashProvidedByUsedInOperatingActivities",
+      "quarterly": {
+        "value": 1062000000,
+        "periodEnd": "2026-10-31",
+        "periodStart": "2026-08-01",
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q1",
+        "form": "10-Q",
+        "filed": "2026-11-19",
+        "accn": "0000896878-26-000045",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000045/"
+      },
+      "ttm": {
+        "value": 9263000000,
+        "periodEnd": "2026-10-31",
+        "tag": "NetCashProvidedByUsedInOperatingActivities",
+        "fiscalYear": 8838000000,
+        "yearToDate": 1062000000,
+        "yearToDatePriorYear": 637000000,
+        "basis": "fiscal year to 2026-07-31 + year-to-date - same period a year earlier (both in the newest 10-Q)"
+      }
+    },
+    "ShareBasedCompensation": {
+      "label": "Share-Based Compensation",
+      "triedTags": [
+        "ShareBasedCompensation",
+        "AllocatedShareBasedCompensationExpense"
+      ],
+      "tagUsedAnnual": "ShareBasedCompensation",
+      "unit": "USD",
+      "annual": {
+        "value": 2056000000,
+        "periodEnd": "2026-07-31",
+        "periodStart": "2025-08-01",
+        "fiscalYear": 2026,
+        "fiscalPeriod": "FY",
+        "form": "10-K",
+        "filed": "2026-09-09",
+        "accn": "0000896878-26-000037",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000037/"
+      },
+      "tagUsedQuarterly": "ShareBasedCompensation",
+      "quarterly": {
+        "value": 495000000,
+        "periodEnd": "2026-10-31",
+        "periodStart": "2026-08-01",
+        "fiscalYear": 2027,
+        "fiscalPeriod": "Q1",
+        "form": "10-Q",
+        "filed": "2026-11-19",
+        "accn": "0000896878-26-000045",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000045/"
+      },
+      "ttm": {
+        "value": 2008000000,
+        "periodEnd": "2026-10-31",
+        "tag": "ShareBasedCompensation",
+        "fiscalYear": 2056000000,
+        "yearToDate": 495000000,
+        "yearToDatePriorYear": 543000000,
+        "basis": "fiscal year to 2026-07-31 + year-to-date - same period a year earlier (both in the newest 10-Q)"
+      }
     },
     "CashAndCashEquivalentsAtCarryingValue": {
       "label": "Cash & Equivalents",

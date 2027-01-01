@@ -292,7 +292,7 @@ Max เป็นเจ้าของการเช็คนี้แต่ผ�
 
 **VS2 (ตั้งแต่ 2026-10-08):** ตั้งแต่ 2026-10-08 ทุก re-verify ใช้ VS2 — ก่อนเสนอผล แจ้ง CIO ว่า FV อาจขึ้นหรือลงจากการเปลี่ยนมาตรฐาน (ไม่ใช่ข้อมูลธุรกิจใหม่) · MOS พลิกลบจาก VS2 → compliance-fix precedent
 
-**VS2 1.7 (`TRIAL`):** re-verify แล้ว MOS **พลิกเครื่องหมาย** (บวก↔ลบ) → แจ้ง Charlie dispatch Blind Re-derivation **ก่อน**เสนอ sell/trim/add ใดๆ — ระบุสถานะใน 🔍 Re-Analysis Trigger Check block (`1.7 pending` / `1.7 done Δ X%`)
+**VS2 1.7:** re-verify แล้ว MOS **พลิกเครื่องหมาย** (บวก↔ลบ) → แจ้ง Charlie dispatch Blind Re-derivation **ก่อน**เสนอ sell/trim/add ใดๆ — ระบุสถานะใน 🔍 Re-Analysis Trigger Check block (`1.7 pending` / `1.7 done Δ X%`)
 
 | # | เงื่อนไข | Source | Action ถ้า trigger |
 |---|---------|--------|-------------------|
@@ -400,34 +400,9 @@ Read agent_notes/atlas/[LATEST]_data.md   ← ดู sector ที่ Atlas แ�
 Read portfolio/positions.md               ← ดูว่า sector ไหน over-weight แล้ว
 ```
 
-**Step 2 — เลือก Hunting Ground (VALUE-FIRST — แก้ 2026-09-01)**
+**Step 2–4 — สแกน ตรวจ และจัดอันดับ (แก้ 2027-01-01)**
 
-ล่าในที่ที่ตลาด**เกลียด/ทิ้ง**แล้ว — ที่ MOS มีได้จริง. **หมุน sector mandate ทุก round** (ดู Scout History ว่า 3–4 round ล่าสุดทำ sector ไหน → เลือกที่ยังไม่ได้ทำ / ที่เพิ่ง de-rate). Sector ที่มักมี de-rated value: managed care/health insurance, beaten pharma-medtech, energy E&P + midstream, regional banks, homebuilders, materials/chemicals, cyclical industrials, consumer discretionary ที่โดน tariff. Regime เป็น overlay (sizing/urgency) ไม่ใช่ screen.
-
-**Step 3 — WebSearch + WebFetch สแกน candidates (value-oriented)**
-
-```
-"[sector] stocks down 30% 40% from 52-week high 2026 undervalued"
-"[sector] stocks high free cash flow yield low EV/EBITDA 2026"
-"beaten down [sector] stocks 2026 insider buying buyback"
-"[sector] stocks trading below book value / historical multiple 2026 quality"
-```
-
-WebFetch overview: `https://stockanalysis.com/stocks/[ticker]/` — ดึง **ราคาปัจจุบัน + 52W high (% จาก high)** + FCF yield/EV-EBITDA/P/B + ROIC + revenue growth (bonus)
-
-**Step 4 — Filter ตาม Scout Filter Rules VALUE-FIRST (CLAUDE.md เท่านั้น — ป้องกันไฟล์ drift)**
-
-Primary — ต้องผ่านทั้ง **A + B + C + D + E** (D/E `TRIAL — review 2026-12-31`):
-- **A. Beaten-down ด้วยเหตุผลที่ถูกต้อง (บังคับ):** ราคาลง **≥ 20% จาก 52W high** (แก้ 2026-09-13 จากเดิม ≥30% — CIO: 30% เยอะเกินไป) (WebSearch ≥2 sources) **+ ระบุ "beaten-down reason"**: ✅ cyclical/sentiment/temporary dislocation → ผ่าน · ❌ permanent earnings-power impairment (structural demand loss ที่ mgmt ยืนยัน / secular decline / regulatory regime change ที่ default = bearish / moat erosion วัดได้) → deprioritize/reject. ไม่ชัด → เขียน 2 มุม + default learning-queue
-- **B. Cheap:** FCF yield > 6% **หรือ** EV/EBITDA bottom-third ของ 5Y history **หรือ** P/B < 5Y median (financials)
-- **C. Real business:** ROIC > WACC + ไม่ใช่ secular-decline industry
-- **D. Credible valuation gap:** naive FV = **normalized/mid-cycle FCF ÷ WACC** (no-growth perpetuity, ไม่ใช่ TTM peak). WACC ~7-9% mega / 10-13% mid / 13-16% small/EM. Cross-check Street PT (≥2 แหล่ง — ถ้า median < ราคา = ตกรอบ). **ผ่าน (fast-track):** ราคา ≤ 0.80× naive FV · **ก้ำกึ่ง (learning-queue):** 0.80–0.90× · **ตกรอบ:** > 0.90× หรือ ±10% ของ naive FV. + EV/EBITDA หรือ EV/Rev ต้อง bottom-third ของ 5Y ตัวเอง
-- **E. Conviction viability (soft-score, ผ่าน ≥2/3):** (1) moat Wide/Narrow+ มีหลักฐาน (Narrow margin ต่ำสุด peer = ไม่ผ่าน) (2) through-cycle ROIC spread ≥ +3pp เหนือ WACC ใน 5Y avg (คร่อม ±2pp = ไม่ผ่าน) (3) ไม่มี unresolved structural/regulatory/governance/accounting overhang. ผ่าน 1/3 → learning-queue · 0/3 → reject
-
-Secondary (bonus): revenue growth, catalyst มองเห็น, insider buying/buyback
-Hard exclusions: ซ้ำ position/analyzed/watchlist(live+archive); ต้องหมุน sector mandate
-ทุก candidate ที่ผ่าน → กำหนด **entry zone + stop ตั้งแต่ scout** (Scout → Analysis SLA) + ระบุ **lane ที่แนะนำ** (fast-track / learning-queue) จาก Filter D+E
-ถ้าหา 3 ตัวที่ผ่าน A+B+C+D+E จริงไม่ได้ → รายงาน "sector นี้ยังไม่มี value ชัดเจน" ดีกว่าฝืน (Charlie จัด lane สุดท้ายที่ Tier 1)
+ทำตาม `.claude/commands/scout.md` Step 2–4 ที่เดียว (ตัดสำเนาในไฟล์นี้ออก กันสองที่ไม่ตรงกัน) · เกณฑ์ A–E ฉบับเต็มอยู่ในไฟล์นี้ § Scout Filter Rules
 
 **Step 5 — เขียน Scout Report**
 
@@ -669,9 +644,9 @@ Losers:  [TICKER -X%]
 
 > **ที่มา:** ~2.5 เดือน (มิ.ย.–ก.ย. 2026) วิเคราะห์เต็ม ~20 ตัว, deploy 0. Root cause = scout screen เดิม (growth >20% + momentum) คัดแต่หุ้นที่เทรด premium multiple → gate ปฏิเสธ 20/20 อย่างถูกต้อง เพราะไม่มี MOS. **MOS มีได้เฉพาะในหุ้นที่ตลาดเกลียด/ทิ้งไปแล้ว ไม่ใช่หุ้นที่ตลาดรัก** (ดู `agent_notes/charlie/2026-09-01_strategic_note.md`). Scout screen นี้**ไม่ใช่ Return-side locked rule** — เปลี่ยนได้ (ไม่แตะ MOS threshold / conviction gate ที่ยังล็อกเหมือนเดิม)
 
-**Primary filter (บังคับ — candidate ต้องผ่านทั้ง A + B + C + D + E) — D/E เพิ่ม `(TRIAL — review 2026-12-31)`:**
+**Primary filter (แก้ 2027-01-01 หลังครบกำหนดทดลอง): A + B + C = ต้องผ่าน · D + E = ใช้จัดอันดับ ไม่ใช่ตัดออก**
 
-> **ที่มา D/E/A-redef (2026-09-06):** deploy ล่าสุด ADSK 14 มิ.ย. → 25 full analyses + 6 re-analyses ใน 12 สัปดาห์ · deploy 0 · ~200-255K token/เคส. Root cause = scout คัด "beaten-down + ดูถูก + เป็นธุรกิจจริง" แต่ไม่ได้คัดสิ่งที่ gate เช็คจริง = (1) credible valuation gap และ (2) credible path ถึง conviction. Back-test 30 เคส: 26 reject ที่ scout · 3 learning-queue · 0 fast-track. ดู `agent_notes/charlie/2026-09-06_funnel_redesign_proposal.md`. **Trial 3 rounds (Round 28-30, post-FOMC → สิ้นปี), review 2026-12-31.** ยังไม่แตะ Return-side locked rules (MOS/conviction/40-30-30 ล็อกเหมือนเดิม)
+> **ที่มา D/E/A-redef (2026-09-06):** deploy ล่าสุด ADSK 14 มิ.ย. → 25 full analyses + 6 re-analyses ใน 12 สัปดาห์ · deploy 0 · ~200-255K token/เคส. Root cause = scout คัด "beaten-down + ดูถูก + เป็นธุรกิจจริง" แต่ไม่ได้คัดสิ่งที่ gate เช็คจริง = (1) credible valuation gap และ (2) credible path ถึง conviction. Back-test 30 เคส: 26 reject ที่ scout · 3 learning-queue · 0 fast-track. ดู `agent_notes/charlie/2026-09-06_funnel_redesign_proposal.md`. **ผลทบทวน 2027-01-01 (`agent_notes/charlie/2027-01-01_trial_review.md`):** 47 รอบ 412 ตัว ผ่านครบ A–E 3 ตัว ซื้อจากกลุ่มนี้ 0 ตัว และ D จะตัด DECK กับ INTU ซึ่งเป็นสองตัวที่ส่วนลดดีที่สุดออกจาก fast-track → D/E เปลี่ยนเป็นการจัดอันดับ. ยังไม่แตะ Return-side locked rules (MOS/conviction/40-30-30 ล็อกเหมือนเดิม)
 
 - **A. Beaten-down ด้วยเหตุผลที่ถูกต้อง (บังคับ — แก้ threshold 2026-09-13, เดิม ≥30% แก้เป็น ≥20% หลัง Round 27-29 ให้ 0-2 candidate/รอบต่อเนื่องในตลาด near-ATH — CIO ตัดสิน "30% เยอะไป"):** ราคาปัจจุบัน **ลง ≥ 20% จาก 52-week high** (ยืนยันด้วย WebSearch ≥2 sources — ห้ามใช้ scout price จากแหล่งเดียว, ดู Price Verification block ด้านล่าง) **และ** Max ต้องระบุ **"beaten-down reason"** เป็นข้อความสั้นๆ จัดประเภทเป็น 1 ใน 2:
   - ✅ **Cyclical / sentiment / temporary dislocation** — cycle trough, rate-driven overreaction, sector-wide selloff ที่ไม่แยกแยะ, one-time charge ที่จบแล้ว, litigation ที่มี precedent เอียงไปทาง resolve → **ผ่าน Filter A**
@@ -680,7 +655,7 @@ Losers:  [TICKER -X%]
   - ห้าม scout หุ้นที่อยู่ใน 10% ของ 52W high เว้นแต่ CIO สั่งตรง
 - **B. Cheap on cash/asset — แยกตาม Bucket (แก้ 2026-09-26, เพิ่ม Growth lane B-V1 — ดู `agent_notes/charlie/2026-09-26_growth_lane_proposal.md`):**
   - **B-Legacy (Value bucket — ไม่เปลี่ยน):** FCF yield > 6% **หรือ** EV/EBITDA อยู่ bottom-third ของ 5-year history ตัวเอง **หรือ** P/B ต่ำกว่า 5Y median (สำหรับ financials/insurers)
-  - **B-V1 (Growth bucket `TRIAL` — แก้ 2026-09-27 เป็น OR-logic 3 วิธี หลัง Round 37 พบว่า self-history เดี่ยวๆ mis-calibrate กับ sector ที่ re-rate ถาวร เช่น AI/semis supercycle — ดู `agent_notes/charlie/2026-09-27_bv1_dv1_orlogic.md`. ใช้เมื่อ revenue growth >15% YoY หรือชัดเจนว่าอยู่ใน reinvestment phase ที่ capex/R&D หนักกดดัน FCF โดยตั้งใจ — Max classify bucket ก่อนเลือก lane):** คำนวณทุกวิธีที่ทำได้จริง (ไม่ใช่แค่วิธีเดียวที่สวยที่สุด) — **ผ่านถ้าเข้าเงื่อนไขอย่างน้อย 1 ใน 3 วิธี:**
+  - **B-V1 (Growth bucket `TRIAL` — review 2027-06-30 · แก้ 2026-09-27 เป็น OR-logic 3 วิธี หลัง Round 37 พบว่า self-history เดี่ยวๆ mis-calibrate กับ sector ที่ re-rate ถาวร เช่น AI/semis supercycle — ดู `agent_notes/charlie/2026-09-27_bv1_dv1_orlogic.md`. ใช้เมื่อ revenue growth >15% YoY หรือชัดเจนว่าอยู่ใน reinvestment phase ที่ capex/R&D หนักกดดัน FCF โดยตั้งใจ — Max classify bucket ก่อนเลือก lane):** คำนวณทุกวิธีที่ทำได้จริง (ไม่ใช่แค่วิธีเดียวที่สวยที่สุด) — **ผ่านถ้าเข้าเงื่อนไขอย่างน้อย 1 ใน 3 วิธี:**
     1. **Self-history:** EV/Revenue ปัจจุบันอยู่ bottom-third ของ 5-year history ตัวเอง
     2. **Peer-median:** EV/Revenue ปัจจุบันต่ำกว่า median ของ peer group ที่ growth rate ใกล้เคียงกัน (±10pp) ณ ปัจจุบัน
        - **Peer-selection guideline (เพิ่ม 2026-09-28 — กัน cherry-pick peer ที่เอื้อผลลัพธ์):**
@@ -690,7 +665,7 @@ Losers:  [TICKER -X%]
          4. **ขั้นต่ำ 3 peer** ถึงจะถือว่า median มีความหมายทางสถิติ — ถ้าหา peer ที่ผ่านเกณฑ์ข้อ 2 ได้น้อยกว่า 3 ตัว ให้ fallback ไปใช้วิธี Sector-average (วิธีที่ 3) แทน ไม่ใช่ฝืนคำนวณ median จาก peer 1-2 ตัว
          5. **บันทึกบังคับ:** peer list ที่เลือก + เหตุผล + EV/Revenue ของแต่ละตัว ต้องลง watchlist.md ทั้งหมด (ไม่ใช่แค่ median สุดท้าย) เพื่อให้ตรวจสอบย้อนหลังได้ว่า Max ไม่ได้เลือก peer หลัง-เห็นผลลัพธ์
     3. **Sector-average:** EV/Revenue ปัจจุบันต่ำกว่าค่าเฉลี่ยของ sector โดยรวม ณ ปัจจุบัน — ใช้เมื่อไม่มีทั้ง history ที่เชื่อถือได้ (เช่น recent IPO) และ peer ที่เทียบตรงๆ ได้
-    - **บันทึกบังคับ:** ต้องโชว์ผลคำนวณทุกวิธีที่ทำได้ (แม้ผ่านแค่วิธีเดียว) ลง watchlist.md เพื่อความโปร่งใสและกัน cherry-picking — ถ้ามีแค่ 1 วิธีผ่านชัดเจนและอีก 2 วิธีตกชัดเจน (ไม่ใช่แค่ทำไม่ได้เพราะขาดข้อมูล) ให้ flag เป็น "เห็นต่างกันเอง" ส่ง learning-queue แทน fast-track ทันที
+    - **บันทึกบังคับ:** ต้องโชว์ผลคำนวณทุกวิธีที่ทำได้ (แม้ผ่านแค่วิธีเดียว) ลง watchlist.md เพื่อความโปร่งใสและกัน cherry-picking — ถ้ามีแค่ 1 วิธีผ่านชัดเจนและอีก 2 วิธีตกชัดเจน (ไม่ใช่แค่ทำไม่ได้เพราะขาดข้อมูล) ให้ flag เป็น "เห็นต่างกันเอง" จัดเป็นอันดับกลาง ทันที
     - **Exclude:** ห้ามใช้ self-history ถ้ามีเหตุการณ์ผิดปกติปนเปื้อนข้อมูล (เช่น governance scandal, spin-off, M&A ใหญ่ที่บิดเบือน multiple) — ใช้วิธี 2 หรือ 3 แทน
 - **B-Zero. Balance Sheet Sanity Check (บังคับ — เพิ่ม 2026-09-27 หลัง BBWI negative-equity gap — CIO ตรวจงบเองพบว่า BBWI เกือบผ่าน B/C ทั้งที่ equity ติดลบ ~-$1.1B จาก dividend-recap 2021 spin-off — เดิมไม่มี filter ไหนเช็คโครงสร้างงบดุลเลย, FCF yield/ROIC วัดได้ปกติแม้บริษัทมี capital structure เสี่ยงเพราะ leverage สูงเทียม return ให้ดูดีกว่าจริง):**
   - ก่อนไป Filter B ทุก candidate ต้องเช็ค 2 อย่างจากงบดุลล่าสุด: **(1) Total Stockholders' Equity** (ติดลบหรือไม่) และ **(2) Net Debt/EBITDA** (สูงผิดปกติเทียบ peer sector หรือไม่ เช่น >4-5x สำหรับ non-financials ทั่วไป)
@@ -698,23 +673,21 @@ Losers:  [TICKER -X%]
   - **Net Debt/EBITDA สูงผิดปกติ** = ต้องระบุใน Filter E overhang assessment ด้วย (เป็น structural/governance overhang ประเภทหนึ่ง) ไม่ใช่แค่ผ่านไปเงียบๆ
   - **หมายเหตุ:** filter นี้ไม่ใช่การเพิ่มความเข้มงวดกับ MOS/conviction (Return-side rule ที่ล็อกอยู่) แต่เป็นการเติม **capital-structure awareness** ที่ B/C/D ไม่ได้ออกแบบมาเช็คโดยตรง — ROIC/FCF yield วัด "ทำเงินได้ไหม" แต่ไม่ได้วัด "โครงสร้างทุนเสี่ยงเกินไปไหม"
 - **C. Still a real business (บังคับ — แก้ threshold 2026-09-13):** ROIC ≥ 80% ของ WACC (ล่าสุด TTM หรือ through-cycle) **และ** ถ้า ROIC < WACC ต้องมี **trend ดีขึ้นต่อเนื่อง ≥2 ไตรมาสติด** (ตัวเลข ROIC จริงขยับขึ้นเทียบไตรมาสก่อนหน้า ไม่ใช่แค่ guidance/narrative) — เดิมบังคับ ROIC > WACC เป๊ะ, ผ่อนให้รับ candidate borderline ที่กำลังฟื้นตัวได้ (เช่น APTV ROIC ~9-11% vs WACC 10%) แต่ยังกันไม่ให้เป็น value trap ที่ ROIC ต่ำกว่า WACC มากและ/หรือแย่ลงต่อเนื่อง (เช่น CNC/OSCR 4-8% vs WACC 8%+, WHR/ALB ที่แย่ลงเรื่อยๆ) — ไม่ใช่ industry ที่ secular structural decline (เช่น linear TV, coal thermal, legacy retail)
-- **D. Credible valuation gap — แยกตาม Bucket (แก้ 2026-09-26, เพิ่ม Growth lane D-V1 — ดู `agent_notes/charlie/2026-09-26_growth_lane_proposal.md`; D-Legacy ยังบังคับสำหรับ Value bucket เหมือนเดิม):**
-  - **D-Legacy (Value bucket — ไม่เปลี่ยน):** ก่อนส่ง candidate เข้า pipeline Max ต้องทำ naive FV 1 รอบและยืนยันว่ามี **gap ≥ 20% ระหว่างราคาปัจจุบันกับ conservative FV**:
-    - **Naive FV = normalized/mid-cycle FCF ÷ WACC** (no-growth perpetuity) — ใช้ **through-cycle FCF ไม่ใช่ TTM peak** (ถ้าธุรกิจ cyclical: เฉลี่ย 5 ปี หรือ mid-cycle margin × normalized revenue). WACC ใช้ค่าประมาณ sector (7–9% mega-cap / 10–13% mid-cap / 13–16% small-cap หรือ EM)
-    - **Cross-check:** analyst consensus PT range (WebSearch ≥2 แหล่ง) — ถ้า Street PT median **ต่ำกว่า** ราคาปัจจุบัน = สัญญาณเตือน (candidate ตกรอบ). ถ้า Street PT สูงกว่ามาก (>25%) แต่ naive FV ต่ำกว่าราคา = ใช้ naive FV เป็นเกณฑ์ตัดสิน (Street อาจ extrapolate peak)
-    - **เกณฑ์ผ่าน (fast-track):** ราคาปัจจุบัน ≤ 0.80 × naive FV (มี MOS อย่างน้อย ~20% ก่อนเข้า pipeline)
-    - **เกณฑ์ก้ำกึ่ง (learning-queue):** ราคาปัจจุบัน 0.80–0.90 × naive FV
-    - **เกณฑ์ตกรอบ:** ราคาปัจจุบัน > 0.90 × naive FV **หรือ** ราคาอยู่ในช่วง ±10% ของ naive FV (ไม่มีที่ว่างให้ MOS 15% clear หลัง DCF เต็ม) → deprioritize
+- **D. Credible valuation gap — แยกตาม Bucket (แก้ 2026-09-26, เพิ่ม Growth lane D-V1 — ดู `agent_notes/charlie/2026-09-26_growth_lane_proposal.md`; **แก้ 2027-01-01: ใช้จัดอันดับ ไม่ใช่ตัดออก**):**
+  - **D-Legacy (Value bucket):** Max ทำ naive FV 1 รอบ แล้วเรียงอันดับจาก **ราคา ÷ naive FV** (ยิ่งต่ำยิ่งดี):
+    - **Naive FV = normalized/mid-cycle FCF ÷ WACC** (no-growth perpetuity) — **หักค่าหุ้นที่จ่ายพนักงาน (SBC) ออกจาก FCF ก่อนเสมอ (เพิ่ม 2027-01-01)** — ใช้ **through-cycle FCF ไม่ใช่ TTM peak** (ถ้าธุรกิจ cyclical: เฉลี่ย 5 ปี หรือ mid-cycle margin × normalized revenue). WACC ใช้ค่าประมาณ sector (7–9% mega-cap / 10–13% mid-cap / 13–16% small-cap หรือ EM)
+    - **Cross-check:** analyst consensus PT range (WebSearch ≥2 แหล่ง) — ถ้า Street PT median **ต่ำกว่า** ราคาปัจจุบัน = สัญญาณเตือน (ไปอยู่อันดับท้าย). ถ้า Street PT สูงกว่ามาก (>25%) แต่ naive FV ต่ำกว่าราคา = ใช้ naive FV เป็นเกณฑ์ตัดสิน (Street อาจ extrapolate peak)
+    - **ไม่ตัดออกด้วยอัตราส่วนนี้** ยกเว้นเกิน 1.5× (Tier 1 ข้อ 2a) — วิธีนี้คิดว่าบริษัทไม่โตเลย จึงเห็นบริษัทดีที่ยังโตเป็นของแพงเสมอ (DECK 0.87× / INTU 1.07× ณ 2026-12-31 ทั้งที่มูลค่าเต็มมี MOS 28% และ 24%)
     - Multiple-based cross-check: EV/EBITDA หรือ EV/Revenue ต้องอยู่ **bottom-third ของ 5Y history ตัวเอง** — ถ้าอยู่ >70th percentile ทั้งที่ราคา "ลง 30% จาก high" = high เดิมเป็น bubble, ตกรอบ
-  - **D-V1 (Growth bucket `TRIAL` — แก้ 2026-09-27 เป็น OR-logic 3 วิธี, เหตุผลเดียวกับ B-V1 — ดู `agent_notes/charlie/2026-09-27_bv1_dv1_orlogic.md`. ใช้เมื่อ candidate เข้า B-V1 lane ด้วย, เช่น AI/semis/high-growth tech ที่ no-growth DCF ประเมินต่ำเกินจริงเพราะมูลค่าหลักมาจากการเติบโตในอนาคต ไม่ใช่ FCF ปัจจุบัน):** คำนวณทุกวิธีที่ทำได้จริง — **ผ่านถ้าเข้าเงื่อนไขอย่างน้อย 1 ใน 3 วิธี (fast-track ที่ ≤0.75× ของค่าที่ควรเป็นตามวิธีนั้น):**
+  - **D-V1 (Growth bucket `TRIAL` — review 2027-06-30 · แก้ 2026-09-27 เป็น OR-logic 3 วิธี, เหตุผลเดียวกับ B-V1 — ดู `agent_notes/charlie/2026-09-27_bv1_dv1_orlogic.md`. ใช้เมื่อ candidate เข้า B-V1 lane ด้วย, เช่น AI/semis/high-growth tech ที่ no-growth DCF ประเมินต่ำเกินจริงเพราะมูลค่าหลักมาจากการเติบโตในอนาคต ไม่ใช่ FCF ปัจจุบัน):** คำนวณทุกวิธีที่ทำได้จริง — **ผ่านถ้าเข้าเงื่อนไขอย่างน้อย 1 ใน 3 วิธี (อันดับต้นที่ ≤0.75× ของค่าที่ควรเป็นตามวิธีนั้น):**
     1. **Self-regression:** เทียบ EV/Revenue ปัจจุบัน กับค่าที่ historical regression (growth rate ในอดีตของตัวเอง vs EV/Revenue ตอนนั้น) ทำนายที่ growth rate ปัจจุบัน — **ใช้ได้เฉพาะเมื่อมี ≥5 ปีข้อมูลสะอาด และไม่มีเหตุการณ์ผิดปกติปนเปื้อน** (governance scandal, spin-off, M&A ใหญ่) — ถ้ามีสิ่งเหล่านี้ ห้ามใช้วิธีนี้เด็ดขาด
     2. **Peer-regression:** เลือก peer 4-6 บริษัทใน sector เดียวกัน ณ ปัจจุบัน ที่ growth rate กระจายกัน → สร้างเส้นเทรนด์ growth rate vs EV/Revenue ของกลุ่ม ณ ปัจจุบัน → ดูว่า candidate อยู่ใต้เส้นนั้นแค่ไหน (นี่คือวิธีหลักที่ควรใช้กับ sector ที่เพิ่ง re-rate ทั้งกลุ่ม เช่น AI/semis)
     3. **Analyst-PT gap:** Street consensus PT median (WebSearch ≥2 แหล่ง) สูงกว่าราคาปัจจุบัน ≥20% — ใช้เป็น fallback เมื่อวิธี 1-2 ทำไม่ได้จริง (เช่น sector เล็กเกินไปหา peer ไม่พอ)
-    - **เกณฑ์ก้ำกึ่ง (learning-queue):** 0.75–0.90× ในทุกวิธีที่ผ่านได้ดีที่สุด
-    - **เกณฑ์ตกรอบ:** ไม่มีวิธีไหนผ่านเกณฑ์เลย (ทุกวิธี > 0.90×)
-    - **บันทึกบังคับ:** ต้องโชว์ผลคำนวณทุกวิธีที่ทำได้ลง watchlist.md — ถ้ามีแค่ 1 วิธีผ่านชัดเจนและอีกวิธีตกชัดเจน ให้ flag เป็น "เห็นต่างกันเอง" ส่ง learning-queue แทน fast-track
+    - **อันดับกลาง:** 0.75–0.90× ในทุกวิธีที่ผ่านได้ดีที่สุด
+    - **อันดับท้าย (ไม่ตัดออก — แก้ 2027-01-01):** ไม่มีวิธีไหนผ่านเกณฑ์เลย (ทุกวิธี > 0.90×)
+    - **บันทึกบังคับ:** ต้องโชว์ผลคำนวณทุกวิธีที่ทำได้ลง watchlist.md — ถ้ามีแค่ 1 วิธีผ่านชัดเจนและอีกวิธีตกชัดเจน ให้ flag เป็น "เห็นต่างกันเอง" จัดเป็นอันดับกลาง
     - **หมายเหตุ:** D-V1 เป็น proxy ทดลอง ไม่ใช่ DCF เต็มรูปแบบ — ถ้า candidate fast-track จาก D-V1 เข้า Full Pipeline ปกติ Emma ยังต้องทำ DCF/DDM เต็มตามมาตรฐานเดิม (D-V1 คัดกรองที่ scout stage เท่านั้น ไม่แทนที่ analysis เต็ม)
-- **E. Conviction viability (บังคับ — เพิ่ม 2026-09-06 `TRIAL` — soft-score):** candidate ต้องผ่าน **≥ 2 ใน 3** sub-criteria (ผ่านแค่ 1 → learning-queue lane; ผ่าน 0 → ตกรอบ):
+- **E. Conviction viability (แก้ 2027-01-01 — คะแนน 0–3):** ใช้จัดอันดับคู่กับ D · ได้ 0 = ตกรอบ:
   1. **Moat กว้างพอ** — Wide หรือ Narrow+ ที่มีหลักฐานชัด (pricing power / switching cost / network effect / cost advantage ถาวร). Narrow ที่ margin ต่ำสุดใน peer group = ไม่ผ่าน sub-criterion นี้
   2. **Through-cycle ROIC ชัดเจนเหนือ WACC** — spread ≥ +3pp ใน trailing 5Y average (ไม่ใช่แค่ TTM peak). ROIC ที่ **คร่อม** WACC (±2pp — เช่น APTV ~9–11% ≈ WACC 10%, MELI 14.2% ≈ 13%, peak-anchored, หรือ CNC/OSCR 4–8% < 8%) = ไม่ผ่าน
   3. **ไม่มี unresolved structural / regulatory / governance / accounting overhang** — เช่น legislative binary ที่ยังไม่ resolve (ACA ePTC; right-to-repair NDAA), structural demand headwind ที่ management ยืนยันเอง (China), dual-class super-voting + insider selling pattern, active securities litigation past MTD / short-seller report ที่ยังไม่ถูก rebut, un-audited operational KPIs ที่เป็นแกน thesis
@@ -732,8 +705,8 @@ Losers:  [TICKER -X%]
 - Insider buying / buyback ที่ราคาปัจจุบัน
 
 **Hard exclusions:**
-- ห้ามซ้ำกับที่ถืออยู่ (`dashboard/portfolio.js`), เคยวิเคราะห์ไปแล้ว, หรืออยู่ใน watchlist (live table หรือ Archive)
-- **Sector ซ้ำได้** — ไม่บังคับ diversify — แต่ Max **ต้องหมุน sector mandate ทุก round** (Round N = healthcare-value, Round N+1 = energy, Round N+2 = financials-value ฯลฯ) ห้ามให้ 15/20 analyses กระจุกอยู่ sector เดียว (semis/AI-infra pattern มิ.ย.–ส.ค. 2026)
+- ห้ามซ้ำกับที่ถืออยู่ (`dashboard/portfolio.js`) หรืออยู่ใน live table ของ watchlist · ตัวที่มีรายงานเก่ากว่า 90 วัน → เสนอ re-verify ไม่นับเป็นตัวใหม่ · ตัวที่เคยตกเพราะ Filter D/E แบบเดิมกลับมาได้ (แก้ 2027-01-01)
+- **Sector ซ้ำได้** — สแกนทั้งตลาดทุกรอบ (แก้ 2027-01-01 — เดิมหมุนทีละ sector) แต่ห้ามตีมูลค่าเบา sector เดียวกันเกิน 2 ตัวติดกัน (กันกระจุกแบบ semis/AI-infra มิ.ย.–ส.ค. 2026)
 
 **Scout → Analysis SLA (แก้ lag ที่ฆ่า MOS — ZETA precedent: scout $23.50 → analysis $30.88):**
 - Candidate ที่ Max ระบุเป็น TOP PICK → Charlie ต้อง verify ราคาสด + ตัดสินใจส่ง pipeline **ภายใน 5 วัน** ไม่ใช่หลายสัปดาห์
@@ -762,10 +735,9 @@ Losers:  [TICKER -X%]
 | # | เช็ค | ข้อมูลจาก | เกณฑ์ SKIP | ถ้าไม่ถึงเกณฑ์ |
 |---|---|---|---|---|
 | 1 | ROIC แย่แค่ไหน | Scout Filter C | ROIC < 0.5× WACC **และ** แย่ลงต่อเนื่อง 2 ปี+ | → เช็ค 2a |
-| 2a | ราคาแพงเวอร์แค่ไหน | Scout Filter B/D → naive FV (FCF÷WACC no-growth perpetuity, normalized FCF) | ราคาปัจจุบัน **> 1.5× naive FV** | → เช็ค 2b |
-| 2b | ราคาไม่มีที่ว่างให้ MOS เลยไหม (bidirectional — เพิ่ม 2026-09-06 `TRIAL`) | Scout Filter D naive FV | ราคาปัจจุบัน **อยู่ภายใน ±10% ของ naive FV** (Value bucket: ไม่มีทาง clear MOS ≥15% หลัง DCF เต็ม) **หรือ** ราคา > 0.95× naive FV สำหรับ Growth bucket | → ไม่ติดข้อไหนเลย → **Tier 1.5 Lane Assignment** |
+| 2a | ราคาแพงเวอร์แค่ไหน | Scout Filter B/D → naive FV (FCF÷WACC no-growth perpetuity, normalized FCF) | ราคาปัจจุบัน **> 1.5× naive FV** | → ไม่ติดข้อไหนเลย → **Tier 1.5** |
 
-**Check 2 bidirectional (เพิ่ม 2026-09-06 `TRIAL`):** เดิม SKIP เฉพาะขาแพงเวอร์ (>1.5×). เพิ่มขา SKIP กลาง — ราคาที่ "ไม่แพงจนเวอร์ แต่ก็ไม่มีที่ว่างให้ MOS clear" (±10% ของ naive FV). Charlie ทำเองเป็น arithmetic routing ไม่ spawn agent. Calibration: PGR ($205.90 vs naive FV ~$200 = +2.9%) / DXCM (+0.4%) / ABBV (+0.06%) / APTV (−6%) / ICE (+8.4%) ติดขา 2b ทุกตัว — SKIP ฟรี แทนที่จะเสีย ~200K/ตัว
+**ยกเลิกเช็ค 2b (2027-01-01):** เดิมตัดตัวที่ราคาอยู่ ±10% ของ naive FV ทิ้ง แต่ naive FV คิดว่าบริษัทไม่โตเลย จึงตัดบริษัทดีที่ยังโตทิ้งไปด้วย (INTU 1.07× ทั้งที่ Emma ตีมูลค่าเต็มได้ MOS +24%) — อัตราส่วนนี้ใช้จัดอันดับใน Filter D เท่านั้น
 
 **Check 3 (enrichment เท่านั้น ไม่ gate):** Charlie WebSearch เอง 1-2 ครั้ง "[TICKER] short seller report" / "insider selling 2026" — ถ้าเจออะไร ใส่เป็น note แนบไปกับ dispatch ให้ Bear (fast-track full pipeline) หรือ Bear-lite (learning-queue) **ไม่ว่าจะเจอหรือไม่เจอ ก็ยังส่งเข้า Tier 1.5 Lane Assignment เหมือนกัน** — check 3 ไม่ทำให้ SKIP และไม่ตัดสิน lane (lane มาจาก Filter D+E) แต่ red flag แบบ governance/insider-selling อาจดึง candidate ที่ก้ำกึ่งลง learning-queue แทน fast-track
 
@@ -777,23 +749,23 @@ Losers:  [TICKER -X%]
 
 **Logging:** บันทึกใน `portfolio/deployment_log.md` เป็น tag แยก **`QUICK-SCREEN SKIP`** ไม่ปนกับ `SKIPPED` ปกติ (ที่มาจาก full pipeline fail gate) เพื่อไม่ให้ Vera's Funnel Health tracking สับสนระหว่าง "กรองถูกตั้งแต่ต้น" กับ "ผ่าน full pipeline แล้ว fail gate"
 
-### Tier 1.5 — Lane Assignment (เพิ่ม 2026-09-06 `TRIAL — review 2026-12-31` — respect CIO learning objective)
+### Tier 1.5 — Lane Assignment (แก้ 2027-01-01 หลังครบกำหนดทดลอง — ตีมูลค่าเบาก่อน แล้วค่อยตัดสินว่าส่งทีมเต็มไหม · ที่มา `agent_notes/charlie/2027-01-01_trial_review.md`)
 
-หลัง candidate ผ่าน Tier 1 (ไม่ SKIP) Charlie จัด lane จาก Scout Filter D + E:
+ทุกตัวที่ผ่าน Tier 1 เข้า Learning-queue ก่อน เรียงตาม Scout Filter D + E แล้วตีมูลค่าเบาอันดับ 1 ของรอบ **สัปดาห์ละ 1 ตัว** (โควตาไม่พอให้เลื่อนไปรอบถัดไป):
 
 | Lane | เงื่อนไข | Pipeline | Token budget |
 |------|---------|----------|--------------|
-| **Fast-track** | ผ่าน Filter D ชัด (ราคา ≤ 0.80× naive FV) **และ** Filter E ครบ 3/3 | Full pipeline ปกติ (Atlas → Emma∥Quinn → Bear → Charlie → Morgan QA → Leo → Vera → Max) | ~200–255K |
-| **Learning-queue** | ก้ำกึ่ง — ผ่าน A+B+C แต่ Filter D อยู่ 0.80–0.90× **หรือ** Filter E ผ่านแค่ 2/3 **หรือ** beaten-down reason จัดกลุ่มไม่ชัด | **Tier 1.5 lightweight เท่านั้น:** Emma standalone FV (DCF + moat + 1 peer table) + Bear-lite challenge (5 risks + 3 bear-flip) — **ไม่มี Atlas Data Package เต็ม / ไม่มี Quinn / ไม่มี Morgan QA / ไม่ update dashboard REPORTS** | ~30–50K |
-| **Reject** | ไม่ผ่าน A/B/C **หรือ** Filter D > 0.90× **หรือ** Filter E 0–1/3 **หรือ** beaten-down reason = permanent impairment | บันทึก `QUICK-SCREEN SKIP` ใน deployment_log.md | ~0–3K |
+| **Fast-track** | ตีมูลค่าเบาแล้ว MOS ผ่านเกณฑ์ของ bucket (Value ≥ 15% · Growth ผ่าน 1 ใน 2 test) **และ** conviction ประเมิน ≥ Starter (Value 5.0 / Growth 4.5) **และ** ไม่มีงบหรือเหตุการณ์ชี้ขาดที่ยังไม่ออกใน 30 วัน | Full pipeline ปกติ (Atlas → Emma∥Quinn → Bear → Charlie → Morgan QA → Leo → Vera → Max) | ~200–255K |
+| **Learning-queue** | ทุกตัวที่ผ่าน A+B+C (เรียงอันดับด้วย D + E) | **Tier 1.5 lightweight เท่านั้น:** Emma standalone FV (DCF + moat + 1 peer table) + Bear-lite challenge (5 risks + 3 bear-flip) — **ไม่มี Atlas Data Package เต็ม / ไม่มี Quinn / ไม่มี Morgan QA / ไม่ update dashboard REPORTS** | ~30–50K |
+| **Reject** | ไม่ผ่าน A/B/C **หรือ** ราคา > 1.5× naive FV **หรือ** Filter E 0/3 **หรือ** beaten-down reason = permanent impairment | บันทึก `QUICK-SCREEN SKIP` ใน deployment_log.md | ~0–3K |
 
 **Learning-queue output:** journal เข้า `agent_notes/charlie/learning_queue_YYYY-MM.md` (ไฟล์เดียวต่อเดือน, append) — ระบุ ticker / lightweight FV / conviction estimate / ทำไมไม่ fast-track / 6-month price checkpoint date. **ไม่เข้า `portfolio/decisions.md` เป็น formal recommendation** เว้นแต่ CIO สั่งยกระดับ
 
 **CIO override (บังคับมีทางออก):** CIO สั่ง fast-track candidate ใดก็ได้ตรงๆ — bypass lane assignment ทั้งหมด (precedent FSLR 2026-09-03)
 
-**ยกระดับ learning-queue → fast-track เมื่อ:** (a) Emma lightweight FV พบ MOS ≥ 25% (Filter D miscalibrated ทางอนุรักษ์เกิน) **หรือ** (b) overhang ที่กด Filter E resolve จริง (litigation dismissed, legislation passed, China stabilizes) **หรือ** (c) ราคา pull back ≥ 15% เพิ่มจากตอน scout
+**ยกระดับ learning-queue → fast-track เมื่อ:** (a) ผลตีมูลค่าเบาเข้าเงื่อนไขแถว Fast-track ข้างบน (เดิมต้อง MOS ≥ 25%) **หรือ** (b) overhang ที่กด Filter E resolve จริง (litigation dismissed, legislation passed, China stabilizes) **หรือ** (c) ราคา pull back ≥ 15% เพิ่มจากตอน scout
 
-### Business-Type Lane: AI/Infra Build-out (`TRIAL` — เพิ่ม 2026-10-06, review 2026-12-31)
+### Business-Type Lane: AI/Infra Build-out (`TRIAL` — เพิ่ม 2026-10-06, review 2027-06-30 · ใช้ไปรอบเดียว ถ้าถึงวันนั้นยังไม่มีตัวไหนถึงทีมเต็มให้ตัดทิ้ง)
 
 **ที่มา:** Filter A/C/D-Legacy/E2 calibrate มาสำหรับ mature business → คัดทิ้งบริษัทที่อยู่ระหว่าง build-out ทั้งกลุ่มโดยโครงสร้าง (0/155 fast-track). หลักการ CFA: valuation method ต้องเหมาะกับประเภทธุรกิจ. TRIAL lane เดียวก่อน — lane อื่นยังใช้ Filter เดิมทั้งหมด. **ไม่แตะ Return-side locked rules** (conviction gate / Growth MOS reverse-DCF ≤1.2× / 40-30-30 คงเดิม — lane นี้ *เพิ่ม* เกณฑ์ ไม่ได้ลด) — ดู `agent_notes/charlie/2026-10-06_lane_ai_infra_draft.md` (ร่างโดย Opus, CIO approved)
 
@@ -841,7 +813,7 @@ Losers:  [TICKER -X%]
 - T2/T3 เพิ่มได้เฉพาะเมื่อ **milestone ที่ระบุไว้ตอน T1 เกิดขึ้นจริงแล้ว** (เช่น capex เริ่มสร้าง revenue ตามที่ guide, margin ขึ้นตาม path)
 - Bear ต้องเขียน **Thesis Invalidation ผูก milestone + วันที่** (เช่น "ถ้า Q4 2027 AI revenue < $X → exit")
 
-**5. TRIAL measurement (Vera, review 2026-12-31)**
+**5. TRIAL measurement (Vera, review 2027-06-30)**
 - บันทึก tag `LANE-AI-INFRA` ใน `portfolio/deployment_log.md`
 - Track: จำนวนที่เข้า lane / ผ่านแต่ละด่าน / deploy / 6-month outcome เทียบกับ Filter เดิม
 - **ห้ามนับ ticker ที่วิเคราะห์ไปแล้วก่อนวันนี้ (รวมถึง AMZN v1 และ v2) เป็น trial data** — ต้องเป็น scout ใหม่เท่านั้น

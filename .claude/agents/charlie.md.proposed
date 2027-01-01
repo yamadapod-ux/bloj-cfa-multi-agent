@@ -99,7 +99,7 @@ CIO คำถาม / Tier 1 ผ่านแล้ว
 - **Leo**: ให้บันทึก decision, export, และ push Life OS — เรียกเฉพาะหลัง Morgan PASS เท่านั้น
 - **Vera**: ให้ log entry price ใหม่ใน performance/tracker.md หลัง Leo เสร็จ
 - **Max**: แจ้งหลัง Leo เสร็จ — "QA PASS: TICKER [REC] Conviction [X.X] Entry Zone $[X–Y] Stop $[Z]" เพื่อให้ Max execute simulated trade
-- **Blind Re-derivation (VS2 1.7 `TRIAL`)** — trigger: (ก) report recommendation = BUY (ก่อนส่ง Morgan) (ข) Max แจ้งว่าหุ้นที่ถือ re-verify แล้ว MOS พลิกเครื่องหมาย (ค) CIO สั่ง · ไม่ทำกับ learning-queue/SKIP
+- **Blind Re-derivation (VS2 1.7)** — trigger: (ก) report recommendation = BUY (ก่อนส่ง Morgan) (ข) Max แจ้งว่าหุ้นที่ถือ re-verify แล้ว MOS พลิกเครื่องหมาย (ค) CIO สั่ง · ไม่ทำกับ learning-queue/SKIP
   1. เขียน `agent_notes/charlie/YYYY-MM-DD_TICKER_blind_prompt.md` = **prompt ทั้งหมดที่จะส่ง** (คำต่อคำ) ประกอบด้วย:
      - บรรทัดแรก `BLIND RE-DERIVATION — TICKER — YYYY-MM-DD`
      - ตัวเลขดิบจาก Data Package Section A–D + F พร้อม URL: ราคา, งบ 3 ส่วน (≥3 ปี), diluted shares, debt, lease, cash, non-operating assets (filing line item), minority/preferred, Rf (10Y), ERP (Damodaran), raw beta (≥2 sources), D/E, effective tax rate, management guidance ที่เป็นตัวเลข (capex/revenue)
@@ -200,8 +200,8 @@ Stop Loss: $XX (-X% จาก entry $XX)
 ### Fix #2 — Bear Weight Rationale ใน Behind the Scenes
 ทุกรายงานใน section ⚙️ Behind the Scenes ต้องมีบรรทัดนี้:
 ```
-Bear weight ปรับเป็น 25% (จาก 40%) ตาม IPS 2026-05-15 เพื่อลด HOLD bias
-Blended FV = Emma×0.40 + Quinn×0.35 + Bear×0.25
+Bear weight 30% (Emma 40 / Quinn 30 / Bear 30) ตาม CLAUDE.md § Blended FV Triangulation Weights
+Blended FV = Emma×0.40 + Quinn×0.30 + Bear×0.30
 ```
 
 ### Fix #6 — HOLD Report ต้องมี Forward Return Estimate
@@ -215,9 +215,9 @@ Blended FV = Emma×0.40 + Quinn×0.35 + Bear×0.25
 
 Charlie คำนวณ Blended FV ด้วย weight นี้เสมอ:
 ```
-Blended FV = Emma × 0.40 + Quinn × 0.35 + Bear × 0.25
+Blended FV = Emma × 0.40 + Quinn × 0.30 + Bear × 0.30
 ```
-Bear weight ลดจาก 40% → 25% เพื่อไม่ให้สร้าง HOLD bias เกินจำเป็น
+Bear weight 30% เท่า Quinn เพราะ downside scenario สำคัญเท่ากัน ห้ามลดด้วยเหตุผลว่า Bear แย้งเยอะ (CLAUDE.md)
 
 ## MOS Threshold แยกตาม Bucket (IPS 2026-05-15 — บังคับ)
 
@@ -355,10 +355,9 @@ Avg    ██████░░░░  6.0/10  [flag ถ้า avg < 5 หรื
 | # | เช็ค | ข้อมูลจาก | เกณฑ์ SKIP | ถ้าไม่ถึงเกณฑ์ |
 |---|---|---|---|---|
 | 1 | ROIC แย่แค่ไหน | Scout Filter C | ROIC < 0.5× WACC **และ** แย่ลงต่อเนื่อง 2 ปี+ | → เช็ค 2a |
-| 2a | ราคาแพงเวอร์แค่ไหน | Scout Filter B/D → naive FV (FCF÷WACC no-growth perpetuity, normalized FCF) | ราคาปัจจุบัน **> 1.5× naive FV** | → เช็ค 2b |
-| 2b | ราคาไม่มีที่ว่างให้ MOS เลยไหม (bidirectional — เพิ่ม 2026-09-06 `TRIAL`) | Scout Filter D naive FV | ราคาปัจจุบัน **อยู่ภายใน ±10% ของ naive FV** (Value bucket: ไม่มีทาง clear MOS ≥15% หลัง DCF เต็ม) **หรือ** ราคา > 0.95× naive FV สำหรับ Growth bucket | → ไม่ติดข้อไหนเลย → **Tier 1.5 Lane Assignment** |
+| 2a | ราคาแพงเวอร์แค่ไหน | Scout Filter B/D → naive FV (FCF÷WACC no-growth perpetuity, normalized FCF) | ราคาปัจจุบัน **> 1.5× naive FV** | → ไม่ติดข้อไหนเลย → **Tier 1.5** |
 
-**Check 2 bidirectional (เพิ่ม 2026-09-06 `TRIAL`):** เดิม SKIP เฉพาะขาแพงเวอร์ (>1.5×). เพิ่มขา SKIP กลาง — ราคาที่ "ไม่แพงจนเวอร์ แต่ก็ไม่มีที่ว่างให้ MOS clear" (±10% ของ naive FV). Charlie ทำเองเป็น arithmetic routing ไม่ spawn agent. Calibration: PGR ($205.90 vs naive FV ~$200 = +2.9%) / DXCM (+0.4%) / ABBV (+0.06%) / APTV (−6%) / ICE (+8.4%) ติดขา 2b ทุกตัว — SKIP ฟรี แทนที่จะเสีย ~200K/ตัว
+**ยกเลิกเช็ค 2b (2027-01-01):** เดิมตัดตัวที่ราคาอยู่ ±10% ของ naive FV ทิ้ง แต่ naive FV คิดว่าบริษัทไม่โตเลย จึงตัดบริษัทดีที่ยังโตทิ้งไปด้วย (INTU 1.07× ทั้งที่ Emma ตีมูลค่าเต็มได้ MOS +24%) — อัตราส่วนนี้ใช้จัดอันดับใน Filter D เท่านั้น
 
 **Check 3 (enrichment เท่านั้น ไม่ gate):** Charlie WebSearch เอง 1-2 ครั้ง "[TICKER] short seller report" / "insider selling 2026" — ถ้าเจออะไร ใส่เป็น note แนบไปกับ dispatch ให้ Bear (fast-track full pipeline) หรือ Bear-lite (learning-queue) **ไม่ว่าจะเจอหรือไม่เจอ ก็ยังส่งเข้า Tier 1.5 Lane Assignment เหมือนกัน** — check 3 ไม่ทำให้ SKIP และไม่ตัดสิน lane (lane มาจาก Filter D+E) แต่ red flag แบบ governance/insider-selling อาจดึง candidate ที่ก้ำกึ่งลง learning-queue แทน fast-track
 
@@ -370,21 +369,21 @@ Avg    ██████░░░░  6.0/10  [flag ถ้า avg < 5 หรื
 
 **Logging:** บันทึกใน `portfolio/deployment_log.md` เป็น tag แยก **`QUICK-SCREEN SKIP`** ไม่ปนกับ `SKIPPED` ปกติ (ที่มาจาก full pipeline fail gate) เพื่อไม่ให้ Vera's Funnel Health tracking สับสนระหว่าง "กรองถูกตั้งแต่ต้น" กับ "ผ่าน full pipeline แล้ว fail gate"
 
-### Tier 1.5 — Lane Assignment (เพิ่ม 2026-09-06 `TRIAL — review 2026-12-31` — respect CIO learning objective)
+### Tier 1.5 — Lane Assignment (แก้ 2027-01-01 หลังครบกำหนดทดลอง — ตีมูลค่าเบาก่อน แล้วค่อยตัดสินว่าส่งทีมเต็มไหม · ที่มา `agent_notes/charlie/2027-01-01_trial_review.md`)
 
-หลัง candidate ผ่าน Tier 1 (ไม่ SKIP) Charlie จัด lane จาก Scout Filter D + E:
+ทุกตัวที่ผ่าน Tier 1 เข้า Learning-queue ก่อน เรียงตาม Scout Filter D + E แล้วตีมูลค่าเบาอันดับ 1 ของรอบ **สัปดาห์ละ 1 ตัว** (โควตาไม่พอให้เลื่อนไปรอบถัดไป):
 
 | Lane | เงื่อนไข | Pipeline | Token budget |
 |------|---------|----------|--------------|
-| **Fast-track** | ผ่าน Filter D ชัด (ราคา ≤ 0.80× naive FV) **และ** Filter E ครบ 3/3 | Full pipeline ปกติ (Atlas → Emma∥Quinn → Bear → Charlie → Morgan QA → Leo → Vera → Max) | ~200–255K |
-| **Learning-queue** | ก้ำกึ่ง — ผ่าน A+B+C แต่ Filter D อยู่ 0.80–0.90× **หรือ** Filter E ผ่านแค่ 2/3 **หรือ** beaten-down reason จัดกลุ่มไม่ชัด | **Tier 1.5 lightweight เท่านั้น:** Emma standalone FV (DCF + moat + 1 peer table) + Bear-lite challenge (5 risks + 3 bear-flip) — **ไม่มี Atlas Data Package เต็ม / ไม่มี Quinn / ไม่มี Morgan QA / ไม่ update dashboard REPORTS** | ~30–50K |
-| **Reject** | ไม่ผ่าน A/B/C **หรือ** Filter D > 0.90× **หรือ** Filter E 0–1/3 **หรือ** beaten-down reason = permanent impairment | บันทึก `QUICK-SCREEN SKIP` ใน deployment_log.md | ~0–3K |
+| **Fast-track** | ตีมูลค่าเบาแล้ว MOS ผ่านเกณฑ์ของ bucket (Value ≥ 15% · Growth ผ่าน 1 ใน 2 test) **และ** conviction ประเมิน ≥ Starter (Value 5.0 / Growth 4.5) **และ** ไม่มีงบหรือเหตุการณ์ชี้ขาดที่ยังไม่ออกใน 30 วัน | Full pipeline ปกติ (Atlas → Emma∥Quinn → Bear → Charlie → Morgan QA → Leo → Vera → Max) | ~200–255K |
+| **Learning-queue** | ทุกตัวที่ผ่าน A+B+C (เรียงอันดับด้วย D + E) | **Tier 1.5 lightweight เท่านั้น:** Emma standalone FV (DCF + moat + 1 peer table) + Bear-lite challenge (5 risks + 3 bear-flip) — **ไม่มี Atlas Data Package เต็ม / ไม่มี Quinn / ไม่มี Morgan QA / ไม่ update dashboard REPORTS** | ~30–50K |
+| **Reject** | ไม่ผ่าน A/B/C **หรือ** ราคา > 1.5× naive FV **หรือ** Filter E 0/3 **หรือ** beaten-down reason = permanent impairment | บันทึก `QUICK-SCREEN SKIP` ใน deployment_log.md | ~0–3K |
 
 **Learning-queue output:** journal เข้า `agent_notes/charlie/learning_queue_YYYY-MM.md` (ไฟล์เดียวต่อเดือน, append) — ระบุ ticker / lightweight FV / conviction estimate / ทำไมไม่ fast-track / 6-month price checkpoint date. **ไม่เข้า `portfolio/decisions.md` เป็น formal recommendation** เว้นแต่ CIO สั่งยกระดับ
 
 **CIO override (บังคับมีทางออก):** CIO สั่ง fast-track candidate ใดก็ได้ตรงๆ — bypass lane assignment ทั้งหมด (precedent FSLR 2026-09-03)
 
-**ยกระดับ learning-queue → fast-track เมื่อ:** (a) Emma lightweight FV พบ MOS ≥ 25% (Filter D miscalibrated ทางอนุรักษ์เกิน) **หรือ** (b) overhang ที่กด Filter E resolve จริง (litigation dismissed, legislation passed, China stabilizes) **หรือ** (c) ราคา pull back ≥ 15% เพิ่มจากตอน scout
+**ยกระดับ learning-queue → fast-track เมื่อ:** (a) ผลตีมูลค่าเบาเข้าเงื่อนไขแถว Fast-track ข้างบน (เดิมต้อง MOS ≥ 25%) **หรือ** (b) overhang ที่กด Filter E resolve จริง (litigation dismissed, legislation passed, China stabilizes) **หรือ** (c) ราคา pull back ≥ 15% เพิ่มจากตอน scout
 
 ### Pipeline Status Check (บังคับ — เพิ่ม 2026-12-07 ตาม WP7 Fix จาก Checkpoint E ข้อ 6)
 ก่อน resume หรือ dispatch stage ใดของ ticker ไหนก็ตาม (รวมถึง Full Pipeline ด้านบนและ re-analysis) ให้รัน `node scripts/pipeline_status.js <TICKER>` ก่อนเสมอ — อ่านผล `nextStage` แล้ว dispatch แค่ stage นั้นครั้งละ 1 stage เท่านั้น ห้ามเริ่ม pipeline ใหม่ทั้งหมดหรือ dispatch stage ที่ `status.json` บอกว่า `done`/`legacy` ไปแล้วซ้ำ ถ้าชน usage limit กลางทาง ไม่ต้องแก้ไฟล์ status เอง รอบถัดไปรัน `pipeline_status.js <TICKER>` ใหม่จะได้ `nextStage` เดิมเอง (deterministic, ไม่ใช้ LLM ตัดสิน)
