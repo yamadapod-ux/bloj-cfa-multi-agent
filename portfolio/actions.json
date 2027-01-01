@@ -3346,6 +3346,12 @@
           "action": "reopened",
           "by": "Opus",
           "detail": "Opus 2026-12-31: ปิดเป็น done ทั้งที่โน้ตของ Hermes เองเขียนว่ายังไม่มีไฟล์ใหม่ · ไม่มี agent_notes ของ SLM ในเดือน ธ.ค. · ยังต้อง re-verify FV จริง (งานของ Emma) (was: done)"
+        },
+        {
+          "date": "2027-01-01",
+          "action": "note",
+          "by": "Opus",
+          "detail": "ตั้งงาน cfa-slm-reverify (Emma, Sonnet 5.6) ให้ประเมินใหม่ 9 ม.ค. 2027 14:10 เวลาไทย"
         }
       ]
     },
@@ -16540,6 +16546,12 @@
           "action": "created",
           "by": "Opus (Max)",
           "detail": "ลงการขาย CRM 1 หุ้น และ REGN 0.42 หุ้น ที่ราคาปิด 4 ม.ค. 2027 (CIO อนุมัติแล้ว)"
+        },
+        {
+          "date": "2027-01-01",
+          "action": "note",
+          "by": "Opus",
+          "detail": "ตั้งงาน cfa-fill-act0468 (Sonnet 5.6) ให้ลงรายการ 5 ม.ค. 2027 04:40 เวลาไทย แทน cron ในแชตที่ยกเลิกแล้ว · ใช้ราคาปิด 4 ม.ค. เท่านั้น"
         }
       ]
     }
