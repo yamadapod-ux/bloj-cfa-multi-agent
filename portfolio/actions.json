@@ -16647,7 +16647,7 @@
       "owner": "Max",
       "created": "2027-01-02",
       "due": "2027-01-07",
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": "ถือต่อ รอ CIO",
       "evidence": null,
@@ -16657,6 +16657,12 @@
           "action": "created",
           "by": "Max",
           "detail": "ADSK: เสนอขายทั้ง 1.2 หุ้น (มูลค่าใหม่ $146.04 ราคา $218.45 MOS -49.6%) รอ CIO ตัดสิน"
+        },
+        {
+          "date": "2027-01-02",
+          "action": "done",
+          "by": "Opus",
+          "detail": "CIO อนุมัติ 2 ม.ค. 2027: ขาย ADSK 1.2 หุ้น @ $218.45 ลงรายการแล้ว"
         }
       ]
     }

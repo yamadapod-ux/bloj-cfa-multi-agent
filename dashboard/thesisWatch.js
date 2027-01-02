@@ -4,7 +4,7 @@
 // อ้างอิง Bear Flip Triggers / Thesis Invalidation จาก reports/ ต้นฉบับของแต่ละ ticker
 // currentPrice / MOS / Conviction / Return ดึงสดจาก PORTFOLIO.positions ตอน render — ไม่ duplicate ตัวเลขไว้ที่นี่ (Single Source of Truth)
 
-const THESIS_WATCH_LAST_UPDATED = "2027-01-02"; // 2 ม.ค.: ADSK ตีมูลค่าใหม่ · 1 ม.ค.: ขาย REGN หมดแล้ว (เอาออก) · CRM เหลือ 2 หุ้น + ผลคำนวณปิดตา · เพิ่ม ALLY ที่ตกหล่น · 31 ธ.ค.: ทบทวน REGN + NOW + CRM ด้วยข้อมูลสด
+const THESIS_WATCH_LAST_UPDATED = "2027-01-02"; // 2 ม.ค.: ADSK ตีมูลค่าใหม่แล้วขายหมด (เอาออก) · 1 ม.ค.: ขาย REGN หมดแล้ว (เอาออก) · CRM เหลือ 2 หุ้น + ผลคำนวณปิดตา · เพิ่ม ALLY ที่ตกหล่น · 31 ธ.ค.: ทบทวน REGN + NOW + CRM ด้วยข้อมูลสด
 
 const THESIS_WATCH = [
   {
@@ -26,27 +26,6 @@ const THESIS_WATCH = [
     verdict: "ขายแล้ว 1 จาก 3 หุ้น ที่ $152.53 (1 ม.ค. 2027) ถือต่อ 2 หุ้น · มูลค่ารวม $153.77 เท่ากับราคา $152.95 · ความมั่นใจเฉลี่ย 5.17/10 · หลักฐานก้ำกึ่ง: ราคา ≥$153.77 หรือคิดลดสิ้นปีได้ขายหมด หนี้ไม่นับค่าเช่าได้ถือ · การคำนวณซ้ำแบบปิดตา (VS2 1.7) รันแล้ว 1 ม.ค. 2027: ฐาน DCF ของ blind $219.9 สูงกว่า Emma 30.8% (ไม่ผ่าน ±10% · ต่างหลักที่วิธีคิดเงินลงทุน) ข้อเสนอไม่เปลี่ยน",
     nextCatalyst: "งบ Q4 FY27 ปลาย ก.พ. 2027 (ยังไม่ยืนยันวันจากบริษัท)",
     lastReviewDate: "2027-01-01",
-  },
-  {
-    ticker: "ADSK",
-    healthStatus: "WATCH",
-    reportFile: "reports/ADSK_2026-06-09.md",
-    bearFlipTriggers: [
-      { trigger: "Revenue growth <12% YoY 2 ไตรมาสติด", status: "NOT_FIRED", note: "Q3 FY27 +17% YoY (reported), +14% cc — แต่ growth rate ลดจาก ~20%+ เดิม" },
-      { trigger: "ARR growth ชะลอต่ำกว่า 10%", status: "NOT_FIRED" },
-      { trigger: "คู่แข่ง AI เปิดตัว BIM/CAD ฟรี/ถูก ที่ AEC market >15% adoption", status: "NOT_FIRED" },
-      { trigger: "NRR หลุดต่ำกว่า 100%", status: "NOT_FIRED", note: "NRR ยัง top-of-range 100-110% CC" },
-      { trigger: "Autodesk เอง: Forma จะมาแทน Revit ระยะยาว (AU 2026) + RPO ชะลอ 20%→2-3% YoY 2 ไตรมาสติด", status: "WATCH", note: "Bear flag ใหม่ 2026-12-01 เป็นความเสี่ยง Structural (moat-erosion) — ส่วนใหญ่ของ RPO slowdown (~75-80%) ยังเป็น Temporary (planned multi-year-discount wind-down) ตาม Bear's Discount Classification" },
-    ],
-    thesisInvalidation: [
-      { criteria: "Subscription churn พุ่ง >5% ต่อปี", status: "NOT_MET" },
-      { criteria: "EU Open BIM mandate บังคับย้ายออกจาก DWG format ≥30% ของ revenue base", status: "NOT_MET" },
-      { criteria: "AI tool ฟรีคุณภาพสูงถูกใช้เป็น primary workflow โดยบริษัท AEC รายใหญ่", status: "NOT_MET" },
-      { criteria: "Scandal ผู้บริหาร / บัญชีผิดปกติ / hostile M&A", status: "NOT_MET" },
-    ],
-    verdict: "ตีมูลค่าใหม่ 2 ม.ค. 2027: มูลค่ารวม $146.04 เทียบราคา $218.45 (MOS -49.6%) · เสนอขาย 1.2 หุ้น รอ CIO · ไม่มี Bear Flip / Invalidation ใหม่ เหตุคือราคา ไม่ใช่ธุรกิจพัง",
-    nextCatalyst: "CIO ตัดสิน · งบ Q4 FY27 ปลาย ก.พ. 2027 (ถ้าการโต FY28 สูงกว่าเส้นเดิมมาก ให้ทบทวน)",
-    lastReviewDate: "2027-01-02",
   },
   {
     ticker: "ALLY",

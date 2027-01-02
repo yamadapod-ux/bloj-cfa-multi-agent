@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2027-01-02T09:52:53.717Z",
+  "generatedAt": "2027-01-02T10:58:18.697Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -6597,7 +6597,7 @@ const ACTIONS_DATA = {
       "created": "2027-01-02",
       "due": "2027-01-07",
       "daysUntilDue": 5,
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": "ถือต่อ รอ CIO",
       "evidence": null

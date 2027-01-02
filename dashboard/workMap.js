@@ -30,7 +30,7 @@ const WORK_MAP = {
       { who: "gemini", text: "หาเหตุที่หุ้น 12 ตัวจากการสแกนราคาลง", done: true },
       { who: "gemini", text: "รวบรวมข่าวหุ้นที่ถือและรอซื้อ 6 ตัว", done: true },
       { who: "claude", text: "ตีมูลค่า ADSK ใหม่ทั้งทีม", actionId: "ACT-0470" },
-      { who: "gemini", text: "หาจุดผิดในรายงาน ADSK ฉบับใหม่" },
+      { who: "gemini", text: "หาจุดผิดในรายงาน ADSK ฉบับใหม่", done: true },
       { who: "gemini", text: "เตรียมข้อมูล EXPE และ EDU ก่อนตีมูลค่า" },
       { who: "claude", text: "ตีมูลค่า EXPE และ EDU รอบแรก" },
       { who: "auto", text: "จันทร์ 4: สรุปผลงานพอร์ต และสแกนหุ้นทั้งตลาด" },
@@ -52,9 +52,9 @@ const WORK_MAP = {
     { name: "ก.พ. – มี.ค.", end: "2027-03-31", items: [
       { who: "auto", text: "2 ก.พ.: สรุปภาวะตลาดว่ากลับมาซื้อเต็มขนาดได้ไหม", actionId: "ACT-0460" },
       { who: "cio", text: "2 ก.พ.: ตัดสินว่าใช้ Gemini ต่อหรือไม่" },
-      { who: "gemini", text: "เตรียมข่าวก่อนงบ CRM, ADSK และ INTU" },
-      { who: "claude", text: "ปลาย ก.พ.: ตีมูลค่า CRM, ADSK และ INTU จากงบใหม่" },
-      { who: "gemini", text: "หาจุดผิดในรายงานทั้งสามตัว" },
+      { who: "gemini", text: "เตรียมข่าวก่อนงบ CRM และ INTU" },
+      { who: "claude", text: "ปลาย ก.พ.: ตีมูลค่า CRM และ INTU จากงบใหม่" },
+      { who: "gemini", text: "หาจุดผิดในรายงานทั้งสองตัว" },
       { who: "gemini", text: "ตามข่าวภาษีรองเท้าจากเวียดนาม" },
       { who: "claude", text: "ภายใน 11 มี.ค.: ตัดสิน DECK หลังรู้ผลภาษี" }
     ] }
