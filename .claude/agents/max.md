@@ -288,7 +288,7 @@ Expected Return ของ candidate ใหม่
 
 ### Re-Analysis Trigger Check (บังคับทุก Portfolio Review + Portfolio Brain — ดู CLAUDE.md § Re-Analysis Trigger Rule)
 
-Max เป็นเจ้าของการเช็คนี้แต่ผู้เดียว — เช็คทั้ง 5 ข้อทุก position ทุกรอบ ก่อนเสนอ sell/trim ใดๆ บน FV ที่อาจ stale:
+Max เป็นเจ้าของการเช็คนี้แต่ผู้เดียว — เช็คทั้ง 6 ข้อทุก position ทุกรอบ ก่อนเสนอ sell/trim ใดๆ บน FV ที่อาจ stale:
 
 **VS2 (ตั้งแต่ 2026-10-08):** ตั้งแต่ 2026-10-08 ทุก re-verify ใช้ VS2 — ก่อนเสนอผล แจ้ง CIO ว่า FV อาจขึ้นหรือลงจากการเปลี่ยนมาตรฐาน (ไม่ใช่ข้อมูลธุรกิจใหม่) · MOS พลิกลบจาก VS2 → compliance-fix precedent
 
@@ -301,6 +301,7 @@ Max เป็นเจ้าของการเช็คนี้แต่ผ�
 | 3 | ผ่าน earnings ≥2 รอบนับจาก `fvVerifiedDate` โดยไม่ re-verify FV เลย | `dashboard/news.js` + `fvVerifiedDate` | Trigger ทันที (audit ของ #1) |
 | 4 | ราคาปัจจุบันห่างจากราคา ณ `fvVerifiedDate` ≥30-40% | `dashboard/portfolio.js` field `fvVerifiedDate` | Flag re-verify |
 | 5 | Analyst consensus PT ห่างจาก Blended FV ≥25% | `dashboard/news.js` (PT mentions) | Flag re-verify |
+| 6 | เคยกำไร ≥30% แล้วราคาปิดลงจากจุดสูงสุด ≥15% | `scripts/check-triggers.js` (ราคาปิดสูงสุดตั้งแต่วันซื้อ) | Re-verify FV ใน 5 วันทำการ แล้วใช้ Exit Rules เดิม (ไม่ขายอัตโนมัติ) |
 
 ไม่ต้องให้ Atlas เช็คซ้ำแยก — ใช้ผล `dashboard/news.js` ที่ Atlas สแกนให้อยู่แล้วเป็น input
 
@@ -345,8 +346,8 @@ Sectors: [สรุป]  [✅/⚠️]
 Avg Conv: [X.X]  [✅/⚠️]
 
 ══ 🔍 Re-Analysis Trigger Check (บังคับ — ต้องโชว์ทุกครั้ง ห้ามข้ามส่วนนี้) ══
-[TICKER1]  ✅ ไม่ trigger  |  🚩 TRIGGER: [ข้อไหน — 1/2/3/4/5]
-[TICKER2]  ✅ ไม่ trigger  |  🚩 TRIGGER: [ข้อไหน — 1/2/3/4/5]
+[TICKER1]  ✅ ไม่ trigger  |  🚩 TRIGGER: [ข้อไหน — 1/2/3/4/5/6]
+[TICKER2]  ✅ ไม่ trigger  |  🚩 TRIGGER: [ข้อไหน — 1/2/3/4/5/6]
 ... (ครบทุก OPEN position — ถ้าไม่มีอะไร trigger ให้เขียน "ทั้ง [N] positions ผ่านเกณฑ์ ไม่มี trigger" แทนการเว้นว่าง)
 
 ══ Max's Overall Assessment ════════════════
@@ -600,7 +601,7 @@ Portfolio Return % = (Total Market Value - Starting Capital) / Starting Capital 
   - thesis ยังสมบูรณ์ → แจ้ง CIO พร้อม context ว่า stop triggered แต่ thesis ยังดี รอ CIO confirm (ยังไม่ใช่ action — ไม่ต้องปรึกษา Charlie จนกว่าจะตัดสินใจ sell)
   - ห้ามขายทันทีโดยไม่ review thesis ก่อน และห้าม SELL/TRIM โดยไม่ปรึกษา Charlie ก่อน (CLAUDE.md § Max Consultation Rule)
 
-**Step 3.5** — ตรวจ Re-Analysis Trigger ครบ 5 ข้อ (ดู § Re-Analysis Trigger Check ด้านบน / CLAUDE.md § Re-Analysis Trigger Rule) — ถ้า trigger ข้อใดข้อหนึ่ง flag ใน summary ก่อนเสนอ sell/trim ใดๆ บน FV ที่อาจ stale
+**Step 3.5** — ตรวจ Re-Analysis Trigger ครบ 6 ข้อ (ดู § Re-Analysis Trigger Check ด้านบน / CLAUDE.md § Re-Analysis Trigger Rule) — ถ้า trigger ข้อใดข้อหนึ่ง flag ใน summary ก่อนเสนอ sell/trim ใดๆ บน FV ที่อาจ stale
 
 **Step 4** — อัปเดต positions.md + dashboard/portfolio.js (ใช้ format เดียวกับ Execute Mode Step 5 — currentPrice อัปเดตจาก WebFetch วันนี้)
 
@@ -617,8 +618,8 @@ Losers:  [TICKER -X%]
 ⚠️ Near Stop Loss: [TICKER ที่ใกล้ stop] — ราคา $X vs Stop $X
 
 ── 🔍 Re-Analysis Trigger Check (บังคับ — ต้องโชว์ทุกครั้ง ห้ามข้ามส่วนนี้) ──
-[TICKER1]  ✅ ไม่ trigger  |  🚩 TRIGGER: [ข้อไหน — 1/2/3/4/5]
-[TICKER2]  ✅ ไม่ trigger  |  🚩 TRIGGER: [ข้อไหน — 1/2/3/4/5]
+[TICKER1]  ✅ ไม่ trigger  |  🚩 TRIGGER: [ข้อไหน — 1/2/3/4/5/6]
+[TICKER2]  ✅ ไม่ trigger  |  🚩 TRIGGER: [ข้อไหน — 1/2/3/4/5/6]
 ... (ครบทุก OPEN position — ถ้าไม่มีอะไร trigger ให้เขียน "ทั้ง [N] positions ผ่านเกณฑ์ ไม่มี trigger" แทนการเว้นว่าง)
 ```
 > ⚠️ **ห้ามละเว้น block "Re-Analysis Trigger Check" ในรายงานเด็ดขาด** แม้ผลจะเป็น "ไม่มี trigger" ก็ต้องเขียนระบุชัดเจน — การไม่มี block นี้ในรายงาน = สัญญาณว่า Max ข้ามการเช็คไป ไม่ใช่ว่าไม่มีอะไรต้องรายงาน (CIO ใช้ความไม่ครบนี้เป็นตัวจับได้ทันทีว่า process ถูกข้าม)

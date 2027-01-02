@@ -1,4 +1,4 @@
-> **RULESET 2026-12-02**
+> **RULESET 2027-01-02**
 
 # บลจ. CFA — House Rules
 ## ทีม
@@ -246,12 +246,13 @@ CIO → "Vera ออก performance report"
 
 CIO เจตนาชัดเจน (2026-08-23): **ห้ามใช้ปฏิทิน/เวลาเปล่าๆ เป็น trigger หลัก** — ต้องผูกกับสัญญาณที่สังเกตได้จริง (event-driven) เหตุผล: เช็คกับ real-world practice แล้ว (Morningstar Equity Research Methodology) ยืนยันว่า fair-value update ในอุตสาหกรรมจริงเป็น **event-driven ไม่ใช่ time-driven** — อัปเดตเมื่อ earnings/guidance เปลี่ยน ไม่มีรอบเวลาตายตัว ([source](https://www.morningstar.com/content/dam/marketing/shared/research/methodology/705988Morningstar_Equity_Research_Methodology.pdf))
 
-**Trigger — re-verify FV (อย่างน้อย) เมื่อเข้าเงื่อนไขข้อใดข้อหนึ่งใน 5 ข้อนี้:**
+**Trigger — re-verify FV (อย่างน้อย) เมื่อเข้าเงื่อนไขข้อใดข้อหนึ่งใน 6 ข้อนี้:**
 1. **Earnings-driven:** ticker ที่ถือ (OPEN position) มี earnings report ใหม่ออก → ต้อง re-verify FV ก่อนรอบ portfolio review ถัดไป
 2. **Staleness + Price-driven:** FV/DCF อายุเกิน **90 วัน** นับจาก `fvVerifiedDate` **และ** MOS พลิกลบ (STRONG SELL territory) → ต้อง re-verify FV ก่อนตัดสินใจ sell/trim ใดๆ บน MOS นั้น
 3. **Missed-earnings backstop:** ผ่าน earnings ไปแล้ว **≥2 รอบ** นับจาก `fvVerifiedDate` โดยไม่มีการ re-verify FV เกิดขึ้นเลย → trigger ทันที (นี่คือ audit ของ trigger #1 เอง — ถ้า #1 ทำงานถูกต้องเสมอ ข้อนี้จะไม่มีวัน fire)
 4. **Price divergence:** ราคาปัจจุบันห่างจากราคา ณ `fvVerifiedDate` **≥30-40%** (ไม่ว่าทิศทางไหน) → สมมติฐานเดิมน่าจะไม่ทันสถานการณ์แล้ว
 5. **Street PT divergence:** analyst consensus price target ห่างจาก internal Blended FV **≥25%** → สัญญาณว่าตลาดกับทีมมอง fundamental ต่างกันมาก ควร reconcile
+6. **Profit give-back (CIO อนุมัติ 2027-01-02):** position เคยกำไร **≥30%** จากต้นทุน (ราคาปิดสูงสุดตั้งแต่ซื้อ) แล้วราคาปิดลงจากจุดสูงสุดนั้น **≥15%** → re-verify FV ภายใน 5 วันทำการ แล้วตัดสินตาม Exit Rules เดิม · **ไม่ใช่คำสั่งขายอัตโนมัติ** · ยิงครั้งเดียวต่อจุดสูงสุดหนึ่งจุด และไม่ยิงถ้า re-verify FV ไปแล้วตั้งแต่วันที่ราคาเข้าเงื่อนไข (ผลทดสอบ: `scripts/rule_tests_2027-01/README.md`)
 
 **ระดับการ re-analyze (ไม่ต้องเรียกทีมเต็มทุกครั้ง — เลือกตามความจำเป็น):**
 - **Lightweight (ค่าเริ่มต้น):** Emma re-run DCF/FV เดี่ยวด้วยข้อมูลการเงินล่าสุด (ไม่ต้อง Atlas/Quinn/Bear/Morgan เต็ม pipeline) — พอสำหรับ trigger ส่วนใหญ่

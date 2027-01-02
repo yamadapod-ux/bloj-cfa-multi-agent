@@ -1,4 +1,4 @@
-> **RULESET 2026-12-02**
+> **RULESET 2027-01-02**
 
 # บลจ. CFA — House Rules
 ## ทีม
@@ -52,7 +52,6 @@
 | Cash floor by regime | Risk-side | ✅ |
 | Position size multiplier by regime | Risk-side | ✅ |
 | Thesis invalidation exit | Risk-side | ✅ |
-| จำนวนหุ้นต่อกลุ่มอุตสาหกรรม ≤2 (เพิ่ม 2027-01) | Risk-side | ✅ |
 | Regime gate exceptions (Option B · D1 · D5 · D6 — ข้อยกเว้นว่า regime อนุญาตให้เปิด position ขนาดไหนได้บ้างช่วง TC/RISK-OFF ไม่แตะเกณฑ์หรือขนาดของ conviction tier เอง) | Risk-side | ✅ (CIO ยอมรับ 2026-12-02 ว่าเป็น risk-side ไม่ใช่การแก้ conviction gate ซ้ำ) |
 
 ถ้า future-self อยากแก้กฎข้อใด — เปิด table นี้ก่อน ถ้าเป็น Return-side และ rolling 4Q alpha ยังบวกอยู่ = ห้ามแก้โดยเด็ดขาด
@@ -62,7 +61,6 @@
 |-----------|------|
 | Max positions | 8–10 ตัว (ไม่เกิน 12) |
 | Single position สูงสุด | 8–10% ของพอร์ต |
-| หุ้นกลุ่มอุตสาหกรรมเดียวกัน | **ไม่เกิน 2 ตัว** (เพิ่ม 2027-01) — นับทุก OPEN position ทุกขนาด ตาม industry group เช่น software นับ ADBE/CRM/INTU/ADSK เป็นกลุ่มเดียว · ใช้ตอน**เปิดตัวใหม่**เท่านั้น ไม่บังคับขายของที่ถือ · scout และวิเคราะห์ซ้ำกลุ่มได้ตามเดิม · ตัวที่ 3 จะเข้าได้ต้องขายตัวเดิมออกก่อน |
 | Cash floor | 5–15% (deployed 80–90%) |
 | Style | Flexible — ยืดหยุ่นตามโอกาส |
 ### Framework Buckets
@@ -254,7 +252,7 @@ CIO เจตนาชัดเจน (2026-08-23): **ห้ามใช้ป�
 3. **Missed-earnings backstop:** ผ่าน earnings ไปแล้ว **≥2 รอบ** นับจาก `fvVerifiedDate` โดยไม่มีการ re-verify FV เกิดขึ้นเลย → trigger ทันที (นี่คือ audit ของ trigger #1 เอง — ถ้า #1 ทำงานถูกต้องเสมอ ข้อนี้จะไม่มีวัน fire)
 4. **Price divergence:** ราคาปัจจุบันห่างจากราคา ณ `fvVerifiedDate` **≥30-40%** (ไม่ว่าทิศทางไหน) → สมมติฐานเดิมน่าจะไม่ทันสถานการณ์แล้ว
 5. **Street PT divergence:** analyst consensus price target ห่างจาก internal Blended FV **≥25%** → สัญญาณว่าตลาดกับทีมมอง fundamental ต่างกันมาก ควร reconcile
-6. **Profit give-back (เพิ่ม 2027-01):** position เคยกำไร **≥30%** จากต้นทุน (ราคาปิดสูงสุดตั้งแต่ซื้อ) แล้วราคาปิดลงจากจุดสูงสุดนั้น **≥15%** → re-verify FV ภายใน 5 วันทำการ แล้วตัดสินตาม Exit Rules เดิม · **ไม่ใช่คำสั่งขายอัตโนมัติ** · ยิงครั้งเดียวต่อจุดสูงสุดหนึ่งจุด (ทำจุดสูงสุดใหม่จึงเริ่มนับใหม่) · ถ้า FV อายุ ≤14 วัน ไม่ต้องทำซ้ำ
+6. **Profit give-back (CIO อนุมัติ 2027-01-02):** position เคยกำไร **≥30%** จากต้นทุน (ราคาปิดสูงสุดตั้งแต่ซื้อ) แล้วราคาปิดลงจากจุดสูงสุดนั้น **≥15%** → re-verify FV ภายใน 5 วันทำการ แล้วตัดสินตาม Exit Rules เดิม · **ไม่ใช่คำสั่งขายอัตโนมัติ** · ยิงครั้งเดียวต่อจุดสูงสุดหนึ่งจุด และไม่ยิงถ้า re-verify FV ไปแล้วตั้งแต่วันที่ราคาเข้าเงื่อนไข (ผลทดสอบ: `scripts/rule_tests_2027-01/README.md`)
 
 **ระดับการ re-analyze (ไม่ต้องเรียกทีมเต็มทุกครั้ง — เลือกตามความจำเป็น):**
 - **Lightweight (ค่าเริ่มต้น):** Emma re-run DCF/FV เดี่ยวด้วยข้อมูลการเงินล่าสุด (ไม่ต้อง Atlas/Quinn/Bear/Morgan เต็ม pipeline) — พอสำหรับ trigger ส่วนใหญ่

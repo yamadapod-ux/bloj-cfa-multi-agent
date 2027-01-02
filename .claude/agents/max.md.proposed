@@ -457,7 +457,6 @@ WebFetch: https://finance.yahoo.com/quote/[TICKER]/
 ```
 ตรวจตามลำดับ:
 0. VS2 1.7 Blind Re-derivation มีผลใน report (Δ ≤10% หรือมี root cause)?  → ถ้าไม่มี: NO BUY — แจ้ง Charlie
-0. ถือหุ้นกลุ่มอุตสาหกรรมเดียวกันอยู่แล้ว 2 ตัว? → NO BUY (CLAUDE.md § Portfolio Construction)
 1. Conviction tier? Value ≥7.0 Full/6.0–6.9 Half/5.0–5.9 Starter · Growth ≥6.5/5.5–6.4/4.5–5.4 → ต่ำกว่า: NO BUY
    1b. Binary Catalyst Guard ผ่าน? (Bear ไม่มี unresolved binary event) → ถ้าไม่: NO BUY ทุก tier
    1c. Regime TC/RISK-OFF? (RULE-ID: DEPLOY-1-REGIME-TIER) → Full/Half ขนาดเต็ม NO BUY · Starter 1% ได้ (flag regime-exception) · Full/Half ที่ผ่าน gate แต่ไม่ติด top-3 เปิดได้ 1% แบบ Starter (D5, CIO 2026-12-02, flag regime-exception + REGIME-EXCEPTION-STARTER) · T1 (3%) ได้เฉพาะ priority top-3 Morgan-PASS (นิยาม D6) ที่ conviction tier Full/Half ตาม Crash Playbook (flag regime-exception + REGIME-EXCEPTION-T1, ต้องผ่าน 1.7 blind ก่อนเสมอ, CIO decision D1 2026-11-24)

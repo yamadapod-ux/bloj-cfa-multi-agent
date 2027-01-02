@@ -1,5 +1,7 @@
 # ทดสอบกฎคุมความเสี่ยง 2 ข้อ (2 ม.ค. 2027)
 
+**ผลตัดสินของ CIO (2 ม.ค. 2027):** ข้อ 3 (กำไรหาย = ตีมูลค่าใหม่) ใช้แล้ว · ข้อ 2 (ไม่เกิน 2 ตัวต่อกลุ่ม) ยังไม่ใช้
+
 ราคา: Yahoo chart API (`https://query1.finance.yahoo.com/v8/finance/chart/<TICKER>`) ปิดรายวัน 2 ม.ค. 2015 – 31 ธ.ค. 2026 หุ้นใหญ่สหรัฐฯ 134 ตัว + S&P 500 ไม่รวมปันผล
 รันซ้ำ: `python -I fetch_prices.py px.json` แล้ว `test_2026.py` / `test_history.py` / `test_sector.py` ตามด้วย `px.json`
 

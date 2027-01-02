@@ -84,6 +84,24 @@ function actionsAdd(ledgerFile, { type, title, owner, ticker, due, evidence, def
   return result.trim();
 }
 
+// วันซื้อครั้งแรกของ position (ใช้ tranche แรก)
+function entryDateOf(p) { return p.entryDate || (p.tranches || []).map(t => t.entryDate).filter(Boolean).sort()[0] || '9999-12-31'; }
+
+// rows = [[YYYY-MM-DD, close], ...] หลังวันซื้อ · คืนวันแรกที่ปิดต่ำกว่าจุดสูงสุด >=15% (เฉพาะเมื่อจุดสูงสุดกำไร >=30%)
+function giveBack(rows, entry) {
+  let k = 0;
+  rows.forEach((r, i) => { if (r[1] > rows[k][1]) k = i; });
+  const peak = rows[k][1], gainPct = (peak / entry - 1) * 100;
+  const hit = gainPct >= 30 ? rows.slice(k).find(r => r[1] <= peak * 0.85) : null;
+  return { peak, peakDate: rows[k][0], gainPct, date: hit ? hit[0] : null };
+}
+
+function addBusinessDays(from, n) {
+  const d = new Date(from + 'T00:00:00Z');
+  while (n > 0) { d.setUTCDate(d.getUTCDate() + 1); if (d.getUTCDay() % 6) n--; }
+  return d.toISOString().slice(0, 10);
+}
+
 function main() {
   const args = parseArgs(process.argv.slice(2));
   const root = path.join(__dirname, '..');
@@ -299,6 +317,34 @@ function main() {
       }
     }
     }
+  }
+
+  // --- Check 4: profit give-back (CLAUDE.md Re-Analysis Trigger #6, CIO 2027-01-02) ---
+  // gained >=30% at the highest close since entry, then closed >=15% below that high -> re-verify FV.
+  // Never a sell order. Once per high, and not if FV was re-verified on or after the day it first qualified.
+  const held = PORTFOLIO.positions.filter(p => p.status && String(p.status).startsWith('OPEN'));
+  let closes = null;
+  try {
+    closes = args.prices ? JSON.parse(fs.readFileSync(args.prices, 'utf8'))
+      : JSON.parse(execFileSync('node', [path.join(__dirname, 'closes_since_entry.js'), ...held.map(p => `${p.ticker}:${entryDateOf(p)}`)], { encoding: 'utf8', timeout: 60000 }));
+  } catch (e) { console.log(`[warn] ดึงราคาย้อนหลังไม่ได้ — ข้าม check 4 (${String(e.message).slice(0, 120)})`); }
+  for (const p of closes ? held : []) {
+    const entry = p.avgEntryPrice || p.entryPrice;
+    const rows = (closes[p.ticker] || []).filter(r => r[0] > entryDateOf(p));
+    if (!entry || rows.length === 0) { console.log(`[warn] ${p.ticker} ไม่มีราคาย้อนหลัง — ยังไม่ได้เช็ค check 4`); continue; }
+    const g = giveBack(rows, entry);
+    if (!g.date) { console.log(`[ok] ${p.ticker} กำไรสูงสุด ${round1(g.gainPct)}% (ปิด ${g.peakDate}) — check 4 ไม่ fire`); continue; }
+    if (p.fvVerifiedDate && p.fvVerifiedDate >= g.date) { console.log(`[skip] ${p.ticker} กำไรหายเข้าเกณฑ์ ${g.date} แต่ตีมูลค่าใหม่แล้ว ${p.fvVerifiedDate}`); continue; }
+    const key = `กำไรหายจากจุดสูงสุด ${g.peakDate}`;
+    if (ledger.items.some(i => i.ticker === p.ticker && i.title.includes(key))) { console.log(`[skip] ${p.ticker} ${key} — มี ledger item แล้ว`); continue; }
+    const last = rows[rows.length - 1];
+    const out = actionsAdd(ledgerFile, {
+      type: 'fv_stale', owner: 'Max', ticker: p.ticker, due: addBusinessDays(todayStr(), 5),
+      title: `${p.ticker} ${key}: เคยกำไร ${round1(g.gainPct)}% แล้วปิดต่ำกว่าจุดสูงสุด ≥15% ตั้งแต่ ${g.date} — ต้องตีมูลค่าใหม่ (ไม่ใช่คำสั่งขาย)`,
+      evidence: `ต้นทุน ${entry}, ปิดสูงสุด ${g.peak} (${g.peakDate}), ปิดล่าสุด ${last[1]} (${last[0]}), fvVerifiedDate ${p.fvVerifiedDate || 'ไม่มี'} · Yahoo chart API`,
+    }, dryRun);
+    console.log(`[fire] profit_giveback: ${p.ticker} — ${out}`);
+    actions.push({ type: 'profit_giveback', ticker: p.ticker });
   }
 
   console.log(`\n=== check-triggers.js เสร็จ — fired ${actions.length} เรื่องใหม่ ===`);
