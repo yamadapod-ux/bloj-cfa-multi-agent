@@ -1,0 +1,106 @@
+{
+ "ticker": "EDU",
+ "unit": "USD millions; shares in millions of common (1 ADS = 10 common)",
+ "fiscal_year_end": "05-31",
+ "annual_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001372920.json",
+ "annual": {
+  "revenue": {
+   "FY23": 2997.8,
+   "FY24": 4313.6,
+   "FY25": 4900.3,
+   "FY26": 5661.3
+  },
+  "operating_income": {
+   "FY23": 190.0,
+   "FY24": 350.4,
+   "FY25": 428.2,
+   "FY26": 643.3
+  },
+  "net_income": {
+   "FY23": 177.3,
+   "FY24": 309.6,
+   "FY25": 371.7,
+   "FY26": 475.2
+  },
+  "nci_income": {
+   "FY23": 58.0,
+   "FY24": 15.6,
+   "FY25": 4.1,
+   "FY26": 41.5
+  },
+  "d_and_a": {
+   "FY23": 117.0,
+   "FY24": 100.6,
+   "FY25": 139.8,
+   "FY26": 171.7
+  },
+  "sbc": {
+   "FY23": 89.8,
+   "FY24": 122.5,
+   "FY25": 59.9,
+   "FY26": 88.5
+  },
+  "cfo": {
+   "FY23": 971.0,
+   "FY24": 1122.6,
+   "FY25": 896.6,
+   "FY26": 1027.1
+  },
+  "capex": {
+   "FY23": 143.0,
+   "FY24": 249.4,
+   "FY25": 241.9,
+   "FY26": 246.9
+  },
+  "tax": {
+   "FY23": 66.1,
+   "FY24": 109.7,
+   "FY25": 146.3,
+   "FY26": 196.1
+  },
+  "buyback": {
+   "FY23": 191.6,
+   "FY24": 62.9,
+   "FY25": 445.5,
+   "FY26": 230.9
+  },
+  "diluted_common_shares": {
+   "FY23": 1685.6,
+   "FY24": 1669.5,
+   "FY25": 1631.1,
+   "FY26": 1595.5
+  }
+ },
+ "quarter_source": "https://www.sec.gov/Archives/edgar/data/0001372920/000119312526435034/d70385dex991.htm",
+ "quarter": {
+  "Q1FY26": {
+   "revenue": 1522.98,
+   "operating_income": 310.827,
+   "sbc": 23.284,
+   "tax": 91.542,
+   "nci_income": 6.8,
+   "diluted_common_shares": 1598.588
+  },
+  "Q1FY27": {
+   "revenue": 1874.491,
+   "operating_income": 374.66,
+   "sbc": 30.581,
+   "tax": 105.153,
+   "nci_income": 9.929,
+   "diluted_common_shares": 1568.826
+  }
+ },
+ "balance_sheet_2026-08-31": {
+  "cash": 1754.565,
+  "restricted_cash": 198.844,
+  "term_deposits_current": 980.291,
+  "term_deposits_noncurrent": 461.047,
+  "short_term_investments": 2422.734,
+  "long_term_investments": 391.288,
+  "deferred_revenue": 2121.109,
+  "operating_lease_liabilities": 864.038,
+  "debt": "not found in release",
+  "nci_book": 360.499,
+  "equity_parent": 4244.47
+ }
+}

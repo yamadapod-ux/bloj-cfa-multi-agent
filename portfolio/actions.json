@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 473,
+  "next_seq": 474,
   "items": [
     {
       "id": "ACT-0001",
@@ -16684,6 +16684,27 @@
           "action": "created",
           "by": "Opus",
           "detail": "EXPE: เทียบงบ Q4 FY26 (คาด 10 ก.พ.) กับเกณฑ์ผ่านที่ตั้งไว้ 2 ม.ค. แล้วตัดสินว่าจะส่งทีมเต็มไหม"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0473",
+      "type": "qa_reanalysis",
+      "ticker": "EDU",
+      "title": "EDU: เทียบงบ Q2 FY27 (27 ม.ค.) กับเกณฑ์ผ่านที่ตั้งไว้ 2 ม.ค. แล้วตัดสินว่าจะส่งทีมเต็มไหม",
+      "owner": "Charlie",
+      "created": "2027-01-02",
+      "due": "2027-01-29",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "agent_notes/charlie/learning_queue_2027-01.md",
+      "history": [
+        {
+          "date": "2027-01-02",
+          "action": "created",
+          "by": "Opus",
+          "detail": "EDU: เทียบงบ Q2 FY27 (27 ม.ค.) กับเกณฑ์ผ่านที่ตั้งไว้ 2 ม.ค. แล้วตัดสินว่าจะส่งทีมเต็มไหม"
         }
       ]
     }
