@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2027-01-02T10:58:18.697Z",
+  "generatedAt": "2027-01-02T11:55:11.242Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -6601,6 +6601,20 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": "ถือต่อ รอ CIO",
       "evidence": null
+    },
+    {
+      "id": "ACT-0472",
+      "type": "qa_reanalysis",
+      "ticker": "EXPE",
+      "title": "EXPE: เทียบงบ Q4 FY26 (คาด 10 ก.พ.) กับเกณฑ์ผ่านที่ตั้งไว้ 2 ม.ค. แล้วตัดสินว่าจะส่งทีมเต็มไหม",
+      "owner": "Charlie",
+      "created": "2027-01-02",
+      "due": "2027-02-12",
+      "daysUntilDue": 41,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "agent_notes/charlie/learning_queue_2027-01.md"
     }
   ]
 };

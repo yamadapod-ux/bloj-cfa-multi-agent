@@ -20,19 +20,21 @@ const WORK_MAP = {
   // เส้นทางของหุ้นหนึ่งตัว
   stages: [
     { name: "1. สแกนเจอ หาเหตุที่ราคาลง", note: "ยังไม่ชัดว่าชั่วคราวหรือถาวร", tickers: ["LRN", "CRUS", "CVNA", "PAY", "SFM"] },
-    { name: "2. เข้าคิวตีมูลค่า", note: "เหตุที่ลงอาจชั่วคราว", tickers: ["EXPE", "EDU"] },
+    { name: "2. เข้าคิวตีมูลค่า", note: "เหตุที่ลงอาจชั่วคราว", tickers: ["EDU"] },
     { name: "3. รอเงื่อนไขก่อนซื้อ", note: "ตีมูลค่าแล้ว ยังซื้อไม่ได้", from: "buys" },
     { name: "4. ถืออยู่ในพอร์ตจำลอง", note: "ตีมูลค่าใหม่หลังงบทุกครั้ง", from: "positions" }
   ],
-  parked: { note: "พักไว้: DOX, VICR และ LCII รอผลข้อพิพาท คดี หรือการควบรวม · KEYS และ MTSI ยังไม่เห็นว่าราคาถูก" },
+  parked: { note: "รองบ 10 ก.พ.: EXPE ตีมูลค่าเบื้องต้นแล้ว ส่วนเผื่อยังไม่พอ · พักไว้: DOX, VICR และ LCII รอผลข้อพิพาท คดี หรือการควบรวม · KEYS และ MTSI ยังไม่เห็นว่าราคาถูก" },
   periods: [
     { name: "2–9 ม.ค.", end: "2027-01-09", items: [
       { who: "gemini", text: "หาเหตุที่หุ้น 12 ตัวจากการสแกนราคาลง", done: true },
       { who: "gemini", text: "รวบรวมข่าวหุ้นที่ถือและรอซื้อ 6 ตัว", done: true },
       { who: "claude", text: "ตีมูลค่า ADSK ใหม่ทั้งทีม", actionId: "ACT-0470" },
       { who: "gemini", text: "หาจุดผิดในรายงาน ADSK ฉบับใหม่", done: true },
-      { who: "gemini", text: "เตรียมข้อมูล EXPE และ EDU ก่อนตีมูลค่า" },
-      { who: "claude", text: "ตีมูลค่า EXPE และ EDU รอบแรก" },
+      { who: "gemini", text: "เตรียมข้อมูล EXPE และหาจุดผิดในรายงาน", done: true },
+      { who: "gemini", text: "เตรียมข้อมูล EDU ก่อนตีมูลค่า" },
+      { who: "claude", text: "ตีมูลค่า EXPE รอบแรก: รองบก่อน", done: true },
+      { who: "claude", text: "ตีมูลค่า EDU รอบแรก" },
       { who: "auto", text: "จันทร์ 4: สรุปผลงานพอร์ต และสแกนหุ้นทั้งตลาด" },
       { who: "gemini", text: "หลังสแกน: หาเหตุที่หุ้นใหม่ราคาลง" },
       { who: "gemini", text: "หาสาเหตุที่ SLM หลุด $17.50" },
@@ -51,6 +53,7 @@ const WORK_MAP = {
     ] },
     { name: "ก.พ. – มี.ค.", end: "2027-03-31", items: [
       { who: "auto", text: "2 ก.พ.: สรุปภาวะตลาดว่ากลับมาซื้อเต็มขนาดได้ไหม", actionId: "ACT-0460" },
+      { who: "claude", text: "หลังงบราว 10 ก.พ.: เทียบ EXPE กับเกณฑ์ที่ตั้งไว้" },
       { who: "cio", text: "2 ก.พ.: ตัดสินว่าใช้ Gemini ต่อหรือไม่" },
       { who: "gemini", text: "เตรียมข่าวก่อนงบ CRM และ INTU" },
       { who: "claude", text: "ปลาย ก.พ.: ตีมูลค่า CRM และ INTU จากงบใหม่" },
