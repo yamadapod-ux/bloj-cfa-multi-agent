@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2027-01-02T12:07:00.617Z",
+  "generatedAt": "2027-01-02T12:40:56.409Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -6625,6 +6625,20 @@ const ACTIONS_DATA = {
       "created": "2027-01-02",
       "due": "2027-01-29",
       "daysUntilDue": 27,
+      "status": "dropped",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "agent_notes/charlie/learning_queue_2027-01.md"
+    },
+    {
+      "id": "ACT-0474",
+      "type": "qa_reanalysis",
+      "ticker": "EDU",
+      "title": "EDU: เทียบงบ Q2 FY27 (27 ม.ค.) กับเกณฑ์ผ่านที่ตั้งไว้ 2 ม.ค. (งานอัตโนมัติ cfa-deck-lvs-earnings 30 ม.ค. 14:10)",
+      "owner": "Max",
+      "created": "2027-01-02",
+      "due": "2027-01-30",
+      "daysUntilDue": 28,
       "status": "open",
       "escalation_level": 0,
       "default_on_timeout": null,

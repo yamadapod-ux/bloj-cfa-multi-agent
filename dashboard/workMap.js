@@ -47,8 +47,7 @@ const WORK_MAP = {
       { who: "gemini", text: "หาจุดผิดในรายงาน ALLY" },
       { who: "gemini", text: "เตรียมข่าวก่อนงบ DECK และ LVS" },
       { who: "auto", text: "28 ม.ค.: อ่านผลประชุม Fed" },
-      { who: "claude", text: "หลังงบ 27 ม.ค.: เทียบ EDU กับเกณฑ์ที่ตั้งไว้" },
-      { who: "claude", text: "30 ม.ค.: เทียบงบ DECK และ LVS กับเกณฑ์ (ถ้างบออกแล้ว)" },
+      { who: "claude", text: "30 ม.ค.: เทียบงบ DECK, LVS และ EDU กับเกณฑ์ (ถ้างบออกแล้ว)" },
       { who: "gemini", text: "ตรวจซ้ำผลเทียบงบ DECK และ LVS" },
       { who: "gemini", text: "ค้นข้อมูลมุมมองรายอุตสาหกรรมที่เก่าแล้ว" }
     ] },
