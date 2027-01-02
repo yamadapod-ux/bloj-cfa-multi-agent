@@ -3,7 +3,7 @@
 // WP-T2 (2026-12-03): fullContent ของแต่ละรายงานถูกย้ายไป dashboard/reports/<TICKER>.js แล้ว
 // โหลดแบบ dynamic <script> ตอนกดเปิดรายงาน (ดู loadFullReport() ใน index.html) — ห้ามเพิ่ม fullContent กลับเข้าไฟล์นี้
 
-const LAST_UPDATED = "2027-01-01";
+const LAST_UPDATED = "2027-01-02";
 
 const REPORTS = [
   {
@@ -6814,31 +6814,31 @@ const REPORTS = [
   {
     "ticker": "ADSK",
     "company": "Autodesk, Inc.",
-    "date": "2026-12-01",
-    "version": "v3 (Full Re-Analysis ACT-0024, Morgan QA PASS Stage 4/4, Data Quality 8.2/10 — TRIM proposed, pending Max Consultation ACT-0025)",
+    "date": "2027-01-02",
+    "version": "v4 (ตีมูลค่าใหม่ VS2 1.3 ACT-0470 · Morgan QA PASS รอบ 2 · เสนอขาย รอ CIO)",
     "sector": "Technology / Design Software / AEC",
-    "price": 251.88,
-    "recommendation": "TRIM (Morgan PASS) — รอ Max Consultation ACT-0025",
-    "blendedFV": 216.69,
-    "targetBull": 400,
-    "targetBase": 310,
-    "stopLoss": 183,
-    "convictionEmma": 5,
-    "convictionQuinn": 6,
+    "price": 218.45,
+    "recommendation": "SELL — เสนอขายทั้งหมด 1.2 หุ้น (รอ CIO ตัดสิน · ACT-0471 · ยังไม่มีการซื้อขาย)",
+    "blendedFV": 146.04,
+    "targetBull": 232,
+    "targetBase": 146,
+    "stopLoss": 158.74,
+    "convictionEmma": 4.5,
+    "convictionQuinn": 5,
     "convictionBear": 6,
-    "convictionAvg": 5.67,
-    "mosPct": -13.97,
-    "pwEV": 264,
+    "convictionAvg": 5.17,
+    "mosPct": -49.58,
+    "pwEV": 156.18,
     "beta": 1.02,
     "sharpe1Y": 0.7,
     "maxDrawdown": -0.54,
     "moat": "Wide",
     "esgRating": "Good",
     "esgScore": 6.7,
-    "keyThesis": "Full Re-Analysis Pipeline ACT-0024 (2026-11-30→12-01, VS2, Atlas→Emma∥Quinn→Bear→Charlie→Morgan QA PASS Stage 4/4) — triggered by Lightweight Re-Verify ACT-0002 finding MOS flipped from stale +4.42% to -11.95% after price moved $212.40→$251.88 post Q3 FY27 beat (RPO/FCF guide not raised). Independent re-run: Emma NOPAT-DCF FV $215.72 (conv 5.0, Growth-gate FAIL), Quinn P-W EV FV $242.56 (conv 6.0), Bear P-W EV FV $192.12 (conv 6.0, found new structural risk: Autodesk's own AU2026 guidance that \"Forma will replace Revit over time\" + consumption-pricing — moat-erosion risk distinct from RPO slowdown, which Bear classifies ~75-80% Temporary). Blended FV (40/30/30) = $216.69, MOS -13.97%, conviction avg 5.67/10. 0/5 Bear Flip + 0/5 Thesis Invalidation fired — Morgan proposes TRIM (not full SELL, not plain HOLD) because MOS confirms negative across all 3 analysts but ROIC still >>WACC. Awaiting Max Consultation Rule (ACT-0025, owner Max) before any sell/trim executes — no action taken yet.",
-    "topRisk": "MOS -13.97% confirmed independently by Emma/Quinn/Bear post full re-analysis (ACT-0024) — no longer a stale-FV artifact. New structural risk flagged by Bear: Autodesk's own roadmap signals Forma (consumption-priced AI) gradually displacing Revit (per-seat subscription), a moat-erosion concern distinct from the RPO deceleration seen in Q2/Q3 FY27. Decision on trim vs hold pending Max Consultation (ACT-0025, due 2026-12-03).",
-    "entryZone": "T1: $220-235 | T2: $200-218",
-    "positionSize": "8% max (T1: 4%, T2: 3%, T3: 1%) — pending Max Consultation ACT-0025 re: TRIM",
+    "keyThesis": "ตีมูลค่าใหม่ 2027-01-02 (ACT-0470, VS2 1.3): มูลค่ารวม $216.69 → $146.04 (Emma $152.25×0.40 + Quinn $156.18×0.30 + Bear $127.61×0.30) MOS −49.6% ที่ $218.45 · มูลค่าเดิมสูงไปเพราะให้บริษัทโตโดยไม่ลงทุน ไม่ใช่เพราะธุรกิจเปลี่ยน · จุดที่ตลาดเห็นต่าง: ราคาสะท้อนรายได้โตราว 15%/ปี ทีมให้ราว 8%",
+    "topRisk": "การโตของรายได้: ถ้า Autodesk รักษาการโตราว 15%/ปีได้อีก 10 ปี (ประวัติ FY17–26) มูลค่าจะเท่าราคา ทีมให้ราว 8% เพราะ RPO ชะลอ · ความเสี่ยงโครงสร้าง: Revit → Forma แบบคิดตามการใช้",
+    "entryZone": "ซื้อใหม่ต้อง ≤ $124 (MOS ≥15%)",
+    "positionSize": "1.2 หุ้น — เสนอขายทั้งหมด · รอ CIO",
     "businessSummary": {
       "oneLiner": "Autodesk ขาย subscription software สำหรับ architect, engineer, manufacturer ทั่วโลก — AutoCAD และ Revit เป็น industry standard มา 40+ ปี",
       "analogy": "Design OS สำหรับ architect และ engineer ทั่วโลก — switching ทำไม่ได้เพราะทั้งอุตสาหกรรมใช้ไฟล์รูปแบบเดียวกัน",
@@ -6944,7 +6944,8 @@ const REPORTS = [
       "EU Open BIM mandate forces DWG migration",
       "Free AI design tool adopted by top AEC firms"
     ],
-    "reportFile": "reports/ADSK_2026-06-09.md"
+    "reportFile": "reports/ADSK_2026-06-09.md",
+    "fvVerifiedDate": "2027-01-02"
   },
   {
     "ticker": "MCO",

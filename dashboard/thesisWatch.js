@@ -4,7 +4,7 @@
 // อ้างอิง Bear Flip Triggers / Thesis Invalidation จาก reports/ ต้นฉบับของแต่ละ ticker
 // currentPrice / MOS / Conviction / Return ดึงสดจาก PORTFOLIO.positions ตอน render — ไม่ duplicate ตัวเลขไว้ที่นี่ (Single Source of Truth)
 
-const THESIS_WATCH_LAST_UPDATED = "2027-01-01"; // 1 ม.ค.: ขาย REGN หมดแล้ว (เอาออก) · CRM เหลือ 2 หุ้น + ผลคำนวณปิดตา · เพิ่ม ALLY ที่ตกหล่น · 31 ธ.ค.: ทบทวน REGN + NOW + CRM ด้วยข้อมูลสด
+const THESIS_WATCH_LAST_UPDATED = "2027-01-02"; // 2 ม.ค.: ADSK ตีมูลค่าใหม่ · 1 ม.ค.: ขาย REGN หมดแล้ว (เอาออก) · CRM เหลือ 2 หุ้น + ผลคำนวณปิดตา · เพิ่ม ALLY ที่ตกหล่น · 31 ธ.ค.: ทบทวน REGN + NOW + CRM ด้วยข้อมูลสด
 
 const THESIS_WATCH = [
   {
@@ -44,9 +44,9 @@ const THESIS_WATCH = [
       { criteria: "AI tool ฟรีคุณภาพสูงถูกใช้เป็น primary workflow โดยบริษัท AEC รายใหญ่", status: "NOT_MET" },
       { criteria: "Scandal ผู้บริหาร / บัญชีผิดปกติ / hostile M&A", status: "NOT_MET" },
     ],
-    verdict: "Full pipeline เสร็จ 2026-12-01 (ACT-0024, Morgan QA PASS 8.2/10): Blended FV $216.69 (Emma $215.72×40% + Quinn $242.56×30% + Bear $192.12×30%), MOS −13.97%, conviction เฉลี่ยลด 7.0→5.67/10. 0/5 Bear Flip, 0/5 Thesis Invalidation ยิง — เป็น sizing/valuation correction ไม่ใช่ thesis break. TRIM 50% EXECUTED 2026-12-02 (SOLD 1.2 ของ 2.4sh @ $247.66, realized +24.81%) ตาม Tiered Position Sizing (conviction 5.67 = Growth Half-tier) ไม่ใช่ full-tier เดิม",
-    nextCatalyst: "Q4 FY2027 earnings — จับตา RPO trend (ชะลอ temporary หรือ structural ต่อ) และ Forma/Revit transition progress",
-    lastReviewDate: "2026-12-02",
+    verdict: "ตีมูลค่าใหม่ 2 ม.ค. 2027: มูลค่ารวม $146.04 เทียบราคา $218.45 (MOS -49.6%) · เสนอขาย 1.2 หุ้น รอ CIO · ไม่มี Bear Flip / Invalidation ใหม่ เหตุคือราคา ไม่ใช่ธุรกิจพัง",
+    nextCatalyst: "CIO ตัดสิน · งบ Q4 FY27 ปลาย ก.พ. 2027 (ถ้าการโต FY28 สูงกว่าเส้นเดิมมาก ให้ทบทวน)",
+    lastReviewDate: "2027-01-02",
   },
   {
     ticker: "ALLY",

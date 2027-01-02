@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 471,
+  "next_seq": 472,
   "items": [
     {
       "id": "ACT-0001",
@@ -16614,7 +16614,7 @@
       "owner": "Emma",
       "created": "2027-01-01",
       "due": "2027-01-08",
-      "status": "open",
+      "status": "done",
       "escalation_level": 0,
       "default_on_timeout": "ถือต่อ ไม่ซื้อเพิ่ม แล้วตีมูลค่าใหม่พร้อมงบปลาย ก.พ.",
       "evidence": "agent_notes/charlie/2027-01-01_trial_review.md ข้อ 3",
@@ -16630,6 +16630,33 @@
           "action": "note",
           "by": "Opus",
           "detail": "CIO อนุมัติ 2027-01-01 · ตั้งงาน cfa-adsk-revalue คืนวันที่ 3 ม.ค. 2027 20:30 (ทีมเต็ม Sonnet 5.6 รายงานอย่างเดียว ไม่ซื้อขาย)"
+        },
+        {
+          "date": "2027-01-02",
+          "action": "done",
+          "by": "Emma",
+          "detail": "ตีมูลค่าใหม่เสร็จ Morgan PASS รอบ 2: Blended $146.04 (MOS -49.6%) · reports/ADSK_2026-06-09.md · agent_notes/emma/2027-01-02_ADSK.md · agent_notes/morgan/2027-01-02_ADSK_qa.md · ข้อเสนออยู่ที่ ACT-0471"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0471",
+      "type": "consultation",
+      "ticker": "ADSK",
+      "title": "ADSK: เสนอขายทั้ง 1.2 หุ้น (มูลค่าใหม่ $146.04 ราคา $218.45 MOS -49.6%) รอ CIO ตัดสิน",
+      "owner": "Max",
+      "created": "2027-01-02",
+      "due": "2027-01-07",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": "ถือต่อ รอ CIO",
+      "evidence": null,
+      "history": [
+        {
+          "date": "2027-01-02",
+          "action": "created",
+          "by": "Max",
+          "detail": "ADSK: เสนอขายทั้ง 1.2 หุ้น (มูลค่าใหม่ $146.04 ราคา $218.45 MOS -49.6%) รอ CIO ตัดสิน"
         }
       ]
     }
