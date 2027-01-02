@@ -733,6 +733,9 @@
   <!-- KPI tiles: Portfolio Value · Alpha vs S&P 500 · Cash · Market Regime -->
   <div class="ov-tiles" id="ov-tiles"></div>
 
+  <!-- กำไรมาจากไหน: ผลหุ้นแยกจากดอกเบี้ย (2027-01-02) — คำนวณสดจาก PORTFOLIO.tradeLog -->
+  <div class="card oc-section" id="pnl-split-card" style="display:none;"></div>
+
   <!-- ภาพรวมแผนงานทั้งหมด (CIO สั่ง 2027-01-02) — ข้อมูลอยู่ใน dashboard/workMap.js -->
   <div class="card oc-section" id="work-map-card" style="display:none;"></div>
 
@@ -2629,6 +2632,7 @@ function buildOverview() {
   buildDecisionsRequired();
   buildOverviewHeroSub();
   buildOverviewTiles();
+  buildPnlSplit();
   buildWorkMap();
   buildNextPlan();
   syncStockTabCounts();
@@ -2643,6 +2647,34 @@ function buildOverviewHeroSub() {
   const el = document.getElementById('ov-hero-sub');
   if (!el) return;
   el.textContent = 'พอร์ตจำลอง $10,000 · เริ่ม 9 พ.ค. 2026 · ทีม AI 9 ตัวดูแล';
+}
+
+// แยกผลหุ้นออกจากดอกเบี้ยเงินสด (2027-01-02): ผลหุ้น = ขาย − ซื้อ + มูลค่าที่ยังถือ · ดอกเบี้ย = เงินสด − เงินตั้งต้น − (ขาย − ซื้อ)
+function pnlSplit(p) {
+  const by = {};
+  let flow = 0;
+  for (const t of p.tradeLog || []) {
+    const sign = t.action === 'BUY' ? -1 : /SELL|TRIM/.test(t.action) ? 1 : 0;
+    flow += sign * t.tradeValue;
+    by[t.ticker] = (by[t.ticker] || 0) + sign * t.tradeValue;
+  }
+  for (const x of p.positions || []) by[x.ticker] = (by[x.ticker] || 0) + x.currentPrice * (x.tranches || []).reduce((a, t) => a + (t.shares || 0), 0);
+  const s = p.summary;
+  return { stocks: flow + s.investedValue, interest: s.currentCash - s.startingCapital - flow, total: s.totalValue - s.startingCapital,
+    byTicker: Object.entries(by).sort((a, b) => b[1] - a[1]) };
+}
+function buildPnlSplit() {
+  const el = document.getElementById('pnl-split-card');
+  if (!el || typeof PORTFOLIO === 'undefined') return;
+  const r = pnlSplit(PORTFOLIO), held = new Set(PORTFOLIO.positions.map(p => p.ticker));
+  if (![r.stocks, r.interest, r.total].every(Number.isFinite)) return;
+  const usd = v => (v < 0 ? '−$' : '+$') + Math.abs(v).toFixed(2), col = v => v < 0 ? '#E0824E' : '#8FBF7F';
+  const box = (h, v, n) => `<div class="wm-col"><h4>${h}</h4><div style="font-size:1.5rem;font-weight:700;color:${col(v)};">${usd(v)}</div><p>${n}</p></div>`;
+  el.style.display = '';
+  el.innerHTML = `<div class="np-head"><div class="np-title">กำไรมาจากไหน</div><div class="np-date">ตั้งแต่ 9 พ.ค. 2026 · ราคาปิด ${thaiDay(PORTFOLIO.summary.lastUpdated, true)}</div></div>
+    <div class="wm-grid wm-c3">${box('ผลจากหุ้น', r.stocks, 'กำไรขาดทุนที่ขายแล้ว รวมกับหุ้นที่ยังถือ')}${box('ดอกเบี้ยเงินสด', r.interest, 'ได้จากเงินสดที่พักไว้ ไม่ได้มาจากการเลือกหุ้น')}${box('รวม', r.total, 'เทียบกับเงินตั้งต้น $10,000')}</div>
+    <div class="np-h">ผลหุ้นแต่ละตัว</div>
+    <div class="wm-chips">${r.byTicker.map(([t, v]) => `<span>${escapeHTML(t)}${held.has(t) ? ' (ถืออยู่)' : ''} <b style="color:${col(v)};">${usd(v)}</b></span>`).join('')}</div>`;
 }
 
 // ภาพรวมแผนงานทั้งหมด (CIO สั่ง 2027-01-02) อ่านจาก workMap.js — หุ้นที่ถือ หุ้นรอซื้อ และงานที่ผูกกับสมุดงานดึงของจริงตอนเปิดหน้า
