@@ -28,7 +28,7 @@ const WORK_MAP = {
   periods: [
     { name: "2–9 ม.ค.", end: "2027-01-09", items: [
       { who: "gemini", text: "หาเหตุที่หุ้น 12 ตัวจากการสแกนราคาลง", done: true },
-      { who: "gemini", text: "รวบรวมข่าวหุ้นที่ถือและรอซื้อ 6 ตัว", done: true },
+      { who: "gemini", text: "รวบรวมข่าวหุ้นที่ถือและรอซื้อ 6 ตัว (ตรวจแล้ว)", done: true },
       { who: "claude", text: "ตีมูลค่า ADSK ใหม่ทั้งทีม", actionId: "ACT-0470" },
       { who: "gemini", text: "หาจุดผิดในรายงาน ADSK ฉบับใหม่", done: true },
       { who: "gemini", text: "เตรียมข้อมูล EXPE และหาจุดผิดในรายงาน", done: true },
@@ -37,7 +37,7 @@ const WORK_MAP = {
       { who: "claude", text: "ตีมูลค่า EDU รอบแรก: รองบก่อน", done: true },
       { who: "auto", text: "จันทร์ 4: สรุปผลงานพอร์ต และสแกนหุ้นทั้งตลาด" },
       { who: "gemini", text: "หลังสแกน: หาเหตุที่หุ้นใหม่ราคาลง" },
-      { who: "gemini", text: "หาสาเหตุที่ SLM หลุด $17.50" },
+      { who: "gemini", text: "หาสาเหตุที่ SLM หลุด $17.50", done: true },
       { who: "claude", text: "เสาร์ 9: ตีมูลค่า SLM ใหม่", actionId: "ACT-0060" },
       { who: "gemini", text: "หาจุดผิดในรายงาน SLM" }
     ] },

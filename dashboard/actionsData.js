@@ -6,7 +6,7 @@
 // =================================================================
 
 const ACTIONS_DATA = {
-  "generatedAt": "2027-01-02T12:40:56.409Z",
+  "generatedAt": "2027-01-02T13:00:42.117Z",
   "items": [
     {
       "id": "ACT-0001",
@@ -6643,6 +6643,20 @@ const ACTIONS_DATA = {
       "escalation_level": 0,
       "default_on_timeout": null,
       "evidence": "agent_notes/charlie/learning_queue_2027-01.md"
+    },
+    {
+      "id": "ACT-0475",
+      "type": "qa_reanalysis",
+      "ticker": "DECK",
+      "title": "DECK: USTR สอบเวียดนามเรื่องทรัพย์สินทางปัญญา (ตัดสินภายใน 28 ก.พ.) ต้องเพิ่มเป็นเงื่อนไขก่อนซื้อไหม นอกเหนือจาก Binary #2",
+      "owner": "Bear",
+      "created": "2027-01-02",
+      "due": "2027-02-28",
+      "daysUntilDue": 57,
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "agent_notes/atlas/2027-01-02_gemini_news_check.md"
     }
   ]
 };

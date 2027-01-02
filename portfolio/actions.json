@@ -10,7 +10,7 @@
     "market_crash": 0,
     "other": 7
   },
-  "next_seq": 475,
+  "next_seq": 476,
   "items": [
     {
       "id": "ACT-0001",
@@ -3352,6 +3352,12 @@
           "action": "note",
           "by": "Opus",
           "detail": "ตั้งงาน cfa-slm-reverify (Emma, Sonnet 5.6) ให้ประเมินใหม่ 9 ม.ค. 2027 14:10 เวลาไทย"
+        },
+        {
+          "date": "2027-01-02",
+          "action": "note",
+          "by": "Opus",
+          "detail": "สาเหตุที่หลุด 17.50 ตรวจแล้วโดย Opus: agent_notes/atlas/2027-01-02_gemini_news_check.md หัวข้อ SLM (ใช้เป็นข้อมูลตั้งต้นของงาน 9 ม.ค. ต้องยืนยันกับเอกสารบริษัท)"
         }
       ]
     },
@@ -16732,6 +16738,27 @@
           "action": "created",
           "by": "Opus",
           "detail": "EDU: เทียบงบ Q2 FY27 (27 ม.ค.) กับเกณฑ์ผ่านที่ตั้งไว้ 2 ม.ค. (งานอัตโนมัติ cfa-deck-lvs-earnings 30 ม.ค. 14:10)"
+        }
+      ]
+    },
+    {
+      "id": "ACT-0475",
+      "type": "qa_reanalysis",
+      "ticker": "DECK",
+      "title": "DECK: USTR สอบเวียดนามเรื่องทรัพย์สินทางปัญญา (ตัดสินภายใน 28 ก.พ.) ต้องเพิ่มเป็นเงื่อนไขก่อนซื้อไหม นอกเหนือจาก Binary #2",
+      "owner": "Bear",
+      "created": "2027-01-02",
+      "due": "2027-02-28",
+      "status": "open",
+      "escalation_level": 0,
+      "default_on_timeout": null,
+      "evidence": "agent_notes/atlas/2027-01-02_gemini_news_check.md",
+      "history": [
+        {
+          "date": "2027-01-02",
+          "action": "created",
+          "by": "Opus",
+          "detail": "DECK: USTR สอบเวียดนามเรื่องทรัพย์สินทางปัญญา (ตัดสินภายใน 28 ก.พ.) ต้องเพิ่มเป็นเงื่อนไขก่อนซื้อไหม นอกเหนือจาก Binary #2"
         }
       ]
     }
