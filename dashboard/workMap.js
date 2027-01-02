@@ -12,7 +12,7 @@ const WORK_MAP = {
     { who: "cio", name: "CIO", role: "สั่งงานที่เดียว และตัดสินซื้อขาย" },
     { who: "claude", name: "Claude (เลขา)", role: "รับงาน แบ่งงาน และตรวจทุกชิ้น" },
     { split: [
-      { who: "gemini", name: "Gemini · 60%", role: "ค้นข่าว ร่างแรก จับผิดรายงาน" },
+      { who: "gemini", name: "Gemini · 60%", role: "ค้นข่าว เตรียมข้อมูล จับผิดรายงาน" },
       { who: "claude", name: "ทีม Claude · 40%", role: "ตีมูลค่าจริง เขียนรายงาน ดูแลพอร์ตจำลอง" }
     ] },
     { who: "cio", name: "ผลบนเว็บนี้", role: "ข้อเสนอรอ CIO ตัดสินใจ" }
@@ -28,25 +28,35 @@ const WORK_MAP = {
   periods: [
     { name: "2–9 ม.ค.", end: "2027-01-09", items: [
       { who: "gemini", text: "หาเหตุที่หุ้น 12 ตัวจากการสแกนราคาลง", done: true },
-      { who: "gemini", text: "รวบรวมข่าวหุ้นที่ถือและรอซื้อ" },
+      { who: "gemini", text: "รวบรวมข่าวหุ้นที่ถือและรอซื้อ 6 ตัว", done: true },
       { who: "claude", text: "ตีมูลค่า ADSK ใหม่ทั้งทีม", actionId: "ACT-0470" },
       { who: "gemini", text: "หาจุดผิดในรายงาน ADSK ฉบับใหม่" },
-      { who: "auto", text: "จันทร์ 4: สรุปผลงานพอร์ต และสแกนหุ้นทั้งตลาด" },
+      { who: "gemini", text: "เตรียมข้อมูล EXPE และ EDU ก่อนตีมูลค่า" },
       { who: "claude", text: "ตีมูลค่า EXPE และ EDU รอบแรก" },
-      { who: "claude", text: "เสาร์ 9: ตีมูลค่า SLM ใหม่", actionId: "ACT-0060" }
+      { who: "auto", text: "จันทร์ 4: สรุปผลงานพอร์ต และสแกนหุ้นทั้งตลาด" },
+      { who: "gemini", text: "หลังสแกน: หาเหตุที่หุ้นใหม่ราคาลง" },
+      { who: "gemini", text: "หาสาเหตุที่ SLM หลุด $17.50" },
+      { who: "claude", text: "เสาร์ 9: ตีมูลค่า SLM ใหม่", actionId: "ACT-0060" },
+      { who: "gemini", text: "หาจุดผิดในรายงาน SLM" }
     ] },
     { name: "10–31 ม.ค.", end: "2027-01-31", items: [
-      { who: "gemini", text: "เตรียมข่าวก่อนงบ ALLY, DECK และ LVS" },
+      { who: "gemini", text: "เตรียมข่าวก่อนงบ ALLY" },
       { who: "claude", text: "23 ม.ค.: ตีมูลค่า ALLY จากงบใหม่" },
+      { who: "gemini", text: "หาจุดผิดในรายงาน ALLY" },
+      { who: "gemini", text: "เตรียมข่าวก่อนงบ DECK และ LVS" },
       { who: "auto", text: "28 ม.ค.: อ่านผลประชุม Fed" },
-      { who: "claude", text: "30 ม.ค.: เทียบงบ DECK และ LVS กับเกณฑ์" },
+      { who: "claude", text: "30 ม.ค.: เทียบงบ DECK และ LVS กับเกณฑ์ (ถ้างบออกแล้ว)" },
+      { who: "gemini", text: "ตรวจซ้ำผลเทียบงบ DECK และ LVS" },
       { who: "gemini", text: "ค้นข้อมูลมุมมองรายอุตสาหกรรมที่เก่าแล้ว" }
     ] },
     { name: "ก.พ. – มี.ค.", end: "2027-03-31", items: [
       { who: "auto", text: "2 ก.พ.: สรุปภาวะตลาดว่ากลับมาซื้อเต็มขนาดได้ไหม", actionId: "ACT-0460" },
       { who: "cio", text: "2 ก.พ.: ตัดสินว่าใช้ Gemini ต่อหรือไม่" },
-      { who: "claude", text: "ปลาย ก.พ.: งบ CRM, ADSK และ INTU แล้วตีมูลค่าใหม่" },
-      { who: "claude", text: "ภายใน 11 มี.ค.: ตัดสิน DECK หลังรู้ผลภาษีรองเท้า" }
+      { who: "gemini", text: "เตรียมข่าวก่อนงบ CRM, ADSK และ INTU" },
+      { who: "claude", text: "ปลาย ก.พ.: ตีมูลค่า CRM, ADSK และ INTU จากงบใหม่" },
+      { who: "gemini", text: "หาจุดผิดในรายงานทั้งสามตัว" },
+      { who: "gemini", text: "ตามข่าวภาษีรองเท้าจากเวียดนาม" },
+      { who: "claude", text: "ภายใน 11 มี.ค.: ตัดสิน DECK หลังรู้ผลภาษี" }
     ] }
   ],
   routine: [
