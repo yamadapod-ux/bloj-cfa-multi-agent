@@ -25,6 +25,7 @@
   <script src="watchPrices.js"></script>
   <script src="readyToBuy.js"></script>
   <script src="nextPlan.js"></script>
+  <script src="workMap.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* WP-DB2 สเปกหน้าตา: โทนเข้ม + ส้มแบรนด์เดิม ย้ายมาเป็นตัวแปร :root
@@ -182,6 +183,31 @@
     .np-row.past .np-key, .np-row.past .np-body { color: var(--text-3); }
     .np-src { font-size: .75rem; color: var(--text-3); margin-top: .9rem; line-height: 1.6; }
     .np-src a { color: var(--text-2); text-decoration: underline; }
+    .wm-w-gemini { --w: var(--info); } .wm-w-claude { --w: var(--accent); } .wm-w-auto { --w: var(--text-3); } .wm-w-cio { --w: var(--pos); }
+    .wm-flow { display: flex; align-items: center; gap: .5rem; margin-top: .6rem; }
+    .wm-box { flex: 1; min-width: 0; background: var(--surface-2); border: 1px solid var(--w); border-radius: 10px; padding: .6rem .75rem; }
+    .wm-box b { display: block; font-size: .88rem; color: var(--text); }
+    .wm-box span { display: block; font-size: .78rem; color: var(--text-2); line-height: 1.5; margin-top: .15rem; }
+    .wm-split { flex: 1.3; min-width: 0; display: grid; gap: .5rem; }
+    .wm-arrow { flex: none; color: var(--text-3); }
+    .wm-grid { display: grid; gap: .6rem; margin-top: .6rem; }
+    .wm-c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .wm-c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .wm-col { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: .7rem .75rem; min-width: 0; }
+    .wm-col.past { opacity: .6; }
+    .wm-col h4 { margin: 0; font-size: .85rem; font-weight: 700; color: var(--text); line-height: 1.45; }
+    .wm-col p { margin: .15rem 0 0; font-size: .76rem; color: var(--text-2); }
+    .wm-chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .55rem; }
+    .wm-chips span { font-size: .78rem; font-weight: 700; color: var(--text); border: 1px solid var(--border); background: var(--surface); border-radius: 6px; padding: .12rem .45rem; }
+    .wm-item { display: flex; gap: .5rem; font-size: .82rem; line-height: 1.5; color: var(--text); margin-top: .5rem; }
+    .wm-tag { flex: none; width: 58px; text-align: center; align-self: flex-start; font-size: .7rem; font-weight: 700; color: var(--w); border: 1px solid var(--w); border-radius: 5px; padding: .08rem 0; }
+    .wm-item div { min-width: 0; overflow-wrap: anywhere; }
+    .wm-item.done div { color: var(--text-3); }
+    @media (max-width: 800px) {
+      .wm-flow { flex-direction: column; align-items: stretch; gap: .25rem; }
+      .wm-box, .wm-split { flex: none; }
+      .wm-arrow { text-align: center; transform: rotate(90deg); }
+      .wm-c4, .wm-c3 { grid-template-columns: minmax(0, 1fr); }
+    }
     @media (max-width: 900px) { .ov-tiles { grid-template-columns: repeat(2, minmax(0,1fr)); } }
     @media (max-width: 640px) { .ov-tiles { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: .6rem; } .ov-grid2 { grid-template-columns: 1fr !important; } .ov-search { width: 100%; } }
 
@@ -706,6 +732,9 @@
 
   <!-- KPI tiles: Portfolio Value · Alpha vs S&P 500 · Cash · Market Regime -->
   <div class="ov-tiles" id="ov-tiles"></div>
+
+  <!-- ภาพรวมแผนงานทั้งหมด (CIO สั่ง 2027-01-02) — ข้อมูลอยู่ใน dashboard/workMap.js -->
+  <div class="card oc-section" id="work-map-card" style="display:none;"></div>
 
   <!-- แผนข้างหน้าของทีม (CIO สั่ง 2027-01-01) — ข้อมูลอยู่ใน dashboard/nextPlan.js -->
   <div class="card oc-section" id="next-plan-card" style="display:none;"></div>
@@ -2600,6 +2629,7 @@ function buildOverview() {
   buildDecisionsRequired();
   buildOverviewHeroSub();
   buildOverviewTiles();
+  buildWorkMap();
   buildNextPlan();
   syncStockTabCounts();
   buildStockTable();
@@ -2613,6 +2643,37 @@ function buildOverviewHeroSub() {
   const el = document.getElementById('ov-hero-sub');
   if (!el) return;
   el.textContent = 'พอร์ตจำลอง $10,000 · เริ่ม 9 พ.ค. 2026 · ทีม AI 9 ตัวดูแล';
+}
+
+// ภาพรวมแผนงานทั้งหมด (CIO สั่ง 2027-01-02) อ่านจาก workMap.js — หุ้นที่ถือ หุ้นรอซื้อ และงานที่ผูกกับสมุดงานดึงของจริงตอนเปิดหน้า
+function buildWorkMap() {
+  const el = document.getElementById('work-map-card');
+  if (!el) return;
+  if (typeof WORK_MAP === 'undefined') { el.style.display = 'none'; return; }
+  const m = WORK_MAP, e = escapeHTML;
+  const names = { gemini: 'Gemini', claude: 'Claude', auto: 'อัตโนมัติ', cio: 'CIO' };
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const ledger = (typeof ACTIONS_DATA !== 'undefined' && Array.isArray(ACTIONS_DATA.items)) ? ACTIONS_DATA.items : [];
+  const isDone = i => { const a = i.actionId && ledger.find(x => x.id === i.actionId); return !!i.done || (!!a && a.status !== 'open'); };
+  const live = {
+    positions: (typeof PORTFOLIO !== 'undefined' && PORTFOLIO.positions || []).map(p => p.ticker),
+    buys: (typeof NEXT_PLAN !== 'undefined' && NEXT_PLAN.buys || []).map(b => b.ticker)
+  };
+  const box = b => `<div class="wm-box wm-w-${e(b.who)}"><b>${e(b.name)}</b><span>${e(b.role)}</span></div>`;
+  const item = i => `<div class="wm-item wm-w-${e(i.who)}${isDone(i) ? ' done' : ''}"><span class="wm-tag">${names[i.who]}</span><div>${isDone(i) ? '✓ ' : ''}${e(i.text)}${isDone(i) ? ' (เสร็จ)' : ''}</div></div>`;
+  const held = new Set([...live.positions, ...live.buys]);
+  el.style.display = '';
+  el.innerHTML = `<div class="np-head"><div class="np-title">${e(m.title)}</div><div class="np-date">อัปเดต ${thaiDay(m.updated, true)}</div></div>
+    <div class="np-h">ใครทำอะไร</div>
+    <div class="wm-flow">${m.flow.map(f => f.split ? `<div class="wm-split">${f.split.map(box).join('')}</div>` : box(f)).join('<div class="wm-arrow" aria-hidden="true">→</div>')}</div>
+    <div class="np-h">หุ้นแต่ละตัวอยู่ขั้นไหน</div>
+    <div class="wm-grid wm-c4">${m.stages.map(s => { const t = s.from ? live[s.from] : s.tickers.filter(x => !held.has(x)); return `<div class="wm-col"><h4>${e(s.name)}</h4><p>${e(s.note)}</p><div class="wm-chips">${t.length ? t.map(x => `<span>${e(x)}</span>`).join('') : '<p>ไม่มี</p>'}</div></div>`; }).join('')}</div>
+    <div class="np-sub" style="margin-top:.5rem;">${e(m.parked.note)}</div>
+    <div class="np-h">งานตามช่วงเวลา</div>
+    <div class="wm-grid wm-c3">${m.periods.map(p => `<div class="wm-col${p.end < today ? ' past' : ''}"><h4>${e(p.name)}${p.end < today ? ' · ผ่านแล้ว' : ''}</h4>${p.items.map(item).join('')}</div>`).join('')}</div>
+    <div class="np-h">งานประจำ</div>
+    <div>${m.routine.map(item).join('')}</div>
+    <div class="np-src">พอร์ตจำลอง ไม่ใช่คำแนะนำการลงทุน · หุ้นในขั้น 1–2 ยังไม่ได้ตีมูลค่า</div>`;
 }
 
 // แผนข้างหน้าของทีม (CIO สั่ง 2027-01-01) อ่านจาก nextPlan.js — เรื่องที่ปิดในสมุดงานค้างแล้วขึ้นว่า
